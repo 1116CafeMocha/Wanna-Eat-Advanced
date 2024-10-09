@@ -1,8 +1,8 @@
 import styled from '@emotion/styled';
 import theme from 'style/common/theme.js';
 
-import { ReactComponent as SquareTableIcon } from 'assets/icons/manager/restaurant/table-square.svg';
-import { ReactComponent as RoundTableIcon } from 'assets/icons/manager/restaurant/table-rounded.svg';
+import { ReactComponent as SquareTableIcon } from 'assets/icons/manager/restaurant/table-square-disabled.svg';
+import { ReactComponent as RoundTableIcon } from 'assets/icons/manager/restaurant/table-rounded-disabled.svg';
 import { ReactComponent as RestroomIcon } from 'assets/icons/manager/restaurant/restroom.svg';
 import { ReactComponent as CounterIcon } from 'assets/icons/manager/restaurant/cashier.svg';
 import { ReactComponent as EntranceIcon } from 'assets/icons/manager/restaurant/door.svg';
@@ -92,4 +92,61 @@ const LabelStyled = styled.div`
   font-weight: ${theme.fontWeight.default};
 `;
 
-export { Items, SeatingMapStyled, MapStyled, ItemWrapperStyled, LabelStyled };
+const ModalContainerStyled = styled.div`
+  display: flex;
+  flex-direction: column;
+
+  width: 180px;
+  height: fit-content;
+
+  margin-top: -20%;
+
+  @media (min-width: 480px) {
+    width: 200px;
+    height: fit-content;
+
+    margin-top: -20%;
+  }
+`;
+
+const TableInfoWrapperStyled = styled.div`
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+
+  margin-top: 12%;
+`;
+
+const SeatLabelStyled = styled.div`
+  width: 100%;
+  font-size: ${theme.fontSize.px15};
+  font-weight: ${theme.fontWeight.bold};
+
+  @media (min-width: 480px) {
+    font-size: ${theme.fontSize.px13};
+    font-weight: ${theme.fontWeight.bold};
+  }
+`;
+
+const SeatValueStyled = styled.div`
+  width: 100%;
+  font-size: ${theme.fontSize.px15};
+  text-align: start;
+
+  @media (min-width: 480px) {
+    font-size: ${theme.fontSize.px13};
+    text-align: start;
+  }
+`;
+
+export {
+  Items,
+  SeatingMapStyled,
+  MapStyled,
+  ItemWrapperStyled,
+  LabelStyled,
+  TableInfoWrapperStyled,
+  SeatLabelStyled,
+  SeatValueStyled,
+  ModalContainerStyled,
+};
