@@ -1,3 +1,6 @@
+import { useState } from "react";
+import GuestLoginBanner from "./components/GuestLoginBanner/GuestLoginBanner.tsx";
+import UserLoginBanner from "./components/UserLoginBanner/UserLoginBanner.tsx";
 import {
   HeaderStyled,
   LogoStyled,
@@ -8,13 +11,13 @@ import {
 import HeaderTab from "./components/HeaderTab/HeaderTab.tsx";
 const Header = () => {
   const tabTitles: string[] = ["매장 관리", "예약 관리", "통계 관리"];
+  const [isLogin, setIsLogin] = useState(false);
+  const [nickname, setNickname] = useState("쑤마니");
   return (
     <HeaderStyled>
       <LogoStyled>
-        <div>
-          <span className="highlight">W</span>anna
-          <span className="highlight">E</span>at
-        </div>
+        <span className="highlight">W</span>anna
+        <span className="highlight">E</span>at
       </LogoStyled>
       <TabStyled>
         <TabContainer>
@@ -22,7 +25,13 @@ const Header = () => {
             return <HeaderTab title={title} />;
           })}
         </TabContainer>
-        <LoginStyled>로그인</LoginStyled>
+        <LoginStyled>
+          {isLogin ? (
+            <UserLoginBanner nickname={nickname} />
+          ) : (
+            <GuestLoginBanner />
+          )}
+        </LoginStyled>
       </TabStyled>
     </HeaderStyled>
   );
