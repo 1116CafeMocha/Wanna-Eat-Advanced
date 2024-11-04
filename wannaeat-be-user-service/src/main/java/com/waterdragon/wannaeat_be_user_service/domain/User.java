@@ -1,0 +1,55 @@
+package com.waterdragon.wannaeat_be_user_service.domain;
+
+import com.waterdragon.wannaeat_be_user_service.domain.enums.Role;
+import com.waterdragon.wannaeat_be_user_service.domain.enums.SocialType;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor
+@Builder
+@Table(name = "users")
+public class User {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "user_id")
+	private Long userId;
+
+	@Column(name = "email", nullable = false)
+	private String email;
+
+	@Column(name = "nickname")
+	private String nickname;
+
+	@Column(name = "phone")
+	private String phone;
+
+	@Column(name = "payment_password")
+	private String paymentPassword;
+
+	@Enumerated(EnumType.STRING)
+	@Column(name = "role", nullable = false)
+	private Role role;
+
+	@Enumerated(EnumType.STRING)
+	@Column(name = "social_type", nullable = false)
+	private SocialType socialType;
+
+	@Column(name = "deleted", nullable = false)
+	private boolean deleted = Boolean.FALSE;
+}
