@@ -1,6 +1,7 @@
 import Router from "../src/routers/Router.tsx";
 import Header from "./layouts/Header/Header.tsx";
 import { createGlobalStyle } from "styled-components";
+import theme from "@/styles/theme.ts";
 
 export const GlobalStyle = createGlobalStyle`
   @font-face {
@@ -15,6 +16,10 @@ export const GlobalStyle = createGlobalStyle`
     font-family: 'Freesentation-5Medium'; 
      margin: 0;
   }
+
+  ::selection {
+  background-color: ${theme.color.primary}; 
+}
 
   width: 100%;
   height: 100%;
