@@ -13,7 +13,7 @@ const theme = {
     warning: "#FF444F",
     info: "#414141",
     gray: "#E6EAEE",
-    lightgray: "##f9f9fb",
+    lightgray: "#f9f9fb",
     white: "#FFFFFF",
     statisticsPink: "#FF81C5",
     statisticsBlue: "#5A6ACF",

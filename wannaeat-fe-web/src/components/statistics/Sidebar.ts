@@ -2,19 +2,70 @@ import styled from "styled-components";
 // import theme from "@/styles/theme.ts";
 
 const SidebarStyled = styled.div`
-  width: 65px;
-  height: 100vh;
+  width: 60px;
+  height: 90vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  position: fixed;
+  left: 0;
 `;
 
 const SidebarFrameStyled = styled.img`
   width: 60px;
   height: 100%;
-  margin-top: 10vh;
   position: fixed;
   user-select: none;
   pointer-events: none;
 `;
 
-export { SidebarStyled, SidebarFrameStyled };
+const IconWrapperStyled = styled.div`
+  width: 2.563rem;
+  height: 2.563rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 0.75rem;
+  user-select: none;
+
+  position: relative;
+
+  &:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  margin-block: 30%;
+  z-index: 1;
+  cursor: pointer;
+`;
+
+const IconStyled = styled.img`
+  user-select: none;
+  pointer-events: none;
+`;
+
+const Tooltip = styled.div`
+  visibility: hidden;
+  position: absolute;
+  left: calc(100% + 5px);
+  background-color: #6991e2;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+`;
+
+export {
+  SidebarStyled,
+  SidebarFrameStyled,
+  IconWrapperStyled,
+  IconStyled,
+  Tooltip,
+};

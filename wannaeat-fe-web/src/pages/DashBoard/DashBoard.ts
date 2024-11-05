@@ -5,10 +5,11 @@ const DashBoardStyled = styled.div`
   display: flex;
   flex-direction: row;
   /* align-items: center; */
-
-  width: 100%;
-  height: auto;
+  width: auto;
+  height: 100vh;
   background-color: ${theme.color.lightgray};
+  padding-top: 10vh;
+  padding-inline: 10vw;
 `;
 
 const DashBoardContainerStyled = styled.div`

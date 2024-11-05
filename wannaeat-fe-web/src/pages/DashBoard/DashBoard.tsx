@@ -1,5 +1,4 @@
 import { DashBoardStyled, DashBoardContainerStyled } from "./DashBoard.ts";
-import BlankSpaceForHeader from "@/components/common/BlankSpaceForHeader.tsx";
 import Sidebar from "@/components/statistics/Sidebar.tsx";
 
 const DashBoard = () => {
@@ -7,7 +6,7 @@ const DashBoard = () => {
     <DashBoardStyled>
       <Sidebar />
       <DashBoardContainerStyled>
-        <BlankSpaceForHeader />
+        <div></div>
         <div>
           ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ
         </div>
