@@ -124,7 +124,12 @@ const MainPage = () => {
   };
 
   const handleSubmit = () => {
-    if (floor === '') {
+    console.log('floor: ', floor);
+    if (floor < 1) {
+      showAlert('층 수를 입력해 주세요');
+      return;
+    }
+    if (floor === '' || isNaN(floor) || floor == null) {
       showAlert('층을 입력해 주세요');
       return;
     }

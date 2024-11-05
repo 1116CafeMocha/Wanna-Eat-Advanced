@@ -19,7 +19,8 @@ import {
 import useModalStore from 'stores/common/useModalStore.js';
 import useAlert from '../../../../../utils/alert';
 
-const restaurantId = window.localStorage.getItem('restaurantId');
+let restaurantId = window.localStorage.getItem('restaurantId');
+const tableIdSet = new Set();
 
 const useStore = create((set, get) => ({
   itemsByFloor: {},
@@ -39,7 +40,7 @@ const useStore = create((set, get) => ({
             itemType: item.itemType,
             ...(isTableItem && {
               tableId: item.tableId || '',
-              assignedSeats: item.assignedSeats || 0,
+              assignedSeats: item.assignedSeats || 1,
             }),
           },
         ],
@@ -63,6 +64,30 @@ const useStore = create((set, get) => ({
         ),
       },
     }));
+  },
+
+  removeItem: (floor, itemId) => {
+    console.log('itemId: ', itemId);
+    let currentGridStatus = get().gridStatusByFloor;
+    console.log('현재 gridStatusByFloor 상태:', currentGridStatus);
+    set((state) => ({
+      itemsByFloor: {
+        ...state.itemsByFloor,
+        [floor]: state.itemsByFloor[floor].filter(
+          (item) => item.itemId !== itemId
+        ),
+      },
+      gridStatusByFloor: {
+        ...state.gridStatusByFloor,
+        [floor]: Object.fromEntries(
+          Object.entries(state.gridStatusByFloor[floor] || {}).filter(
+            ([, value]) => value !== itemId
+          )
+        ),
+      },
+    }));
+    currentGridStatus = get().gridStatusByFloor;
+    console.log('현재 gridStatusByFloor 상태:', currentGridStatus);
   },
 
   updateItemPosition: (floor, itemId, newX, newY) => {
@@ -89,6 +114,7 @@ const useStore = create((set, get) => ({
       },
     }));
   },
+
   setItemsByFloor: (floor, items) =>
     set((state) => ({
       itemsByFloor: {
@@ -96,13 +122,19 @@ const useStore = create((set, get) => ({
         [floor]: items,
       },
     })),
+
   clearItemsByFloor: (floor) =>
     set((state) => ({
       itemsByFloor: {
         ...state.itemsByFloor,
         [floor]: [],
       },
+      gridStatusByFloor: {
+        ...state.gridStatusByFloor,
+        [floor]: {},
+      },
     })),
+
   isCellOccupied: (floor, x, y) => {
     const gridStatus = get().gridStatusByFloor[floor];
     return !!gridStatus && !!gridStatus[`${x},${y}`];
@@ -117,7 +149,7 @@ const GridCanvas = ({ currentFloor, gridColumns, gridRows, floorCnt }) => {
   const [lastPos, setLastPos] = useState({ x: 0, y: 0 });
   const [selectedTableId, setSelectedTableId] = useState('');
   const [selectedTableAssignedSeats, setSelectedTableAssignedSeats] =
-    useState(0);
+    useState(1);
 
   const navigate = useNavigate();
 
@@ -137,7 +169,12 @@ const GridCanvas = ({ currentFloor, gridColumns, gridRows, floorCnt }) => {
     setTitle,
     setChildren,
     setHandleButtonClick,
+    setIsOneButton,
+    setAlertText,
+    setCancelText,
+    setConfirmText,
   } = useModalStore();
+
   const [selectedItem, setSelectedItem] = useState();
 
   const containerRef = useRef();
@@ -168,6 +205,8 @@ const GridCanvas = ({ currentFloor, gridColumns, gridRows, floorCnt }) => {
   }, [currentFloor]);
 
   useEffect(() => {
+    restaurantId = window.localStorage.getItem('restaurantId');
+    tableIdSet.clear();
     if (
       !itemsByFloor[currentFloor] ||
       itemsByFloor[currentFloor].length === 0
@@ -184,6 +223,8 @@ const GridCanvas = ({ currentFloor, gridColumns, gridRows, floorCnt }) => {
             const { floor, itemId, itemType, x, y, tableId, assignedSeats } =
               table;
 
+            tableIdSet.add(tableId);
+
             if (
               !itemsByFloor[floor] ||
               !itemsByFloor[floor].some((item) => item.itemId === itemId)
@@ -198,6 +239,8 @@ const GridCanvas = ({ currentFloor, gridColumns, gridRows, floorCnt }) => {
               });
             }
           });
+
+          console.log('tableIdSet: ', tableIdSet);
 
           elementDetailResponseDtos.forEach((element) => {
             const { floor, itemId, itemType, x, y } = element;
@@ -224,10 +267,19 @@ const GridCanvas = ({ currentFloor, gridColumns, gridRows, floorCnt }) => {
           }
         });
     }
-  }, [currentFloor]);
+  }, []);
 
   useEffect(() => {
     if (!selectedItem) {
+      return;
+    }
+
+    if (
+      !(
+        selectedItem.itemType === 'SQUARE' ||
+        selectedItem.itemType === 'ROUNDED'
+      )
+    ) {
       return;
     }
 
@@ -254,7 +306,7 @@ const GridCanvas = ({ currentFloor, gridColumns, gridRows, floorCnt }) => {
             id="assignedSeats"
             type="number"
             inputMode="numeric"
-            min="0"
+            min="1"
             placeholder="최대 수용 인원 입력"
             value={selectedTableAssignedSeats}
             onChange={(e) =>
@@ -288,7 +340,7 @@ const GridCanvas = ({ currentFloor, gridColumns, gridRows, floorCnt }) => {
               id="assignedSeats"
               type="number"
               inputMode="numeric"
-              min="0"
+              min="1"
               placeholder="최대 수용 인원 입력"
               value={selectedTableAssignedSeats}
               onChange={(e) =>
@@ -304,7 +356,7 @@ const GridCanvas = ({ currentFloor, gridColumns, gridRows, floorCnt }) => {
   useEffect(() => {
     if (selectedItem) {
       setSelectedTableId(selectedItem.tableId || '');
-      setSelectedTableAssignedSeats(selectedItem.assignedSeats || 0);
+      setSelectedTableAssignedSeats(selectedItem.assignedSeats || 1);
     }
   }, [selectedItem]);
 
@@ -346,12 +398,39 @@ const GridCanvas = ({ currentFloor, gridColumns, gridRows, floorCnt }) => {
 
   const handleSubmit = () => {
     if (selectedItem && selectedItem.itemId) {
-      const tableId = document.querySelector('#tableId').value;
-      const assignedSeats = document.querySelector('#assignedSeats').value;
+      const tableId = parseInt(document.querySelector('#tableId').value, 10);
+      const assignedSeats = parseInt(
+        document.querySelector('#assignedSeats').value,
+        10
+      );
+
+      if (tableId < 1) {
+        showAlert('1 이상의 테이블 번호를 입력해 주세요.');
+        return;
+      }
+
+      if (assignedSeats < 1) {
+        showAlert('1 이상의 인원 수를 입력해 주세요.');
+        return;
+      }
+
+      if (tableId > 0 && tableIdSet.has(tableId)) {
+        showAlert(
+          <>
+            {`${tableId}번 테이블은 이미 등록되어 있어요.`}
+            <br />
+            {`다른 번호를 입력해 주세요.`}
+          </>
+        );
+        return;
+      }
+
+      tableIdSet.add(tableId);
+      console.log('추가 성공!: ', tableIdSet);
 
       updateItem(currentFloor, selectedItem.itemId, {
         tableId,
-        assignedSeats: parseInt(assignedSeats, 10),
+        assignedSeats,
       });
 
       close();
@@ -422,7 +501,7 @@ const GridCanvas = ({ currentFloor, gridColumns, gridRows, floorCnt }) => {
       setSelectedTableAssignedSeats(item.assignedSeats || 0);
 
       setModalType('setting');
-      setTitle(`${item.itemType} 설정`);
+      setTitle(`테이블 정보 설정`);
 
       setHandleButtonClick(handleSubmit);
       setChildren(
@@ -442,7 +521,7 @@ const GridCanvas = ({ currentFloor, gridColumns, gridRows, floorCnt }) => {
             <input
               id="assignedSeats"
               type="number"
-              min="0"
+              min="1"
               placeholder="최대 수용 인원 입력"
               value={selectedTableAssignedSeats}
               onChange={(e) =>
@@ -456,11 +535,30 @@ const GridCanvas = ({ currentFloor, gridColumns, gridRows, floorCnt }) => {
     }
   };
 
-  const handleGotoMain = () => {
+  const handleCancel = () => {
+    Object.keys(itemsByFloor).forEach((floor) => {
+      clearItemsByFloor(floor);
+    });
+
+    tableIdSet.clear();
+
+    close();
+
     navigate('/manager');
   };
 
-  const handleCanvasSave = () => {
+  const handleGotoMain = () => {
+    setModalType('alert');
+    setIsOneButton(false);
+    setAlertText('변경 사항을 저장하지 않고 나가시겠습니까?');
+    setCancelText('취소');
+    setConfirmText('확인');
+    setHandleButtonClick(handleCancel);
+    open();
+  };
+
+  const handleSave = () => {
+    close();
     const size = (() => {
       switch (gridColumns) {
         case 5:
@@ -475,12 +573,36 @@ const GridCanvas = ({ currentFloor, gridColumns, gridRows, floorCnt }) => {
     const tableRegisterRequestDtos = [];
     const elementRegisterRequestDtos = [];
 
-    Object.keys(itemsByFloor).forEach((floor) => {
+    let isError = false;
+
+    Object.keys(itemsByFloor).some((floor) => {
       const items = itemsByFloor[floor] || [];
 
       if (items.length > 0) {
-        items.forEach((item) => {
+        console.log('저장될 아이템 목록이야!: ', items);
+        console.log('tableIdSet:', tableIdSet);
+        items.some((item) => {
           if (item.itemType === 'SQUARE' || item.itemType === 'ROUNDED') {
+            if (
+              isNaN(item.tableId) ||
+              item.tableId == null ||
+              item.tableId === ''
+            ) {
+              showAlert('모든 테이블의 번호를 입력해 주세요.');
+              isError = true;
+              return true;
+            }
+
+            if (
+              isNaN(item.assignedSeats) ||
+              item.assignedSeats == null ||
+              item.assignedSeats === ''
+            ) {
+              showAlert('모든 테이블의 최대 수용 인원 정보를 입력해 주세요.');
+              isError = true;
+              return true;
+            }
+
             tableRegisterRequestDtos.push({
               itemId: item.itemId,
               tableId: item.tableId,
@@ -502,6 +624,10 @@ const GridCanvas = ({ currentFloor, gridColumns, gridRows, floorCnt }) => {
         });
       }
     });
+
+    if (isError) {
+      return;
+    }
 
     console.log(
       '저장데이터: ',
@@ -528,7 +654,7 @@ const GridCanvas = ({ currentFloor, gridColumns, gridRows, floorCnt }) => {
       )
       .then((response) => {
         if (response.status === 201) {
-          showAlert('매장 구조 저장에 성공했습니다. 메인 페이지로 이동합니다.');
+          showAlert('저장이 완료되었습니다.');
           navigate('/manager');
         }
       })
@@ -538,6 +664,20 @@ const GridCanvas = ({ currentFloor, gridColumns, gridRows, floorCnt }) => {
         return;
       });
   };
+
+  const handleCanvasSave = () => {
+    setModalType('alert');
+    setIsOneButton(false);
+    setAlertText('변경 사항을 저장하시겠습니까?');
+    setCancelText('취소');
+    setConfirmText('확인');
+    setHandleButtonClick(handleSave);
+    open();
+  };
+
+  // const handleClearFloor = () => {
+  //   clearItemsByFloor(floor);
+  // }
 
   return (
     <div
@@ -580,6 +720,7 @@ const GridCanvas = ({ currentFloor, gridColumns, gridRows, floorCnt }) => {
                     gridSize={gridSize}
                     setSelectedItem={setSelectedItem}
                     onClick={handleClick}
+                    currentFloor={currentFloor}
                   />
                 ))
               : null}
@@ -610,7 +751,7 @@ const renderIcon = (itemType) => {
   );
 };
 
-const GridItem = ({ item, gridSize, onClick }) => {
+const GridItem = ({ item, gridSize, onClick, currentFloor }) => {
   const [{ isDragging }, drag] = useDrag(() => ({
     type: 'GRID_ITEM',
     item: { itemId: item.itemId, type: 'GRID_ITEM' },
@@ -618,6 +759,29 @@ const GridItem = ({ item, gridSize, onClick }) => {
       isDragging: !!monitor.isDragging(),
     }),
   }));
+
+  const deleteTimeoutRef = useRef(null);
+  const { removeItem } = useStore();
+
+  // 여기 작업중임!!
+  const handlePointerDown = (item) => {
+    if (isDragging) {
+      console.log('드래그중이야!!!!!!!!!!!!!!!!!');
+      return;
+    }
+
+    console.log(item);
+    deleteTimeoutRef.current = setTimeout(() => {
+      removeItem(currentFloor, item.itemId);
+    }, 2000);
+    if (item.itemType === 'SQUARE' || item.itemType === 'ROUNDED') {
+      tableIdSet.delete(item.tableId);
+    }
+  };
+
+  const handlePointerUp = () => {
+    clearTimeout(deleteTimeoutRef.current);
+  };
 
   return (
     <GridItemStyled
@@ -627,6 +791,9 @@ const GridItem = ({ item, gridSize, onClick }) => {
       x={item.x}
       y={item.y}
       onClick={() => onClick(item)}
+      onPointerDown={() => handlePointerDown(item)}
+      onPointerUp={handlePointerUp}
+      onPointerLeave={handlePointerUp}
     >
       {renderIcon(item.itemType)}
     </GridItemStyled>
