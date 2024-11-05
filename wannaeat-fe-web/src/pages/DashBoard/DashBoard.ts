@@ -1,18 +1,21 @@
 import styled from "styled-components";
+import theme from "@/styles/theme.ts";
 
 const DashBoardStyled = styled.div`
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   /* align-items: center; */
 
   width: 100%;
-  height: 200vh;
-  background-color: pink;
+  height: auto;
+  background-color: ${theme.color.lightgray};
 `;
 
-const BlankSpaceForHeaderStyled = styled.div`
-  height: 10vh;
+const DashBoardContainerStyled = styled.div`
   width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 `;
 
-export { DashBoardStyled, BlankSpaceForHeaderStyled };
+export { DashBoardStyled, DashBoardContainerStyled };

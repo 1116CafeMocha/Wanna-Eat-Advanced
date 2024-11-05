@@ -1,12 +1,17 @@
-import { DashBoardStyled, BlankSpaceForHeaderStyled } from "./DashBoard.ts";
+import { DashBoardStyled, DashBoardContainerStyled } from "./DashBoard.ts";
+import BlankSpaceForHeader from "@/components/common/BlankSpaceForHeader.tsx";
+import Sidebar from "@/components/statistics/Sidebar.tsx";
 
 const DashBoard = () => {
   return (
     <DashBoardStyled>
-      <BlankSpaceForHeaderStyled></BlankSpaceForHeaderStyled>
-      <div>
-        ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ
-      </div>
+      <Sidebar />
+      <DashBoardContainerStyled>
+        <BlankSpaceForHeader />
+        <div>
+          ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ
+        </div>
+      </DashBoardContainerStyled>
     </DashBoardStyled>
   );
 };
