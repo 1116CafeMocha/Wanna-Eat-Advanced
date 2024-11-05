@@ -46,13 +46,15 @@ const RestaurantManagePage = () => {
   const [activeTab, setActiveTab] = useState(0);
 
   const { setCategoryId } = useMapFilterStore();
-  const { setItems } = useDropdownStore();
+  const { setItems, setSelectedId } = useDropdownStore();
   const { setError, clearError } = useTextfieldStore();
   const { lunchTimes, dinnerTimes } = useReservationStore();
 
-  const { setItems: setVisitTimeItems } = useVisitTimeDropdownStore();
+  const { setItems: setVisitTimeItems, setSelectedId: setVisitTimeId } =
+    useVisitTimeDropdownStore();
   const { setItems: setDurationTimeItems } = useDurationDropdownStore();
-  const { setItems: setEndTimeItems } = useEndTimeDropdownStore();
+  const { setItems: setEndTimeItems, setSelectedId: setEndTimeId } =
+    useEndTimeDropdownStore();
   const { setItems: setBreakStartTimeItems } = useBreakStartTimeDropdownStore();
   const { setItems: setBreakEndTimeItems } = useBreakEndTimeDropdownStore();
 
@@ -61,6 +63,15 @@ const RestaurantManagePage = () => {
   const showAlert = useAlert();
   const restaurantId = window.localStorage.getItem('restaurantId') || '';
   const allTimes = [...lunchTimes, ...dinnerTimes];
+
+  const startTimeIndex = allTimes.findIndex(
+    (time) => time === managerFormData.restaurantOpenTime
+  );
+  const endTimeIndex = allTimes.findIndex(
+    (time) => time === managerFormData.restaurantCloseTime
+  );
+
+  const [businessId, setBusinessId] = useState(null);
 
   const [restaurantFormData, setRestaurantFormData] = useState({
     breakStartTime: '',
@@ -103,9 +114,17 @@ const RestaurantManagePage = () => {
     setPreviewUrl(URL.createObjectURL(file)); // 이미지 미리보기 URL 설정
   };
 
+  const handleImageRemove = () => {
+    setRestaurantFormData((prevData) => ({
+      ...prevData,
+      restaurantImages: null,
+    }));
+    setPreviewUrl(null); // 이미지 미리보기 URL 초기화
+  };
+
   const handleRegistButtonClick = async () => {
     if (activeTab === 0) {
-      const response = await registRestaurant({
+      const response = await updateRestaurant({
         restaurantOwnerName: managerFormData.name,
         restaurantBusinessNumber: managerFormData.number,
         restaurantAddress: managerFormData.address,
@@ -192,10 +211,22 @@ const RestaurantManagePage = () => {
           'restaurantName',
           restaurantData.restaurantName || ''
         );
-        setManagerFormData(
-          'businessType',
-          restaurantData.restaurantCategoryName || ''
+
+        // 카테고리 이름을 index로 변환하여 저장
+        const categories = JSON.parse(localStorage.getItem('categories'));
+        const categoryIndex = categories.findIndex(
+          (category) =>
+            category.restaurantCategoryName ===
+            restaurantData.restaurantCategoryName
         );
+
+        // index가 존재할 경우에만 businessType을 설정
+        if (categoryIndex !== -1) {
+          setManagerFormData('businessType', categoryIndex); // 카테고리 index 설정
+        } else {
+          setManagerFormData('businessType', ''); // index가 없으면 빈 값 설정
+        }
+
         setManagerFormData('lat', restaurantData.latitude || '');
         setManagerFormData('lng', restaurantData.longitude || '');
         setManagerFormData(
@@ -245,12 +276,34 @@ const RestaurantManagePage = () => {
       );
       setVisitTimeItems(allTimes);
       setEndTimeItems(allTimes);
+      setVisitTimeId(startTimeIndex);
+      setEndTimeId(endTimeIndex);
+      setSelectedId(businessId);
     } else if (activeTab === 1) {
       setBreakStartTimeItems(allTimes);
       setBreakEndTimeItems(allTimes);
       setDurationTimeItems([30, 60, 90, 120]);
     }
-  }, [activeTab]);
+  }, [
+    activeTab,
+    managerFormData.restaurantOpenTime,
+    managerFormData.restaurantCloseTime,
+  ]);
+
+  useEffect(() => {
+    const categories = JSON.parse(localStorage.getItem('categories'));
+    const categoryIndex = categories.findIndex(
+      (category) =>
+        category.restaurantCategoryName === managerFormData.businessType
+    );
+
+    if (categoryIndex !== -1) {
+      setSelectedId(categoryIndex);
+    }
+  }, [managerFormData.businessType]);
+
+  console.log('입력값', managerFormData);
+  console.log('전체입력값', restaurantFormData);
 
   const renderContent = (activeTab) => {
     switch (activeTab) {
@@ -332,14 +385,16 @@ const RestaurantManagePage = () => {
               </InputWithLabelStyled>
             </InputWrapperStyled>
 
-            {/* <InputWrapperStyled>
+            <InputWrapperStyled>
               <InputWithLabelStyled>
                 <label>업종</label>
-                <WEDropdown
-                  useDropdownStore={useDropdownStore}
-                  placeholder="카테고리를 선택하세요"
-                  onSelect={handleCategoryOnSelect}
-                />
+                <DropdownWrapperStyled>
+                  <WEDropdown
+                    useDropdownStore={useDropdownStore}
+                    placeholder="카테고리를 선택하세요"
+                    onSelect={handleCategoryOnSelect}
+                  />
+                </DropdownWrapperStyled>
               </InputWithLabelStyled>
             </InputWrapperStyled>
 
@@ -361,7 +416,7 @@ const RestaurantManagePage = () => {
                   }}
                 />
               </DropdownWrapperStyled>
-            </InputWrapperStyled> */}
+            </InputWrapperStyled>
 
             <InputWrapperStyled>
               <InputWithLabelStyled>
@@ -431,7 +486,19 @@ const RestaurantManagePage = () => {
             <InputWrapperStyled>
               <InputWithLabelStyled>
                 <label>최소 이용 가능 인원(명)</label>
-                <input
+                <WETextField
+                  name="restaurantRegist-minMemberCount"
+                  placeholder="숫자로 입력하세요."
+                  value={restaurantFormData.minMemberCount}
+                  showErrorMessageSpace={true}
+                  onChange={(e) =>
+                    setRestaurantFormData((prevData) => ({
+                      ...prevData,
+                      minMemberCount: e.target.value,
+                    }))
+                  }
+                />
+                {/* <input
                   type="number"
                   name="minPeople"
                   id="minPeople"
@@ -442,14 +509,26 @@ const RestaurantManagePage = () => {
                       minMemberCount: e.target.value,
                     }))
                   }
-                />
+                /> */}
               </InputWithLabelStyled>
             </InputWrapperStyled>
 
             <InputWrapperStyled>
               <InputWithLabelStyled>
                 <label>최대 이용 가능 인원(명)</label>
-                <input
+                <WETextField
+                  name="restaurantRegist-maxMemberCount"
+                  placeholder="숫자로 입력하세요."
+                  value={restaurantFormData.maxMemberCount}
+                  showErrorMessageSpace={true}
+                  onChange={(e) =>
+                    setRestaurantFormData((prevData) => ({
+                      ...prevData,
+                      maxMemberCount: e.target.value,
+                    }))
+                  }
+                />
+                {/* <input
                   type="number"
                   name="maxPeople"
                   id="maxPeople"
@@ -460,7 +539,7 @@ const RestaurantManagePage = () => {
                       maxMemberCount: e.target.value,
                     }))
                   }
-                />
+                /> */}
               </InputWithLabelStyled>
             </InputWrapperStyled>
 
@@ -486,16 +565,24 @@ const RestaurantManagePage = () => {
               <InputWithLabelStyled>
                 <label>매장 사진</label>
                 {previewUrl && (
-                  <img
-                    src={previewUrl}
-                    alt="미리보기"
-                    width="200"
-                    style={{
-                      display: 'block',
-                      margin: '10px 0',
-                      borderRadius: '8px',
-                    }}
-                  />
+                  <>
+                    <img
+                      src={previewUrl}
+                      alt="미리보기"
+                      width="200"
+                      style={{
+                        display: 'block',
+                        margin: '0% 6%',
+                        borderRadius: '8px',
+                      }}
+                    />
+                    <button
+                      onClick={handleImageRemove}
+                      style={{ margin: '2% 6%' }}
+                    >
+                      삭제
+                    </button>
+                  </>
                 )}
                 <UploadButton as="label">
                   <img

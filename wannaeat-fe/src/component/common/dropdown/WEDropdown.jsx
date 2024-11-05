@@ -46,6 +46,11 @@ const WEDropdown = ({ useDropdownStore, placeholder, onSelect }) => {
     };
   }, []);
 
+  useEffect(() => {
+    console.log('선택한 id', selectedId);
+    setSelectedId(selectedId);
+  }, [selectedId]); // selectedId가 변경될 때마다 콘솔에 찍힘
+
   return (
     <DropdownContainer
       ref={dropdownRef}
@@ -53,7 +58,7 @@ const WEDropdown = ({ useDropdownStore, placeholder, onSelect }) => {
       onClick={handleLabelClick}
     >
       <DropdownLabelStyled height={height}>
-        <div>{selectedId === -1 ? placeholder : `${items[selectedId]}`}</div>
+        <div>{selectedId === -1 ? placeholder : items[selectedId]}</div>
         <IconStyled src={isShowOption ? ArrowUp : ArrowDown} />
       </DropdownLabelStyled>
       <DropdownSelectOptions isShowOption={isShowOption}>

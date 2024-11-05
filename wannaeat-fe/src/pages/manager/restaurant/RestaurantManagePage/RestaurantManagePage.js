@@ -59,10 +59,12 @@ const InputWrapperStyled = styled.div`
 
 const DropdownWrapperStyled = styled.div`
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   text-align: center;
-  width: 90%;
+  width: 88%;
+  padding: 0% 6%;
+  margin-bottom: 1.3rem;
 `;
 
 const UploadButton = styled.button`

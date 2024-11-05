@@ -32,7 +32,7 @@ const ManagerRegistPage = () => {
   const { managerFormData, setManagerFormData } = useMyRestaurantStore();
   const [isMapModalOpen, setIsMapModalOpen] = useState(false);
 
-  const { setItems } = useDropdownStore();
+  const { setItems, setSelectedId } = useDropdownStore();
   const { setError, clearError } = useTextfieldStore();
   const { lunchTimes, dinnerTimes } = useReservationStore();
 
@@ -62,6 +62,14 @@ const ManagerRegistPage = () => {
     setManagerFormData('lat', latitude);
     setManagerFormData('lng', longitude);
     setManagerFormData('address', address);
+  };
+
+  const handleCategoryOnSelect = (e) => {
+    const categories = JSON.parse(localStorage.getItem('categories'));
+    const categoryId = categories.find(
+      (category) => category.restaurantCategoryName === e
+    ).restaurantCategoryId;
+    setManagerFormData('businessType', categoryId);
   };
 
   const handleRegistButtonClick = async () => {
@@ -112,8 +120,10 @@ const ManagerRegistPage = () => {
     );
     setVisitTimeItems(allTimes);
     setEndTimeItems(allTimes);
+    setSelectedId(-1);
   }, []);
 
+  console.log('입력값', managerFormData);
   return (
     <RestaurantRegistPageStyled>
       <ContentWrapperStyled>
@@ -194,19 +204,13 @@ const ManagerRegistPage = () => {
         <InputWrapperStyled>
           <InputWithLabelStyled>
             <label>업종</label>
-            <WEDropdown
-              useDropdownStore={useDropdownStore}
-              placeholder="카테고리를 선택하세요"
-              onSelect={(e) => {
-                const categories = JSON.parse(
-                  localStorage.getItem('categories')
-                );
-                const categoryId = categories.find(
-                  (category) => category.restaurantCategoryName === e
-                ).restaurantCategoryId;
-                setManagerFormData('businessType', categoryId);
-              }}
-            />
+            <DropdownWrapperStyled>
+              <WEDropdown
+                useDropdownStore={useDropdownStore}
+                placeholder="카테고리를 선택하세요"
+                onSelect={handleCategoryOnSelect}
+              />
+            </DropdownWrapperStyled>
           </InputWithLabelStyled>
         </InputWrapperStyled>
 
