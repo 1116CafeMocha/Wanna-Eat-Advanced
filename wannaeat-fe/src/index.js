@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import * as serviceWorkerRegistration from './serviceWorkerRegistration';
 import reportWebVitals from './reportWebVitals';
+import './config';
 
 // 서비스 워커 등록 코드 추가
 if ('serviceWorker' in navigator) {
