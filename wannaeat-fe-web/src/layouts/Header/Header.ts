@@ -14,18 +14,12 @@ export const HeaderStyled = styled.div`
   z-index: 1000; // 다른 요소들보다 높은 값으로 설정
 `;
 
-export const LogoStyled = styled.p<{ fontSize: string }>`
+export const LogoStyled = styled.p<{ fontSize?: string }>`
   font-weight: 400;
   font-style: normal;
  
 
-  font-size: ${(props) => {
-    if (props.fontSize) {
-      return props.fontSize;
-    } else {
-      return theme.fontSize.px25; // fontSize prop이 없으면 theme.fontSize.px25로 default 설정
-    }
-  }};
+  font-size: ${(props) => props.fontSize || theme.fontSize.px25};
 
   span {
     color: black;
@@ -38,7 +32,7 @@ export const LogoStyled = styled.p<{ fontSize: string }>`
 
 
     font-family: "Pacifico", cursive;
-    width: 10%;
+    align-content: center;
   }
 `;
 
@@ -56,3 +50,8 @@ export const TabContainer = styled.div`
 `;
 
 export const LoginStyled = styled.div``;
+
+// 기본값 설정
+LogoStyled.defaultProps = {
+  fontSize: theme.fontSize.px25,
+};
