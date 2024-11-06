@@ -17,5 +17,5 @@ COPY . .
 # 애플리케이션 빌드
 RUN npm run build
 
-# 정적 파일 제공
-CMD ["npm", "run", "preview"]
+# Vite preview 서버 실행
+CMD ["npm", "run", "preview", "--", "--host", "--port", "5173"]

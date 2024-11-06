@@ -9,6 +9,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   base: "/web/",
   plugins: [react()],
+  server: {
+    open: true,
+    host: true, // 외부 네트워크 요청 허용
+    port: 5173,
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
