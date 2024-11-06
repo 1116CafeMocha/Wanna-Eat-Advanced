@@ -4,6 +4,7 @@ import styled from "styled-components";
 const SidebarStyled = styled.div`
   width: 60px;
   height: 90vh;
+  top: 10vh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -17,7 +18,6 @@ const SidebarFrameStyled = styled.img`
   width: 60px;
   height: 100%;
   position: fixed;
-  user-select: none;
   pointer-events: none;
 `;
 
@@ -50,7 +50,6 @@ const IconWrapperStyled = styled.div<{ selected: boolean }>`
 `;
 
 const IconStyled = styled.img`
-  user-select: none;
   pointer-events: none;
 `;
 

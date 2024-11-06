@@ -6,10 +6,20 @@ const CalendarStyled = styled.div`
   flex-direction: row;
   /* align-items: center; */
   width: auto;
-  height: 100vh;
+  min-height: 100vh;
   background-color: ${theme.color.lightgray};
-  padding-top: 10vh;
+  /* padding-top: 15vh;
+  padding-bottom: 5vh; */
   padding-inline: 10vw;
 `;
 
-export { CalendarStyled };
+const CalendarContainerStyled = styled.div`
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  margin-top: 15vh;
+  margin-bottom: 5vh;
+`;
+
+export { CalendarStyled, CalendarContainerStyled };

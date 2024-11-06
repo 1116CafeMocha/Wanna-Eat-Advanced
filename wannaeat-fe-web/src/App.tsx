@@ -59,9 +59,8 @@ export const GlobalStyle = createGlobalStyle`
       font-style: normal;
   }
  
-  
   * {
-    font-family: 'Freesentation-5Medium'; 
+    font-family: 'Freesentation-5Medium';
      margin: 0;
   }
 
