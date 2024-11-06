@@ -1,0 +1,13 @@
+server:
+  port: ${EUREKA_DEFAULT_ZONE}
+
+spring:
+  application:
+    name: discovery-service
+
+eureka:
+  server:
+    wait-time-in-ms-when-sync-empty: 0
+  client:
+    register-with-eureka: false
+    fetch-registry: false
