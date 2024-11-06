@@ -7,11 +7,11 @@ import {
 } from "./Sidebar.ts";
 import SidebarFrame from "@/assets/statistics/sidebar.svg";
 import home_white from "@/assets/statistics/icon-home-white.svg";
-import home_primary from "@/assets/statistics/icon-home-primary.svg";
+// import home_primary from "@/assets/statistics/icon-home-primary.svg";
 import chart_white from "@/assets/statistics/icon-chart-white.svg";
-import chart_primary from "@/assets/statistics/icon-chart-primary.svg";
+// import chart_primary from "@/assets/statistics/icon-chart-primary.svg";
 import calendar_white from "@/assets/statistics/icon-calendar-white.svg";
-import calendar_primary from "@/assets/statistics/icon-calendar-primary.svg";
+// import calendar_primary from "@/assets/statistics/icon-calendar-primary.svg";
 
 const Sidebar = () => {
   return (
