@@ -2,7 +2,7 @@ import { MenuItemContainer, MenuItemImg, MenuItemTitle } from "./MenuItem";
 import Menu from "../../../../assets/common/main/menu.svg";
 import Reservation from "../../../../assets/common/main/reservation.svg";
 import Statistics from "../../../../assets/common/main/statistics.svg";
-import Store from "../../../../assets/common/main/store.svg";
+import Restaurant from "../../../../assets/common/main/store.svg";
 import Time from "../../../../assets/common/main/time.svg";
 import { useNavigate } from "react-router-dom";
 
@@ -10,7 +10,7 @@ const itemImage = {
   reservation: Reservation,
   menu: Menu,
   statistics: Statistics,
-  restaurant: Store,
+  restaurant: Restaurant,
   time: Time,
 };
 

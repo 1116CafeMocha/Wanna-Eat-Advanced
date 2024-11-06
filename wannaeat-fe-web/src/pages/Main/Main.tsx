@@ -12,27 +12,27 @@ import Arrow from "../../assets/common/main/arrow.svg";
 const Main = () => {
   const menuItems = [
     {
-      icon: "reservation",
+      icon: "reservation" as const,
       title: "예약 관리",
       path: "/reservation",
     },
     {
-      icon: "menu",
+      icon: "menu" as const,
       title: "메뉴 관리",
       path: "/menu",
     },
     {
-      icon: "time",
+      icon: "time" as const,
       title: "영업시간 관리",
       path: "/time",
     },
     {
-      icon: "restaurant",
+      icon: "restaurant" as const,
       title: "매장 꾸미기",
       path: "/restaurant",
     },
     {
-      icon: "statistics",
+      icon: "statistics" as const,
       title: "매장 통계",
       path: "/statistics",
     },
@@ -48,8 +48,8 @@ const Main = () => {
         </LogoStyled>
       </MainTitleBanner>
       <MenuItemContainer>
-        {menuItems.map((item) => (
-          <MenuItem item={item} />
+        {menuItems.map((item, index) => (
+          <MenuItem key={index} item={item} />
         ))}
       </MenuItemContainer>
       <ArrowContainer>
