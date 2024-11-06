@@ -1,7 +1,39 @@
 import { LogoStyled } from "../../layouts/Header/Header.ts";
-import { MainContainer, MainTitleBanner, MainTitleStyled } from "./Main.ts";
-
+import {
+  MainContainer,
+  MainTitleBanner,
+  MainTitleStyled,
+  MenuItemContainer,
+} from "./Main.ts";
+import MenuItem from "../Main/components/MenuItem/MenuItem.tsx";
 const Main = () => {
+  const menuItems = [
+    {
+      icon: "reservation",
+      title: "예약 관리",
+      path: "/reservation",
+    },
+    {
+      icon: "menu",
+      title: "메뉴 관리",
+      path: "/menu",
+    },
+    {
+      icon: "time",
+      title: "영업시간 관리",
+      path: "/time",
+    },
+    {
+      icon: "store",
+      title: "매장 꾸미기",
+      path: "/store",
+    },
+    {
+      icon: "statistics",
+      title: "매장 통계",
+      path: "/statistics",
+    },
+  ];
   return (
     <MainContainer>
       <MainTitleBanner>
@@ -12,7 +44,11 @@ const Main = () => {
           <span>에서</span>
         </LogoStyled>
       </MainTitleBanner>
-      <div></div>
+      <MenuItemContainer>
+        {menuItems.map((item) => (
+          <MenuItem item={item} />
+        ))}
+      </MenuItemContainer>
     </MainContainer>
   );
 };
