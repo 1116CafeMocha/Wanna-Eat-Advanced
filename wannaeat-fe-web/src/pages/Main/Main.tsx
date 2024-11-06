@@ -4,8 +4,11 @@ import {
   MainTitleBanner,
   MainTitleStyled,
   MenuItemContainer,
+  ArrowButton,
+  ArrowContainer,
 } from "./Main.ts";
 import MenuItem from "../Main/components/MenuItem/MenuItem.tsx";
+import Arrow from "../../assets/common/main/arrow.svg";
 const Main = () => {
   const menuItems = [
     {
@@ -38,7 +41,7 @@ const Main = () => {
     <MainContainer>
       <MainTitleBanner>
         <MainTitleStyled>매장 관리의 모든 것을</MainTitleStyled>
-        <LogoStyled fontSize={"5.625rem"}>
+        <LogoStyled fontSize={"5rem"}>
           <span className="highlight">W</span>anna
           <span className="highlight">E</span>at
           <span>에서</span>
@@ -49,6 +52,9 @@ const Main = () => {
           <MenuItem item={item} />
         ))}
       </MenuItemContainer>
+      <ArrowContainer>
+        <ArrowButton src={Arrow} />
+      </ArrowContainer>
     </MainContainer>
   );
 };
