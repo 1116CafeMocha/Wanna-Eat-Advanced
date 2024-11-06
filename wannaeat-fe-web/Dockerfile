@@ -5,7 +5,7 @@ FROM node:20
 WORKDIR /app
 
 # 의존성 파일 복사
-COPY package.json ./ 
+COPY package.json ./
 COPY package-lock.json ./
 
 # 의존성 설치
@@ -14,5 +14,8 @@ RUN npm install
 # 애플리케이션 코드 복사
 COPY . .
 
-# 애플리케이션 실행
-CMD ["npm", "run", "dev"]  # 개발 서버 실행
+# 애플리케이션 빌드
+RUN npm run build
+
+# 정적 파일 제공
+CMD ["npx", "serve", "dist"]
