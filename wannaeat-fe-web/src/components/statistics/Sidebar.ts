@@ -10,6 +10,7 @@ const SidebarStyled = styled.div`
   justify-content: center;
   position: fixed;
   left: 0;
+  user-select: none;
 `;
 
 const SidebarFrameStyled = styled.img`
