@@ -20,7 +20,7 @@ const SidebarFrameStyled = styled.img`
   pointer-events: none;
 `;
 
-const IconWrapperStyled = styled.div`
+const IconWrapperStyled = styled.div<{ selected: boolean }>`
   width: 2.563rem;
   height: 2.563rem;
   display: flex;
@@ -37,7 +37,10 @@ const IconWrapperStyled = styled.div`
     opacity: 1;
   }
 
+  transition: transform 0.2s ease-in-out;
+  background-color: ${({ selected }) => (selected ? "white" : "transparent")};
   &:hover {
+    transform: scale(1.1);
   }
 
   margin-block: 30%;
@@ -50,7 +53,7 @@ const IconStyled = styled.img`
   pointer-events: none;
 `;
 
-const Tooltip = styled.div`
+const TooltipStyled = styled.div`
   visibility: hidden;
   position: absolute;
   left: calc(100% + 5px);
@@ -59,7 +62,7 @@ const Tooltip = styled.div`
   padding: 5px 10px;
   border-radius: 5px;
   font-size: 0.8rem;
-  /* font-weight: 100; */
+  font-weight: 500;
   white-space: nowrap;
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -70,5 +73,5 @@ export {
   SidebarFrameStyled,
   IconWrapperStyled,
   IconStyled,
-  Tooltip,
+  TooltipStyled,
 };
