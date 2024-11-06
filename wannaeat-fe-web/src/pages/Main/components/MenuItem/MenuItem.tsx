@@ -4,12 +4,13 @@ import Reservation from "../../../../assets/common/main/reservation.svg";
 import Statistics from "../../../../assets/common/main/statistics.svg";
 import Store from "../../../../assets/common/main/store.svg";
 import Time from "../../../../assets/common/main/time.svg";
+import { useNavigate } from "react-router-dom";
 
 const itemImage = {
   reservation: Reservation,
   menu: Menu,
   statistics: Statistics,
-  store: Store,
+  restaurant: Store,
   time: Time,
 };
 
@@ -21,9 +22,12 @@ type MenuItemProps = {
   };
 };
 
-const handleItemButtonClick = () => {};
-
 const MenuItem = ({ item }: MenuItemProps) => {
+  const navigate = useNavigate();
+  const handleItemButtonClick = () => {
+    navigate(item.path);
+  };
+
   return (
     <MenuItemContainer onClick={handleItemButtonClick}>
       <MenuItemImg src={itemImage[item.icon]} />
