@@ -7,9 +7,7 @@ const DashBoard = () => {
       <Sidebar />
       <DashBoardContainerStyled>
         <div></div>
-        <div>
-          ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ
-        </div>
+        <div>사업자 통계 대시보드입니다</div>
       </DashBoardContainerStyled>
     </DashBoardStyled>
   );

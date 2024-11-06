@@ -56,7 +56,7 @@ const Tooltip = styled.div`
   padding: 5px 10px;
   border-radius: 5px;
   font-size: 0.8rem;
-  font-weight: bold;
+  /* font-weight: 100; */
   white-space: nowrap;
   opacity: 0;
   transition: opacity 0.3s ease;
