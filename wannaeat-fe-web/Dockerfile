@@ -18,4 +18,4 @@ COPY . .
 RUN npm run build
 
 # 정적 파일 제공
-CMD ["npx", "serve", "dist"]
+CMD ["npm", "run", "preview"]
