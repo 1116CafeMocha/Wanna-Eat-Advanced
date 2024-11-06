@@ -17,5 +17,6 @@ COPY . .
 # 애플리케이션 빌드
 RUN npm run build
 
-# 애플리케이션 실행
-CMD ["serve", "-s", "dist"]
+# 정적 파일 제공
+RUN npm install -g serve
+CMD ["serve", "-s", "dist", "-l", "5173"]
