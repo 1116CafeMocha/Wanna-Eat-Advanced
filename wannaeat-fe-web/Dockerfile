@@ -18,4 +18,4 @@ COPY . .
 RUN npm run build
 
 # 애플리케이션 실행
-CMD ["npm", "start"]
+CMD ["serve", "-s", "dist"]
