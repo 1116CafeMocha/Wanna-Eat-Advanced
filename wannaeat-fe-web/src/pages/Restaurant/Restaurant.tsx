@@ -8,6 +8,7 @@ import {
 } from "./Restaurant.ts";
 import { useState } from "react";
 import RestaurantSeat from "./components/RestaurantSeat/RestaurantSeat.tsx";
+import RestaurantInfo from "./components/RestaurantInfo/RestaurantInfo.tsx";
 const Restaurant = () => {
   const restaurantName = "탕화쿵푸 마라탕";
   const restaurantManageButtonTitles = {
@@ -24,7 +25,7 @@ const Restaurant = () => {
     info: {
       index: 2,
       name: "매장 정보 수정",
-      component: <RestaurantSeat />,
+      component: <RestaurantInfo />,
     },
   };
   const [selectedIdx, setSelectedIdx] = useState(0);
