@@ -27,9 +27,9 @@ const Main = () => {
       path: "/time",
     },
     {
-      icon: "store",
+      icon: "restaurant",
       title: "매장 꾸미기",
-      path: "/store",
+      path: "/restaurant",
     },
     {
       icon: "statistics",
@@ -44,7 +44,7 @@ const Main = () => {
         <LogoStyled fontSize={"5rem"}>
           <span className="highlight">W</span>anna
           <span className="highlight">E</span>at
-          <span>에서</span>
+          <MainTitleStyled>에서</MainTitleStyled>
         </LogoStyled>
       </MainTitleBanner>
       <MenuItemContainer>

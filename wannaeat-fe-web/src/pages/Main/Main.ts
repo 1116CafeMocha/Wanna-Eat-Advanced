@@ -8,8 +8,9 @@ export const MainContainer = styled.div`
   height: 100vh;
 `;
 
-export const MainTitleStyled = styled.p`
+export const MainTitleStyled = styled.span`
   font-size: 5rem;
+  font-weight: bold;
 `;
 export const MainTitleBanner = styled.div`
   margin: 6% 15% 0 0;
