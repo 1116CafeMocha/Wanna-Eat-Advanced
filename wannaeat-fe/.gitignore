@@ -19,8 +19,5 @@
 .env.production.local
 .env
 
-# firebase
-firebase-messaging-sw.js
-
 npm-debug.log*
 
