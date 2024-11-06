@@ -9,21 +9,38 @@ import {
   LoginStyled,
 } from "./Header";
 import HeaderTab from "./components/HeaderTab/HeaderTab.tsx";
+import { useNavigate } from "react-router-dom";
 const Header = () => {
-  const tabTitles: string[] = ["매장 관리", "예약 관리", "통계 관리"];
+  const tabTitles = {
+    "매장 관리": "/restaurant",
+    "예약 관리": "/reservation",
+    "통계 관리": "/statistics",
+  };
   const [isLogin, _setIsLogin] = useState(false);
   const [nickname, _setNickname] = useState("쑤마니");
+  const navigate = useNavigate();
+  const handleLogoClick = () => {
+    navigate("/");
+  };
+
+  const handleTabClick = (path: string) => {
+    navigate(path);
+  };
   return (
     <HeaderStyled>
-      <LogoStyled>
+      <LogoStyled onClick={handleLogoClick}>
         <span className="highlight">W</span>anna
         <span className="highlight">E</span>at
       </LogoStyled>
       <TabStyled>
         <TabContainer>
-          {tabTitles.map((title) => {
-            return <HeaderTab title={title} />;
-          })}
+          {Object.entries(tabTitles).map(([key, value]) => (
+            <HeaderTab
+              key={key}
+              title={key}
+              onClick={() => handleTabClick(value)}
+            />
+          ))}
         </TabContainer>
         <LoginStyled>
           {isLogin ? (
