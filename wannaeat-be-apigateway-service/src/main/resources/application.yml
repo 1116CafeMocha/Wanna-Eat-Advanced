@@ -1,0 +1,20 @@
+server:
+  port: ${SERVER_PORT}
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_DEFAULT_ZONE}
+
+spring:
+  application:
+    name: apigateway-service
+  cloud:
+    gateway:
+      routes:
+        - id: user-service
+          uri: ${GATEWAY_USER_URI}
+          predicates:
+            - Path=${GATEWAY_USER_PREDICATES_PATH}
