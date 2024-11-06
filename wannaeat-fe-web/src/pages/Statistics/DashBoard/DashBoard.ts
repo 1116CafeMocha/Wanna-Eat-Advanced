@@ -40,14 +40,43 @@ const TitleWrapperStyled = styled.div`
 `;
 
 const TitleStyled = styled.div`
-  font-size: 25px;
+  font-size: 22px;
   margin-bottom: 1%;
 `;
 
 const SubTitleStyled = styled.div`
   opacity: 0.4;
-  font-size: 14.4px;
+  font-size: 12.4px;
 `;
+
+const ReportWrapperStyled = styled.div`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: end;
+  width: 100%;
+  height: 80%;
+`;
+
+const ReportContainerStyled = styled.div`
+  width: 25%;
+  height: 65%;
+  padding: 3%;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+`;
+
+const ReportHeaderStyled = styled.div`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 60%;
+`;
+
+const ReportTitleStyled = styled.div``;
 
 export {
   DashBoardStyled,
@@ -56,4 +85,8 @@ export {
   TitleWrapperStyled,
   TitleStyled,
   SubTitleStyled,
+  ReportContainerStyled,
+  ReportWrapperStyled,
+  ReportHeaderStyled,
+  ReportTitleStyled,
 };
