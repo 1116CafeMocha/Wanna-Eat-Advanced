@@ -37,6 +37,9 @@ const IconWrapperStyled = styled.div`
     opacity: 1;
   }
 
+  &:hover {
+  }
+
   margin-block: 30%;
   z-index: 1;
   cursor: pointer;
