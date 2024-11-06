@@ -17,6 +17,5 @@ COPY . .
 # 애플리케이션 빌드
 RUN npm run build
 
-# 정적 파일 제공
-RUN npm install -g serve
-CMD ["serve", "-s", "dist", "-l", "5173"]
+# Vite 서버 실행
+CMD ["vite", "--host", "--port", "5173"]

@@ -11,6 +11,8 @@ export default defineConfig({
   plugins: [react()],
   server: {
     open: true,
+    host: true, // 외부 네트워크 요청 허용
+    port: 5173,
   },
   resolve: {
     alias: {
