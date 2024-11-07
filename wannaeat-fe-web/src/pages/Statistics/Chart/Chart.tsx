@@ -1,5 +1,5 @@
 import { ChartStyled, ChartContainerStyled } from "./Chart.ts";
-import Sidebar from "@/components/statistics/Sidebar.tsx";
+import Sidebar from "../Components/Sidebar/Sidebar.tsx";
 const Chart = () => {
   return (
     <>
