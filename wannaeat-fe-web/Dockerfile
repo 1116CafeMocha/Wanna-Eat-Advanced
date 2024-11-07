@@ -17,5 +17,5 @@ COPY . .
 # 애플리케이션 빌드
 RUN npm run build
 
-# Vite 서버 실행
-CMD ["vite", "--host", "--port", "5173"]
+# Vite preview 서버 실행
+CMD ["npm", "run", "preview", "--", "--host", "--port", "5173"]

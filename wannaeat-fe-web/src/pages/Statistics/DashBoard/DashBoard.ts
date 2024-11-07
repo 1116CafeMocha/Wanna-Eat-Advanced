@@ -21,7 +21,7 @@ const DashBoardContainerStyled = styled.div`
   height: 80vh;
   margin-top: 15vh;
   margin-bottom: 5vh;
-  background-color: blue;
+  /* background-color: blue; */
 `;
 
 const DailyReportStyled = styled.div`
@@ -72,11 +72,53 @@ const ReportHeaderStyled = styled.div`
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-between;
-  width: 60%;
+  justify-content: start;
+  width: 100%;
 `;
 
-const ReportTitleStyled = styled.div``;
+const ReportTitleStyled = styled.div`
+  margin-left: 8%;
+`;
+
+const ReportContentStyled = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+`;
+
+const ReportValueStyled = styled.div`
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 15%;
+`;
+
+const ReportChangeWrapperStyled = styled.div`
+  display: flex;
+  flex-direction: row;
+  font-size: 13px;
+`;
+
+const ReportChangeValueStyled = styled.div`
+  color: #23c581;
+  font-weight: 600;
+`;
+
+const ReportChangeTextStyled = styled.div`
+  margin-left: 5%;
+  color: #707b81;
+  font-weight: 400;
+`;
+
+const RecordStyled = styled.div`
+  width: 5%;
+  height: 42.5%;
+  padding: 1.5%;
+  border-radius: 0.625rem;
+  background: #fff;
+  box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
+`;
 
 export {
   DashBoardStyled,
@@ -89,4 +131,10 @@ export {
   ReportWrapperStyled,
   ReportHeaderStyled,
   ReportTitleStyled,
+  ReportContentStyled,
+  ReportValueStyled,
+  ReportChangeWrapperStyled,
+  ReportChangeValueStyled,
+  ReportChangeTextStyled,
+  RecordStyled,
 };

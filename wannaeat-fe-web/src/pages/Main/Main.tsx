@@ -1,18 +1,60 @@
 import { LogoStyled } from "../../layouts/Header/Header.ts";
-import { MainContainer, MainTitleBanner, MainTitleStyled } from "./Main.ts";
-
+import {
+  MainContainer,
+  MainTitleBanner,
+  MainTitleStyled,
+  MenuItemContainer,
+  ArrowButton,
+  ArrowContainer,
+} from "./Main.ts";
+import MenuItem from "../Main/components/MenuItem/MenuItem.tsx";
+import Arrow from "../../assets/common/main/arrow.svg";
 const Main = () => {
+  const menuItems = [
+    {
+      icon: "reservation" as const,
+      title: "예약 관리",
+      path: "/reservation",
+    },
+    {
+      icon: "menu" as const,
+      title: "메뉴 관리",
+      path: "/menu",
+    },
+    {
+      icon: "time" as const,
+      title: "영업시간 관리",
+      path: "/time",
+    },
+    {
+      icon: "restaurant" as const,
+      title: "매장 꾸미기",
+      path: "/restaurant",
+    },
+    {
+      icon: "statistics" as const,
+      title: "매장 통계",
+      path: "/statistics",
+    },
+  ];
   return (
     <MainContainer>
       <MainTitleBanner>
         <MainTitleStyled>매장 관리의 모든 것을</MainTitleStyled>
-        <LogoStyled fontSize={"5.625rem"}>
+        <LogoStyled fontSize={"5rem"}>
           <span className="highlight">W</span>anna
           <span className="highlight">E</span>at
-          <span>에서</span>
+          <MainTitleStyled>에서</MainTitleStyled>
         </LogoStyled>
       </MainTitleBanner>
-      <div></div>
+      <MenuItemContainer>
+        {menuItems.map((item, index) => (
+          <MenuItem key={index} item={item} />
+        ))}
+      </MenuItemContainer>
+      <ArrowContainer>
+        <ArrowButton src={Arrow} />
+      </ArrowContainer>
     </MainContainer>
   );
 };
