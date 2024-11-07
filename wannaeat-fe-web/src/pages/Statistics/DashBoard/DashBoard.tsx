@@ -1,6 +1,7 @@
 import {
   DashBoardStyled,
   DashBoardContainerStyled,
+  ContentContainerStyled,
   DailyReportStyled,
   TitleWrapperStyled,
   TitleStyled,
@@ -14,46 +15,57 @@ import {
   ReportChangeWrapperStyled,
   ReportChangeValueStyled,
   ReportChangeTextStyled,
+  RecordStyled,
+  RecordHeaderStyled,
+  RecordContentStyled,
+  RecordContentWrapper,
+  RecordTitleStyled,
+  RecordValueStyled,
 } from "./DashBoard.ts";
 import WEColumn from "../Components/WEColumn/WEColumn.tsx";
 import Sidebar from "../Components/Sidebar/Sidebar.tsx";
 import SalesIcon from "@/assets/statistics/Icon-sales.svg";
 import ReservationIcon from "@/assets/statistics/Icon-reservation.svg";
 import CustomerIcon from "@/assets/statistics/Icon-customer.svg";
+import Medal from "@/assets/statistics/icon-medal.svg";
+import Ddabong from "@/assets/statistics/icon-ddabong.svg";
+import Crown from "@/assets/statistics/icon-crown.svg";
+import Fire from "@/assets/statistics/icon-fire.svg";
+import Boy from "@/assets/statistics/icon-boy.svg";
 
 const DashBoard = () => {
   const categories = [
-    "00시",
-    "01시",
-    "02시",
-    "03시",
-    "04시",
-    "05시",
-    "06시",
-    "07시",
-    "08시",
-    "09시",
-    "10시",
-    "11시",
-    "12시",
-    "13시",
-    "14시",
-    "15시",
-    "16시",
-    "17시",
-    "18시",
-    "19시",
-    "20시",
-    "21시",
-    "22시",
-    "23시",
+    "00",
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
   ];
   const series = [
     {
       name: "이용 건 수",
       data: [
         10, 12, 8, 5, 4, 3, 5, 9, 15, 20, 25, 30, 28, 26, 24, 22, 21, 25, 30,
-        35, 57, 36, 34, 30,
+        35, 57, 36, 34, 31,
       ],
     },
   ];
@@ -63,7 +75,7 @@ const DashBoard = () => {
       <Sidebar />
       <DashBoardStyled>
         <DashBoardContainerStyled>
-          <>
+          <ContentContainerStyled>
             <DailyReportStyled>
               <TitleWrapperStyled>
                 <TitleStyled>금일 매장 현황</TitleStyled>
@@ -117,9 +129,44 @@ const DashBoard = () => {
                 </ReportContainerStyled>
               </ReportWrapperStyled>
             </DailyReportStyled>
-            <div></div>
-          </>
-          <>
+            <RecordStyled>
+              <RecordHeaderStyled>
+                우리 매장 기록
+                <img src={Medal} />
+              </RecordHeaderStyled>
+              <RecordContentStyled>
+                <img src={Ddabong} />
+                <RecordContentWrapper>
+                  <RecordTitleStyled>서비스 도입일</RecordTitleStyled>
+                  <RecordValueStyled>28 June 2021</RecordValueStyled>
+                </RecordContentWrapper>
+              </RecordContentStyled>
+              <RecordContentStyled>
+                <img src={Crown} />
+                <RecordContentWrapper>
+                  <RecordTitleStyled>누적 손님 수</RecordTitleStyled>
+                  <RecordValueStyled>1000만 명</RecordValueStyled>
+                </RecordContentWrapper>
+              </RecordContentStyled>
+              <RecordContentStyled>
+                <img src={Fire} />
+                <RecordContentWrapper>
+                  <RecordTitleStyled>일일 최고 매출액</RecordTitleStyled>
+                  <RecordValueStyled>100억 원</RecordValueStyled>
+                </RecordContentWrapper>
+              </RecordContentStyled>
+              <RecordContentStyled>
+                <img src={Boy} />
+                <RecordContentWrapper>
+                  <RecordTitleStyled>남성 선호 식당</RecordTitleStyled>
+                  <RecordValueStyled>
+                    방문자의 99%가 남성이에요!
+                  </RecordValueStyled>
+                </RecordContentWrapper>
+              </RecordContentStyled>
+            </RecordStyled>
+          </ContentContainerStyled>
+          <ContentContainerStyled>
             <DailyReportStyled>
               <TitleWrapperStyled>
                 <TitleStyled>매장 이용 현황</TitleStyled>
@@ -131,7 +178,7 @@ const DashBoard = () => {
                 isRevenue={true}
               />
             </DailyReportStyled>
-          </>
+          </ContentContainerStyled>
         </DashBoardContainerStyled>
       </DashBoardStyled>
     </>

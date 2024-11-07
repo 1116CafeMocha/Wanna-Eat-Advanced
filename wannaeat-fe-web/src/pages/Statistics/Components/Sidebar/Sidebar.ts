@@ -1,5 +1,5 @@
 import styled from "styled-components";
-// import theme from "@/styles/theme.ts";
+import theme from "@/styles/theme.ts";
 
 const SidebarStyled = styled.div`
   width: 60px;
@@ -57,8 +57,8 @@ const TooltipStyled = styled.div`
   visibility: hidden;
   position: absolute;
   left: calc(100% + 5px);
-  background-color: #6991e2;
-  color: white;
+  background-color: ${theme.color.accent};
+  color: black;
   padding: 5px 10px;
   border-radius: 5px;
   font-size: 0.8rem;

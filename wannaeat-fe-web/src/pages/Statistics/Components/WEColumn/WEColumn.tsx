@@ -81,6 +81,9 @@ class ColumnChart extends Component<ColumnChartProps, ColumnChartState> {
               },
             },
           },
+          labels: {
+            // formatter: (val: string) => `${val}시`,
+          },
           tooltip: {
             enabled: true,
           },

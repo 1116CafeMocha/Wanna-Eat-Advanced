@@ -7,17 +7,16 @@ export const HeaderStyled = styled.div`
   left: 0;
   width: 100%;
   height: 10vh;
-  background: rgba(255, 255, 255, 0.5); // 흰색 배경에 50% 투명도
+  background: rgba(255, 255, 255, 0.5);
   padding: 0 5%;
   display: flex;
   align-items: center;
-  z-index: 1000; // 다른 요소들보다 높은 값으로 설정
+  z-index: 1000;
 `;
 
 export const LogoStyled = styled.p<{ fontSize?: string }>`
   font-weight: 400;
   font-style: normal;
- 
 
   font-size: ${(props) => props.fontSize || theme.fontSize.px25};
 
@@ -30,10 +29,8 @@ export const LogoStyled = styled.p<{ fontSize?: string }>`
     color: ${theme.color.primary};
   }
 
-
-    font-family: "Pacifico", cursive;
-    align-content: center;
-  }
+  font-family: "Pacifico", cursive;
+  align-content: center;
 `;
 
 export const TabStyled = styled.div`
@@ -51,7 +48,6 @@ export const TabContainer = styled.div`
 
 export const LoginStyled = styled.div``;
 
-// 기본값 설정
 LogoStyled.defaultProps = {
   fontSize: theme.fontSize.px25,
 };
