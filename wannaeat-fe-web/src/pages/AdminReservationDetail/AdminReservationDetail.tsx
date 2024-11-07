@@ -11,6 +11,7 @@ import Table from "@/assets/reservation/table.svg";
 // import ReservationPersonWhite from "@/assets/reservation/reservationPerson-white.svg";
 // import TableWhite from "@/assets/reservation/table-white.svg";
 
+import { useState } from "react";
 import {
   DetailContainer,
   DetailTitle,
@@ -20,9 +21,19 @@ import {
   DetailText,
   LeftSection,
   RightSection,
+  MenuTitle,
+  MenuList,
+  MenuItem,
+  QuantityControl,
+  QuantityButton,
+  TabContainerWrapper,
 } from "./AdminReservationDetail.ts";
+import WETab from "@/components/common/WETab.jsx";
 
 const AdminReservationDetail = () => {
+  const [activeTab, setActiveTab] = useState(0);
+  const tabs = ["서빙 전", "서빙 완료"];
+
   const reservationDetails = {
     date: "11월 05일 (월)",
     startTime: "18:00",
@@ -34,10 +45,10 @@ const AdminReservationDetail = () => {
   };
 
   const menuItems = [
-    { name: "참스테이크", quantity: 1 },
-    { name: "토마토해산물리조또", quantity: 1 },
-    { name: "알리오올리오", quantity: 1 },
-    { name: "토마토파스타", quantity: 1 },
+    { name: "찹스테이크", notServedCnt: 2, ServedCnt: 3 },
+    { name: "토마토해산물리조또", notServedCnt: 1, ServedCnt: 2 },
+    { name: "알리오올리오", notServedCnt: 5, ServedCnt: 0 },
+    { name: "토마토파스타", notServedCnt: 1, ServedCnt: 2 },
   ];
 
   return (
@@ -93,27 +104,37 @@ const AdminReservationDetail = () => {
           </DetailItem>
         </ItemContainer>
       </LeftSection>
-      {/* <RightSection>
+      <RightSection>
         <MenuTitle>주문 메뉴</MenuTitle>
-        <TabContainer>
-          <Tab active>서빙 전</Tab>
-          <Tab>서빙 완료</Tab>
-          <Tab>전체 서빙 완료</Tab>
-        </TabContainer>
+        <TabContainerWrapper>
+          <WETab
+            tabs={tabs}
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+          />
+        </TabContainerWrapper>
         <MenuList>
-          {menuItems.map((item, index) => (
-            <MenuItem key={index}>
-              <span>{item.name}</span>
-              <QuantityControl>
-                <QuantityButton>-</QuantityButton>
-                <span>{item.quantity}</span>
-                <QuantityButton>+</QuantityButton>
-              </QuantityControl>
-              <input type="checkbox" />
-            </MenuItem>
-          ))}
+          {/* 갯수가 0 이상 인 것, hiddenItems에 포함되지 않은 것만 표시 */}
+          {menuItems
+            .filter(
+              (item) =>
+                (activeTab === 0 ? item.notServedCnt : item.ServedCnt) > 0
+            )
+            .map((item, index) => (
+              <MenuItem key={index}>
+                <span>{item.name}</span>
+                <QuantityControl>
+                  {activeTab === 0 && <QuantityButton>-</QuantityButton>}
+
+                  {activeTab === 0 ? item.notServedCnt : item.ServedCnt}
+
+                  {activeTab === 0 && <QuantityButton>+</QuantityButton>}
+                </QuantityControl>
+                {activeTab === 0 && <input type="checkbox" />}
+              </MenuItem>
+            ))}
         </MenuList>
-      </RightSection> */}
+      </RightSection>
     </DetailContainer>
   );
 };
