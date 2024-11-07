@@ -20,7 +20,6 @@ import {
   DetailText,
   LeftSection,
   RightSection,
-  MenuTitle,
 } from "./AdminReservationDetail.ts";
 
 const AdminReservationDetail = () => {
