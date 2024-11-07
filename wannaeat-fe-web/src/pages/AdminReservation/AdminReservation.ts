@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import theme from "@/styles/theme";
+import Calendar from "react-calendar";
 
 export const AdminReservationContainer = styled.div`
   display: flex;
@@ -37,6 +38,10 @@ export const FilterButton = styled.button<{ isActive: boolean }>`
     isActive ? theme.color.primary : theme.color.white};
   color: ${({ isActive }) => (isActive ? "white" : "black")};
   cursor: pointer;
+  &:hover {
+    background-color: ${({ isActive }) =>
+      isActive ? theme.color.primary : theme.color.gray};
+  }
 `;
 
 export const ReservationList = styled.div`
@@ -108,4 +113,134 @@ export const DayText = styled.p`
   text-align: center;
   font-size: 80px;
   color: ${theme.color.primary};
+`;
+
+export const CalendarWrapper = styled.div`
+  text-align: -webkit-center;
+  border-radius: 8px;
+  margin: 10px;
+  border: 1px solid ${theme.color.gray};
+  flex: 1;
+  padding: 2% 5%;
+  background-color: ${theme.color.white};
+  align-content: center;
+`;
+
+export const CalendarStyled = styled(Calendar)`
+  .react-calendar {
+    width: 90%;
+    max-width: 100%;
+    background-color: #fff;
+    color: #222;
+    border-radius: 8px;
+    line-height: 1.125em;
+    text-align: -webkit-center;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Navigation section (Year and Month) */
+  .react-calendar__navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .react-calendar__navigation__label {
+    font-weight: bold;
+    font-size: 24px;
+    color: #ff6528;
+  }
+
+  .react-calendar__navigation__label__labelText {
+    font-weight: bold;
+    color: #ff6528;
+    font-size: 26px;
+  }
+
+  /* Month navigation arrows */
+  .react-calendar__navigation button {
+    color: #ff6528;
+    background: none;
+    font-size: 24px; /* Increase font size for arrows */
+    padding: 8px; /* Add padding for a larger clickable area */
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+
+  .react-calendar__navigation button:hover {
+    color: #ff8540;
+  }
+
+  /* Weekday names (Mon, Tue, etc.) */
+  .react-calendar__month-view__weekdays {
+    text-align: center;
+    font-weight: bold;
+    color: #444;
+    background-color: #f7f7f7;
+    border-radius: 8px;
+    padding: 10px 0;
+    font-size: 16px;
+    margin: 1rem 0;
+  }
+
+  /* Day tiles */
+  .react-calendar__tile {
+    border: none;
+    background: white;
+    height: 50px;
+    width: 50px;
+    font-weight: bold;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .react-calendar__tile:enabled:hover,
+  .react-calendar__tile:enabled:focus {
+    background: #ff6528;
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Today’s tile */
+  .react-calendar__tile--now {
+    background: #fff1aa;
+    border-radius: 6px;
+    font-weight: bold;
+    color: black;
+    border: none;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .react-calendar__tile--now:enabled:hover,
+  .react-calendar__tile--now:enabled:focus {
+    background: #ff6528;
+    color: white;
+  }
+
+  /* Active day tile */
+  .react-calendar__tile--active {
+    background: #ff6528;
+    border-radius: 6px;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .react-calendar__tile--active:enabled:hover,
+  .react-calendar__tile--active:enabled:focus {
+    background: #ff6528;
+    color: white;
+  }
+
+  /* Removing underline from abbreviations */
+  abbr[title] {
+    text-decoration: none;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
 `;
