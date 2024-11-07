@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import Calendar from "react-calendar"; // react-calendar 라이브러리 사용
+import Calendar from "react-calendar";
 import {
   AdminReservationContainer,
   CalendarSection,
@@ -20,6 +20,7 @@ import {
   TextContainer,
 } from "@/pages/AdminReservation/AdminReservation";
 import moment from "moment";
+import { useNavigate } from "react-router-dom";
 
 interface Reservation {
   reservationId: number;
@@ -42,6 +43,7 @@ type Value = ValuePiece | [ValuePiece, ValuePiece];
 const AdminReservation: React.FC = () => {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [filter, setFilter] = useState<string>("전체");
+  const navigate = useNavigate();
 
   // 페이지에 들어왔을 때 오늘의 날짜를 기본값으로 설정
   useEffect(() => {
@@ -143,6 +145,10 @@ const AdminReservation: React.FC = () => {
     setFilter(status);
   };
 
+  const handleReservationClick = (reservationId: number) => {
+    navigate(`/reservation/detail/${reservationId}`);
+  };
+
   return (
     <AdminReservationContainer>
       <CalendarSection>
@@ -168,7 +174,12 @@ const AdminReservation: React.FC = () => {
         <ReservationList>
           {selectedReservations.length > 0 ? (
             selectedReservations.map((reservation) => (
-              <ReservationItem key={reservation.reservationId}>
+              <ReservationItem
+                key={reservation.reservationId}
+                onClick={() =>
+                  handleReservationClick(reservation.reservationId)
+                }
+              >
                 <IconWrapper>
                   {/* 이미지가 있다면 <img src="이미지경로" alt="아이콘" /> 추가 */}
                 </IconWrapper>

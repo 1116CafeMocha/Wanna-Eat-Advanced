@@ -8,6 +8,7 @@ import {
 } from "./Restaurant.ts";
 import { useState } from "react";
 import RestaurantSeat from "./components/RestaurantSeat/RestaurantSeat.tsx";
+import RestaurantMenu from "../Menu/Menu.tsx";
 import RestaurantInfo from "./components/RestaurantInfo/RestaurantInfo.tsx";
 const Restaurant = () => {
   const restaurantName = "탕화쿵푸 마라탕";
@@ -20,7 +21,7 @@ const Restaurant = () => {
     menu: {
       index: 1,
       name: "메뉴 관리",
-      component: <RestaurantSeat />,
+      component: <RestaurantMenu />,
     },
     info: {
       index: 2,

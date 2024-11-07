@@ -17,7 +17,10 @@ const Router = () => {
       {/* <Route path="/login" /> */}
       <Route path="/restaurant" element={<Restaurant />} />
       <Route path="/reservation" element={<AdminReservation />} />
-      <Route path="/reservation-detail" element={<AdminReservationDetail />} />
+      <Route
+        path="/reservation/detail/:id"
+        element={<AdminReservationDetail />}
+      />
     </Routes>
   );
 };
