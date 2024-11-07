@@ -15,7 +15,7 @@ import {
   ReportChangeValueStyled,
   ReportChangeTextStyled,
 } from "./DashBoard.ts";
-import Sidebar from "@/components/statistics/Sidebar.tsx";
+import Sidebar from "../Components/Sidebar/Sidebar.tsx";
 import SalesIcon from "@/assets/statistics/Icon-sales.svg";
 import ReservationIcon from "@/assets/statistics/Icon-reservation.svg";
 import CustomerIcon from "@/assets/statistics/Icon-customer.svg";

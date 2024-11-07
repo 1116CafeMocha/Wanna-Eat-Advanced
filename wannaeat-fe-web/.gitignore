@@ -13,6 +13,9 @@ dist-ssr
 *.local
 .env
 
+# TypeScript build info file
+*.tsbuildinfo
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
