@@ -4,6 +4,7 @@ import theme from "@/styles/theme.ts";
 const DashBoardStyled = styled.div`
   display: flex;
   flex-direction: row;
+  justify-content: center;
   /* align-items: center; */
   width: auto;
   min-height: 100vh;
@@ -21,12 +22,20 @@ const DashBoardContainerStyled = styled.div`
   height: 80vh;
   margin-top: 15vh;
   margin-bottom: 5vh;
-  /* background-color: blue; */
+`;
+
+const ContentContainerStyled = styled.div`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+  height: 51%;
+  flex-grow: 1;
 `;
 
 const DailyReportStyled = styled.div`
   width: 65%;
-  height: 42.5%;
+  height: 83%;
   padding: 1.5%;
   border-radius: 0.625rem;
   background: #fff;
@@ -66,6 +75,11 @@ const ReportContainerStyled = styled.div`
   background: #fff;
   box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
   flex-shrink: 0;
+
+  transition: transform 0.3s ease;
+  &:hover {
+    transform: scale(1.05);
+  }
 `;
 
 const ReportHeaderStyled = styled.div`
@@ -91,7 +105,7 @@ const ReportContentStyled = styled.div`
 const ReportValueStyled = styled.div`
   font-size: 28px;
   font-weight: 700;
-  margin-bottom: 15%;
+  margin-bottom: 10%;
 `;
 
 const ReportChangeWrapperStyled = styled.div`
@@ -112,17 +126,80 @@ const ReportChangeTextStyled = styled.div`
 `;
 
 const RecordStyled = styled.div`
-  width: 5%;
-  height: 42.5%;
-  padding: 1.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 28%;
+  height: 85%;
+  padding: 1%;
   border-radius: 0.625rem;
   background: #fff;
   box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
 `;
 
+const RecordHeaderStyled = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 95%;
+  height: 22%;
+  border-radius: 1.125rem;
+  background: rgba(255, 101, 40, 0.1);
+  font-family: "Freesentation-6SemiBold";
+  font-size: 17px;
+
+  img {
+    margin-left: 2%;
+  }
+`;
+
+const RecordContentStyled = styled.div`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 95%;
+  height: 20%;
+  margin-top: 5%;
+  img {
+    width: 40px;
+    height: 40px;
+    margin-left: 5%;
+    transition: transform 0.3s ease;
+  }
+  div {
+    transition: transform 0.3s ease;
+  }
+  &:hover {
+    img {
+      transform: scale(1.25);
+    }
+    div {
+      transform: scale(1.06);
+    }
+  }
+`;
+
+const RecordContentWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  margin-left: 8%;
+`;
+
+const RecordTitleStyled = styled.div`
+  font-family: "Freesentation-4Regular";
+  font-size: 18px;
+`;
+
+const RecordValueStyled = styled.div`
+  font-family: "Freesentation-4Regular";
+  font-size: 14px;
+  opacity: 0.4;
+`;
+
 export {
   DashBoardStyled,
   DashBoardContainerStyled,
+  ContentContainerStyled,
   DailyReportStyled,
   TitleWrapperStyled,
   TitleStyled,
@@ -137,4 +214,9 @@ export {
   ReportChangeValueStyled,
   ReportChangeTextStyled,
   RecordStyled,
+  RecordHeaderStyled,
+  RecordContentStyled,
+  RecordContentWrapper,
+  RecordTitleStyled,
+  RecordValueStyled,
 };

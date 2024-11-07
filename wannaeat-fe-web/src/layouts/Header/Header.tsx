@@ -28,7 +28,7 @@ const Header = () => {
   };
   return (
     <HeaderStyled>
-      <LogoStyled onClick={handleLogoClick}>
+      <LogoStyled onClick={handleLogoClick} style={{ cursor: "pointer" }}>
         <span className="highlight">W</span>anna
         <span className="highlight">E</span>at
       </LogoStyled>
