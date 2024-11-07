@@ -138,7 +138,7 @@ const DashBoard = () => {
                 <img src={Ddabong} />
                 <RecordContentWrapper>
                   <RecordTitleStyled>서비스 도입일</RecordTitleStyled>
-                  <RecordValueStyled>28 June 2021</RecordValueStyled>
+                  <RecordValueStyled>29 June 2021</RecordValueStyled>
                 </RecordContentWrapper>
               </RecordContentStyled>
               <RecordContentStyled>
