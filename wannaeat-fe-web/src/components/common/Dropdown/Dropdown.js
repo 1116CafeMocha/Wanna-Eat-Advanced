@@ -1,5 +1,5 @@
-import styled from '@emotion/styled/macro';
-import theme from '../../../style/common/theme';
+import styled from "styled-components";
+import theme from "../../../styles/theme";
 
 const DropdownContainer = styled.div`
   position: relative;
@@ -41,7 +41,7 @@ const IconStyled = styled.img`
 
 const DropdownSelectOptions = styled.ul`
   display: ${(props) => {
-    if (!props.isShowOption) return 'none';
+    if (!props.isShowOption) return "none";
     return undefined;
   }};
   max-height: 93px;
