@@ -1,1 +1,20 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/statistics/sidebar.ts","./src/layouts/header/header.ts","./src/layouts/header/components/guestloginbanner/guestloginbanner.ts","./src/layouts/header/components/headertab/headertab.ts","./src/layouts/header/components/userloginbanner/userloginbanner.ts","./src/pages/dashboard/dashboard.ts","./src/pages/main/main.ts","./src/pages/main/components/menuitem/menuitem.ts","./src/pages/restaurant/restaurant.ts","./src/pages/restaurant/components/restaurantseat/restaurantseat.ts","./src/routers/router.tsx","./src/styles/theme.ts"],"version":"5.6.3"}
+{
+  "root": [
+    "./src/app.tsx",
+    "./src/main.tsx",
+    "./src/vite-env.d.ts",
+    "./src/components/statistics/sidebar.ts",
+    "./src/layouts/header/header.ts",
+    "./src/layouts/header/components/guestloginbanner/guestloginbanner.ts",
+    "./src/layouts/header/components/headertab/headertab.ts",
+    "./src/layouts/header/components/userloginbanner/userloginbanner.ts",
+    "./src/pages/dashboard/dashboard.ts",
+    "./src/pages/main/main.ts",
+    "./src/pages/main/components/menuitem/menuitem.ts",
+    "./src/pages/restaurant/restaurant.ts",
+    "./src/pages/restaurant/components/restaurantseat/restaurantseat.ts",
+    "./src/routers/router.tsx",
+    "./src/styles/theme.ts"
+  ],
+  "version": "5.6.3"
+}
