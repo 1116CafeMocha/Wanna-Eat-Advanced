@@ -19,6 +19,7 @@ import {
   IconWrapper,
   TextContainer,
 } from "@/pages/AdminReservation/AdminReservation";
+import moment from "moment";
 
 interface Reservation {
   reservationId: number;
@@ -33,6 +34,10 @@ interface Data {
   reservationDate: string;
   reservations: Reservation[];
 }
+
+type ValuePiece = Date | null;
+
+type Value = ValuePiece | [ValuePiece, ValuePiece];
 
 const AdminReservation: React.FC = () => {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
@@ -122,11 +127,16 @@ const AdminReservation: React.FC = () => {
         return true; // "전체" 필터일 경우
       }) || [];
 
-  const handleDateChange = (date: Date | Date[]) => {
-    const formattedDate = Array.isArray(date)
-      ? date[0].toLocaleDateString("en-CA") // "YYYY-MM-DD" 형식으로 출력
-      : date.toLocaleDateString("en-CA");
-    setSelectedDate(formattedDate);
+  const handleDateChange = (value: Value) => {
+    console.log(value);
+    if (value) {
+      // value가 배열일 수 있으므로 검사
+      const date = Array.isArray(value) ? value[0] : value;
+
+      const formattedDate = date ? moment(date).format("YYYY-MM-DD") : null;
+      console.log("formattedDate", formattedDate);
+      setSelectedDate(formattedDate);
+    }
   };
 
   const handleFilterChange = (status: string) => {
