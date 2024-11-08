@@ -10,7 +10,7 @@ export const MenuListContainer = styled.div`
 // 제목과 추가 버튼을 배치하는 헤더 컨테이너
 export const HeaderContainer = styled.div`
   display: flex;
-  justify-content: space-between; 
+  justify-content: space-between; // 제목과 버튼을 양쪽에 배치
   align-items: center;
   margin-bottom: 1rem;
 `;
@@ -21,7 +21,7 @@ export const ItemsContainer = styled.div`
   flex-wrap: wrap;
   justify-content: center;
   gap: 2rem;
-  max-height: 300px;       
+  max-height: 300px;       // 스크롤 영역의 최대 높이
   overflow-y: auto;      
 
   // 스크롤바 스타일링
@@ -40,14 +40,20 @@ export const ItemsContainer = styled.div`
 `;
 
 export const AddButton = styled.button`
-  padding: 0.5rem 1rem;
-  background-color: #4CAF50;
-  color: white;
+  background-color: transparent;
   border: none;
-  border-radius: 4px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
 
-  &:hover {
-    background-color: #45a049;
+  img {
+    width: 24px;  // 아이콘 크기 조정
+    height: 24px;
+  }
+
+  &:hover img {
+    opacity: 0.8; // 호버 시 투명도 변화
   }
 `;
