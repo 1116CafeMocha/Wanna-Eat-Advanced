@@ -14,7 +14,10 @@ import Sidebar from "../Components/Sidebar/Sidebar.tsx";
 
 import WEColumn from "../Components/WEColumn/WEColumn.tsx";
 import WEDonut from "../Components/WEDonut/WEDonut.tsx";
+import WEThinDonut from "../Components/WEThinDonut/WEThinDonut.tsx";
 import WEMenu from "../Components/WEMenu/WEMenu.tsx";
+
+// 더미데이터
 import Hamburger from "@/assets/statistics/dummy/hamburger.jpg";
 import Pizza from "@/assets/statistics/dummy/pizza.jpg";
 import Ramen from "@/assets/statistics/dummy/ramen.jpg";
@@ -22,6 +25,7 @@ import Steak from "@/assets/statistics/dummy/steak.webp";
 import Sushi from "@/assets/statistics/dummy/sushi.jpg";
 
 const Chart = () => {
+  // 더미데이터
   const categories = ["04", "05", "06", "07", "08"];
   const series = [
     {
@@ -81,6 +85,14 @@ const Chart = () => {
     },
   ];
 
+  const guestCountColors = [
+    "#FF8D60",
+    "#D7C4F2",
+    "#B9F6CA",
+    "#FFE59D",
+    "#FFD6A5",
+  ];
+
   return (
     <>
       <Sidebar />
@@ -117,18 +129,25 @@ const Chart = () => {
               </TitleWrapperStyled>
               <ReportWrapperStyled>
                 <ReportContainerStyled>
-                  <WEDonut
+                  <WEThinDonut
                     labels={monthData.labels}
                     series={monthData.series}
                   />
                   <div></div>
                 </ReportContainerStyled>
                 <ReportContainerStyled>
-                  <WEDonut labels={dayData.labels} series={dayData.series} />
+                  <WEThinDonut
+                    labels={dayData.labels}
+                    series={dayData.series}
+                  />
                   <div></div>
                 </ReportContainerStyled>
                 <ReportContainerStyled>
-                  <WEDonut labels={hourData.labels} series={hourData.series} />
+                  <WEThinDonut
+                    labels={hourData.labels}
+                    series={hourData.series}
+                    colors={guestCountColors}
+                  />
                   <div></div>
                 </ReportContainerStyled>
               </ReportWrapperStyled>
