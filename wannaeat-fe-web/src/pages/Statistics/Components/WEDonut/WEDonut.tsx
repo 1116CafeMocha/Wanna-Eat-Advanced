@@ -29,6 +29,32 @@ class WEDonut extends Component<WEDonutProps, WEDonutState> {
       "#F4A79D",
     ];
 
+    const sortedData = (this.props.labels || [])
+      .map((label, index) => ({
+        label,
+        value: this.props.series ? this.props.series[index] : 0,
+      }))
+      .sort((a, b) => b.value - a.value);
+
+    const sortedLabels = sortedData.map((item) => item.label);
+    const sortedSeries = sortedData.map((item) => item.value);
+
+    // const defaultColors = [
+    //   "#FF9A9F",
+    //   "#DB7895",
+    //   "#B15B8C",
+    //   "#834380",
+    //   "#522F71",
+    // ];
+
+    // const defaultColors = [
+    //   "#FFA785",
+    //   "#FF8F6B",
+    //   "#FF7852",
+    //   "#FF6528",
+    //   "#E6551F",
+    // ];
+
     this.state = {
       isWeb: window.matchMedia("(min-width: 480px)").matches,
       options: {
@@ -73,9 +99,9 @@ class WEDonut extends Component<WEDonutProps, WEDonutState> {
             enabled: false,
           },
         },
-        labels: this.props.labels || ["금", "화", "월"],
+        labels: sortedLabels || ["A", "B", "C"],
       },
-      series: this.props.series || [44, 55, 41],
+      series: sortedSeries || [1, 2, 3],
     };
   }
 
@@ -84,12 +110,22 @@ class WEDonut extends Component<WEDonutProps, WEDonutState> {
       prevProps.labels !== this.props.labels ||
       prevProps.series !== this.props.series
     ) {
+      const sortedData = (this.props.labels || [])
+        .map((label, index) => ({
+          label,
+          value: this.props.series ? this.props.series[index] : 0,
+        }))
+        .sort((a, b) => b.value - a.value);
+
+      const sortedLabels = sortedData.map((item) => item.label);
+      const sortedSeries = sortedData.map((item) => item.value);
+
       this.setState({
         options: {
           ...this.state.options,
-          labels: this.props.labels || ["금", "화", "월"],
+          labels: sortedLabels || ["A", "B", "C"],
         },
-        series: this.props.series || [44, 55, 41],
+        series: sortedSeries || [1, 2, 3],
       });
     }
   }

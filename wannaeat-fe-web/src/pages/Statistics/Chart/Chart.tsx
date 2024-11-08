@@ -22,39 +22,11 @@ import Steak from "@/assets/statistics/dummy/steak.webp";
 import Sushi from "@/assets/statistics/dummy/sushi.jpg";
 
 const Chart = () => {
-  const categories = [
-    "00",
-    "01",
-    "02",
-    "03",
-    "04",
-    "05",
-    "06",
-    "07",
-    "08",
-    "09",
-    "10",
-    "11",
-    "12",
-    "13",
-    "14",
-    "15",
-    "16",
-    "17",
-    "18",
-    "19",
-    "20",
-    "21",
-    "22",
-    "23",
-  ];
+  const categories = ["04", "05", "06", "07", "08"];
   const series = [
     {
-      name: "이용 건 수",
-      data: [
-        10, 12, 8, 5, 4, 3, 5, 9, 15, 20, 25, 30, 28, 26, 24, 22, 21, 25, 30,
-        35, 57, 36, 34, 31,
-      ],
+      name: "일 매출",
+      data: [15, 20, 25, 30, 28],
     },
   ];
 
