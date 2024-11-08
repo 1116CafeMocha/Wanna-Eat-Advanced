@@ -7,6 +7,7 @@ import { DonutWrapperStyled } from "./WEDonut";
 interface WEDonutProps {
   labels?: string[];
   series?: number[];
+  colors?: string[];
   type?: "time" | "default";
 }
 
@@ -20,6 +21,14 @@ class WEDonut extends Component<WEDonutProps, WEDonutState> {
   constructor(props: WEDonutProps) {
     super(props);
 
+    const defaultColors = [
+      theme.color.statisticsPink,
+      theme.color.statisticsSkyBlue,
+      theme.color.statisticsBlue,
+      "#A29BFE",
+      "#F4A79D",
+    ];
+
     this.state = {
       isWeb: window.matchMedia("(min-width: 480px)").matches,
       options: {
@@ -31,13 +40,7 @@ class WEDonut extends Component<WEDonutProps, WEDonutState> {
           },
         },
         fill: {
-          colors: [
-            theme.color.statisticsPink,
-            theme.color.statisticsSkyBlue,
-            theme.color.statisticsBlue,
-            "#A29BFE",
-            "#F4A79D",
-          ],
+          colors: props.colors || defaultColors,
         },
         legend: {
           show: false,
