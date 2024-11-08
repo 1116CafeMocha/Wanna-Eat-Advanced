@@ -12,9 +12,10 @@ import {
   RestaurantEditButton,
   RestaurantDropdownInputTitle,
   RestaurantImageWrapper,
+  RestaurantImage,
 } from "./RestaurantInfo";
 import Dropdown from "../../../../components/common/Dropdown/Dropdown.tsx";
-
+import Restaurant from "../.././../../assets/restaurant/4368708A9CC649CDB1EC5DD0C389804C.jpg";
 const RestaurantInfo = () => {
   const RestaurantInfos = {
     restaurantBusinessNumber: "3453454",
@@ -34,7 +35,7 @@ const RestaurantInfo = () => {
     minMemberCount: 2,
     maxMemberCount: 66,
     restaurantDescription: "안녕하세요! 은우네 파스타입니다.",
-    restaurantImages: [],
+    restaurantImages: [Restaurant],
   };
 
   const [newRestaurantOpenTime, setNewRestaurantOpenTime] = useState("");
@@ -46,7 +47,7 @@ const RestaurantInfo = () => {
   const [newMinMemberCount, setNewMinMeberCount] = useState(0);
   const [newMaxMemberCount, setNewMaxMeberCount] = useState(0);
   const [newRestaurantDescription, setNewRestaurantDescription] = useState("");
-  const [newRestaurantImages, setNewRestaurantImages] = useState([]);
+  const [newRestaurantImages, setNewRestaurantImages] = useState<string[]>([]);
   const [newRestaurantName, setNewRestaurantName] = useState("");
 
   useEffect(() => {
@@ -132,7 +133,9 @@ const RestaurantInfo = () => {
           {newRestaurantImages.length === 0 ? (
             <div>이미지 등록하기</div>
           ) : (
-            <RestaurantImageWrapper>이미지들 보여준다</RestaurantImageWrapper>
+            <RestaurantImageWrapper>
+              <RestaurantImage src={Restaurant} />
+            </RestaurantImageWrapper>
           )}
         </RestaurantImageInputWrapper>
         <RestaurantImageInputWrapper>

@@ -66,6 +66,7 @@ export const RestaurantInputTitle = styled.p`
   margin-top: 1rem;
   font-family: "Freesentation-5Medium";
   font-size: ${theme.fontSize.px17};
+  margin-bottom: 5px;
 `;
 
 export const RestaurantInputContainer = styled.div`
@@ -80,7 +81,7 @@ export const RestaurantEditButton = styled.button`
   border: 1px solid ${theme.color.primary};
   border-radius: 5px;
   background-color: white;
-  font-weight: bold;
+  font-family: "Freesentation-5Medium";
   font-size: ${theme.fontSize.px21};
   padding: 0.5rem;
 
@@ -95,4 +96,10 @@ export const RestaurantDropdownInputTitle = styled.p`
   margin: 0 1rem;
   font-family: "Freesentation-5Medium";
   font-size: ${theme.fontSize.px17};
+`;
+
+export const RestaurantImage = styled.img`
+  width: 100px;
+  height: 100px;
+  border-radius: 5px;
 `;

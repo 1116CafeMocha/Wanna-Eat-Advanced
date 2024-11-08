@@ -147,13 +147,13 @@ export const CalendarStyled = styled(Calendar)`
   }
 
   .react-calendar__navigation__label {
-    font-weight: bold;
+    font-family: "Freesentation-5Medium";
     font-size: 24px;
     color: #ff6528;
   }
 
   .react-calendar__navigation__label__labelText {
-    font-weight: bold;
+    font-family: "Freesentation-5Medium";
     color: #ff6528;
     font-size: 26px;
   }
@@ -176,7 +176,7 @@ export const CalendarStyled = styled(Calendar)`
   /* Weekday names (Mon, Tue, etc.) */
   .react-calendar__month-view__weekdays {
     text-align: center;
-    font-weight: bold;
+    font-family: "Freesentation-5Medium";
     color: #444;
     background-color: #f7f7f7;
     border-radius: 8px;
@@ -191,7 +191,7 @@ export const CalendarStyled = styled(Calendar)`
     background: white;
     height: 50px;
     width: 50px;
-    font-weight: bold;
+    font-family: "Freesentation-5Medium";
     border-radius: 8px;
     margin-bottom: 10px;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -210,7 +210,7 @@ export const CalendarStyled = styled(Calendar)`
   .react-calendar__tile--now {
     background: #fff1aa;
     border-radius: 6px;
-    font-weight: bold;
+    font-family: "Freesentation-5Medium";
     color: black;
     border: none;
     box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
@@ -226,7 +226,7 @@ export const CalendarStyled = styled(Calendar)`
   .react-calendar__tile--active {
     background: #ff6528;
     border-radius: 6px;
-    font-weight: bold;
+    font-family: "Freesentation-5Medium";
     color: white;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
   }
