@@ -27,6 +27,7 @@ export const LogoStyled = styled.p<{ fontSize?: string }>`
   .highlight {
     font-family: "Pacifico", cursive;
     color: ${theme.color.primary};
+    font-size: ${(props) => props.fontSize || theme.fontSize.px25};
   }
 
   font-family: "Pacifico", cursive;
