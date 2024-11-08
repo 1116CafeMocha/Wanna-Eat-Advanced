@@ -19,12 +19,12 @@ const Main = () => {
     {
       icon: "menu" as const,
       title: "메뉴 관리",
-      path: "/menu",
+      path: "/restaurant",
     },
     {
       icon: "time" as const,
       title: "영업시간 관리",
-      path: "/time",
+      path: "/restaurant",
     },
     {
       icon: "restaurant" as const,
