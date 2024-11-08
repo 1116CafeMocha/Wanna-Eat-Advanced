@@ -1,6 +1,8 @@
 // src/components/CategoryItem.tsx
 import React from 'react';
-import { CategoryItemContainer } from './CategoryItemComponent.ts';
+import { CategoryItemContainer, IconButton, ButtonGroup } from './CategoryItemComponent.ts';
+import Edit from '@/assets/menu/Edit.svg';
+import Delete from '@/assets/menu/Delete.svg';
 
 interface CategoryItemProps {
   name: string;
@@ -12,10 +14,14 @@ const CategoryItem: React.FC<CategoryItemProps> = ({ name, onEdit, onDelete }) =
   return (
     <CategoryItemContainer>
       <span>{name}</span>
-      <div>
-        <button onClick={onEdit}>✏️</button>
-        <button onClick={onDelete}>🗑️</button>
-      </div>
+      <ButtonGroup>
+        <IconButton onClick={onEdit}>
+          <img src={Edit} alt="Edit" />
+        </IconButton>
+        <IconButton onClick={onDelete}>
+          <img src={Delete} alt="Delete" />
+        </IconButton>
+      </ButtonGroup>
     </CategoryItemContainer>
   );
 };

@@ -18,6 +18,8 @@ import {
   DayText,
   IconWrapper,
   TextContainer,
+  CalendarStyled,
+  CalendarWrapper,
 } from "@/pages/AdminReservation/AdminReservation";
 import moment from "moment";
 import { useNavigate } from "react-router-dom";
@@ -151,12 +153,12 @@ const AdminReservation: React.FC = () => {
 
   return (
     <AdminReservationContainer>
-      <CalendarSection>
-        <Calendar
+      <CalendarWrapper>
+        <CalendarStyled
           onChange={handleDateChange}
           value={selectedDate ? new Date(selectedDate) : null}
         />
-      </CalendarSection>
+      </CalendarWrapper>
       <ReservationSection>
         <WeekText>{dayOfWeek}</WeekText>
         <DayText>{day}</DayText>

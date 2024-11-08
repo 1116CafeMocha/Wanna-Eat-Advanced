@@ -13,6 +13,11 @@ export const RestaurantSeatContainer = styled.div`
   }
 `;
 
+export const RestaurantSeatInfoImg = styled.img`
+  widht: 100%;
+  height: 100%;
+  display: flex;
+`;
 export const RestaurantSeatInfoContainer = styled.div`
   border: 1px solid ${theme.color.gray};
   border-radius: 10px;
@@ -27,10 +32,12 @@ export const RestaurantDecoreateButton = styled.button`
   border: none;
   display: flex;
   justify-self: right;
-
+  &:hover {
+    transform: scale(1.05);
+  }
   > p {
     font-size: ${theme.fontSize.px21};
-    font-weight: bold;
+    font-family: "Freesentation-5Medium";
     margin-right: 10px;
   }
 `;
@@ -54,7 +61,7 @@ export const RestaurantTableNumberInfo = styled.p`
   }
 
   font-size: 2rem;
-  font-weight: bold;
+  font-family: "Freesentation-5Medium";
   margin: 0 2rem;
 `;
 
@@ -69,7 +76,7 @@ export const TableInfoWrapper = styled.div`
 `;
 export const ReservationInfoTitle = styled.p`
   font-size: ${theme.fontSize.px21};
-  font-weight: bold;
+  font-family: "Freesentation-5Medium";
   margin: 1rem 0 0.5rem 0;
 `;
 
@@ -87,7 +94,7 @@ export const ReservationDetailContainer = styled.div`
 
 export const PayPriceWrapper = styled.p`
   font-size: ${theme.fontSize.px21};
-  font-weight: bold;
+  font-family: "Freesentation-5Medium";
 `;
 
 export const ReservationDetail = styled.div`
@@ -97,6 +104,9 @@ export const ReservationDetail = styled.div`
   height: 70px;
   align-items: center;
   margin: 1rem;
+  &:hover {
+    transform: scale(1.05);
+  }
 `;
 
 export const ReservationDetailImage = styled.img`
@@ -123,6 +133,10 @@ export const ReservationDetailButton = styled.button`
   border: 1.5px solid ${theme.color.primary};
   border-radius: 5px;
   font-size: ${theme.fontSize.px17};
-  font-weight: bold;
+  font-family: "Freesentation-5Medium";
   padding: 5px;
+  &:hover {
+    background-color: ${theme.color.primary};
+    color: white;
+  }
 `;

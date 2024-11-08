@@ -7,12 +7,14 @@ const theme = {
 
   color: {
     primary: "#FF6528",
+    darkPrimary: "#CC5220",
     secondary: "#FFAC76",
     disabled: "#D4D4D4",
     accent: "#FFF1AA",
     warning: "#FF444F",
     info: "#414141",
     gray: "#E6EAEE",
+    darkGray: "#414141",
     lightgray: "#f9f9fb",
     white: "#FFFFFF",
     statisticsPink: "#FF81C5",
