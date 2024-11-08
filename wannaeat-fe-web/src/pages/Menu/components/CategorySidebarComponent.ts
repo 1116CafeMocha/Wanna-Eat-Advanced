@@ -1,4 +1,3 @@
-// src/components/CategorySidebarStyles.ts
 import styled from 'styled-components';
 
 export const SidebarContainer = styled.div`
@@ -20,7 +19,7 @@ export const HeaderContainer = styled.div`
 
 export const CategoryItemsContainer = styled.div`
   overflow-y: auto;
-  flex-grow: 1;  // 스크롤이 적용되는 영역 확장
+  flex-grow: 1;
   max-height: 300px;
 
   &::-webkit-scrollbar {
@@ -38,14 +37,55 @@ export const CategoryItemsContainer = styled.div`
 `;
 
 export const AddButton = styled.button`
+  padding: 0.5rem;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 24px;  // 아이콘 크기 조정
+    height: 24px;
+  }
+
+  &:hover img {
+    opacity: 0.8;  // 호버 시 아이콘 투명도 변화
+  }
+`;
+
+export const NewCategoryInput = styled.input`
+  padding: 0.5rem;
+  margin-right: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  flex-grow: 1;
+`;
+
+export const ConfirmButton = styled.button`
   padding: 0.5rem 1rem;
   background-color: #4CAF50;
   color: white;
   border: none;
   border-radius: 4px;
   cursor: pointer;
+  margin-right: 0.5rem;
 
   &:hover {
     background-color: #45a049;
+  }
+`;
+
+export const CancelButton = styled.button`
+  padding: 0.5rem 1rem;
+  background-color: #f44336;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #e53935;
   }
 `;
