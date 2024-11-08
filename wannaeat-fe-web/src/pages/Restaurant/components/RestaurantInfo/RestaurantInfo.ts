@@ -2,7 +2,7 @@ import theme from "../../../../styles/theme";
 import styled from "styled-components";
 
 export const RestaurantInfoContainer = styled.div`
-  height: 50vh;
+  height: 55vh;
   border-radius: 10px;
   border: 1px solid ${theme.color.gray};
   padding: 1rem;
@@ -26,6 +26,10 @@ export const RestaurantImageInputWrapper = styled.div`
   margin: 0 1rem;
 `;
 
+export const RestaurantImageWrapper = styled.div`
+  display: flex;
+`;
+
 export const RestaurantNameInput = styled.input<{
   width?: number;
   height?: number;
@@ -35,6 +39,7 @@ export const RestaurantNameInput = styled.input<{
   border: 1px solid ${theme.color.disabled};
   border-radius: 5px;
   margin-right: 0.5rem;
+  padding: 0 0.5rem;
   &:focus {
     outline: none;
     border: 1px solid ${theme.color.primary};
