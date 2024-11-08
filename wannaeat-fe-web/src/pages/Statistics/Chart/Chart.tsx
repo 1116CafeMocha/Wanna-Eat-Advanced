@@ -27,6 +27,12 @@ import Sidebar from "../Components/Sidebar/Sidebar.tsx";
 
 import WEColumn from "../Components/WEColumn/WEColumn.tsx";
 import WEDonut from "../Components/WEDonut/WEDonut.tsx";
+import WEMenu from "../Components/WEMenu/WEMenu.tsx";
+import Hamburger from "@/assets/statistics/dummy/hamburger.jpg";
+import Pizza from "@/assets/statistics/dummy/pizza.jpg";
+import Ramen from "@/assets/statistics/dummy/ramen.jpg";
+import Steak from "@/assets/statistics/dummy/steak.webp";
+import Sushi from "@/assets/statistics/dummy/sushi.jpg";
 
 const Chart = () => {
   const categories = [
@@ -79,6 +85,42 @@ const Chart = () => {
     labels: ["09", "12", "15", "18", "21"],
     series: [10, 25, 30, 20, 15],
   };
+
+  const bestMenu = [
+    {
+      url: Sushi,
+      label: "연어초밥",
+      numberOfOrders: 27,
+    },
+    {
+      url: Ramen,
+      label: "돈코츠라멘",
+      numberOfOrders: 15,
+    },
+    {
+      url: Hamburger,
+      label: "불고기버거",
+      numberOfOrders: 11,
+    },
+  ];
+
+  const worstMenu = [
+    {
+      url: Hamburger,
+      label: "새우버거",
+      numberOfOrders: 2,
+    },
+    {
+      url: Pizza,
+      label: "포테이토피자",
+      numberOfOrders: 2.5,
+    },
+    {
+      url: Steak,
+      label: "티본스테이크",
+      numberOfOrders: 5,
+    },
+  ];
 
   return (
     <>
@@ -150,12 +192,14 @@ const Chart = () => {
                 <TitleStyled>인기 메뉴</TitleStyled>
                 <SubTitleStyled>Best-selling dishes</SubTitleStyled>
               </TitleWrapperStyled>
+              <WEMenu images={bestMenu} />
             </MenuListStyled>
             <MenuListStyled>
               <TitleWrapperStyled>
                 <TitleStyled>비인기 메뉴</TitleStyled>
                 <SubTitleStyled>Least-selling dishes</SubTitleStyled>
               </TitleWrapperStyled>
+              <WEMenu images={worstMenu} />
             </MenuListStyled>
           </ContentContainerStyled>
         </ChartContainerStyled>

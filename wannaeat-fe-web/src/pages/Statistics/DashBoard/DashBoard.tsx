@@ -91,9 +91,7 @@ const DashBoard = () => {
                     <ReportValueStyled>₩ 513,068,000</ReportValueStyled>
                     <ReportChangeWrapperStyled>
                       <ReportChangeValueStyled>↑ +12%</ReportChangeValueStyled>
-                      <ReportChangeTextStyled>
-                        on this week
-                      </ReportChangeTextStyled>
+                      <ReportChangeTextStyled>전일 대비</ReportChangeTextStyled>
                     </ReportChangeWrapperStyled>
                   </ReportContentStyled>
                 </ReportContainerStyled>
@@ -106,9 +104,7 @@ const DashBoard = () => {
                     <ReportValueStyled>569,230</ReportValueStyled>
                     <ReportChangeWrapperStyled>
                       <ReportChangeValueStyled>↑ +5%</ReportChangeValueStyled>
-                      <ReportChangeTextStyled>
-                        on this week
-                      </ReportChangeTextStyled>
+                      <ReportChangeTextStyled>전일 대비</ReportChangeTextStyled>
                     </ReportChangeWrapperStyled>
                   </ReportContentStyled>
                 </ReportContainerStyled>
@@ -121,9 +117,7 @@ const DashBoard = () => {
                     <ReportValueStyled>350,745</ReportValueStyled>
                     <ReportChangeWrapperStyled>
                       <ReportChangeValueStyled>↑ +2%</ReportChangeValueStyled>
-                      <ReportChangeTextStyled>
-                        on this week
-                      </ReportChangeTextStyled>
+                      <ReportChangeTextStyled>전일 대비</ReportChangeTextStyled>
                     </ReportChangeWrapperStyled>
                   </ReportContentStyled>
                 </ReportContainerStyled>
