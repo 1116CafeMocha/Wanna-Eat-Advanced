@@ -60,12 +60,15 @@ export const GlobalStyle = createGlobalStyle`
   }
  
   * {
-    font-family: 'Freesentation-5Medium';
+    font-family: 'Freesentation-3Light';
      margin: 0;
   }
 
+  
+
   ::selection {
   background-color: ${theme.color.primary}; 
+  color: white;
 }
 
   width: 100%;

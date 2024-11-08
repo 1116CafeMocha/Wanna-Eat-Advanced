@@ -17,7 +17,9 @@ import {
   ReservationDetailText,
   ReservationPriceContainer,
   ReservationDetailButton,
+  RestaurantSeatInfoImg,
 } from "./RestaurantSeat";
+import Decorate from "../../../../assets/restaurant/RestaurantDecorate.png";
 import Clock from "../../../../assets/restaurant/Clock.svg";
 import People from "../../../../assets/restaurant/User.svg";
 import Table from "../../../../assets/restaurant/table.svg";
@@ -55,7 +57,9 @@ const RestaurantSeat = () => {
   ];
   return (
     <RestaurantSeatContainer>
-      <RestaurantSeatInfoContainer></RestaurantSeatInfoContainer>
+      <RestaurantSeatInfoContainer>
+        <RestaurantSeatInfoImg src={Decorate} />
+      </RestaurantSeatInfoContainer>
       <RestaurantSeatDetailContainer>
         <RestaurantDecoreateButton>
           <p>매장 꾸미기</p>
