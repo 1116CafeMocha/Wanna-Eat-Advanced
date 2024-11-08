@@ -1,12 +1,30 @@
-import styled from '@emotion/styled/macro';
-import theme from '../../../style/common/theme';
+import styled from "styled-components";
+import theme from "../../../styles/theme";
 
-const DropdownContainer = styled.div`
+// Props 타입 정의
+interface DropdownContainerProps {
+  width: string;
+}
+
+interface DropdownLabelProps {
+  height: string;
+}
+
+interface DropdownSelectOptionsProps {
+  isShowOption: boolean;
+}
+
+interface DropdownSelectOptionProps {
+  height: string;
+}
+
+const DropdownContainer = styled.div<DropdownContainerProps>`
   position: relative;
   width: ${(props) => props.width};
   margin: 0 auto;
 `;
-const DropdownLabelStyled = styled.div`
+
+const DropdownLabelStyled = styled.div<DropdownLabelProps>`
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -18,20 +36,6 @@ const DropdownLabelStyled = styled.div`
   padding: 0 10px;
   color: ${theme.color.info};
   align-items: center;
-
-  @media (min-width: 480px) {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    height: ${(props) => props.height};
-    background-color: ${theme.color.white};
-    font-size: ${theme.fontSize.px13};
-    border-radius: 0.3rem;
-    border: 0.5px solid ${theme.color.disabled};
-    padding: 0 10px;
-    color: ${theme.color.info};
-    align-items: center;
-  }
 `;
 
 const IconStyled = styled.img`
@@ -39,16 +43,15 @@ const IconStyled = styled.img`
   height: 14px;
 `;
 
-const DropdownSelectOptions = styled.ul`
-  display: ${(props) => {
-    if (!props.isShowOption) return 'none';
-    return undefined;
-  }};
+const DropdownSelectOptions = styled.ul<DropdownSelectOptionsProps>`
+  display: ${(props) => (props.isShowOption ? "block" : "none")};
   max-height: 93px;
   overflow-y: auto;
+  width: 100%;
+  padding-inline-start: 0;
 `;
 
-const DropdownSelectOption = styled.li`
+const DropdownSelectOption = styled.li<DropdownSelectOptionProps>`
   position: relative;
   height: ${(props) => props.height};
   background-color: ${theme.color.white};
@@ -59,12 +62,13 @@ const DropdownSelectOption = styled.li`
   padding: 0 10px;
   color: ${theme.color.info};
   align-content: center;
-
+  width: 100px;
   :hover {
     color: ${theme.color.white};
     background-color: ${theme.color.primary};
   }
 `;
+
 export {
   DropdownContainer,
   DropdownLabelStyled,

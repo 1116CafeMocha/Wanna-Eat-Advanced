@@ -4,9 +4,15 @@ import { MenuListContainer, HeaderContainer, AddButton, ItemsContainer } from '.
 import MenuModal from '../modals/MenuAddModal.tsx';
 import Plus from '@/assets/menu/Plus.svg';
 
-const MenuList = () => {
+interface Menu {
+  name: string;
+  price: string;
+  description: string;
+}
+
+const MenuList: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [menus, setMenus] = useState([
+  const [menus, setMenus] = useState<Menu[]>([
     { name: "찹스테이크", price: "41,000원", description: "4시간 숙성" },
     { name: "봉골레스파게티", price: "21,000원", description: "신선한 조개" },
     { name: "토마토해산물리조또", price: "23,000원", description: "신선한 해산물" }
@@ -20,7 +26,7 @@ const MenuList = () => {
     setIsModalOpen(false);
   };
 
-  const handleMenuSubmit = (newMenu) => {
+  const handleMenuSubmit = (newMenu: Menu) => {
     setMenus([...menus, newMenu]);
     setIsModalOpen(false);
   };

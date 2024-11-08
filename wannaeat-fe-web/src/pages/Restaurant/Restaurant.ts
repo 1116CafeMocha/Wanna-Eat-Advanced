@@ -15,7 +15,7 @@ export const RestaurantInfoWrapper = styled.div`
 
 export const RestaurantName = styled.p`
   font-size: ${theme.fontSize.px35};
-  font-weight: bold;
+  font-family: "Freesentation-5Medium";
   margin: 2rem 0;
 `;
 

@@ -10,7 +10,7 @@ export const MainContainer = styled.div`
 
 export const MainTitleStyled = styled.span`
   font-size: 5rem;
-  font-weight: bold;
+  font-family: "Freesentation-6SemiBold";
 `;
 export const MainTitleBanner = styled.div`
   margin: 6% 15% 0 0;
