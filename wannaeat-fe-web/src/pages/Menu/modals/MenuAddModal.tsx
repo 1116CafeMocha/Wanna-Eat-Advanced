@@ -1,13 +1,17 @@
-// src/components/MenuModal.tsx
 import React, { useState } from 'react';
 import { ModalOverlay, ModalContent, Input, ButtonGroup, ConfirmButton, CancelButton } from './MenuAddModal.ts';
 
-const MenuModal = ({ onClose, onSubmit }) => {
+interface MenuModalProps {
+  onClose: () => void;
+  onSubmit: (menu: { name: string; price: string; description: string; image: File | null }) => void;
+}
+
+const MenuModal: React.FC<MenuModalProps> = ({ onClose, onSubmit }) => {
     const [name, setName] = useState('');
     const [price, setPrice] = useState('');
     const [description, setDescription] = useState('');
-    const [image, setImage] = useState(null); 
-    const [imagePreview, setImagePreview] = useState(''); 
+    const [image, setImage] = useState<File | null>(null); 
+    const [imagePreview, setImagePreview] = useState<string>(''); 
   
     const handleConfirm = () => {
       if (name && price && description) {
@@ -20,8 +24,8 @@ const MenuModal = ({ onClose, onSubmit }) => {
       }
     };
   
-    const handleImageChange = (e) => {
-      const file = e.target.files[0];
+    const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
       if (file) {
         setImage(file);
         setImagePreview(URL.createObjectURL(file));
@@ -53,7 +57,7 @@ const MenuModal = ({ onClose, onSubmit }) => {
           
           <Input type="file" accept="image/*" onChange={handleImageChange} />
           
-          {imagePreview && <ImagePreview src={imagePreview} alt="미리보기 이미지" />}
+          {imagePreview && <img src={imagePreview} alt="미리보기 이미지" />}
           
           <ButtonGroup>
             <ConfirmButton onClick={handleConfirm}>추가</ConfirmButton>
@@ -62,6 +66,6 @@ const MenuModal = ({ onClose, onSubmit }) => {
         </ModalContent>
       </ModalOverlay>
     );
-  };
+};
   
-  export default MenuModal;
+export default MenuModal;
