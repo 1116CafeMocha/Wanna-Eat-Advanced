@@ -22,4 +22,5 @@ export const MenuItemImg = styled.img`
 
 export const MenuItemTitle = styled.p`
   font-size: ${theme.fontSize.px21};
+  font-weight: bold;
 `;
