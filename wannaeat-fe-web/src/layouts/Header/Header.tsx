@@ -10,6 +10,8 @@ import {
 } from "./Header";
 import HeaderTab from "./components/HeaderTab/HeaderTab.tsx";
 import { useNavigate } from "react-router-dom";
+import AlertImage from "@/assets/common/alert.svg";
+import AlarmModal from "@/layouts/Header/components/AlarmModal/AlarmModal.tsx";
 const Header = () => {
   const tabTitles = {
     "매장 관리": "/restaurant",
@@ -18,6 +20,7 @@ const Header = () => {
   };
   const [isLogin, _setIsLogin] = useState(false);
   const [nickname, _setNickname] = useState("쑤마니");
+  const [isShowAlarm, setIsShowAlarm] = useState(false);
   const navigate = useNavigate();
   const handleLogoClick = () => {
     navigate("/");
@@ -26,6 +29,11 @@ const Header = () => {
   const handleTabClick = (path: string) => {
     navigate(path);
   };
+
+  const handleAlarmClick = () => {
+    setIsShowAlarm((isShowAlarm) => !isShowAlarm);
+  };
+
   return (
     <HeaderStyled>
       <LogoStyled onClick={handleLogoClick} style={{ cursor: "pointer" }}>
@@ -50,6 +58,8 @@ const Header = () => {
           )}
         </LoginStyled>
       </TabStyled>
+      <img src={AlertImage} alt="알람아이콘" onClick={handleAlarmClick} />
+      {isShowAlarm && <AlarmModal />}
     </HeaderStyled>
   );
 };
