@@ -1,4 +1,4 @@
-package com.waterdragon.wannaeat_be_user_service.dto.response;
+package com.waterdragon.wannaeat_be_user_service.dto.external.response;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
