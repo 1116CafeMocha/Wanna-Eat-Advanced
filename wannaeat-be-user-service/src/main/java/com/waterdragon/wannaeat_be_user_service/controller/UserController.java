@@ -21,9 +21,22 @@ public class UserController {
 
 	private final UserService userService;
 
-	@GetMapping("/users/test")
-	public String test() {
-		return "Hello!";
+	/**
+	 * 토큰 재발급 요청 API
+	 *
+	 * @return
+	 */
+	@Operation(summary = "사용자 토큰 재발급 요청 API")
+	@GetMapping("/users/reissue")
+	public ResponseEntity<ResponseDto<Void>> reissueToken() {
+
+		ResponseDto<Void> responseDto = ResponseDto.<Void>builder()
+			.status(HttpStatus.OK.value())
+			.message("Token이 발급되었습니다.")
+			.data(null)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
 	@GetMapping("/users")
