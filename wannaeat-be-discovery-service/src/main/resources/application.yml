@@ -1,5 +1,5 @@
 server:
-  port: ${EUREKA_DEFAULT_ZONE}
+  port: ${SERVER_PORT}
 
 spring:
   application:
