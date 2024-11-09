@@ -2,6 +2,9 @@ package com.waterdragon.wannaeat_be_user_service.domain;
 
 import com.waterdragon.wannaeat_be_user_service.domain.enums.Role;
 import com.waterdragon.wannaeat_be_user_service.domain.enums.SocialType;
+import com.waterdragon.wannaeat_be_user_service.dto.external.request.UserNicknameEditRequestDto;
+import com.waterdragon.wannaeat_be_user_service.dto.external.request.UserPaymentPasswordEditRequestDto;
+import com.waterdragon.wannaeat_be_user_service.dto.external.request.UserSignupRequestDto;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -10,6 +13,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -52,4 +56,21 @@ public class User {
 
 	@Column(name = "deleted", nullable = false)
 	private boolean deleted = Boolean.FALSE;
+
+	@OneToOne(mappedBy = "user")
+	private UserToken userToken;
+
+	public void editUser(UserSignupRequestDto userSignupRequestDto) {
+		this.nickname = userSignupRequestDto.getNickname();
+		this.phone = userSignupRequestDto.getPhone();
+		this.role = userSignupRequestDto.getRole();
+	}
+
+	public void editNickname(UserNicknameEditRequestDto userEditRequestDto) {
+		this.nickname = userEditRequestDto.getNickname();
+	}
+
+	public void editPaymentPassword(UserPaymentPasswordEditRequestDto userPaymentPasswordEditRequestDto) {
+		this.paymentPassword = userPaymentPasswordEditRequestDto.getPaymentPassword();
+	}
 }

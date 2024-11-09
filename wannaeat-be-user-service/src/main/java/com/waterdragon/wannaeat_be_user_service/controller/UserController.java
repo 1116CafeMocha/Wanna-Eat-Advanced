@@ -3,13 +3,17 @@ package com.waterdragon.wannaeat_be_user_service.controller;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.waterdragon.wannaeat_be_user_service.dto.response.ResponseDto;
-import com.waterdragon.wannaeat_be_user_service.dto.response.UserDetailResponseDto;
+import com.waterdragon.wannaeat_be_user_service.dto.external.response.ResponseDto;
+import com.waterdragon.wannaeat_be_user_service.dto.external.response.UserDetailResponseDto;
 import com.waterdragon.wannaeat_be_user_service.service.UserService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -21,19 +25,65 @@ public class UserController {
 
 	private final UserService userService;
 
-	@GetMapping("/users/test")
-	public String test() {
-		return "Hello!";
-	}
+	/**
+	 * 토큰 재발급 요청 API
+	 *
+	 * @return
+	 */
+	@Operation(summary = "사용자 토큰 재발급 요청 API")
+	@GetMapping("/users/reissue")
+	public ResponseEntity<ResponseDto<Void>> reissueToken() {
 
-	@GetMapping("/users")
-	public ResponseEntity<ResponseDto<UserDetailResponseDto>> getDetailMyUser() {
-		ResponseDto<UserDetailResponseDto> responseDto = ResponseDto.<UserDetailResponseDto>builder()
+		ResponseDto<Void> responseDto = ResponseDto.<Void>builder()
 			.status(HttpStatus.OK.value())
-			.message("로그인 유저 정보")
-			.data(userService.getDetailMyUser((long) 1))
+			.message("Token이 발급되었습니다.")
+			.data(null)
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
+
+	/**
+	 * 로그아웃 API
+	 *
+	 * @param response 응답객체
+	 * @return 로그아웃 결과
+	 */
+	@Operation(summary = "로그아웃 API")
+	@PostMapping("/users/signout")
+	public ResponseEntity<ResponseDto<Void>> signout(@RequestHeader(name = "userId") String userId,
+		HttpServletResponse response) {
+
+		userService.signout(Long.parseLong(userId), response);
+
+		ResponseDto<Void> responseDto = ResponseDto.<Void>builder()
+			.status(HttpStatus.OK.value())
+			.message("로그아웃 되었습니다.")
+			.data(null)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 내 정보 조회 API
+	 *
+	 * @return 로그인 유저 정보
+	 */
+	@Operation(summary = "내 정보 조회 API")
+	@GetMapping("/users")
+	public ResponseEntity<ResponseDto<UserDetailResponseDto>> getDetailMyUser(
+		@RequestHeader(name = "userId") String userId) {
+
+		UserDetailResponseDto userDetailResponseDto = userService.getDetailMyUser(Long.parseLong(userId));
+
+		ResponseDto<UserDetailResponseDto> responseDto = ResponseDto.<UserDetailResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("로그인 유저 정보")
+			.data(userDetailResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
 }

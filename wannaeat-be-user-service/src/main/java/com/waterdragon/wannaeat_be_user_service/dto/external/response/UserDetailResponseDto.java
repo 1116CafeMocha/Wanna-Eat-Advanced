@@ -1,4 +1,4 @@
-package com.waterdragon.wannaeat_be_user_service.dto.response;
+package com.waterdragon.wannaeat_be_user_service.dto.external.response;
 
 import com.waterdragon.wannaeat_be_user_service.domain.enums.Role;
 import com.waterdragon.wannaeat_be_user_service.domain.enums.SocialType;
