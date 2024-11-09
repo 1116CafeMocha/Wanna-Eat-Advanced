@@ -1,11 +1,5 @@
 import React, { useRef, useState, useEffect } from "react";
-import {
-  TabContainer,
-  Tab,
-  TabUnderline,
-  TabHr,
-  TabWrapper,
-} from "./WETab.jsx";
+import { TabContainer, Tab, TabUnderline, TabHr, TabWrapper } from "./WETab.js";
 
 const WETab = ({ tabs, activeTab, setActiveTab }) => {
   const [underlineProps, setUnderlineProps] = useState({ width: 0, offset: 0 });

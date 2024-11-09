@@ -1,4 +1,4 @@
-declare module "@/components/common/WETab.jsx" {
+declare module "@/components/common/Tab/WETab.jsx" {
   const WETab: React.FC<{
     tabs: string[];
     activeTab: number;
