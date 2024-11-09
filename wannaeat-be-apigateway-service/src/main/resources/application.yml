@@ -18,3 +18,22 @@ spring:
           uri: ${GATEWAY_USER_URI}
           predicates:
             - Path=${GATEWAY_USER_PREDICATES_PATH}
+
+        - id: user-service-public
+          uri: ${GATEWAY_USER_URI}
+          predicates:
+            - Path=${GATEWAY_USER_PUBLIC_PREDICATES_PATH}
+
+        - id: restaurant-service
+          uri: ${GATEWAY_RESTAURANT_URI}
+          predicates:
+            - Path=${GATEWAY_RESTAURANT_PREDICATES_PATH}
+
+        - id: restaurant-service-public
+          uri: ${GATEWAY_RESTAURANT_URI}
+          predicates:
+            - Path=${GATEWAY_RESTAURANT_PUBLIC_PREDICATES_PATH}
+
+  profiles:
+    include:
+      - jwt

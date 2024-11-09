@@ -1,0 +1,5 @@
+jwt:
+  secretKey: ${JWT_SECRET_KEY}
+
+  access:
+    header: ${JWT_ACCESS_HEADER}
