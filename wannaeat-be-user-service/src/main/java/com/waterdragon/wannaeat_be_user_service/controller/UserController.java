@@ -27,13 +27,18 @@ public class UserController {
 	}
 
 	@GetMapping("/users")
-	public ResponseEntity<ResponseDto<UserDetailResponseDto>> getDetailMyUser() {
+	public ResponseEntity<ResponseDto<UserDetailResponseDto>> getDetailMyUser(
+		@RequestHeader(name = "userId") String userId) {
+
+		UserDetailResponseDto userDetailResponseDto = userService.getDetailMyUser(Long.parseLong(userId));
+
 		ResponseDto<UserDetailResponseDto> responseDto = ResponseDto.<UserDetailResponseDto>builder()
 			.status(HttpStatus.OK.value())
 			.message("로그인 유저 정보")
-			.data(userService.getDetailMyUser((long) 1))
+			.data(userDetailResponseDto)
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
+
 }
