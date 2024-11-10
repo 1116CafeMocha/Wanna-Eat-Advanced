@@ -1,0 +1,41 @@
+server:
+  port: 0
+
+spring:
+  application:
+    name: restaurant-service
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_SERVER_ADDRESS}/${MYSQL_DATABASE_NAME}?useSSL=false&serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: ${MYSQL_USERNAME}
+    password: ${MYSQL_PASSWORD}
+
+  data:
+    mongodb:
+      uri: mongodb://${MONGODB_USERNAME}:${MONGODB_PASSWORD}@${MONGODB_HOST}:${MONGODB_PORT}/${MONGODB_DATABASE}?authSource=admin
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_DEFAULT_ZONE}
+
+
+# 싸피페이 API Key
+ssafypay:
+  api-key: ${SSAFYPAY_API_KEY}
+
+  merchant-register-merchant-url: ${SSAFYPAY_REGISTER_MERCHANT_URL}
+
+  payment-request-url: ${SSAFYPAY_PAYMENT_REQUEST_URL}
+
+  category-id: ${SSAFYPAY_CATEGORY_ID}
+
+aws:
+  region: ${AWS_REGION}  # AWS S3 리전 설정 (서울 리전 예시)
+  credentials:
+    accessKey: ${AWS_ACCESS_KEY}  # 실제 AWS 액세스 키로 대체
+    secretKey: ${AWS_SECRET_KEY}  # 실제 AWS 시크릿 키로 대체
+  s3:
+    bucket: ${AWS_S3_BUCKET}  # 실제 S3 버킷 이름으로 대체
