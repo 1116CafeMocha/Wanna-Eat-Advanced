@@ -70,7 +70,15 @@ public class UserExceptionHandler {
 		return new ResponseEntity<>(error, HttpStatus.CONFLICT);
 	}
 
-
+	// 인증번호 전송되지 않았음
+	@ExceptionHandler(PhoneCodeNotSentException.class)
+	public final ResponseEntity<ErrorResponseDto> handlePhoneCodeNotSentException(
+		PhoneCodeNotSentException ex) {
+		log.error("Phone Code Not Sent Exception : {}", ex.getMessage(), ex);
+		ex.printStackTrace();
+		ErrorResponseDto error = new ErrorResponseDto("Phone Code Not Sent", ex.getMessage());
+		return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
+	}
 
 
 }
