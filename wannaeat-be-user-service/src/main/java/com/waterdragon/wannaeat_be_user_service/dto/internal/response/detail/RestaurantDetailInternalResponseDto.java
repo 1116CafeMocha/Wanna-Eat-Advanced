@@ -1,4 +1,4 @@
-package com.waterdragon.wannaeat_be_user_service.dto.internal.detail;
+package com.waterdragon.wannaeat_be_user_service.dto.internal.response.detail;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;

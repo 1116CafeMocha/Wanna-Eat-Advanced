@@ -16,7 +16,7 @@ import com.waterdragon.wannaeat_be_user_service.domain.UserToken;
 import com.waterdragon.wannaeat_be_user_service.domain.enums.Role;
 import com.waterdragon.wannaeat_be_user_service.domain.enums.SocialType;
 import com.waterdragon.wannaeat_be_user_service.dto.external.response.ResponseDto;
-import com.waterdragon.wannaeat_be_user_service.dto.internal.detail.RestaurantDetailIdInternalResponseDto;
+import com.waterdragon.wannaeat_be_user_service.dto.internal.response.detail.RestaurantDetailIdNameInternalResponseDto;
 import com.waterdragon.wannaeat_be_user_service.exception.error.UserNotFoundException;
 import com.waterdragon.wannaeat_be_user_service.repository.UserRepository;
 import com.waterdragon.wannaeat_be_user_service.repository.UserTokenRepository;
@@ -58,10 +58,12 @@ public class JwtService {
 
 	// CLAIM
 	private static final String USER_ID_CLAIM = "userId";
+	private static final String USER_NICKNAME_CLAIM = "userNickname";
 	private static final String EMAIL_CLAIM = "email";
 	private static final String SOCIAL_TYPE_CLAIM = "socialType";
 	private static final String ROLE_CLAIM = "role";
 	private static final String RESTAURANT_ID_CLAIM = "restaurantId";
+	private static final String RESTAURANT_NAME_CLAIM = "restaurantName";
 
 	// Service
 	private final RestaurantServiceClient restaurantServiceClient;
@@ -77,22 +79,26 @@ public class JwtService {
 		User user = userToken.getUser();
 
 		// restaurantId 정보가 있다면 feign 통신으로 불러오기
-		ResponseEntity<ResponseDto<RestaurantDetailIdInternalResponseDto>> responseEntity =
-			restaurantServiceClient.getRestaurantIdByUserId(user.getUserId());
+		ResponseEntity<ResponseDto<RestaurantDetailIdNameInternalResponseDto>> responseEntity =
+			restaurantServiceClient.getDetailRestaurantIdNameByUserId(user.getUserId());
 		Long restaurantId = null;
+		String restaurantName = null;
 		if (responseEntity.getStatusCode().value() == 200 && responseEntity.getBody() != null) {
-			ResponseDto<RestaurantDetailIdInternalResponseDto> responseDto = responseEntity.getBody();
+			ResponseDto<RestaurantDetailIdNameInternalResponseDto> responseDto = responseEntity.getBody();
 			if (responseDto.getData() != null) {
 				restaurantId = responseDto.getData().getRestaurantId();
+				restaurantName = responseDto.getData().getRestaurantName();
 			}
 		}
 
 		return createAccessToken(
 			user.getUserId(),
+			user.getNickname(),
 			user.getEmail(),
 			user.getSocialType(),
 			user.getRole(),
-			restaurantId
+			restaurantId,
+			restaurantName
 		);
 	}
 
@@ -106,19 +112,21 @@ public class JwtService {
 	 * @param restaurantId
 	 * @return
 	 */
-	public String createAccessToken(Long userId, String email, SocialType socialType, Role role, Long restaurantId) {
+	public String createAccessToken(Long userId, String userNickname, String email, SocialType socialType, Role role,
+		Long restaurantId, String restaurantName) {
 		Date now = new Date();
 		return JWT.create()
 			.withSubject(ACCESS_TOKEN_SUBJECT)
 			.withExpiresAt(new Date(now.getTime() + accessTokenExpirationPeriod))
 
-			// accessToken 클레임 : userId, email, socialType, role, restaurantId 5개
+			// accessToken 클레임 : userId, userNickname, email, socialType, role, restaurantId, restaurantName 7개
 			.withClaim(USER_ID_CLAIM, userId)
+			.withClaim(USER_NICKNAME_CLAIM, userNickname)
 			.withClaim(EMAIL_CLAIM, email)
 			.withClaim(SOCIAL_TYPE_CLAIM, socialType.name())
 			.withClaim(ROLE_CLAIM, role.toString())
-			.withClaim(RESTAURANT_ID_CLAIM,
-				restaurantId != null ? restaurantId : null) // restauranId가 null이면 null로 설정
+			.withClaim(RESTAURANT_ID_CLAIM, restaurantId)
+			.withClaim(RESTAURANT_NAME_CLAIM, restaurantName)
 			.sign(Algorithm.HMAC512(secretKey));
 	}
 

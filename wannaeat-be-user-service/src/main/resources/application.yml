@@ -16,6 +16,8 @@ spring:
       - jwt
       - oauth
 
+  phone-authcode-expiration-millis: ${PHONE_AUTHCODE_EXPIRATION}
+
 eureka:
   client:
     register-with-eureka: true
@@ -24,3 +26,16 @@ eureka:
       defaultZone: ${EUREKA_DEFAULT_ZONE}
 
 redirectURL: ${REDIRECT_URL}
+
+symmetric:
+  key: ${SYMMETRIC_KEY}
+  salt: ${SYMMETRIC_SALT}
+
+coolsms:
+  apiKey: ${COOLSMS_API_KEY}
+  apiSecret: ${COOLSMS_SECRET_KEY}
+  senderNumber: ${COOLSMS_SENDER_NUMBER}
+
+redis:
+  host: ${REDIS_SERVER_ADDRESS}
+  port: ${REDIS_SERVER_PORT}
