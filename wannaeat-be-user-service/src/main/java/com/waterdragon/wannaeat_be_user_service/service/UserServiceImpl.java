@@ -181,6 +181,46 @@ public class UserServiceImpl implements UserService {
 		userRepository.save(user);
 	}
 
+	/**
+	 * SMS 인증코드 전송을 요청하는 메소드
+	 *
+	 * @param phoneCodeSendRequestDto 인증코드 요청 정보
+	 */
+	@Override
+	@Transactional
+	public void sendPhoneAuthenticationCode(PhoneCodeSendRequestDto phoneCodeSendRequestDto) {
+
+		// 인증코드를 전송할 휴대폰 번호
+		String toSendPhone = phoneCodeSendRequestDto.getPhone();
+
+		// 100000에서 999999 사이의 난수 값 certificationNumber 생성
+		int code = (int)(Math.random() * (90000)) + 100000;
+		String certificationNumber = String.valueOf(code);
+
+		String phone = encryptUtil.encryptData(toSendPhone);
+		SocialType socialType = phoneCodeSendRequestDto.getSocialType();
+
+		// 해당 번호로 가입된 계정 조회 (소셜이 다르다면 같은 번호로도 이용 가능)
+		userRepository.findByPhoneAndSocialTypeAndDeletedFalse(phone, socialType)
+			.ifPresent((user) -> {
+				throw new PhoneDuplicateException(
+					"해당 번호 " + toSendPhone + "로 가입된 " + socialType.toString() + " 계정이 존재합니다.");
+			});
+
+		// 전송 메시지 및 경로 설정
+		Message message = new Message();
+		message.setFrom(smsSenderNumber);
+		message.setTo(toSendPhone);
+		message.setText("[머물래] 본인 확인 인증번호는 [" + certificationNumber + "]입니다.\n5분 이내에 인증을 완료해주세요.");
+
+		SingleMessageSentResponse m = messageService.sendOne(new SingleMessageSendingRequest(message));
+		if (m.getStatusCode().charAt(0) != '2') {
+			throw new PhoneCodeNotSentException("인증번호가 전송되지 않았습니다.");
+		}
+		// SMS 인증 요청 시 인증 번호 Redis에 저장 ( key = phone + socialType / value = AuthCode )
+		redisService.setValues(phone + phoneCodeSendRequestDto.getSocialType().toString(), certificationNumber,
+			Duration.ofMillis(authCodeExpirationMillis));
+	}
 
 
 

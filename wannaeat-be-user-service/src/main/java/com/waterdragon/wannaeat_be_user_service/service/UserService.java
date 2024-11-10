@@ -25,4 +25,6 @@ public interface UserService {
 
 	void checkNicknameDuplicate(String nickname);
 
+	void sendPhoneAuthenticationCode(PhoneCodeSendRequestDto phoneCodeSendRequestDto);
+
 }
