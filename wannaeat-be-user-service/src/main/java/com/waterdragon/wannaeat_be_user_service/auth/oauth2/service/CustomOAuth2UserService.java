@@ -19,7 +19,7 @@ import com.waterdragon.wannaeat_be_user_service.domain.User;
 import com.waterdragon.wannaeat_be_user_service.domain.UserToken;
 import com.waterdragon.wannaeat_be_user_service.domain.enums.SocialType;
 import com.waterdragon.wannaeat_be_user_service.dto.external.response.ResponseDto;
-import com.waterdragon.wannaeat_be_user_service.dto.internal.detail.RestaurantDetailIdInternalResponseDto;
+import com.waterdragon.wannaeat_be_user_service.dto.internal.response.detail.RestaurantDetailIdNameInternalResponseDto;
 import com.waterdragon.wannaeat_be_user_service.repository.UserRepository;
 import com.waterdragon.wannaeat_be_user_service.repository.UserTokenRepository;
 
@@ -67,13 +67,15 @@ public class CustomOAuth2UserService implements OAuth2UserService<OAuth2UserRequ
 		User user = findOrCreateUser(oAuthAttributes, socialType);
 
 		// restaurantId 정보가 있다면 feign 통신으로 불러오기
-		ResponseEntity<ResponseDto<RestaurantDetailIdInternalResponseDto>> responseEntity =
-			restaurantServiceClient.getRestaurantIdByUserId(user.getUserId());
+		ResponseEntity<ResponseDto<RestaurantDetailIdNameInternalResponseDto>> responseEntity =
+			restaurantServiceClient.getDetailRestaurantIdNameByUserId(user.getUserId());
 		Long restaurantId = null;
+		String restaurantName = null;
 		if (responseEntity.getStatusCode().value() == 200 && responseEntity.getBody() != null) {
-			ResponseDto<RestaurantDetailIdInternalResponseDto> responseDto = responseEntity.getBody();
+			ResponseDto<RestaurantDetailIdNameInternalResponseDto> responseDto = responseEntity.getBody();
 			if (responseDto.getData() != null) {
 				restaurantId = responseDto.getData().getRestaurantId();
+				restaurantName = responseDto.getData().getRestaurantName();
 			}
 		}
 
@@ -85,7 +87,8 @@ public class CustomOAuth2UserService implements OAuth2UserService<OAuth2UserRequ
 			oAuthAttributes.getOAuth2UserInfo().getEmail(),
 			socialType,
 			user.getRole(),
-			restaurantId
+			restaurantId,
+			restaurantName
 		);
 
 		return customOAuth2User;
