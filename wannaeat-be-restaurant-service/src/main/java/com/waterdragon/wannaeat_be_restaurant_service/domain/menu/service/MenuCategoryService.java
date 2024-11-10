@@ -10,4 +10,6 @@ public interface MenuCategoryService {
 	MenuCategoryRegisterResponseDto registerMenuCategory(MenuCategoryRegisterRequestDto menuCategoryRegisterRequestDto,
 		Long userId);
 
+	MenuCategoryListResponseDto getListMenuCategoryByRestaurantId(Long restaurantId);
+
 }
