@@ -133,9 +133,33 @@ public class UserServiceImpl implements UserService {
 		userRepository.save(user);
 	}
 
+	/**
+	 * 닉네임 중복검사 메소드
+	 *
+	 * @param nickname 닉네임
+	 */
+	@Override
+	public void checkNicknameDuplicate(String nickname) {
+		if (userRepository.findByNickname(nickname).isPresent()) {
+			throw new NicknameDuplicateException("해당 닉네임으로 가입된 계정이 존재합니다. 닉네임 : " + nickname);
+		}
+	}
 
+	/**
+	 * 유저 닉네임 변경 메소드
+	 *
+	 * @param userNicknameEditRequestDto 변경할 유저 정보
+	 */
+	@Override
+	@Transactional
+	public void editUserNickname(Long userId, UserNicknameEditRequestDto userNicknameEditRequestDto) {
+		checkNicknameDuplicate(userNicknameEditRequestDto.getNickname());
 
-
+		User user = userRepository.findByUserId(userId)
+			.orElseThrow(() -> new UserNotFoundException("해당 id의 유저가 존재하지 않음. userId : " + userId));
+		user.editNickname(userNicknameEditRequestDto);
+		userRepository.save(user);
+	}
 
 
 

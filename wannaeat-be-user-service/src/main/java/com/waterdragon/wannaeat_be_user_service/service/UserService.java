@@ -19,4 +19,6 @@ public interface UserService {
 
 	void signup(Long userId, UserSignupRequestDto userSignupRequestDto);
 
+	void editUserNickname(Long userId, UserNicknameEditRequestDto userEditRequestDto);
+
 }
