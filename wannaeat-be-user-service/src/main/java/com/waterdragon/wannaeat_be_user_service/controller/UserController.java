@@ -118,7 +118,27 @@ public class UserController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
+	/**
+	 * 회원 닉네임 변경 API
+	 *
+	 * @param userNicknameEditRequestDto 변경할 닉네임 정보
+	 * @return 닉네임 변경 결과
+	 */
+	@Operation(summary = "회원 닉네임 변경 API")
+	@PatchMapping("/users/nickname")
+	public ResponseEntity<ResponseDto<Void>> editUserNickname(
+		@RequestHeader(name = "userId") String userId,
+		@Valid @RequestBody UserNicknameEditRequestDto userNicknameEditRequestDto) {
 
+		userService.editUserNickname(Long.parseLong(userId), userNicknameEditRequestDto);
+		ResponseDto<Void> responseDto = ResponseDto.<Void>builder()
+			.status(HttpStatus.OK.value())
+			.message("닉네임이 변경되었습니다.")
+			.data(null)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
 
 
 
