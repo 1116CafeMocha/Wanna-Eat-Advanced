@@ -34,6 +34,16 @@ spring:
           predicates:
             - Path=${GATEWAY_RESTAURANT_PUBLIC_PREDICATES_PATH}
 
+        - id: menu-service
+          uri: ${GATEWAY_RESTAURANT_URI}
+          predicates:
+            - Path=${GATEWAY_MENU_PREDICATES_PATH}
+
+        - id: menu-service-public
+          uri: ${GATEWAY_RESTAURANT_URI}
+          predicates:
+            - Path=${GATEWAY_MENU_PUBLIC_PREDICATES_PATH}
+
   profiles:
     include:
       - jwt
