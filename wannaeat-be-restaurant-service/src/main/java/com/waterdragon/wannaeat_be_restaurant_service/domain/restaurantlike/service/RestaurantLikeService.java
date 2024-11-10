@@ -6,4 +6,6 @@ public interface RestaurantLikeService {
 
 	void registerRestaurantLike(Long restaurantId, Long userId);
 
+	UserLikeListResponseDto getListUserLikeRestaurant(Long userId);
+
 }
