@@ -3,17 +3,27 @@ package com.waterdragon.wannaeat_be_user_service.controller;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.waterdragon.wannaeat_be_user_service.dto.external.request.FcmTokenEditRequestDto;
+import com.waterdragon.wannaeat_be_user_service.dto.external.request.NicknameDuplicateCheckRequestDto;
+import com.waterdragon.wannaeat_be_user_service.dto.external.request.PhoneCodeSendRequestDto;
+import com.waterdragon.wannaeat_be_user_service.dto.external.request.PhoneCodeVerifyRequestDto;
+import com.waterdragon.wannaeat_be_user_service.dto.external.request.UserNicknameEditRequestDto;
+import com.waterdragon.wannaeat_be_user_service.dto.external.request.UserPaymentPasswordEditRequestDto;
+import com.waterdragon.wannaeat_be_user_service.dto.external.request.UserSignupRequestDto;
 import com.waterdragon.wannaeat_be_user_service.dto.external.response.ResponseDto;
 import com.waterdragon.wannaeat_be_user_service.dto.external.response.UserDetailResponseDto;
 import com.waterdragon.wannaeat_be_user_service.service.UserService;
 
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -66,6 +76,28 @@ public class UserController {
 	}
 
 	/**
+	 * 회원가입(추가 입력 정보) API
+	 *
+	 * @param userSignupRequestDto 회원 추가 정보
+	 * @return void 가입 요청 결과
+	 */
+	@Operation(summary = "회원가입(추가 입력 정보) API")
+	@PostMapping("/users/signup")
+	public ResponseEntity<ResponseDto<Void>> signup(
+		@RequestHeader(name = "userId") String userId,
+		@Valid @RequestBody UserSignupRequestDto userSignupRequestDto) {
+
+		userService.signup(Long.parseLong(userId), userSignupRequestDto);
+		ResponseDto<Void> responseDto = ResponseDto.<Void>builder()
+			.status(HttpStatus.CREATED.value())
+			.message("회원가입이 완료되었습니다.")
+			.data(null)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.CREATED);
+	}
+
+	/**
 	 * 내 정보 조회 API
 	 *
 	 * @return 로그인 유저 정보
@@ -85,5 +117,13 @@ public class UserController {
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
+
+
+
+
+
+
+
+
 
 }
