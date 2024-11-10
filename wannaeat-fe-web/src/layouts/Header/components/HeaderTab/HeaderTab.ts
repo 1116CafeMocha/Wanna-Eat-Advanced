@@ -6,4 +6,10 @@ export const HeaderTabButton = styled.button`
   border: none;
   font-size: ${theme.fontSize.px25};
   margin: 0 3rem;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+  &:hover {
+    transform: translateY(-2px);
+  }
 `;

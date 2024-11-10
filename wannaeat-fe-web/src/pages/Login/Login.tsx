@@ -13,9 +13,12 @@ import {
 } from "./Login";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { reissue } from "@/api/user/user";
+import { reissue, getMyInfo } from "@/api/user/user";
 import { decodeJWT } from "@/utils/decode-token";
+import { useDispatch } from "react-redux";
+import { login } from "@/stores/loginSlice";
 const Login: React.FC = () => {
+  const dispatch = useDispatch();
   const kakaoLink = import.meta.env.VITE_KAKAO_LOGIN_URL;
   const googleLink = import.meta.env.VITE_GOOGLE_LOGIN_URL;
   const navigate = useNavigate();
@@ -43,6 +46,7 @@ const Login: React.FC = () => {
           navigate("/customer");
         } else if (decodedJWT.role === "MANAGER") {
           console.log("사업자입니다.");
+          dispatch(login());
           navigate("/");
         } else {
           navigate("/sign-up");
@@ -58,10 +62,19 @@ const Login: React.FC = () => {
       getLoginStatus();
     }
   }, []);
+
+  const handleTestButtonClick = async () => {
+    const test = async () => {
+      const testResult = await getMyInfo();
+      console.log(testResult);
+    };
+    test();
+  };
   return (
     <LoginPageContainer>
       <LoginPageLogo src={Logo} alt="로고" />
       <LoginPageTitle>머 물래?</LoginPageTitle>
+      <button onClick={handleTestButtonClick}>API 테스트</button>
       <KakaoLoginButton onClick={handleKakaoLoginButtonClick}>
         <KakaoLoginButtonImg src={kakaoLoginButton} alt="카카오 로그인" />
       </KakaoLoginButton>
