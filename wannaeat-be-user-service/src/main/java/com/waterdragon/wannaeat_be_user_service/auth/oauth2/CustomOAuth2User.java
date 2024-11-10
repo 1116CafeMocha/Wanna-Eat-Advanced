@@ -23,15 +23,17 @@ public class CustomOAuth2User extends DefaultOAuth2User {
 	private SocialType socialType;
 	private Role role;
 	private Long restaurantId;
+	private String restaurantName;
 
 	public CustomOAuth2User(Collection<? extends GrantedAuthority> authorities,
 		Map<String, Object> attributes, String nameAttributeKey,
-		String email, SocialType socialType, Role role, Long restaurantId) {
+		String email, SocialType socialType, Role role, Long restaurantId, String restaurantName) {
 
 		super(authorities, attributes, nameAttributeKey);
 		this.email = email;
 		this.socialType = socialType;
 		this.role = role;
 		this.restaurantId = restaurantId;
+		this.restaurantName = restaurantName;
 	}
 }
