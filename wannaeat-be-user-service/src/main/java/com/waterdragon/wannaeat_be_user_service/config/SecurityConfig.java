@@ -84,7 +84,7 @@ public class SecurityConfig {
 					response.setContentType("application/json");
 					response.setCharacterEncoding("UTF-8");
 					response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-					response.getWriter().write("{\"error\": \"Unauthorized\", \"message\": \"유효하지 않은 토큰입니다.\"}");
+					response.getWriter().write("{\"error\": \"Unauthorized\", \"message\": \"Security Config 미인증.\"}");
 				})
 			);
 
