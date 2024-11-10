@@ -21,13 +21,13 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.waterdragon.wannaeat_be_restaurant_service.client.UserServiceClient;
 import com.waterdragon.wannaeat_be_restaurant_service.client.dto.internal.detail.UserDetailRoleInternalResponseDto;
+import com.waterdragon.wannaeat_be_restaurant_service.client.enums.Role;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.dto.external.response.list.MenuListResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.repository.MenuRepository;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.service.MenuService;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.Restaurant;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.RestaurantCategory;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.RestaurantImage;
-import com.waterdragon.wannaeat_be_restaurant_service.client.enums.Role;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.request.edit.RestaurantEditRequestDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.request.register.RestaurantRegisterRequestDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.response.detail.RestaurantCategoryDetailResponseDto;
