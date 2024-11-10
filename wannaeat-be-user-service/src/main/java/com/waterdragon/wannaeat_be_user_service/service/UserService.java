@@ -31,4 +31,5 @@ public interface UserService {
 
 	void editFcmToken(Long userId, FcmTokenEditRequestDto fcmTokenEditRequestDto);
 
+	UserDetailRoleInternalResponseDto getRoleByUserId(Long userId);
 }

@@ -265,5 +265,17 @@ public class UserServiceImpl implements UserService {
 
 	}
 
-
+	/**
+	 * userId로 해당 유저의 권한을 받아오는 메서드
+	 * @param userId 사용자 id
+	 * @return response userId, Role 정보를 담은 응답 객체
+	 */
+	@Override
+	public UserDetailRoleInternalResponseDto getRoleByUserId(Long userId) {
+		Optional<User> user = userRepository.findByUserId(userId);
+		return user.map(value -> UserDetailRoleInternalResponseDto.builder()
+			.userId(value.getUserId())
+			.role(value.getRole())
+			.build()).orElseThrow(() -> new UserNotFoundException("존재하지 않는 사용자"));
+	}
 }
