@@ -23,7 +23,7 @@ export const RestaurantManageButtonContainer = styled.div``;
 
 export const RestaurantManageButton = styled.button<{ isSelected?: boolean }>`
   border-radius: 15px;
-  border: 1px solid ${theme.color.gray};
+  border: 1px solid white;
   font-size: ${theme.fontSize.px17};
   color: ${(props) => (props.isSelected ? "white" : "black")};
   background: ${(props) => (props.isSelected ? theme.color.primary : "white")};
