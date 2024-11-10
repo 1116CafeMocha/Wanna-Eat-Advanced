@@ -225,4 +225,26 @@ public class UserController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
+	/**
+	 * FcmToken 갱신 API
+	 *
+	 * @param fcmTokenEditRequestDto
+	 * @return 토큰 갱신 결과
+	 */
+	@Operation(summary = "FcmToken 갱신 API")
+	@PostMapping("/users/alarms")
+	public ResponseEntity<ResponseDto<Void>> EditFcmToken(
+		@RequestHeader(name = "userId") String userId,
+		@Valid @RequestBody FcmTokenEditRequestDto fcmTokenEditRequestDto) {
+
+		userService.editFcmToken(Long.parseLong(userId), fcmTokenEditRequestDto);
+		ResponseDto<Void> responseDto = ResponseDto.<Void>builder()
+			.status(HttpStatus.OK.value())
+			.message("FcmToken이 갱신되었습니다.")
+			.data(null)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
 }
