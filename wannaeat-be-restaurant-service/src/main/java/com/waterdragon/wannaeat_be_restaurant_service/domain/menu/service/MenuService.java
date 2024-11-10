@@ -12,4 +12,7 @@ public interface MenuService {
 
 	MenuListResponseDto getListMenuByRestaurantId(Long restaurantId);
 
+	void editMenu(Long menuId, MenuEditRequestDto menuEditRequestDto, MultipartFile multipartFile, Long userId);
+
+	void removeMenu(Long menuId, Long userId);
 }
