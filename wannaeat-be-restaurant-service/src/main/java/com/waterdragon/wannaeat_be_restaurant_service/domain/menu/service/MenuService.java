@@ -10,5 +10,6 @@ public interface MenuService {
 
 	void registerMenu(MenuRegisterRequestDto menuRegisterRequestDto, MultipartFile multipartFile, Long userId);
 
+	MenuListResponseDto getListMenuByRestaurantId(Long restaurantId);
 
 }
