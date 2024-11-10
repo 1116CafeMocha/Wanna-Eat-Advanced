@@ -21,4 +21,6 @@ public interface UserService {
 
 	void editUserNickname(Long userId, UserNicknameEditRequestDto userEditRequestDto);
 
+	void editUserPaymentPassword(Long userId, UserPaymentPasswordEditRequestDto userPaymentPasswordEditRequestDto);
+
 }

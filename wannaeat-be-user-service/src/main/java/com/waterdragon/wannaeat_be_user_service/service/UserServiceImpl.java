@@ -161,7 +161,25 @@ public class UserServiceImpl implements UserService {
 		userRepository.save(user);
 	}
 
+	/**
+	 * 로그인 유저 결제 비밀번호를 변경하는 메소드
+	 *
+	 * @param userPaymentPasswordEditRequestDto 변경할 결제 비밀번호 정보
+	 */
+	@Override
+	@Transactional
+	public void editUserPaymentPassword(Long userId,
+		UserPaymentPasswordEditRequestDto userPaymentPasswordEditRequestDto) {
+		User user = userRepository.findByUserId(userId)
+			.orElseThrow(() -> new UserNotFoundException("해당 id의 유저가 존재하지 않음. userId : " + userId));
 
+		// Bcrypt를 사용하여 비밀번호 해싱
+		String encodedPassword = passwordEncoder.encode(userPaymentPasswordEditRequestDto.getPaymentPassword());
+		userPaymentPasswordEditRequestDto.setPaymentPassword(encodedPassword);
+
+		user.editPaymentPassword(userPaymentPasswordEditRequestDto);
+		userRepository.save(user);
+	}
 
 
 
