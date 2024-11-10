@@ -80,5 +80,13 @@ public class UserExceptionHandler {
 		return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 
-
+	// 휴대폰 인증코드 만료
+	@ExceptionHandler(InvalidPhoneCodeException.class)
+	public final ResponseEntity<ErrorResponseDto> handleInvalidPhoneCodeException(
+		InvalidPhoneCodeException ex) {
+		log.error("Invalid Phone Code Exception : {}", ex.getMessage(), ex);
+		ex.printStackTrace();
+		ErrorResponseDto error = new ErrorResponseDto("Invalid Phone Code", ex.getMessage());
+		return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
+	}
 }
