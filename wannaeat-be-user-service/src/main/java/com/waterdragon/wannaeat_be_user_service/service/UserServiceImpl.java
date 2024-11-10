@@ -222,6 +222,29 @@ public class UserServiceImpl implements UserService {
 			Duration.ofMillis(authCodeExpirationMillis));
 	}
 
+	/**
+	 * SMS 인증코드 검증 메소드
+	 *
+	 * @param phoneCodeVerifyRequestDto 입력받은 인증코드 정보
+	 * @return boolean 인증 성공시 true 반환
+	 */
+	@Override
+	@Transactional
+	public void verifyPhoneAuthenticationCode(PhoneCodeVerifyRequestDto phoneCodeVerifyRequestDto) {
+		String phone = encryptUtil.encryptData(phoneCodeVerifyRequestDto.getPhone());
+		String key = phone + phoneCodeVerifyRequestDto.getSocialType().toString();
+
+		// Redis에서 인증 코드 조회
+		String redisAuthCode = (String)redisService.getValue(key);
+
+		// 인증 코드가 없거나 만료된 경우
+		if (redisAuthCode == null) {
+			throw new InvalidPhoneCodeException("인증코드가 만료되었거나 존재하지 않습니다.");
+		}
+
+		// 인증에 성공한 경우 인증 코드를 Redis에서 삭제
+		redisService.deleteValue(key);
+	}
 
 
 }

@@ -27,4 +27,6 @@ public interface UserService {
 
 	void sendPhoneAuthenticationCode(PhoneCodeSendRequestDto phoneCodeSendRequestDto);
 
+	void verifyPhoneAuthenticationCode(PhoneCodeVerifyRequestDto phoneCodeSendRequestDto);
+
 }
