@@ -112,7 +112,8 @@ public class JwtService {
 	 * @param restaurantId
 	 * @return
 	 */
-	public String createAccessToken(Long userId, String userNickname, String email, SocialType socialType, Role role, Long restaurantId, String restaurantName) {
+	public String createAccessToken(Long userId, String userNickname, String email, SocialType socialType, Role role,
+		Long restaurantId, String restaurantName) {
 		Date now = new Date();
 		return JWT.create()
 			.withSubject(ACCESS_TOKEN_SUBJECT)
