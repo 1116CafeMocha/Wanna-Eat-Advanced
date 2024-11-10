@@ -1,14 +1,44 @@
 package com.waterdragon.wannaeat_be_user_service.service;
 
+import java.time.Duration;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import net.nurigo.sdk.message.model.Message;
+import net.nurigo.sdk.message.request.SingleMessageSendingRequest;
+import net.nurigo.sdk.message.response.SingleMessageSentResponse;
+import net.nurigo.sdk.message.service.DefaultMessageService;
 
 import com.waterdragon.wannaeat_be_user_service.auth.jwt.service.JwtService;
 import com.waterdragon.wannaeat_be_user_service.domain.User;
+import com.waterdragon.wannaeat_be_user_service.domain.UserToken;
+import com.waterdragon.wannaeat_be_user_service.domain.enums.Role;
+import com.waterdragon.wannaeat_be_user_service.domain.enums.SocialType;
+import com.waterdragon.wannaeat_be_user_service.dto.external.request.FcmTokenEditRequestDto;
+import com.waterdragon.wannaeat_be_user_service.dto.external.request.PhoneCodeSendRequestDto;
+import com.waterdragon.wannaeat_be_user_service.dto.external.request.PhoneCodeVerifyRequestDto;
+import com.waterdragon.wannaeat_be_user_service.dto.external.request.UserNicknameEditRequestDto;
+import com.waterdragon.wannaeat_be_user_service.dto.external.request.UserPaymentPasswordEditRequestDto;
+import com.waterdragon.wannaeat_be_user_service.dto.external.request.UserSignupRequestDto;
 import com.waterdragon.wannaeat_be_user_service.dto.external.response.UserDetailResponseDto;
+import com.waterdragon.wannaeat_be_user_service.dto.internal.response.detail.UserDetailRoleInternalResponseDto;
+import com.waterdragon.wannaeat_be_user_service.exception.error.InvalidPhoneCodeException;
+import com.waterdragon.wannaeat_be_user_service.exception.error.InvalidSignUpRoleException;
+import com.waterdragon.wannaeat_be_user_service.exception.error.NicknameDuplicateException;
+import com.waterdragon.wannaeat_be_user_service.exception.error.PhoneCodeNotSentException;
+import com.waterdragon.wannaeat_be_user_service.exception.error.PhoneDuplicateException;
+import com.waterdragon.wannaeat_be_user_service.exception.error.UserDuplicateException;
 import com.waterdragon.wannaeat_be_user_service.exception.error.UserNotFoundException;
+import com.waterdragon.wannaeat_be_user_service.redis.RedisService;
 import com.waterdragon.wannaeat_be_user_service.repository.UserRepository;
+import com.waterdragon.wannaeat_be_user_service.repository.UserTokenRepository;
+import com.waterdragon.wannaeat_be_user_service.util.EncryptUtil;
 
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -17,8 +47,21 @@ import lombok.extern.slf4j.Slf4j;
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
 
+	@Value("${coolsms.senderNumber}")
+	private String smsSenderNumber;
+
+	@Value("${spring.phone-authcode-expiration-millis}")
+	private int authCodeExpirationMillis;
+
 	private final JwtService jwtService;
+	private final DefaultMessageService messageService;
+	private final RedisService redisService;
+
+	private final PasswordEncoder passwordEncoder;
+	private final EncryptUtil encryptUtil;
+
 	private final UserRepository userRepository;
+	private final UserTokenRepository userTokenRepository;
 
 	/**
 	 * 로그인 유저 정보를 받아오는 메소드
@@ -48,6 +91,7 @@ public class UserServiceImpl implements UserService {
 	 * @param response 응답 객체
 	 */
 	@Override
+	@Transactional
 	public void signout(Long userId, HttpServletResponse response) {
 
 		User user = userRepository.findByUserId(userId)
@@ -62,4 +106,40 @@ public class UserServiceImpl implements UserService {
 		jwtService.removeRefreshTokenCookie(response);
 
 	}
+
+	/**
+	 * 추가정보를 받아 회원가입을 처리하는 메소드
+	 *
+	 * @param userSignupRequestDto 회원 추가 정보
+	 */
+	@Override
+	@Transactional
+	public void signup(Long userId, UserSignupRequestDto userSignupRequestDto) {
+		checkNicknameDuplicate(userSignupRequestDto.getNickname());
+
+		User user = userRepository.findByUserId(userId)
+			.orElseThrow(() -> new UserNotFoundException("해당 id의 유저가 존재하지 않음. userId : " + userId));
+
+		if (user.getRole() != Role.GUEST) {
+			throw new UserDuplicateException("이미 가입된 계정입니다. 다시 로그인 해 주세요.");
+		}
+
+		if (userSignupRequestDto.getRole() == Role.GUEST) {
+			throw new InvalidSignUpRoleException("회원가입 시 권한은 사업자 또는 손님이여야합니다.");
+		}
+
+		userSignupRequestDto.setPhone(encryptUtil.encryptData(userSignupRequestDto.getPhone()));
+		user.editUser(userSignupRequestDto);
+		userRepository.save(user);
+	}
+
+
+
+
+
+
+
+
+
+
 }
