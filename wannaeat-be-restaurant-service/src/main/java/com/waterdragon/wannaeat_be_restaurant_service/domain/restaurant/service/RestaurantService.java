@@ -7,7 +7,6 @@ import org.springframework.web.multipart.MultipartFile;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.request.edit.RestaurantEditRequestDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.request.register.RestaurantRegisterRequestDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.response.detail.RestaurantDetailResponseDto;
-import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.response.detail.SsafyRestaurantResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.response.list.RestaurantCategoryListResponseDto;
 
 public interface RestaurantService {
@@ -17,5 +16,8 @@ public interface RestaurantService {
 	RestaurantDetailResponseDto getDetailRestaurantByRestaurantId(Long restaurantId, Long userId);
 
 	RestaurantCategoryListResponseDto getListRestaurantCategories();
+
+	void editRestaurant(Long restaurantId, RestaurantEditRequestDto restaurantEditRequestDto,
+		List<MultipartFile> multipartFiles, Long userId);
 
 }
