@@ -60,7 +60,8 @@ export const GlobalStyle = createGlobalStyle`
   }
  
   * {
-    font-family: 'Freesentation-3Light';
+    font-family: 'Freesentation-4Regular';
+    font-size: 17px;
      margin: 0;
   }
 
