@@ -50,7 +50,15 @@ public class UserExceptionHandler {
 		return new ResponseEntity<>(error, HttpStatus.CONFLICT);
 	}
 
-
+	// 회원가입 시 Role이 GUEST인 경우 (CUSTOMER, MANAGER 2가지 중 하나여야함.)
+	@ExceptionHandler(InvalidSignUpRoleException.class)
+	public final ResponseEntity<ErrorResponseDto> handleInvalidSignUpRoleException(
+		InvalidSignUpRoleException ex) {
+		log.error("Invalid SignUp Role Exception : {}", ex.getMessage(), ex);
+		ex.printStackTrace();
+		ErrorResponseDto error = new ErrorResponseDto("Invalid SignUp Role", ex.getMessage());
+		return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
+	}
 
 
 
