@@ -7,7 +7,7 @@ export const UserLoginWrapper = styled.div`
   justify-content: space-between;
   text-align: center;
   align-items: center;
-  width: 13vw;
+  width: 15vw;
   background: white;
   border: 2px solid ${theme.color.gray};
   border-radius: 10px;
@@ -16,12 +16,24 @@ export const UserLoginWrapper = styled.div`
 `;
 
 export const UserNicknameStyled = styled.p`
-  font-size: ${theme.fontSize.px25};
+  font-size: ${theme.fontSize.px21};
+  font-weight: bold;
 `;
 
+export const UserRestaurantStyled = styled.p`
+  color: ${theme.color.primary};
+`;
 export const UserImg = styled.img``;
-export const UserInfo = styled.div``;
+export const UserInfo = styled.div`
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+`;
 export const UserIconWrapper = styled.div``;
 export const UserButtonIconImg = styled.img`
   margin: 5px;
+  &:hover {
+    transform: scale(1.25);
+    transition: transform 0.3s ease;
+  }
 `;

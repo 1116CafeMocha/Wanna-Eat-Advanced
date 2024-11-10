@@ -1,5 +1,6 @@
 import {
   UserLoginWrapper,
+  UserRestaurantStyled,
   UserNicknameStyled,
   UserImg,
   UserIconWrapper,
@@ -13,12 +14,15 @@ import ArrowDown from "../../../../assets/common/arrow-down.svg";
 type UserLoginBannerProps = {
   nickname: string;
 };
+
 const UserLoginBanner = ({ nickname }: UserLoginBannerProps) => {
+  const restaurantName = "탕화쿵푸 마라탕";
   return (
     <UserLoginWrapper>
       <UserImg src={Profile} />
       <UserInfo>
         <UserNicknameStyled>{nickname}</UserNicknameStyled>
+        <UserRestaurantStyled>{restaurantName} 사장님</UserRestaurantStyled>
       </UserInfo>
       <UserIconWrapper>
         <UserButtonIconImg src={Notification} />
