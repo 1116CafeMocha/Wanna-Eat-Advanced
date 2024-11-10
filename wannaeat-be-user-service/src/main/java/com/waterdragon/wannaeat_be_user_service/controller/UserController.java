@@ -162,6 +162,27 @@ public class UserController {
 
 	}
 
+	/**
+	 * 회원 결제 비밀번호 변경 API
+	 *
+	 * @param userPaymentPasswordEditRequestDto 변경할 결제 비밀번호 정보
+	 * @return 결제 비밀번호 변경 결과
+	 */
+	@Operation(summary = "회원 결제 비밀번호 변경 API")
+	@PatchMapping("/users/password")
+	public ResponseEntity<ResponseDto<Void>> editUserPaymentPassword(
+		@RequestHeader(name = "userId") String userId,
+		@Valid @RequestBody UserPaymentPasswordEditRequestDto userPaymentPasswordEditRequestDto) {
+
+		userService.editUserPaymentPassword(Long.parseLong(userId), userPaymentPasswordEditRequestDto);
+		ResponseDto<Void> responseDto = ResponseDto.<Void>builder()
+			.status(HttpStatus.OK.value())
+			.message("결제 비밀번호가 변경되었습니다.")
+			.data(null)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
 
 
 
