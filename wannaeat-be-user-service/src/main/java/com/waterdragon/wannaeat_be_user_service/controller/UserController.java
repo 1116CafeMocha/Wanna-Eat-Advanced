@@ -184,7 +184,26 @@ public class UserController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
+	/**
+	 * SMS 인증코드 전송 API
+	 *
+	 * @param phoneCodeSendRequestDto 인증코드 요청 정보
+	 * @return void 인증코드 전송 결과
+	 */
+	@Operation(summary = "SMS 인증코드 전송 API")
+	@PostMapping("/public/users/send-code")
+	public ResponseEntity<ResponseDto<Void>> sendPhoneAuthenticationCode(
+		@Valid @RequestBody PhoneCodeSendRequestDto phoneCodeSendRequestDto) {
 
+		userService.sendPhoneAuthenticationCode(phoneCodeSendRequestDto);
+		ResponseDto<Void> responseDto = ResponseDto.<Void>builder()
+			.status(HttpStatus.CREATED.value())
+			.message("인증코드가 전송 되었습니다.")
+			.data(null)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.CREATED);
+	}
 
 
 }
