@@ -40,7 +40,15 @@ public class UserExceptionHandler {
 		return new ResponseEntity<>(error, HttpStatus.CONFLICT);
 	}
 
-
+	// 회원 중복
+	@ExceptionHandler(UserDuplicateException.class)
+	public final ResponseEntity<ErrorResponseDto> handleUserDuplicateException(
+		UserDuplicateException ex) {
+		log.error("User Duplicate Exception : {}", ex.getMessage(), ex);
+		ex.printStackTrace();
+		ErrorResponseDto error = new ErrorResponseDto("User Duplicate", ex.getMessage());
+		return new ResponseEntity<>(error, HttpStatus.CONFLICT);
+	}
 
 
 
