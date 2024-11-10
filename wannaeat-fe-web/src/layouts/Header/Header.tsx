@@ -21,7 +21,6 @@ const Header = () => {
   };
   // const dispatch = useDispatch();
   const isLogin = useAppSelector(selectLogin);
-  const [nickname, _setNickname] = useState("쑤마니");
   const navigate = useNavigate();
   const handleLogoClick = () => {
     navigate("/");
@@ -47,11 +46,7 @@ const Header = () => {
           ))}
         </TabContainer>
         <LoginStyled>
-          {isLogin ? (
-            <UserLoginBanner nickname={nickname} />
-          ) : (
-            <GuestLoginBanner />
-          )}
+          {isLogin ? <UserLoginBanner /> : <GuestLoginBanner />}
         </LoginStyled>
       </TabStyled>
     </HeaderStyled>

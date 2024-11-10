@@ -10,13 +10,13 @@ import {
 import Profile from "../../../../assets/common/profile-image.svg";
 import Notification from "../../../../assets/common/notification.svg";
 import ArrowDown from "../../../../assets/common/arrow-down.svg";
+import { useAppSelector } from "@/stores/store";
+import { selectNickname, selectRestaurantName } from "@/stores/userSlice";
 
-type UserLoginBannerProps = {
-  nickname: string;
-};
+const UserLoginBanner = () => {
+  const nickname = useAppSelector(selectNickname);
+  const restaurantName = useAppSelector(selectRestaurantName);
 
-const UserLoginBanner = ({ nickname }: UserLoginBannerProps) => {
-  const restaurantName = "탕화쿵푸 마라탕";
   return (
     <UserLoginWrapper>
       <UserImg src={Profile} />
