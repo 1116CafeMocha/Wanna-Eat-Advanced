@@ -246,5 +246,24 @@ public class UserServiceImpl implements UserService {
 		redisService.deleteValue(key);
 	}
 
+	/**
+	 * FcmToken 갱신 메소드
+	 *
+	 * @param fcmTokenEditRequestDto FcmToken 정보
+	 */
+	@Override
+	@Transactional
+	public void editFcmToken(Long userId, FcmTokenEditRequestDto fcmTokenEditRequestDto) {
+		User user = userRepository.findByUserId(userId)
+			.orElseThrow(() -> new UserNotFoundException("해당 id의 유저가 존재하지 않음. userId : " + userId));
+		UserToken userToken = user.getUserToken();
+
+		// fcm 토큰 갱신
+		String fcmToken = fcmTokenEditRequestDto.getFcmToken();
+		userToken.editFcmToken(fcmToken);
+		userTokenRepository.save(userToken);
+
+	}
+
 
 }

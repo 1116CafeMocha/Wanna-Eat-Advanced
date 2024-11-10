@@ -29,4 +29,6 @@ public interface UserService {
 
 	void verifyPhoneAuthenticationCode(PhoneCodeVerifyRequestDto phoneCodeSendRequestDto);
 
+	void editFcmToken(Long userId, FcmTokenEditRequestDto fcmTokenEditRequestDto);
+
 }
