@@ -14,4 +14,5 @@ public interface MenuCategoryService {
 
 	void editMenuCategory(Long menuCategoryId, MenuCategoryEditRequestDto menuCategoryEditRequestDto, Long userId);
 
+	void removeMenuCategory(Long menuCategoryId, Long userId);
 }
