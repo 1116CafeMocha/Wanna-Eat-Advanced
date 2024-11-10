@@ -8,4 +8,5 @@ public interface RestaurantLikeService {
 
 	UserLikeListResponseDto getListUserLikeRestaurant(Long userId);
 
+	void removeRestaurantLike(Long restaurantId, Long userId);
 }
