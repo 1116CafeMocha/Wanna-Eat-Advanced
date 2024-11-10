@@ -6,6 +6,12 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.waterdragon.wannaeat_be_user_service.dto.external.response.ErrorResponseDto;
+import com.waterdragon.wannaeat_be_user_service.exception.error.InvalidPhoneCodeException;
+import com.waterdragon.wannaeat_be_user_service.exception.error.InvalidSignUpRoleException;
+import com.waterdragon.wannaeat_be_user_service.exception.error.NicknameDuplicateException;
+import com.waterdragon.wannaeat_be_user_service.exception.error.PhoneCodeNotSentException;
+import com.waterdragon.wannaeat_be_user_service.exception.error.PhoneDuplicateException;
+import com.waterdragon.wannaeat_be_user_service.exception.error.UserDuplicateException;
 import com.waterdragon.wannaeat_be_user_service.exception.error.UserNotFoundException;
 
 import lombok.extern.slf4j.Slf4j;
@@ -14,7 +20,7 @@ import lombok.extern.slf4j.Slf4j;
 @RestControllerAdvice
 public class UserExceptionHandler {
 
-	// 유저 존재 안함.
+	// 유저 존재 안함
 	@ExceptionHandler(UserNotFoundException.class)
 	public final ResponseEntity<ErrorResponseDto> handleUserNotFoundException(
 		UserNotFoundException ex) {
@@ -23,4 +29,24 @@ public class UserExceptionHandler {
 		ErrorResponseDto error = new ErrorResponseDto("User Not Found", ex.getMessage());
 		return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
 	}
+
+	// 닉네임 중복
+	@ExceptionHandler(NicknameDuplicateException.class)
+	public final ResponseEntity<ErrorResponseDto> handleNicknameDuplicateException(
+		NicknameDuplicateException ex) {
+		log.error("Nickname Duplicate Exception : {}", ex.getMessage(), ex);
+		ex.printStackTrace();
+		ErrorResponseDto error = new ErrorResponseDto("Nickname Duplicate", ex.getMessage());
+		return new ResponseEntity<>(error, HttpStatus.CONFLICT);
+	}
+
+
+
+
+
+
+
+
+
+
 }
