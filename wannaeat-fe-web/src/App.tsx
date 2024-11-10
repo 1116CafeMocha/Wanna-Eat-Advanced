@@ -2,6 +2,8 @@ import Router from "../src/routers/Router.tsx";
 import Header from "./layouts/Header/Header.tsx";
 import { createGlobalStyle } from "styled-components";
 import theme from "@/styles/theme.ts";
+import { Provider } from "react-redux";
+import store from "./stores/store.ts";
 
 export const GlobalStyle = createGlobalStyle`
 @font-face {
@@ -79,9 +81,11 @@ export const GlobalStyle = createGlobalStyle`
 const App = () => {
   return (
     <>
-      <GlobalStyle />
-      <Header />
-      <Router />
+      <Provider store={store}>
+        <GlobalStyle />
+        <Header />
+        <Router />
+      </Provider>
     </>
   );
 };

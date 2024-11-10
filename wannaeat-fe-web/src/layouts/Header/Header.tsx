@@ -10,17 +10,21 @@ import {
 } from "./Header";
 import HeaderTab from "./components/HeaderTab/HeaderTab.tsx";
 import { useNavigate } from "react-router-dom";
-import AlertImage from "@/assets/common/alert.svg";
 import AlarmModal from "@/layouts/Header/components/AlarmModal/AlarmModal.tsx";
+
+import { useDispatch, useSelector } from "react-redux";
+import { useAppSelector } from "@/stores/store.ts";
+import { selectLogin } from "@/stores/loginSlice.ts";
 const Header = () => {
   const tabTitles = {
     "매장 관리": "/restaurant",
     "예약 관리": "/reservation",
     "통계 관리": "/statistics",
   };
-  const [isLogin, _setIsLogin] = useState(false);
-  const [nickname, _setNickname] = useState("쑤마니");
+
   const [isShowAlarm, setIsShowAlarm] = useState(false);
+  // const dispatch = useDispatch();
+  const isLogin = useAppSelector(selectLogin);
   const navigate = useNavigate();
   const handleLogoClick = () => {
     navigate("/");
@@ -51,15 +55,11 @@ const Header = () => {
           ))}
         </TabContainer>
         <LoginStyled>
-          {isLogin ? (
-            <UserLoginBanner nickname={nickname} />
-          ) : (
-            <GuestLoginBanner />
-          )}
+          {isLogin ? <UserLoginBanner /> : <GuestLoginBanner />}
         </LoginStyled>
       </TabStyled>
-      <img src={AlertImage} alt="알람아이콘" onClick={handleAlarmClick} />
-      {isShowAlarm && <AlarmModal />}
+      {/* <img src={AlertImage} alt="알람아이콘" onClick={handleAlarmClick} />
+      {isShowAlarm && <AlarmModal />} */}
     </HeaderStyled>
   );
 };

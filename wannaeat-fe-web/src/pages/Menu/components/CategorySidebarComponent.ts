@@ -1,7 +1,8 @@
-import styled from 'styled-components';
+import theme from "@/styles/theme";
+import styled from "styled-components";
 
 export const SidebarContainer = styled.div`
-  width: 35%;
+  width: 30%;
   padding: 1rem;
   border: 1px solid #ddd;
   border-radius: 8px;
@@ -46,12 +47,12 @@ export const AddButton = styled.button`
   justify-content: center;
 
   img {
-    width: 24px;  // 아이콘 크기 조정
+    width: 24px; // 아이콘 크기 조정
     height: 24px;
   }
 
   &:hover img {
-    opacity: 0.8;  // 호버 시 아이콘 투명도 변화
+    opacity: 0.8; // 호버 시 아이콘 투명도 변화
   }
 `;
 
@@ -65,7 +66,7 @@ export const NewCategoryInput = styled.input`
 
 export const ConfirmButton = styled.button`
   padding: 0.5rem 1rem;
-  background-color: #4CAF50;
+  background-color: ${theme.color.primary};
   color: white;
   border: none;
   border-radius: 4px;
@@ -73,19 +74,19 @@ export const ConfirmButton = styled.button`
   margin-right: 0.5rem;
 
   &:hover {
-    background-color: #45a049;
+    background-color: ${theme.color.secondary};
   }
 `;
 
 export const CancelButton = styled.button`
   padding: 0.5rem 1rem;
-  background-color: #f44336;
-  color: white;
+  background-color: ${theme.color.gray};
+  &:color: black;
   border: none;
   border-radius: 4px;
   cursor: pointer;
 
   &:hover {
-    background-color: #e53935;
+    background-color: ${theme.color.disabled};
   }
 `;
