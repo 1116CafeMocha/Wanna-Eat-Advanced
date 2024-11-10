@@ -23,4 +23,6 @@ public interface UserService {
 
 	void editUserPaymentPassword(Long userId, UserPaymentPasswordEditRequestDto userPaymentPasswordEditRequestDto);
 
+	void checkNicknameDuplicate(String nickname);
+
 }
