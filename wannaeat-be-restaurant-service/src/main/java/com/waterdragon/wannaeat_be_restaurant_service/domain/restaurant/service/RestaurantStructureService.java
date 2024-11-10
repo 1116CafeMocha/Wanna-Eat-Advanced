@@ -8,4 +8,5 @@ public interface RestaurantStructureService {
 	void registerRestaurantStructure(RestaurantStructureRegisterRequestDto restaurantStructureRegisterRequestDto,
 		Long userId);
 
+	RestaurantStructureDetailResponseDto getDetailRestaurantStructureByRestaurantId(Long restaurantId);
 }
