@@ -12,4 +12,6 @@ public interface MenuCategoryService {
 
 	MenuCategoryListResponseDto getListMenuCategoryByRestaurantId(Long restaurantId);
 
+	void editMenuCategory(Long menuCategoryId, MenuCategoryEditRequestDto menuCategoryEditRequestDto, Long userId);
+
 }
