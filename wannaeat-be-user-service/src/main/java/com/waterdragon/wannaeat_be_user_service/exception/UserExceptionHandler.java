@@ -60,7 +60,15 @@ public class UserExceptionHandler {
 		return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
 	}
 
-
+	// 전화번호 중복
+	@ExceptionHandler(PhoneDuplicateException.class)
+	public final ResponseEntity<ErrorResponseDto> handlePhoneDuplicateException(
+		PhoneDuplicateException ex) {
+		log.error("Phone Duplicate Exception : {}", ex.getMessage(), ex);
+		ex.printStackTrace();
+		ErrorResponseDto error = new ErrorResponseDto("Phone Duplicate", ex.getMessage());
+		return new ResponseEntity<>(error, HttpStatus.CONFLICT);
+	}
 
 
 
