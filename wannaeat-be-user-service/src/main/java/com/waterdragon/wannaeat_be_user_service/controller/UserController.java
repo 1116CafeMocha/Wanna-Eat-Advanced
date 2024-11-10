@@ -205,5 +205,24 @@ public class UserController {
 		return new ResponseEntity<>(responseDto, HttpStatus.CREATED);
 	}
 
+	/**
+	 * SMS 인증코드 검증 API
+	 *
+	 * @param phoneCodeVerifyRequestDto 입력된 인증코드 정보
+	 * @return void 인증 결과
+	 */
+	@Operation(summary = "SMS 인증코드 검증 API")
+	@PostMapping("/public/users/verify-code")
+	public ResponseEntity<ResponseDto<Void>> verifyEmailAuthenticationCode(
+		@Valid @RequestBody PhoneCodeVerifyRequestDto phoneCodeVerifyRequestDto) {
+
+		userService.verifyPhoneAuthenticationCode(phoneCodeVerifyRequestDto);
+		ResponseDto<Void> responseDto = ResponseDto.<Void>builder()
+			.status(HttpStatus.OK.value())
+			.message("인증이 완료되었습니다.")
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
 
 }
