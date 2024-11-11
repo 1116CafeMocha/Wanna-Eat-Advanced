@@ -7,28 +7,30 @@ import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.UrlValidationRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.register.QrGenerateRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.register.ReservationRegisterRequestDto;
-import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.UrlValidationRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.UrlValidationResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ManagerMainDataResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ManagerReservationSummaryResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.RecentReservationResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationCountResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationDetailResponseDto;
-import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.UrlValidationResponseDto;
 
 public interface ReservationService {
 
 	UrlValidationResponseDto validateUrl(UrlValidationRequestDto urlValidationRequestDto,
 		String participantIdFromCookie);
 
-	ReservationDetailResponseDto registerReservation(ReservationRegisterRequestDto reservationRegisterRequestDto, Long userId);
+	ReservationDetailResponseDto registerReservation(ReservationRegisterRequestDto reservationRegisterRequestDto,
+		Long userId);
 
 	Page<ReservationDetailResponseDto> getListReservation(Pageable pageable, Long userId);
 
 	ReservationDetailResponseDto getDetailReservationByUser(Long reservationId, Long userId);
 
-	ManagerReservationSummaryResponseDto getListReservationByRestaurantAndDate(LocalDate date, Pageable pageable, Long userId);
+	ManagerReservationSummaryResponseDto getListReservationByRestaurantAndDate(LocalDate date, Pageable pageable,
+		Long userId);
 
 	List<ReservationCountResponseDto> getListReservationCount(int year, int month, Long userId);
 
@@ -42,7 +44,6 @@ public interface ReservationService {
 	Object generateEnterQrcode(QrGenerateRequestDto qrGenerateRequestDto);
 
 	void validateQr(String token);
-
 
 	// ManagerReservationDetailResponseDto getReservationListByManager(Long reservationId, Long userId);
 

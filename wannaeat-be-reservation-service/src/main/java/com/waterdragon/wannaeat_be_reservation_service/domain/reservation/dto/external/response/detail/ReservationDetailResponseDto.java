@@ -46,7 +46,8 @@ public class ReservationDetailResponseDto {
 
 	private String reservationUrl;
 
-	public static ReservationDetailResponseDto transferToReservationDetailResponseDto(Reservation reservation, RestaurantDetailIdNameImageInternalResponseDto restaurant, UserDetailIdNameInternalResponseDto user) {
+	public static ReservationDetailResponseDto transferToReservationDetailResponseDto(Reservation reservation,
+		RestaurantDetailIdNameImageInternalResponseDto restaurant, UserDetailIdNameInternalResponseDto user) {
 
 		return ReservationDetailResponseDto.builder()
 			.reservationId(reservation.getReservationId())
@@ -69,7 +70,8 @@ public class ReservationDetailResponseDto {
 	}
 
 	public static ReservationDetailResponseDto transferToReservationDetailResponseDto(Reservation reservation,
-		List<Integer> tableList, RestaurantDetailIdNameImageInternalResponseDto restaurant, UserDetailIdNameInternalResponseDto user) {
+		List<Integer> tableList, RestaurantDetailIdNameImageInternalResponseDto restaurant,
+		UserDetailIdNameInternalResponseDto user) {
 
 		return ReservationDetailResponseDto.builder()
 			.reservationId(reservation.getReservationId())

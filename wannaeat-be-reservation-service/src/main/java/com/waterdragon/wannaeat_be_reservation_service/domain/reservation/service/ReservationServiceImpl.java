@@ -30,9 +30,10 @@ import com.waterdragon.wannaeat_be_reservation_service.client.enums.Role;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.Reservation;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.ReservationParticipant;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.ReservationTable;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.UrlValidationRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.register.QrGenerateRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.register.ReservationRegisterRequestDto;
-import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.UrlValidationRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.UrlValidationResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.CurrentReservedTableResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ManagerMainDataResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ManagerReservationSummaryResponseDto;
@@ -40,11 +41,9 @@ import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.ex
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationCountResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationDetailResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationSummaryResponseDto;
-import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.UrlValidationResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.exception.error.AlreadyCancelledReservationException;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.exception.error.DuplicateReservationTableException;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.exception.error.FailureGenerateQrCodeException;
-import com.waterdragon.wannaeat_be_reservation_service.global.exception.error.InvalidFilterTimeSequenceException;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.exception.error.InvalidQrTokenException;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.exception.error.QrTokenNotFoundException;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.exception.error.ReservationNotFoundException;
@@ -53,15 +52,15 @@ import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.except
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.repository.ReservationParticipantRepository;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.repository.ReservationRepository;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.repository.ReservationTableRepository;
-import com.waterdragon.wannaeat_be_reservation_service.redis.service.RedisService;
-import com.waterdragon.wannaeat_be_reservation_service.response.ResponseDto;
-
+import com.waterdragon.wannaeat_be_reservation_service.global.exception.error.InvalidFilterTimeSequenceException;
 import com.waterdragon.wannaeat_be_reservation_service.global.exception.error.NotAuthorizedException;
 import com.waterdragon.wannaeat_be_reservation_service.global.exception.error.RestaurantNotFoundException;
 import com.waterdragon.wannaeat_be_reservation_service.global.exception.error.RestaurantStructureNotFoundException;
 import com.waterdragon.wannaeat_be_reservation_service.global.exception.error.UserNotFoundException;
-
 import com.waterdragon.wannaeat_be_reservation_service.global.util.QrUtil;
+import com.waterdragon.wannaeat_be_reservation_service.redis.service.RedisService;
+import com.waterdragon.wannaeat_be_reservation_service.response.ResponseDto;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -155,7 +154,8 @@ public class ReservationServiceImpl implements ReservationService {
 		ReservationRegisterRequestDto reservationRegisterRequestDto, Long userId) {
 
 		ResponseEntity<ResponseDto<RestaurantDetailTimeInternalResponseDto>> responseEntity =
-			restaurantServiceClient.getRestaurantDetailTimeByRestaurantId(reservationRegisterRequestDto.getRestaurantId());
+			restaurantServiceClient.getRestaurantDetailTimeByRestaurantId(
+				reservationRegisterRequestDto.getRestaurantId());
 
 		RestaurantDetailTimeInternalResponseDto restaurant = null;
 
@@ -163,13 +163,12 @@ public class ReservationServiceImpl implements ReservationService {
 			ResponseDto<RestaurantDetailTimeInternalResponseDto> responseDto = responseEntity.getBody();
 			if (responseDto.getData() != null) {
 				restaurant = responseDto.getData();
-			}else{
+			} else {
 				throw new RestaurantNotFoundException("해당 식당이 존재하지 않습니다.");
 			}
-		}else{
+		} else {
 			throw new RestaurantNotFoundException("해당 식당이 존재하지 않습니다.");
 		}
-
 
 		LocalTime startTime = reservationRegisterRequestDto.getReservationStartTime();
 		LocalTime endTime = reservationRegisterRequestDto.getReservationEndTime();
@@ -210,8 +209,8 @@ public class ReservationServiceImpl implements ReservationService {
 
 		// 예약된 테이블이 있을 경우 예외 처리
 		if (!reservedTables.isEmpty()) {
-			for(ReservationTable reservationTable : reservedTables){
-				if(reservationRegisterRequestDto.getTableList().contains(reservationTable.getTableId())){
+			for (ReservationTable reservationTable : reservedTables) {
+				if (reservationRegisterRequestDto.getTableList().contains(reservationTable.getTableId())) {
 					throw new DuplicateReservationTableException("이미 예약된 테이블입니다.");
 				}
 			}
@@ -235,7 +234,8 @@ public class ReservationServiceImpl implements ReservationService {
 		// fcmUtil.sendFcm(reservation.getUser(), AlarmType.RESERVATION_CONFIRMED);
 		// fcmUtil.sendFcm(reservation.getRestaurant().getUser(), AlarmType.RESERVATION_CONFIRMED);
 
-		ResponseEntity<ResponseDto<UserDetailIdNameInternalResponseDto>> userEntity = userServiceClient.getUserNameByUserId(userId);
+		ResponseEntity<ResponseDto<UserDetailIdNameInternalResponseDto>> userEntity = userServiceClient.getUserNameByUserId(
+			userId);
 		UserDetailIdNameInternalResponseDto user = null;
 		if (userEntity.getStatusCode().value() == 200 && userEntity.getBody() != null) {
 			ResponseDto<UserDetailIdNameInternalResponseDto> responseDto = userEntity.getBody();
@@ -292,17 +292,16 @@ public class ReservationServiceImpl implements ReservationService {
 		ResponseEntity<ResponseDto<RestaurantDetailTimeInternalResponseDto>> responseEntity =
 			restaurantServiceClient.getRestaurantDetailTimeByRestaurantId(restaurantId);
 
-
 		RestaurantDetailTimeInternalResponseDto restaurant = null;
 
 		if (responseEntity.getStatusCode().value() == 200 && responseEntity.getBody() != null) {
 			ResponseDto<RestaurantDetailTimeInternalResponseDto> responseDto = responseEntity.getBody();
 			if (responseDto.getData() != null) {
 				restaurant = responseDto.getData();
-			}else{
+			} else {
 				throw new RestaurantNotFoundException("해당 식당이 존재하지 않습니다.");
 			}
-		}else{
+		} else {
 			throw new RestaurantNotFoundException("해당 식당이 존재하지 않습니다.");
 		}
 
@@ -433,7 +432,6 @@ public class ReservationServiceImpl implements ReservationService {
 			throw new RestaurantNotFoundException("해당 매장이 존재하지 않습니다.");
 		}
 
-
 	}
 
 	/**
@@ -453,7 +451,8 @@ public class ReservationServiceImpl implements ReservationService {
 		// Repository에서 페이징된 Reservation 객체들을 가져옴
 		Page<Reservation> reservations = reservationRepository.findByUserIdOrderByReservationDateDesc(userId, pageable);
 
-		ResponseEntity<ResponseDto<UserDetailIdNameInternalResponseDto>> userEntity = userServiceClient.getUserNameByUserId(userId);
+		ResponseEntity<ResponseDto<UserDetailIdNameInternalResponseDto>> userEntity = userServiceClient.getUserNameByUserId(
+			userId);
 		UserDetailIdNameInternalResponseDto user;
 		if (userEntity.getStatusCode().value() == 200 && userEntity.getBody() != null) {
 			ResponseDto<UserDetailIdNameInternalResponseDto> responseDto = userEntity.getBody();
@@ -480,7 +479,8 @@ public class ReservationServiceImpl implements ReservationService {
 			}
 
 			// ReservationDetailResponseDto로 변환
-			return ReservationDetailResponseDto.transferToReservationDetailResponseDto(reservation, restaurantImage, user);
+			return ReservationDetailResponseDto.transferToReservationDetailResponseDto(reservation, restaurantImage,
+				user);
 		});
 
 		return result;
@@ -510,7 +510,8 @@ public class ReservationServiceImpl implements ReservationService {
 			throw new NotAuthorizedException("접근 권한이 없습니다.");
 		}
 
-		ResponseEntity<ResponseDto<UserDetailIdNameInternalResponseDto>> userEntity = userServiceClient.getUserNameByUserId(userId);
+		ResponseEntity<ResponseDto<UserDetailIdNameInternalResponseDto>> userEntity = userServiceClient.getUserNameByUserId(
+			userId);
 		UserDetailIdNameInternalResponseDto user = null;
 		if (userEntity.getStatusCode().value() == 200 && userEntity.getBody() != null) {
 			ResponseDto<UserDetailIdNameInternalResponseDto> responseDto = userEntity.getBody();
@@ -530,7 +531,6 @@ public class ReservationServiceImpl implements ReservationService {
 			}
 		}
 
-
 		return ReservationDetailResponseDto.transferToReservationDetailResponseDto(reservation, restaurantImage, user);
 	}
 
@@ -549,7 +549,7 @@ public class ReservationServiceImpl implements ReservationService {
 			throw new UserNotFoundException("존재하지 않는 사용자");
 		}
 
-		if(!restaurantServiceClient.validateRestaurantByUserId(userId)){
+		if (!restaurantServiceClient.validateRestaurantByUserId(userId)) {
 			throw new RestaurantNotFoundException("식당이 존재하지 않습니다.");
 		}
 
@@ -562,7 +562,7 @@ public class ReservationServiceImpl implements ReservationService {
 				restaurantId = responseDto.getData().getRestaurantId();
 			}
 		}
-		if(restaurantId == null){
+		if (restaurantId == null) {
 			throw new RestaurantNotFoundException("매장이 존재하지 않습니다.");
 		}
 
@@ -570,7 +570,8 @@ public class ReservationServiceImpl implements ReservationService {
 		Page<Reservation> reservations = reservationRepository.findByRestaurantIdAndReservationDateAndCancelledIsFalse(
 			restaurantId, date, pageable);
 
-		ResponseEntity<ResponseDto<UserDetailIdNameInternalResponseDto>> userEntity = userServiceClient.getUserNameByUserId(userId);
+		ResponseEntity<ResponseDto<UserDetailIdNameInternalResponseDto>> userEntity = userServiceClient.getUserNameByUserId(
+			userId);
 		UserDetailIdNameInternalResponseDto user;
 		if (userEntity.getStatusCode().value() == 200 && userEntity.getBody() != null) {
 			ResponseDto<UserDetailIdNameInternalResponseDto> responseDto = userEntity.getBody();
@@ -624,7 +625,7 @@ public class ReservationServiceImpl implements ReservationService {
 				restaurantId = responseDto.getData().getRestaurantId();
 			}
 		}
-		if(restaurantId == null){
+		if (restaurantId == null) {
 			throw new RestaurantNotFoundException("매장이 존재하지 않습니다.");
 		}
 
@@ -821,7 +822,8 @@ public class ReservationServiceImpl implements ReservationService {
 		// 방문 예정인 식당 찾아서 리턴
 		if (upcomingReservation.hasContent()) {
 			reservation = upcomingReservation.getContent().get(0); // 가장 첫 번째 예약 반환
-			String restaurantName = restaurantServiceClient.getRestaurantNameByRestaurantId(reservation.getRestaurantId()).getBody().getData().getRestaurantName();
+			String restaurantName = restaurantServiceClient.getRestaurantNameByRestaurantId(
+				reservation.getRestaurantId()).getBody().getData().getRestaurantName();
 			return RecentReservationResponseDto.builder()
 				.status("방문 예정")
 				.reservationId(reservation.getReservationId())
@@ -838,7 +840,8 @@ public class ReservationServiceImpl implements ReservationService {
 			pageable);
 		if (ongoingReservation.hasContent()) {
 			reservation = ongoingReservation.getContent().get(0);
-			String restaurantName = restaurantServiceClient.getRestaurantNameByRestaurantId(reservation.getRestaurantId()).getBody().getData().getRestaurantName();
+			String restaurantName = restaurantServiceClient.getRestaurantNameByRestaurantId(
+				reservation.getRestaurantId()).getBody().getData().getRestaurantName();
 			return RecentReservationResponseDto.builder()
 				.status("방문중")
 				.reservationId(reservation.getReservationId())

@@ -10,17 +10,17 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import com.waterdragon.wannaeat_be_reservation_service.global.exception.error.BadRequestException;
 import com.waterdragon.wannaeat_be_reservation_service.global.exception.error.InvalidBreakStartEndTimeException;
 import com.waterdragon.wannaeat_be_reservation_service.global.exception.error.InvalidFilterReservationDateException;
 import com.waterdragon.wannaeat_be_reservation_service.global.exception.error.InvalidFilterTimeSequenceException;
-import com.waterdragon.wannaeat_be_reservation_service.response.ErrorResponseDto;
-
-import com.waterdragon.wannaeat_be_reservation_service.global.exception.error.BadRequestException;
 import com.waterdragon.wannaeat_be_reservation_service.global.exception.error.NotAuthenticatedException;
 import com.waterdragon.wannaeat_be_reservation_service.global.exception.error.NotAuthorizedException;
 import com.waterdragon.wannaeat_be_reservation_service.global.exception.error.RestaurantNotFoundException;
 import com.waterdragon.wannaeat_be_reservation_service.global.exception.error.RestaurantStructureNotFoundException;
 import com.waterdragon.wannaeat_be_reservation_service.global.exception.error.UserNotFoundException;
+import com.waterdragon.wannaeat_be_reservation_service.response.ErrorResponseDto;
+
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -113,7 +113,6 @@ public class GlobalExceptionHandler {
 		return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
 	}
 
-
 	// 필터링 요청 시간 순서 오류
 	@ExceptionHandler(InvalidFilterTimeSequenceException.class)
 	public final ResponseEntity<ErrorResponseDto> handleInvalidFilterTimeSequenceException(
@@ -133,7 +132,6 @@ public class GlobalExceptionHandler {
 		ErrorResponseDto error = new ErrorResponseDto("Invalid Filter Reservation Date", ex.getMessage());
 		return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
 	}
-
 
 	// 매장 구조도 존재 안함
 	@ExceptionHandler(RestaurantStructureNotFoundException.class)

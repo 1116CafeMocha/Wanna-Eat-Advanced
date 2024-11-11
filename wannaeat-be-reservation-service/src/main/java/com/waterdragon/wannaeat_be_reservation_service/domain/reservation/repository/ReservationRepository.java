@@ -13,7 +13,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.Reservation;
-import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.response.ReservationCountResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationCountResponseDto;
 
 import jakarta.persistence.LockModeType;
 
@@ -85,9 +85,10 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 		@Param("month") int month);
 
 	// 오늘 이후 예약 중 가장 빠른 예약을 찾음 (reservationDate + startTime 기준)
-	@Query("SELECT r FROM Reservation r WHERE r.userId = :userId AND r.reservationUrl IS NOT NULL AND r.cancelled = false "
-		+ "AND (r.reservationDate > :today OR (r.reservationDate = :today AND r.startTime > :now)) "
-		+ "ORDER BY r.reservationDate ASC, r.startTime ASC")
+	@Query(
+		"SELECT r FROM Reservation r WHERE r.userId = :userId AND r.reservationUrl IS NOT NULL AND r.cancelled = false "
+			+ "AND (r.reservationDate > :today OR (r.reservationDate = :today AND r.startTime > :now)) "
+			+ "ORDER BY r.reservationDate ASC, r.startTime ASC")
 	Page<Reservation> findFirstUpcomingReservation(@Param("userId") Long userId, @Param("today") LocalDate today,
 		@Param("now") LocalTime now, Pageable pageable);
 

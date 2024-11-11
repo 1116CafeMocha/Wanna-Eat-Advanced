@@ -22,15 +22,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.UrlValidationRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.register.QrGenerateRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.register.ReservationRegisterRequestDto;
-import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.UrlValidationRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.UrlValidationResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ManagerMainDataResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ManagerReservationSummaryResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.RecentReservationResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationCountResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationDetailResponseDto;
-import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.UrlValidationResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.service.ReservationService;
 import com.waterdragon.wannaeat_be_reservation_service.response.ResponseDto;
 
@@ -98,7 +98,7 @@ public class ReservationController {
 	public ResponseEntity<ResponseDto<ReservationDetailResponseDto>> registerReservation(
 		@RequestParam(value = "token", required = false) String token,
 		@Valid @RequestBody
-		ReservationRegisterRequestDto reservationRegisterRequestDto, @RequestHeader(name="userId") Long userId) {
+		ReservationRegisterRequestDto reservationRegisterRequestDto, @RequestHeader(name = "userId") Long userId) {
 
 		reservationService.validateQr(token);
 
@@ -122,7 +122,8 @@ public class ReservationController {
 	 */
 	@Operation(summary = "로그인 사용자 예약 정보 조회 API")
 	@GetMapping("/reservations/users")
-	public ResponseEntity<ResponseDto<Page<ReservationDetailResponseDto>>> getListReservation(Pageable pageable, @RequestHeader(name="userId") Long userId) {
+	public ResponseEntity<ResponseDto<Page<ReservationDetailResponseDto>>> getListReservation(Pageable pageable,
+		@RequestHeader(name = "userId") Long userId) {
 		Page<ReservationDetailResponseDto> reservations = reservationService.getListReservation(pageable, userId);
 
 		ResponseDto<Page<ReservationDetailResponseDto>> responseDto = ResponseDto.<Page<ReservationDetailResponseDto>>builder()
@@ -141,7 +142,8 @@ public class ReservationController {
 	 */
 	@Operation(summary = "최우선 방문 예정 식당 조회 API")
 	@GetMapping("/reservations/users/recent")
-	public ResponseEntity<ResponseDto<RecentReservationResponseDto>> getRecentReservation(@RequestHeader(name="userId") Long userId) {
+	public ResponseEntity<ResponseDto<RecentReservationResponseDto>> getRecentReservation(
+		@RequestHeader(name = "userId") Long userId) {
 		RecentReservationResponseDto reservation = reservationService.getRecentReservation(userId);
 
 		ResponseDto<RecentReservationResponseDto> responseDto = ResponseDto.<RecentReservationResponseDto>builder()
@@ -162,8 +164,10 @@ public class ReservationController {
 	 */
 	@Operation(summary = "월별 예약 카운트 조회 API")
 	@GetMapping("/reservations/restaurants/{restaurantId}/counts")
-	public ResponseEntity<ResponseDto<List<ReservationCountResponseDto>>> getListReservationCount(int year, int month, @RequestHeader(name="userId") Long userId) {
-		List<ReservationCountResponseDto> reservationCounts = reservationService.getListReservationCount(year, month, userId);
+	public ResponseEntity<ResponseDto<List<ReservationCountResponseDto>>> getListReservationCount(int year, int month,
+		@RequestHeader(name = "userId") Long userId) {
+		List<ReservationCountResponseDto> reservationCounts = reservationService.getListReservationCount(year, month,
+			userId);
 
 		ResponseDto<List<ReservationCountResponseDto>> responseDto = ResponseDto.<List<ReservationCountResponseDto>>builder()
 			.status(HttpStatus.OK.value())
@@ -183,7 +187,8 @@ public class ReservationController {
 	@Operation(summary = "일별 예약 조회 API")
 	@GetMapping("/reservations/restaurants")
 	public ResponseEntity<ResponseDto<ManagerReservationSummaryResponseDto>> getListReservation(
-		@RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date, Pageable pageable, @RequestHeader(name="userId") Long userId) {
+		@RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date, Pageable pageable,
+		@RequestHeader(name = "userId") Long userId) {
 
 		ManagerReservationSummaryResponseDto managerReservationSummaryResponseDto = reservationService.getListReservationByRestaurantAndDate(
 			date, pageable, userId);
@@ -266,7 +271,8 @@ public class ReservationController {
 	@DeleteMapping("/reservations/{reservationId}")
 	@Transactional
 	public ResponseEntity<ResponseDto<Void>> removeReservation(
-		@PathVariable(value = "reservationId", required = false) Long reservationId, @RequestHeader(name="userId") Long userId) {
+		@PathVariable(value = "reservationId", required = false) Long reservationId,
+		@RequestHeader(name = "userId") Long userId) {
 
 		reservationService.removeReservation(reservationId, userId);
 		ResponseDto<Void> responseDto = ResponseDto.<Void>builder()
@@ -327,7 +333,7 @@ public class ReservationController {
 	@Transactional
 	@GetMapping("/reservations/{reservationId}/users")
 	public ResponseEntity<ResponseDto<ReservationDetailResponseDto>> getDetailReservationByUser(
-		@PathVariable Long reservationId, @RequestHeader(name="userId") Long userId) {
+		@PathVariable Long reservationId, @RequestHeader(name = "userId") Long userId) {
 
 		// 예약 상세 정보 조회
 		ReservationDetailResponseDto reservationDetailResponseDto = reservationService.getDetailReservationByUser(
@@ -375,7 +381,8 @@ public class ReservationController {
 	 */
 	@Operation(summary = "사업자 메인 데이터 조회 API")
 	@GetMapping("/reservations/users/restaurants")
-	public ResponseEntity<ResponseDto<ManagerMainDataResponseDto>> getManagerMainData(@RequestHeader(name="userId") Long userId) {
+	public ResponseEntity<ResponseDto<ManagerMainDataResponseDto>> getManagerMainData(
+		@RequestHeader(name = "userId") Long userId) {
 
 		ManagerMainDataResponseDto managerMainDataResponseDto = reservationService.getManagerMainData(userId);
 
