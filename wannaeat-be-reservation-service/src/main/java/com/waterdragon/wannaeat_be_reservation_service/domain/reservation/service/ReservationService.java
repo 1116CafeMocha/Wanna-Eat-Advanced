@@ -43,4 +43,9 @@ public interface ReservationService {
 
 	void validateQr(String token);
 
+
+	// ManagerReservationDetailResponseDto getReservationListByManager(Long reservationId, Long userId);
+
+	RecentReservationResponseDto getRecentReservation(Long userId);
+
 }
