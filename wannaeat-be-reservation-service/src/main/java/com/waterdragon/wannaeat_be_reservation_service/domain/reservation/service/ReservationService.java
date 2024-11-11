@@ -36,5 +36,8 @@ public interface ReservationService {
 
 	void editReservation(UrlValidationRequestDto urlValidationRequestDto);
 
+	List<Integer> getListNotReservedTableNumber(Long restaurantId, LocalDate localDate, LocalTime startTime,
+		LocalTime endTime);
+
 
 }
