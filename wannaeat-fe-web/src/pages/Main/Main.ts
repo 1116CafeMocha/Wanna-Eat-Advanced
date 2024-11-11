@@ -1,8 +1,12 @@
 import styled from "styled-components";
 
-export const MultiPageContainer = styled.div`
+interface MultiPageContainerProps {
+  pageIndex: number;
+}
+
+export const MultiPageContainer = styled.div<MultiPageContainerProps>`
   transition: transform 0.6s ease; // 전환 효과
-  transform: ${({ pageIndex }: { pageIndex: number }) =>
+  transform: ${({ pageIndex }) =>
     `translateY(-${pageIndex * 100}vh)`}; // 각 페이지를 화면 크기 기준으로 이동
 `;
 
