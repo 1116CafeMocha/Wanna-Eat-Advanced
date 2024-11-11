@@ -1,0 +1,91 @@
+package com.waterdragon.wannaeat_be_reservation_service.domain.reservation.controller;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.List;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.register.QrGenerateRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.register.ReservationRegisterRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.UrlValidationRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ManagerMainDataResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ManagerReservationSummaryResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.RecentReservationResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationCountResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationDetailResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.UrlValidationResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.service.ReservationService;
+import com.waterdragon.wannaeat_be_reservation_service.response.ResponseDto;
+
+import io.swagger.v3.oas.annotations.Operation;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/api")
+public class ReservationController {
+
+	private final ReservationService reservationService;
+
+	@Operation(summary = "예약 URL 유효성 검증 API")
+	@PostMapping("/public/reservations/validation")
+	public ResponseEntity<ResponseDto<UrlValidationResponseDto>> validateReservationUrl(
+		@Valid @RequestBody UrlValidationRequestDto urlValidationRequestDto,
+		HttpServletRequest request,
+		HttpServletResponse response) {
+
+		// 쿠키에서 예약 URL에 해당하는 참가자 ID 추출
+		String participantIdFromCookie = null;
+		Cookie[] cookies = request.getCookies();
+		if (cookies != null) {
+			for (Cookie cookie : cookies) {
+				if (cookie.getName().equals(urlValidationRequestDto.getReservationUrl())) {
+					participantIdFromCookie = cookie.getValue();
+					break;
+				}
+			}
+		}
+
+		UrlValidationResponseDto urlValidationResponseDto = reservationService.validateUrl(urlValidationRequestDto,
+			participantIdFromCookie);
+		ResponseDto<UrlValidationResponseDto> responseDto = ResponseDto.<UrlValidationResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("유효한 예약 URL입니다.")
+			.data(urlValidationResponseDto)
+			.build();
+
+		if (participantIdFromCookie == null) {
+			Cookie cookie = new Cookie(urlValidationRequestDto.getReservationUrl(),
+				urlValidationResponseDto.getReservationParticipantId().toString());
+			cookie.setMaxAge(7 * 24 * 60 * 60); // 유효기간 7일
+			cookie.setPath("/"); // 쿠키 경로 설정
+			response.addCookie(cookie);
+		}
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+
+
+}
