@@ -13,8 +13,8 @@ export const MainTitleStyled = styled.span`
   font-family: "Freesentation-6SemiBold";
 `;
 export const MainTitleBanner = styled.div`
-  margin: 6% 15% 0 0;
-  padding: 6% 15% 0 15%;
+  margin: 3% 10% 0 0;
+  padding: 6% 10% 0 15%;
 `;
 
 export const MenuItemContainer = styled.div`

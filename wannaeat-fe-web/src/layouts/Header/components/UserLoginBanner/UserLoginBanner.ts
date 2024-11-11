@@ -7,7 +7,7 @@ export const UserLoginWrapper = styled.div`
   justify-content: space-between;
   text-align: center;
   align-items: center;
-  width: 15vw;
+  width: 18vw;
   background: white;
   border: 2px solid ${theme.color.gray};
   border-radius: 10px;
