@@ -368,4 +368,25 @@ public class ReservationController {
 	// 	return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	// }
 
+	/**
+	 * 사업자 메인 데이터 조회 API
+	 *
+	 * @return 사업자 메인 데이터
+	 */
+	@Operation(summary = "사업자 메인 데이터 조회 API")
+	@GetMapping("/reservations/users/restaurants")
+	public ResponseEntity<ResponseDto<ManagerMainDataResponseDto>> getManagerMainData(@RequestHeader(name="userId") Long userId) {
+
+		ManagerMainDataResponseDto managerMainDataResponseDto = reservationService.getManagerMainData(userId);
+
+		// 응답 객체 생성
+		ResponseDto<ManagerMainDataResponseDto> responseDto = ResponseDto.<ManagerMainDataResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("사업자 메인화면 데이터 목록")
+			.data(managerMainDataResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
 }
