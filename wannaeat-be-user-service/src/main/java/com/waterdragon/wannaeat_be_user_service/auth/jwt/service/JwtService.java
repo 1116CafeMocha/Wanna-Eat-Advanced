@@ -198,7 +198,7 @@ public class JwtService {
 		Cookie refreshTokenCookie = new Cookie(refreshHeader, refreshToken);
 		refreshTokenCookie.setPath("/");
 		refreshTokenCookie.setHttpOnly(true); // XSS 공격 대비 (JavaScript에서 접근 불가)
-		refreshTokenCookie.setSecure(true); // HTTPS 환경에서만 전송 가능하도록 설정
+		// refreshTokenCookie.setSecure(true); // HTTPS 환경에서만 전송 가능하도록 설정
 		long maxAgeInSeconds = refreshTokenExpirationPeriod / 1000; // 쿠키 만료 시간을 밀리초 -> 초 단위로 변환
 		refreshTokenCookie.setMaxAge((int)maxAgeInSeconds); // 쿠키 만료 시간 설정
 		response.addCookie(refreshTokenCookie);
