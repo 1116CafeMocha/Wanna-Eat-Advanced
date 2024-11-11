@@ -32,5 +32,7 @@ public interface ReservationService {
 
 	List<ReservationCountResponseDto> getListReservationCount(int year, int month, Long userId);
 
+	void removeReservation(Long reservationId, Long userId);
+
 
 }
