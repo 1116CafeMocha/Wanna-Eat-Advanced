@@ -174,5 +174,28 @@ public class ReservationController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
+	/**
+	 * 일별 예약 목록 조회 API
+	 *
+	 * @param date 검색 일자
+	 * @return 해당 일자의 예약 목록 정보
+	 */
+	@Operation(summary = "일별 예약 조회 API")
+	@GetMapping("/reservations/restaurants")
+	public ResponseEntity<ResponseDto<ManagerReservationSummaryResponseDto>> getListReservation(
+		@RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date, Pageable pageable, @RequestHeader(name="userId") Long userId) {
+
+		ManagerReservationSummaryResponseDto managerReservationSummaryResponseDto = reservationService.getListReservationByRestaurantAndDate(
+			date, pageable, userId);
+		ResponseDto<ManagerReservationSummaryResponseDto> responseDto = ResponseDto.<ManagerReservationSummaryResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("일별 예약 조회 목록")
+			.data(managerReservationSummaryResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+
 
 }
