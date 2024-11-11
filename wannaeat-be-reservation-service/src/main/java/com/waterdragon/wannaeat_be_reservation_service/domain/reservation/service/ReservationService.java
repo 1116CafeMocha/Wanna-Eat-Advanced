@@ -39,5 +39,7 @@ public interface ReservationService {
 	List<Integer> getListNotReservedTableNumber(Long restaurantId, LocalDate localDate, LocalTime startTime,
 		LocalTime endTime);
 
+	Object generateEnterQrcode(QrGenerateRequestDto qrGenerateRequestDto);
+
 
 }
