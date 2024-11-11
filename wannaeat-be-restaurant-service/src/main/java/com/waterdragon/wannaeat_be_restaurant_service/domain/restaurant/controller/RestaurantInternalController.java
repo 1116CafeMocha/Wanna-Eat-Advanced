@@ -1,5 +1,8 @@
 package com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.controller;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -8,8 +11,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.Restaurant;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.RestaurantStructure;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.Table;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.request.detail.RestaurantDetailTimeInternalResponseDto;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.response.detail.RestaurantDetailIdNameImageInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.response.detail.RestaurantDetailIdNameInternalResponseDto;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.response.list.RestaurantListTableNumberInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.repository.RestaurantRepository;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.repository.RestaurantStructureRepository;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.service.RestaurantService;
 import com.waterdragon.wannaeat_be_restaurant_service.response.ResponseDto;
 
@@ -22,11 +31,12 @@ public class RestaurantInternalController {
 
 	private final RestaurantService restaurantService;
 	private final RestaurantRepository restaurantRepository;
+	private final RestaurantStructureRepository restaurantStructureRepository;
 
 	/**
-	 * 사용자 식당 id 조회 API
+	 * 사용자 매장 id 조회 API
 	 *
-	 * @return RestaurantDetailIdInternalResponseDto 식당 id
+	 * @return RestaurantDetailIdInternalResponseDto 매장 id
 	 */
 	@GetMapping("/users/{userId}/restaurant")
 	public ResponseEntity<ResponseDto<RestaurantDetailIdNameInternalResponseDto>> getRestaurantIdByUserId(
@@ -42,11 +52,31 @@ public class RestaurantInternalController {
 
 		ResponseDto<RestaurantDetailIdNameInternalResponseDto> responseDto = ResponseDto.<RestaurantDetailIdNameInternalResponseDto>builder()
 			.status(HttpStatus.OK.value())
-			.message("유저 식당 id 정보")
+			.message("유저 닉네임 정보")
 			.data(restaurantDetailIdNameInternalResponseDto)
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
+
+	/**
+	 * 사용자 매장 영업 시간 조회 API
+	 *
+	 * @return RestaurantDetailTimeInternalResponseDto 매장 영업시간 정보
+	 */
+	@GetMapping("/restaurants/{restaurantId}/time")
+	ResponseEntity<ResponseDto<RestaurantDetailTimeInternalResponseDto>> getRestaurantDetailTimeByRestaurantId(
+		@PathVariable Long restaurantId) {
+
+		ResponseDto<RestaurantDetailTimeInternalResponseDto> responseDto = ResponseDto.<RestaurantDetailTimeInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("유저 매장 영업 시간 정보")
+			.data(restaurantService.getRestaurantDetailTimeByRestaurantId(restaurantId))
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+
 
 }
