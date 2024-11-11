@@ -97,4 +97,15 @@ public class RestaurantInternalController {
 		return restaurantRepository.findByRestaurantId(restaurantId).isPresent();
 	}
 
+	/**
+	 * 매장 구조도 존재여부 검증 API
+	 *
+	 * @return boolean 해당 매장 구조도 존재 여부
+	 */
+	@GetMapping("/restaurants-structure/restaurants/{restaurantId}/validate")
+	public boolean validateRestaurantStructureByRestaurantId(@PathVariable Long restaurantId) {
+		return restaurantStructureRepository.findByRestaurantId(restaurantId).isPresent();
+	}
+
+
 }
