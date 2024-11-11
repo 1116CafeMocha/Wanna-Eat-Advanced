@@ -210,8 +210,25 @@ public class JwtService {
 	 * @param request
 	 * @return
 	 */
+	/**
+	 * Cookie refreshToken 추출 메서드
+	 *
+	 * @param request
+	 * @return
+	 */
 	public Optional<String> extractRefreshTokenFromCookies(HttpServletRequest request) {
-		return Optional.ofNullable(request.getCookies())
+		Cookie[] cookies = request.getCookies();
+
+		// 쿠키 정보 로그 출력
+		if (cookies != null) {
+			Arrays.stream(cookies).forEach(cookie ->
+				log.info("Cookie Name: {}, Cookie Value: {}", cookie.getName(), cookie.getValue())
+			);
+		} else {
+			log.info("No cookies present in the request");
+		}
+
+		return Optional.ofNullable(cookies)
 			.stream()
 			.flatMap(Arrays::stream)
 			.filter(cookie -> refreshHeader.equals(cookie.getName()))
