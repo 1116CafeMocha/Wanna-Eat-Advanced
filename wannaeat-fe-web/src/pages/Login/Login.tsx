@@ -21,7 +21,7 @@ import { reissue, getMyInfo } from "@/api/user/user";
 import { decodeJWT } from "@/utils/decode-token";
 import { useDispatch } from "react-redux";
 import { login } from "@/stores/loginSlice";
-import { updateEmail } from "../../stores/userSlice";
+import { updateEmail, updateNickname } from "../../stores/userSlice";
 const Login: React.FC = () => {
   const dispatch = useDispatch();
   const kakaoLink = import.meta.env.VITE_KAKAO_LOGIN_URL;
@@ -47,22 +47,19 @@ const Login: React.FC = () => {
         console.log(result);
 
         const accessToken: string = result.headers["authorization-wannaeat"];
-        console.log("accessToken:" + accessToken);
         const decodedJWT = decodeJWT(accessToken);
 
-        dispatch(updateEmail(decodedJWT.email));
-        console.log("decodedJWT", decodedJWT);
         if (decodedJWT.role === "CUSTOMER") {
-          console.log("손님입니다.");
           navigate("/customer");
         } else if (decodedJWT.role === "MANAGER") {
-          console.log("사업자입니다.");
           dispatch(login());
+          dispatch(updateNickname(decodedJWT.nickname));
+          dispatch(updateEmail(decodedJWT.email));
+          localStorage.setItem("restaurantId", decodedJWT.restaurantId);
           navigate("/");
         } else {
           navigate("/sign-up");
         }
-        // role 파악하기
       };
       fetchMyInfo();
     };
