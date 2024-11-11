@@ -256,5 +256,26 @@ public class ReservationController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
+	/**
+	 * 예약을 취소하는 API
+	 *
+	 * @param reservationId 예약 아이디
+	 * @return
+	 */
+	@Operation(summary = "예약 취소 API")
+	@DeleteMapping("/reservations/{reservationId}")
+	@Transactional
+	public ResponseEntity<ResponseDto<Void>> removeReservation(
+		@PathVariable(value = "reservationId", required = false) Long reservationId, @RequestHeader(name="userId") Long userId) {
+
+		reservationService.removeReservation(reservationId, userId);
+		ResponseDto<Void> responseDto = ResponseDto.<Void>builder()
+			.status(HttpStatus.OK.value())
+			.message("예약이 취소되었습니다.")
+			.data(null)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
 
 }
