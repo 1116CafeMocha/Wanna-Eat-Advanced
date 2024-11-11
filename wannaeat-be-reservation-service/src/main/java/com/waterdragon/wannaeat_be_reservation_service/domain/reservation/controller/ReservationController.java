@@ -196,6 +196,33 @@ public class ReservationController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
+	/**
+	 * 회원용 예약 가능한 테이블 번호 목록 조회 API
+	 *
+	 * @param restaurantId 식당 아이디
+	 * @param date 예약일
+	 * @param startTime 이용 시작 시간
+	 * @param endTime 이용 종료 시간
+	 * @return 예약 가능한 테이블 번호 목록
+	 */
+	@Operation(summary = "회원 예약 가능 테이블 목록 조회 API")
+	@GetMapping("/reservations/restaurants/{restaurantId}/available-tables")
+	public ResponseEntity<ResponseDto<List<Integer>>> getListNotReservedTableNumber(
+		@PathVariable("restaurantId") Long restaurantId,
+		@RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
+		@RequestParam("startTime") @DateTimeFormat(iso = DateTimeFormat.ISO.TIME) LocalTime startTime,
+		@RequestParam("endTime") @DateTimeFormat(iso = DateTimeFormat.ISO.TIME) LocalTime endTime
+	) {
 
+		List<Integer> tableNumbers = reservationService.getListNotReservedTableNumber(restaurantId, date, startTime,
+			endTime);
+		ResponseDto<List<Integer>> responseDto = ResponseDto.<List<Integer>>builder()
+			.status(HttpStatus.OK.value())
+			.message("예약 가능 테이블 번호 목록")
+			.data(tableNumbers)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
 
 }
