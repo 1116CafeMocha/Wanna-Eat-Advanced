@@ -278,4 +278,26 @@ public class ReservationController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
+	/**
+	 * 예약 후 퇴실하는 API
+	 *
+	 * @param urlValidationRequestDto 예약 Url 정보
+	 * @return
+	 */
+	@Operation(summary = "예약 퇴실 API")
+	@PatchMapping("/public/reservations")
+	@Transactional
+	public ResponseEntity<ResponseDto<Void>> editReservation(
+		@Valid @RequestBody UrlValidationRequestDto urlValidationRequestDto) {
+
+		reservationService.editReservation(urlValidationRequestDto);
+		ResponseDto<Void> responseDto = ResponseDto.<Void>builder()
+			.status(HttpStatus.OK.value())
+			.message("퇴실이 완료되었습니다.")
+			.data(null)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
 }
