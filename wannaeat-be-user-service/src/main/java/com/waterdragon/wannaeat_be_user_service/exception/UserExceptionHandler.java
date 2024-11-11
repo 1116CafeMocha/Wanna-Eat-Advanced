@@ -1,7 +1,12 @@
 package com.waterdragon.wannaeat_be_user_service.exception;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -9,6 +14,7 @@ import com.waterdragon.wannaeat_be_user_service.dto.external.response.ErrorRespo
 import com.waterdragon.wannaeat_be_user_service.exception.error.InvalidPhoneCodeException;
 import com.waterdragon.wannaeat_be_user_service.exception.error.InvalidSignUpRoleException;
 import com.waterdragon.wannaeat_be_user_service.exception.error.NicknameDuplicateException;
+import com.waterdragon.wannaeat_be_user_service.exception.error.PhoneCodeExpiredException;
 import com.waterdragon.wannaeat_be_user_service.exception.error.PhoneCodeNotSentException;
 import com.waterdragon.wannaeat_be_user_service.exception.error.PhoneDuplicateException;
 import com.waterdragon.wannaeat_be_user_service.exception.error.UserDuplicateException;
@@ -81,6 +87,16 @@ public class UserExceptionHandler {
 	}
 
 	// 휴대폰 인증코드 만료
+	@ExceptionHandler(PhoneCodeExpiredException.class)
+	public final ResponseEntity<ErrorResponseDto> handlePhoneCodeExpiredException(
+		PhoneCodeExpiredException ex) {
+		log.error("Phone Code Exception : {}", ex.getMessage(), ex);
+		ex.printStackTrace();
+		ErrorResponseDto error = new ErrorResponseDto("Phone Code Expired", ex.getMessage());
+		return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
+	}
+
+	// 휴대폰 인증코드 불일치
 	@ExceptionHandler(InvalidPhoneCodeException.class)
 	public final ResponseEntity<ErrorResponseDto> handleInvalidPhoneCodeException(
 		InvalidPhoneCodeException ex) {
@@ -88,5 +104,23 @@ public class UserExceptionHandler {
 		ex.printStackTrace();
 		ErrorResponseDto error = new ErrorResponseDto("Invalid Phone Code", ex.getMessage());
 		return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
+	}
+
+	// 유효성 검증 실패
+	@ExceptionHandler(MethodArgumentNotValidException.class)
+	public final ResponseEntity<ErrorResponseDto> handleMethodArgumentNotValidException(
+		MethodArgumentNotValidException ex) {
+		log.error("Validation Error: {}", ex.getMessage(), ex);
+		ex.printStackTrace();
+
+		// 필드별 오류 메시지 생성
+		Map<String, String> errors = new HashMap<>();
+		for (FieldError error : ex.getBindingResult().getFieldErrors()) {
+			errors.put(error.getField(), error.getDefaultMessage());
+		}
+
+		// 오류 응답 생성
+		ErrorResponseDto errorResponse = new ErrorResponseDto("Validation Failed", errors.toString());
+		return new ResponseEntity<>(errorResponse, HttpStatus.BAD_REQUEST);
 	}
 }
