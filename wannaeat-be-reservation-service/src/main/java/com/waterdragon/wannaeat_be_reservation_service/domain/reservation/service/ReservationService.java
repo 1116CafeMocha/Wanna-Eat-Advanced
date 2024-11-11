@@ -30,5 +30,7 @@ public interface ReservationService {
 
 	ManagerReservationSummaryResponseDto getListReservationByRestaurantAndDate(LocalDate date, Pageable pageable, Long userId);
 
+	List<ReservationCountResponseDto> getListReservationCount(int year, int month, Long userId);
+
 
 }
