@@ -41,5 +41,6 @@ public interface ReservationService {
 
 	Object generateEnterQrcode(QrGenerateRequestDto qrGenerateRequestDto);
 
+	void validateQr(String token);
 
 }
