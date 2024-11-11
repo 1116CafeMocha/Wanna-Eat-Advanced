@@ -107,5 +107,29 @@ public class RestaurantInternalController {
 		return restaurantStructureRepository.findByRestaurantId(restaurantId).isPresent();
 	}
 
+	/**
+	 * 매장명 조회 API
+	 *
+	 * @return RestaurantDetailIdInternalResponseDto 매장명
+	 */
+	@GetMapping("/restaurants/{restaurantId}/name")
+	public ResponseEntity<ResponseDto<RestaurantDetailIdNameInternalResponseDto>> getRestaurantNameByRestaurantId(
+		@PathVariable Long restaurantId) {
+		Restaurant restaurant = restaurantRepository.findByRestaurantId(restaurantId).orElse(null);
+		String restaurantName = (restaurant != null) ? restaurant.getName() : null;
+
+		RestaurantDetailIdNameInternalResponseDto restaurantDetailIdNameInternalResponseDto = RestaurantDetailIdNameInternalResponseDto.builder()
+			.restaurantId(restaurantId)
+			.restaurantName(restaurantName)
+			.build();
+
+		ResponseDto<RestaurantDetailIdNameInternalResponseDto> responseDto = ResponseDto.<RestaurantDetailIdNameInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("매장명 정보")
+			.data(restaurantDetailIdNameInternalResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
 
 }
