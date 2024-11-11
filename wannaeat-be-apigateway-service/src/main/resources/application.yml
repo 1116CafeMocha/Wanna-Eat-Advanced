@@ -44,6 +44,18 @@ spring:
           predicates:
             - Path=${GATEWAY_MENU_PUBLIC_PREDICATES_PATH}
 
+        - id: socket-1-service
+          uri: ${GATEWAY_SOCKET_1_URI}
+          predicates:
+            - Path=${GATEWAY_SOCKET_1_PREDICATES_PATH}
+
+        - id: socket-1-service-public
+          uri: ${GATEWAY_SOCKET_1_URI}
+          predicates:
+            - Path=${GATEWAY_SOCKET_1_PUBLIC_PREDICATES_PATH}
+
+
+
   profiles:
     include:
       - jwt
