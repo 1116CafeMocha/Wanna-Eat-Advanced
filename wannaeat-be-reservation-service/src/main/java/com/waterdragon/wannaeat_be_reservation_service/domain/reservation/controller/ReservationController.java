@@ -134,5 +134,25 @@ public class ReservationController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
+	/**
+	 * 최우선 방문예정 식당을 리턴하는 API
+	 *
+	 * @return 최우선 방문 예정 식당
+	 */
+	@Operation(summary = "최우선 방문 예정 식당 조회 API")
+	@GetMapping("/reservations/users/recent")
+	public ResponseEntity<ResponseDto<RecentReservationResponseDto>> getRecentReservation(@RequestHeader(name="userId") Long userId) {
+		RecentReservationResponseDto reservation = reservationService.getRecentReservation(userId);
+
+		ResponseDto<RecentReservationResponseDto> responseDto = ResponseDto.<RecentReservationResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("예약 리스트 조회 목록")
+			.data(reservation)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+
 
 }
