@@ -41,7 +41,7 @@ export const RestaurantNameInput = styled.input<{
   padding: 0 0.5rem;
   &:focus {
     outline: none;
-    border: 1px solid ${theme.color.primary};
+    border: 2px solid ${theme.color.primary};
   }
 `;
 export const RestaurantInfoTitle = styled.p`
@@ -76,7 +76,7 @@ export const RestaurantInputContainer = styled.div`
 `;
 
 export const RestaurantEditButton = styled.button`
-  border: 1px solid ${theme.color.primary};
+  border: 2px solid ${theme.color.primary};
   border-radius: 5px;
   background-color: white;
   font-family: "Freesentation-5Medium";
