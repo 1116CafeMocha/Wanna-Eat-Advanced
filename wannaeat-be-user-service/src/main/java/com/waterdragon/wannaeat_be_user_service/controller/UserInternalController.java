@@ -68,6 +68,4 @@ public class UserInternalController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
-	
-
 }
