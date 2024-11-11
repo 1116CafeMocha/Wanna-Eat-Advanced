@@ -21,7 +21,7 @@ const initialState: ModalState = {
   alertText: "취소하시겠습니까?",
   cancelText: "취소",
   confirmText: "확인",
-  children: <div></div>,
+  children: null,
   handleButtonClick: null,
 };
 
