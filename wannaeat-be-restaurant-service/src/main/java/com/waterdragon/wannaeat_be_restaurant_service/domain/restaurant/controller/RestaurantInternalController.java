@@ -77,6 +77,16 @@ public class RestaurantInternalController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
+	/**
+	 * 사용자 매장 보유여부 검증 API
+	 *
+	 * @return boolean 해당 사용자의 매장 보유 여부
+	 */
+	@GetMapping("/restaurants/users/{userId}/validate")
+	public boolean validateRestaurantByUserId(@PathVariable Long userId) {
+		return restaurantRepository.findByUserId(userId).isPresent();
+	}
+
 
 
 }
