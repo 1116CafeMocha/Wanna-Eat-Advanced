@@ -36,6 +36,7 @@ import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.exte
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.response.detail.SsafyRestaurantResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.response.list.RestaurantCategoryListResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.response.list.RestaurantImageListResponseDto;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.request.detail.RestaurantDetailTimeInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.exception.error.DuplicateBusinessNumberException;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.exception.error.FailureRegistRestaurantToSsafyException;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.exception.error.InvalidBreakStartEndTimeException;
@@ -548,6 +549,18 @@ public class RestaurantServiceImpl implements RestaurantService {
 			uploadNewRestaurantImages(restaurant, multipartFiles);
 		}
 
+	}
+
+	@Override
+	public RestaurantDetailTimeInternalResponseDto getRestaurantDetailTimeByRestaurantId(Long restaurantId) {
+		Optional<Restaurant> restaurant = restaurantRepository.findByRestaurantId(restaurantId);
+		return restaurant.map(value -> RestaurantDetailTimeInternalResponseDto.builder()
+			.restaurantId(value.getRestaurantId())
+			.openTime(value.getOpenTime())
+			.closeTime(value.getCloseTime())
+			.breakStartTime(value.getBreakStartTime())
+			.breakEndTime(value.getBreakEndTime())
+			.build()).orElse(null);
 	}
 
 	// 기존 매장 사진 삭제 메소드
