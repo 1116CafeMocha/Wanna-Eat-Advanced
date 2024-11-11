@@ -1,5 +1,5 @@
 import React from "react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ModalContainer, AlarmTitle, ModalContent } from "./AlarmModal";
 import WETab from "@/components/common/Tab/WETab.jsx";
 import AlarmItem from "@/layouts/Header/components/AlarmModal/components/AlarmItem/AlarmItem.tsx";
@@ -13,7 +13,12 @@ interface Alarm {
   registTime: string;
   reservationId: number;
 }
-const AlarmModal = () => {
+
+interface AlarmModalProps {
+  closeModal: () => void;
+}
+
+const AlarmModal: React.FC<AlarmModalProps> = ({ closeModal }) => {
   const [activeTab, setActiveTab] = useState(0);
   const [alarms, setAlarms] = useState<Alarm[]>([]);
   const [filteredAlarms, setFilteredAlarms] = useState<Alarm[]>([]);
@@ -24,6 +29,8 @@ const AlarmModal = () => {
     3: "RESERVATION_CANCELED",
     4: "EXIT_COMPLETED",
   };
+
+  const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const fetchAlarms = async () => {
@@ -47,8 +54,30 @@ const AlarmModal = () => {
     console.log("Filtered Alarms:", filteredAlarms);
   }, [activeTab]);
 
+  // 알림창 외부로 마우스 나가면 알림창 닫기
+  useEffect(() => {
+    const handleMouseLeave = (event: MouseEvent) => {
+      if (
+        modalRef.current &&
+        !modalRef.current.contains(event.relatedTarget as Node)
+      ) {
+        closeModal();
+      }
+    };
+
+    if (modalRef.current) {
+      modalRef.current.addEventListener("mouseleave", handleMouseLeave);
+    }
+
+    return () => {
+      if (modalRef.current) {
+        modalRef.current.removeEventListener("mouseleave", handleMouseLeave);
+      }
+    };
+  }, [closeModal]);
+
   return (
-    <ModalContainer>
+    <ModalContainer ref={modalRef}>
       <AlarmTitle>알림</AlarmTitle>
       <WETab
         tabs={tabs}

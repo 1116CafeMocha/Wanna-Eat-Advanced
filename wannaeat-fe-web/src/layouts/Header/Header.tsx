@@ -23,9 +23,15 @@ const Header = () => {
   };
 
   const [isShowAlarm, setIsShowAlarm] = useState(false);
+
+  const closeModal = () => {
+    setIsShowAlarm(false);
+  };
+
   // const dispatch = useDispatch();
   const isLogin = useAppSelector(selectLogin);
   const navigate = useNavigate();
+
   const handleLogoClick = () => {
     navigate("/");
   };
@@ -62,7 +68,7 @@ const Header = () => {
         </LoginStyled>
       </TabStyled>
       {/* <img src={AlertImage} alt="알람아이콘" onClick={handleAlarmClick} /> */}
-      {isShowAlarm && <AlarmModal />}
+      {isShowAlarm && <AlarmModal closeModal={closeModal} />}
     </HeaderStyled>
   );
 };
