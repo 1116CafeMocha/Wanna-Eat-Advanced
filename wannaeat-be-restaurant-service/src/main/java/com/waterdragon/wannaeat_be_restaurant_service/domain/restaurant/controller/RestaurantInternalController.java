@@ -132,4 +132,32 @@ public class RestaurantInternalController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
+	/**
+	 * 매장명, 대표 이미지 조회 API
+	 *
+	 * @return restaurantDetailIdNameImageInternalResponseDto 매장명, 대표 이미지
+	 */
+	@GetMapping("/restaurants/{restaurantId}/image")
+	public ResponseEntity<ResponseDto<RestaurantDetailIdNameImageInternalResponseDto>> getRestaurantNameAndImageByRestaurantId(
+		@PathVariable Long restaurantId) {
+		Restaurant restaurant = restaurantRepository.findByRestaurantId(restaurantId).orElse(null);
+		String restaurantName = (restaurant != null) ? restaurant.getName() : null;
+		String image = (restaurant != null) ?
+			(!restaurant.getImages().isEmpty() ? restaurant.getImages().get(0).getImageUrl() : null) : null;
+
+		RestaurantDetailIdNameImageInternalResponseDto restaurantDetailIdNameImageInternalResponseDto = RestaurantDetailIdNameImageInternalResponseDto.builder()
+			.restaurantId(restaurantId)
+			.restaurantName(restaurantName)
+			.image(image)
+			.build();
+
+		ResponseDto<RestaurantDetailIdNameImageInternalResponseDto> responseDto = ResponseDto.<RestaurantDetailIdNameImageInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("매장명, 대표 이미지 정보")
+			.data(restaurantDetailIdNameImageInternalResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
 }
