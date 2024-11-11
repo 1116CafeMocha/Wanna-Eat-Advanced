@@ -11,7 +11,7 @@ const LoginPageContainer = styled.div`
   padding: 1%;
   margin-top: 25vh;
   justify-self: center;
-  background: ${theme.color.primary};
+  background: ${theme.color.white};
 `;
 
 const LoginPageLogo = styled.img`
@@ -24,7 +24,7 @@ const LoginPageTitle = styled.p`
   grid-row: 4;
   font-size: 3.75rem;
   font-weight: 900;
-  color: ${theme.color.white};
+  color: ${theme.color.primary};
   margin: 0 auto;
 `;
 
