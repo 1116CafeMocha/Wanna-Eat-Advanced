@@ -60,7 +60,7 @@ public class SecurityConfig {
 
 				// 기본 페이지
 				.requestMatchers("/", "/favicon.ico", "/api/health-check").permitAll()
-				.requestMatchers("/api/users/**", "/api/public/users/**").permitAll()
+				.requestMatchers("/api/users/**", "/api/public/users/**", "/internal/**").permitAll()
 
 				// swagger 설정
 				.requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()

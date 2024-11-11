@@ -242,6 +242,11 @@ public class UserServiceImpl implements UserService {
 			throw new InvalidPhoneCodeException("인증코드가 만료되었거나 존재하지 않습니다.");
 		}
 
+		// 인증 코드 불일치
+		if (!redisAuthCode.equals(phoneCodeVerifyRequestDto.getCode())) {
+			throw new InvalidPhoneCodeException("인증코드가 일치하지 않습니다.");
+		}
+
 		// 인증에 성공한 경우 인증 코드를 Redis에서 삭제
 		redisService.deleteValue(key);
 	}
