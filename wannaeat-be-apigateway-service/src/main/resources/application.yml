@@ -54,6 +54,16 @@ spring:
           predicates:
             - Path=${GATEWAY_SOCKET_1_PUBLIC_PREDICATES_PATH}
 
+        - id: reservation-service
+          uri: ${GATEWAY_RESERVATION_URI}
+          predicates:
+            - Path=${GATEWAY_RESERVATION_PREDICATES_PATH}
+
+        - id: reservation-service-public
+          uri: ${GATEWAY_RESERVATION_URI}
+          predicates:
+            - Path=${GATEWAY_RESERVATION_PUBLIC_PREDICATES_PATH}
+
       globalcors:
         cors-configurations:
           '[/**]':
