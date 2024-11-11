@@ -28,7 +28,7 @@ public class RestaurantInternalController {
 	 *
 	 * @return RestaurantDetailIdInternalResponseDto 식당 id
 	 */
-	@GetMapping("/users/{userId}/restaurants")
+	@GetMapping("/users/{userId}/restaurant")
 	public ResponseEntity<ResponseDto<RestaurantDetailIdNameInternalResponseDto>> getRestaurantIdByUserId(
 		@PathVariable Long userId) {
 		Restaurant restaurant = restaurantRepository.findByUserId(userId).orElse(null);
