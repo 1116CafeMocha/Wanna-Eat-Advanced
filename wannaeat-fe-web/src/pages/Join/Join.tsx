@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   JoinPageContainer,
   JoinLeftContainer,
@@ -8,6 +8,8 @@ import {
   InputField,
   InputContainer,
   ConfirmButton,
+  ErrorMessage,
+  DuplicateCheckButton,
 } from "./Join";
 import { selectEmail } from "@/stores/userSlice";
 import { useAppSelector } from "@/stores/store";
@@ -27,18 +29,26 @@ const Join = () => {
   const email = useAppSelector(selectEmail);
   const [nickname, setNickname] = useState("");
   const [checkNickname, setCheckNickname] = useState(false);
-
+  const [index, setIndex] = useState(0);
   const handleNicknameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const nickname = e.target.value;
+
     if (nickname.length < 2 || nickname.length > 8) {
       setErrorType("nickname");
       setErrorMessage("닉네임은 2자 이상 8자 이하입니다.");
+      setCheckNickname(false);
     } else {
       setErrorType("");
       setErrorMessage("");
       setCheckNickname(true);
     }
     setNickname(e.target.value);
+    console.log(checkNickname);
+  };
+
+  const handleContinueButtonClick = () => {
+    console.log("handleContinueButtonClick");
+    setIndex(index + 1);
   };
 
   return (
@@ -60,9 +70,19 @@ const Join = () => {
             value={nickname}
             placeholder={"닉네임을 입력해주세요"}
           ></InputField>
-          {errorType === "nickname"}
+          <DuplicateCheckButton>중복검사</DuplicateCheckButton>
         </InputContainer>
-        <ConfirmButton>계속하기</ConfirmButton>
+        {errorType === "nickname" && (
+          <ErrorMessage>{errorMessage}</ErrorMessage>
+        )}
+
+        <ConfirmButton
+          onClick={handleContinueButtonClick}
+          disabled={!checkNickname}
+          isEnabled={checkNickname}
+        >
+          계속하기
+        </ConfirmButton>
       </JoinRightContainer>
     </JoinPageContainer>
   );
