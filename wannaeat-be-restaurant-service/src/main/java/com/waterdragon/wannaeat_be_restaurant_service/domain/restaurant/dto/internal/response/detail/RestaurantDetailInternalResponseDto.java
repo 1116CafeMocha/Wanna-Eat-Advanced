@@ -1,6 +1,5 @@
 package com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.response.detail;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
@@ -8,6 +7,5 @@ import lombok.experimental.SuperBuilder;
 @Getter
 @SuperBuilder
 @NoArgsConstructor
-@AllArgsConstructor
 public class RestaurantDetailInternalResponseDto {
 }
