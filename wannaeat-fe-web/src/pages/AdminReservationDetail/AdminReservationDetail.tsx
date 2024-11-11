@@ -28,7 +28,7 @@ import {
   QuantityButton,
   TabContainerWrapper,
 } from "./AdminReservationDetail.ts";
-import WETab from "@/components/common/WETab.jsx";
+import WETab from "@/components/common/Tab/WETab.jsx";
 
 const AdminReservationDetail = () => {
   const [activeTab, setActiveTab] = useState(0);

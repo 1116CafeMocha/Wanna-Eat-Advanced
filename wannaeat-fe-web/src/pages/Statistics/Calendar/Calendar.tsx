@@ -1,6 +1,6 @@
 import { CalendarStyled, CalendarContainerStyled } from "./Calendar.ts";
 
-import Sidebar from "../Components/Sidebar/Sidebar.tsx";
+import Sidebar from "../components/Sidebar/Sidebar.tsx";
 const Calendar = () => {
   return (
     <>

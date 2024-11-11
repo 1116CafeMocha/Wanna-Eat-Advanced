@@ -4,6 +4,8 @@ import { createGlobalStyle } from "styled-components";
 import theme from "@/styles/theme.ts";
 import { Provider } from "react-redux";
 import store from "./stores/store.ts";
+import { DndProvider } from "react-dnd";
+import { HTML5Backend } from "react-dnd-html5-backend";
 
 export const GlobalStyle = createGlobalStyle`
 @font-face {
@@ -82,9 +84,11 @@ const App = () => {
   return (
     <>
       <Provider store={store}>
-        <GlobalStyle />
-        <Header />
-        <Router />
+        <DndProvider backend={HTML5Backend}>
+          <GlobalStyle />
+          <Header />
+          <Router />
+        </DndProvider>
       </Provider>
     </>
   );

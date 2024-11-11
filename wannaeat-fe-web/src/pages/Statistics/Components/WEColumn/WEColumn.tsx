@@ -47,6 +47,9 @@ class ColumnChart extends Component<ColumnChartProps, ColumnChartState> {
             dataLabels: {
               position: "top",
             },
+            ...(props.categories && props.categories.length <= 7
+              ? { columnWidth: "30%" }
+              : {}),
           },
         },
         dataLabels: {
@@ -127,9 +130,21 @@ class ColumnChart extends Component<ColumnChartProps, ColumnChartState> {
       prevProps.categories !== this.props.categories ||
       prevProps.series !== this.props.series
     ) {
+      const columnWidthOption =
+        this.props.categories && this.props.categories.length <= 7
+          ? { columnWidth: "30%" }
+          : {};
+
       this.setState({
         options: {
           ...this.state.options,
+          plotOptions: {
+            ...this.state.options.plotOptions,
+            bar: {
+              ...this.state.options.plotOptions?.bar,
+              ...columnWidthOption,
+            },
+          },
           xaxis: {
             ...this.state.options.xaxis,
             categories: this.props.categories || [],

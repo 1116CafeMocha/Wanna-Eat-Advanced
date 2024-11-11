@@ -7,7 +7,7 @@ import Calendar from "@/pages/Statistics/Calendar/Calendar.tsx";
 import AdminReservationDetail from "@/pages/AdminReservationDetail/AdminReservationDetail.tsx";
 import Restaurant from "@/pages/Restaurant/Restaurant.tsx";
 import AdminReservation from "@/pages/AdminReservation/AdminReservation.tsx";
-
+import Join from "@/pages/Join/Join.tsx";
 const Router = () => {
   return (
     <Routes>
@@ -22,6 +22,7 @@ const Router = () => {
         path="/reservation/detail/:id"
         element={<AdminReservationDetail />}
       />
+      <Route path="/sign-up" element={<Join />} />
     </Routes>
   );
 };
