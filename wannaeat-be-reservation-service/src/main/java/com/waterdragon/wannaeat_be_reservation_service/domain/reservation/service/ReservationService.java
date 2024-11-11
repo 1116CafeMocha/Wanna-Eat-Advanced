@@ -22,6 +22,7 @@ public interface ReservationService {
 	UrlValidationResponseDto validateUrl(UrlValidationRequestDto urlValidationRequestDto,
 		String participantIdFromCookie);
 
+	ReservationDetailResponseDto registerReservation(ReservationRegisterRequestDto reservationRegisterRequestDto, Long userId);
 
 
 }
