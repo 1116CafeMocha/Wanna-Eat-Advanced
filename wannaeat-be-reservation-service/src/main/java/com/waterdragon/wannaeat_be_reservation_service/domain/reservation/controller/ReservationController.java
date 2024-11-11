@@ -317,5 +317,55 @@ public class ReservationController {
 			.body(qr);
 	}
 
+	/**
+	 * 고객용 예약 상세조회 API 구현
+	 *
+	 * @param reservationId 예약 아이디
+	 * @return 예약 상세 조회 정보
+	 */
+	@Operation(summary = "고객용 예약 상세조회 API")
+	@Transactional
+	@GetMapping("/reservations/{reservationId}/users")
+	public ResponseEntity<ResponseDto<ReservationDetailResponseDto>> getDetailReservationByUser(
+		@PathVariable Long reservationId, @RequestHeader(name="userId") Long userId) {
+
+		// 예약 상세 정보 조회
+		ReservationDetailResponseDto reservationDetailResponseDto = reservationService.getDetailReservationByUser(
+			reservationId, userId);
+
+		// 응답 객체 생성
+		ResponseDto<ReservationDetailResponseDto> responseDto = ResponseDto.<ReservationDetailResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("예약 상세 정보가 성공적으로 조회되었습니다.")
+			.data(reservationDetailResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	// /**
+	//  * 사업자용 예약 상세조회 API
+	//  *
+	//  * @param reservationId 예약 ID
+	//  * @return ResponseDto<ManagerReservationDetailResponseDto> 예약 상세 정보를 담은 응답 객체
+	//  */
+	// @Operation(summary = "사업자용 예약 상세조회 API")
+	// @GetMapping("/manager/reservation/{reservationId}")
+	// public ResponseEntity<ResponseDto<ManagerReservationDetailResponseDto>> getReservationListByManager(
+	// 	@PathVariable Long reservationId, @RequestHeader(name="userId") Long userId) {
+	//
+	// 	// 예약 상세 정보 조회
+	// 	ManagerReservationDetailResponseDto reservationDetail = reservationService.getReservationListByManager(
+	// 		reservationId, userId);
+	//
+	// 	// 응답 객체 생성
+	// 	ResponseDto<ManagerReservationDetailResponseDto> responseDto = ResponseDto.<ManagerReservationDetailResponseDto>builder()
+	// 		.status(HttpStatus.OK.value())
+	// 		.message("예약 상세 정보가 성공적으로 조회되었습니다.")
+	// 		.data(reservationDetail)
+	// 		.build();
+	//
+	// 	return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	// }
 
 }
