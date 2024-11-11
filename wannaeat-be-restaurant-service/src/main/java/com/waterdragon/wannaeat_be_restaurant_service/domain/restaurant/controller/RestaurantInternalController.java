@@ -78,7 +78,7 @@ public class RestaurantInternalController {
 	}
 
 	/**
-	 * 사용자 매장 보유여부 검증 API
+	 * 사용자 매장 보유 여부 검증 API
 	 *
 	 * @return boolean 해당 사용자의 매장 보유 여부
 	 */
@@ -87,6 +87,14 @@ public class RestaurantInternalController {
 		return restaurantRepository.findByUserId(userId).isPresent();
 	}
 
-
+	/**
+	 * 매장 존재여부 검증 API
+	 *
+	 * @return boolean 매장 존재 여부
+	 */
+	@GetMapping("/restaurants/{restaurantId}/validate")
+	public boolean validateRestaurantByRestaurantId(@PathVariable Long restaurantId) {
+		return restaurantRepository.findByRestaurantId(restaurantId).isPresent();
+	}
 
 }
