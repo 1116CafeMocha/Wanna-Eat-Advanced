@@ -10,12 +10,12 @@ import {
   ReportWrapperStyled,
   MenuListStyled,
 } from "./Chart.ts";
-import Sidebar from "../Components/Sidebar/Sidebar.tsx";
+import Sidebar from "../components/Sidebar/Sidebar.tsx";
 
-import WEColumn from "../Components/WEColumn/WEColumn.tsx";
-import WEDonut from "../Components/WEDonut/WEDonut.tsx";
-import WEThinDonut from "../Components/WEThinDonut/WEThinDonut.tsx";
-import WEMenu from "../Components/WEMenu/WEMenu.tsx";
+import WEColumn from "../components/WEColumn/WEColumn.tsx";
+import WEDonut from "../components/WEDonut/WEDonut.tsx";
+import WEThinDonut from "../components/WEThinDonut/WEThinDonut.tsx";
+import WEMenu from "../components/WEMenu/WEMenu.tsx";
 
 // 더미데이터
 import Hamburger from "@/assets/statistics/dummy/hamburger.jpg";

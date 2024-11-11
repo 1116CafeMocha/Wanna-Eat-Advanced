@@ -7,18 +7,16 @@ export const RestaurantSeatContainer = styled.div`
   padding: 1rem;
   height: 90%;
   justify-content: center;
-  align-item: center;
+  align-items: center;
   > * {
     margin: 1rem;
   }
 `;
 
-export const RestaurantSeatInfoImg = styled.img`
-  widht: 100%;
-  height: 100%;
-  display: flex;
-`;
 export const RestaurantSeatInfoContainer = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
   border: 1px solid ${theme.color.gray};
   border-radius: 10px;
   width: 45%;

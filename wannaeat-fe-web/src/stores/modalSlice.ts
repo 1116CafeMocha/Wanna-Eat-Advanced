@@ -6,7 +6,7 @@ interface ModalState {
   isOneButton: boolean;
   modalType: string;
   title: string;
-  alertText: string;
+  alertText: ReactNode;
   cancelText: string;
   confirmText: string;
   children: ReactNode;
@@ -41,7 +41,7 @@ const modalSlice = createSlice({
     setModalType(state, action: PayloadAction<string>) {
       state.modalType = action.payload;
     },
-    setAlertText(state, action: PayloadAction<string>) {
+    setAlertText(state, action: PayloadAction<ReactNode>) {
       state.alertText = action.payload;
     },
     setCancelText(state, action: PayloadAction<string>) {
