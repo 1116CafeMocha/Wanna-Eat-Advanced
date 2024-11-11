@@ -54,7 +54,20 @@ spring:
           predicates:
             - Path=${GATEWAY_SOCKET_1_PUBLIC_PREDICATES_PATH}
 
-
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: ${ALLOWED_ORIGIN} # 혹은 허용할 프론트엔드 도메인
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - PATCH
+              - OPTIONS
+            allowedHeaders: "*"
+            exposedHeaders: "${JWT_ACCESS_HEADER}" # AccessToken 헤더를 노출
+            allowCredentials: true
 
   profiles:
     include:
