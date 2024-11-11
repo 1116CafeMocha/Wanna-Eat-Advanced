@@ -34,5 +34,7 @@ public interface ReservationService {
 
 	void removeReservation(Long reservationId, Long userId);
 
+	void editReservation(UrlValidationRequestDto urlValidationRequestDto);
+
 
 }
