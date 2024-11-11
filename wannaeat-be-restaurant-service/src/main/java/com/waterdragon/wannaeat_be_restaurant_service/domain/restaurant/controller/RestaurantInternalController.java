@@ -1,5 +1,8 @@
 package com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.controller;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -8,8 +11,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.Restaurant;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.RestaurantStructure;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.Table;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.request.detail.RestaurantDetailTimeInternalResponseDto;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.response.detail.RestaurantDetailIdNameImageInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.response.detail.RestaurantDetailIdNameInternalResponseDto;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.response.list.RestaurantListTableNumberInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.repository.RestaurantRepository;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.repository.RestaurantStructureRepository;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.service.RestaurantService;
 import com.waterdragon.wannaeat_be_restaurant_service.response.ResponseDto;
 
@@ -22,11 +31,12 @@ public class RestaurantInternalController {
 
 	private final RestaurantService restaurantService;
 	private final RestaurantRepository restaurantRepository;
+	private final RestaurantStructureRepository restaurantStructureRepository;
 
 	/**
-	 * 사용자 식당 id 조회 API
+	 * 사용자 매장 id 조회 API
 	 *
-	 * @return RestaurantDetailIdInternalResponseDto 식당 id
+	 * @return RestaurantDetailIdInternalResponseDto 매장 id
 	 */
 	@GetMapping("/users/{userId}/restaurant")
 	public ResponseEntity<ResponseDto<RestaurantDetailIdNameInternalResponseDto>> getRestaurantIdByUserId(
@@ -42,8 +52,139 @@ public class RestaurantInternalController {
 
 		ResponseDto<RestaurantDetailIdNameInternalResponseDto> responseDto = ResponseDto.<RestaurantDetailIdNameInternalResponseDto>builder()
 			.status(HttpStatus.OK.value())
-			.message("유저 식당 id 정보")
+			.message("유저 닉네임 정보")
 			.data(restaurantDetailIdNameInternalResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 사용자 매장 영업 시간 조회 API
+	 *
+	 * @return RestaurantDetailTimeInternalResponseDto 매장 영업시간 정보
+	 */
+	@GetMapping("/restaurants/{restaurantId}/time")
+	ResponseEntity<ResponseDto<RestaurantDetailTimeInternalResponseDto>> getRestaurantDetailTimeByRestaurantId(
+		@PathVariable Long restaurantId) {
+
+		ResponseDto<RestaurantDetailTimeInternalResponseDto> responseDto = ResponseDto.<RestaurantDetailTimeInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("유저 매장 영업 시간 정보")
+			.data(restaurantService.getRestaurantDetailTimeByRestaurantId(restaurantId))
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 사용자 매장 보유 여부 검증 API
+	 *
+	 * @return boolean 해당 사용자의 매장 보유 여부
+	 */
+	@GetMapping("/restaurants/users/{userId}/validate")
+	public boolean validateRestaurantByUserId(@PathVariable Long userId) {
+		return restaurantRepository.findByUserId(userId).isPresent();
+	}
+
+	/**
+	 * 매장 존재여부 검증 API
+	 *
+	 * @return boolean 매장 존재 여부
+	 */
+	@GetMapping("/restaurants/{restaurantId}/validate")
+	public boolean validateRestaurantByRestaurantId(@PathVariable Long restaurantId) {
+		return restaurantRepository.findByRestaurantId(restaurantId).isPresent();
+	}
+
+	/**
+	 * 매장 구조도 존재여부 검증 API
+	 *
+	 * @return boolean 해당 매장 구조도 존재 여부
+	 */
+	@GetMapping("/restaurants-structure/restaurants/{restaurantId}/validate")
+	public boolean validateRestaurantStructureByRestaurantId(@PathVariable Long restaurantId) {
+		return restaurantStructureRepository.findByRestaurantId(restaurantId).isPresent();
+	}
+
+	/**
+	 * 매장명 조회 API
+	 *
+	 * @return RestaurantDetailIdInternalResponseDto 매장명
+	 */
+	@GetMapping("/restaurants/{restaurantId}/name")
+	public ResponseEntity<ResponseDto<RestaurantDetailIdNameInternalResponseDto>> getRestaurantNameByRestaurantId(
+		@PathVariable Long restaurantId) {
+		Restaurant restaurant = restaurantRepository.findByRestaurantId(restaurantId).orElse(null);
+		String restaurantName = (restaurant != null) ? restaurant.getName() : null;
+
+		RestaurantDetailIdNameInternalResponseDto restaurantDetailIdNameInternalResponseDto = RestaurantDetailIdNameInternalResponseDto.builder()
+			.restaurantId(restaurantId)
+			.restaurantName(restaurantName)
+			.build();
+
+		ResponseDto<RestaurantDetailIdNameInternalResponseDto> responseDto = ResponseDto.<RestaurantDetailIdNameInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("매장명 정보")
+			.data(restaurantDetailIdNameInternalResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 매장명, 대표 이미지 조회 API
+	 *
+	 * @return restaurantDetailIdNameImageInternalResponseDto 매장명, 대표 이미지
+	 */
+	@GetMapping("/restaurants/{restaurantId}/image")
+	public ResponseEntity<ResponseDto<RestaurantDetailIdNameImageInternalResponseDto>> getRestaurantNameAndImageByRestaurantId(
+		@PathVariable Long restaurantId) {
+		Restaurant restaurant = restaurantRepository.findByRestaurantId(restaurantId).orElse(null);
+		String restaurantName = (restaurant != null) ? restaurant.getName() : null;
+		String image = (restaurant != null) ?
+			(!restaurant.getImages().isEmpty() ? restaurant.getImages().get(0).getImageUrl() : null) : null;
+
+		RestaurantDetailIdNameImageInternalResponseDto restaurantDetailIdNameImageInternalResponseDto = RestaurantDetailIdNameImageInternalResponseDto.builder()
+			.restaurantId(restaurantId)
+			.restaurantName(restaurantName)
+			.image(image)
+			.build();
+
+		ResponseDto<RestaurantDetailIdNameImageInternalResponseDto> responseDto = ResponseDto.<RestaurantDetailIdNameImageInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("매장명, 대표 이미지 정보")
+			.data(restaurantDetailIdNameImageInternalResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 매장 테이블 목록 조회 API
+	 *
+	 * @return restaurantDetailIdNameImageInternalResponseDto 매장명, 대표 이미지
+	 */
+	@GetMapping("/restaurants-structure/{restaurantId}/table")
+	public ResponseEntity<ResponseDto<RestaurantListTableNumberInternalResponseDto>> getListRestaurantTableNumberByRestaurantId(
+		@PathVariable Long restaurantId) {
+		RestaurantStructure restaurantStructure = restaurantStructureRepository.findByRestaurantId(restaurantId)
+			.orElse(null);
+		List<Integer> tableNumbers = null;
+		if (!restaurantStructure.getTables().isEmpty()) {
+			tableNumbers = new ArrayList<>(restaurantStructure.getTables().stream()
+				.map(Table::getTableId)  // 각 Table 객체에서 tableId 추출
+				.toList());
+		}
+
+		RestaurantListTableNumberInternalResponseDto restaurantListTableNumberInternalResponseDto = RestaurantListTableNumberInternalResponseDto.builder()
+			.tableNumbers(tableNumbers)
+			.build();
+
+		ResponseDto<RestaurantListTableNumberInternalResponseDto> responseDto = ResponseDto.<RestaurantListTableNumberInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("매장 테이블 번호 목록 정보")
+			.data(restaurantListTableNumberInternalResponseDto)
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);

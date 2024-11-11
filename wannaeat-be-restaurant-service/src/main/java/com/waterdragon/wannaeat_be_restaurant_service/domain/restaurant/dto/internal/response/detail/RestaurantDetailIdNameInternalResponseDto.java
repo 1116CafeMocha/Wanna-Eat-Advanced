@@ -9,7 +9,7 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 @NoArgsConstructor
 @AllArgsConstructor
-public class RestaurantDetailIdNameInternalResponseDto extends RestaurantDetailInternalResponseDto {
+public class RestaurantDetailIdNameInternalResponseDto {
 
 	private Long restaurantId;
 	private String restaurantName;
