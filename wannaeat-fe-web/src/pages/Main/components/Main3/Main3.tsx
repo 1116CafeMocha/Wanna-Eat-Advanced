@@ -1,11 +1,13 @@
 import {
   MainContainer,
+  StatisticsImg,
   MainTitle,
   MainTitleBanner,
   MainSubTitle,
   StyledButton,
 } from "@/pages/Main/components/Main3/Main3";
 import { useNavigate } from "react-router-dom";
+import Laptop from "@/assets/common/main/laptop.svg";
 const Main3 = () => {
   const navigate = useNavigate();
 
@@ -15,6 +17,7 @@ const Main3 = () => {
 
   return (
     <MainContainer>
+      <StatisticsImg src={Laptop} alt="통계노트북화면" />
       <MainTitleBanner>
         <MainTitle>
           통계데이터<span className="highlight">가 말해주는</span>

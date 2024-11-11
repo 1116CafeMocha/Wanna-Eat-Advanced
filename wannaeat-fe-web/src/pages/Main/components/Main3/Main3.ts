@@ -3,14 +3,25 @@ import theme from "@/styles/theme";
 
 export const MainContainer = styled.div`
   display: flex;
-  flex-direction: column;
+  flex-direction: row; /* 가로 방향으로 배치 */
   background-color: #74d4ee;
   height: 100vh;
+  padding: 0 3% 0 0;
+  position: relative;
+`;
+
+export const StatisticsImg = styled.img`
+  width: 65%;
+  height: auto;
+  position: absolute;
+  top: 20%;
+  left: -20%;
 `;
 
 export const MainTitleBanner = styled.div`
-  margin: 14% 3% 0 0;
-  padding: 10% 3% 0 50%;
+  position: absolute;
+  top: 48%;
+  left: 52%;
 `;
 
 export const MainTitle = styled.div`
