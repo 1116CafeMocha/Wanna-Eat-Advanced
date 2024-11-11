@@ -6,6 +6,7 @@ import {
   AlarmType,
   AlarmTime,
 } from "./AlarmItem";
+import { useNavigate } from "react-router-dom";
 
 interface AlarmItemProps {
   filteredAlarm: {
@@ -25,10 +26,14 @@ const AlarmItem: React.FC<AlarmItemProps> = ({
   tabs,
   activeTab,
 }) => {
-  console.log("AlarmItem Props:", filteredAlarm);
+  const navigate = useNavigate();
+
+  const handleAlarmClick = () => {
+    navigate(`/reservation/detail/${filteredAlarm.reservationId}`);
+  };
   return (
     <>
-      <AlarmContainer>
+      <AlarmContainer onClick={handleAlarmClick}>
         <AlarmIcon src={filteredAlarm.imageUrl} alt="알림 아이콘" />
         <AlarmContent>
           <AlarmType>[{tabs[activeTab]}]</AlarmType>
