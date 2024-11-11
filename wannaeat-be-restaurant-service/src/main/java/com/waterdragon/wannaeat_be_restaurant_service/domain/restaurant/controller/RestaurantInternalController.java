@@ -160,4 +160,34 @@ public class RestaurantInternalController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
+	/**
+	 * 매장 테이블 목록 조회 API
+	 *
+	 * @return restaurantDetailIdNameImageInternalResponseDto 매장명, 대표 이미지
+	 */
+	@GetMapping("/restaurants-structure/{restaurantId}/table")
+	public ResponseEntity<ResponseDto<RestaurantListTableNumberInternalResponseDto>> getListRestaurantTableNumberByRestaurantId(
+		@PathVariable Long restaurantId) {
+		RestaurantStructure restaurantStructure = restaurantStructureRepository.findByRestaurantId(restaurantId)
+			.orElse(null);
+		List<Integer> tableNumbers = null;
+		if (!restaurantStructure.getTables().isEmpty()) {
+			tableNumbers = new ArrayList<>(restaurantStructure.getTables().stream()
+				.map(Table::getTableId)  // 각 Table 객체에서 tableId 추출
+				.toList());
+		}
+
+		RestaurantListTableNumberInternalResponseDto restaurantListTableNumberInternalResponseDto = RestaurantListTableNumberInternalResponseDto.builder()
+			.tableNumbers(tableNumbers)
+			.build();
+
+		ResponseDto<RestaurantListTableNumberInternalResponseDto> responseDto = ResponseDto.<RestaurantListTableNumberInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("매장 테이블 번호 목록 정보")
+			.data(restaurantListTableNumberInternalResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
 }
