@@ -17,7 +17,7 @@ const TabContainer = styled.div`
 `;
 
 const Tab = styled.button`
-  width: 4rem;
+  width: 3.5rem;
   flex: 0 0 auto;
   margin: 0 0.625rem;
   font-size: ${(props) => props.fontSize || theme.fontSize.px21};
