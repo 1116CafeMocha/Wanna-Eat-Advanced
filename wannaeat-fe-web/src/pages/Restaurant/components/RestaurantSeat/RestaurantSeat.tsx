@@ -20,6 +20,7 @@ import {
   ReservationDetailButton,
 } from "./RestaurantSeat";
 import SeatingMap from "../SeatingMap/SeatingMap.tsx";
+import SeatDecorateModal from "../SeatDecorateModal/SeatDecorateModal.tsx";
 import Clock from "../../../../assets/restaurant/Clock.svg";
 import People from "../../../../assets/restaurant/User.svg";
 import Table from "../../../../assets/restaurant/table.svg";
@@ -30,6 +31,7 @@ const RestaurantSeat = () => {
   const navigate = useNavigate();
   const [seatId, setSeatId] = useState(7);
   const [occupiedList, setOccupiedList] = useState([]);
+  const [isSeatDecorateModalOpen, setIsSeatDecorateModalOpen] = useState(false);
   const [isMyRestaurant, setIsMyRestaurant] = useState(true);
   const selectedTableInfo = {
     startTime: "11:30",
@@ -70,7 +72,7 @@ const RestaurantSeat = () => {
       </RestaurantSeatInfoContainer>
       <RestaurantSeatDetailContainer>
         <RestaurantDecoreateButton
-          onClick={() => navigate("/statistics/chart")} // 이후 매장 꾸미기 설정 조건부 모달 로직 추가
+          onClick={() => setIsSeatDecorateModalOpen(true)}
         >
           <p>매장 꾸미기</p>
           <RestaurantDecorateButton src={Edit} />
@@ -99,6 +101,9 @@ const RestaurantSeat = () => {
           </TableInfoWrapper>
         </RestaurantSeatInfoWrapper>
       </RestaurantSeatDetailContainer>
+      {isSeatDecorateModalOpen && (
+        <SeatDecorateModal onClose={() => setIsSeatDecorateModalOpen(false)} />
+      )}
     </RestaurantSeatContainer>
   );
 };
