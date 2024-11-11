@@ -19,7 +19,7 @@ export const JoinTitle = styled.p`
 export const InputContainer = styled.div<{ focus: boolean; isEmpty: boolean }>`
   position: relative;
   width: 300px;
-  margin-bottom: 20px;
+  margin-top: 20px;
 
   &:focus-within label {
     color: ${theme.color.primary}; /* Change to desired color */
@@ -27,6 +27,11 @@ export const InputContainer = styled.div<{ focus: boolean; isEmpty: boolean }>`
   }
 
   > label {
+    display: ${({ focus, isEmpty }) =>
+      focus || !isEmpty ? "inline-block" : "none"};
+  }
+
+  > button {
     display: ${({ focus, isEmpty }) =>
       focus || !isEmpty ? "inline-block" : "none"};
   }
@@ -40,11 +45,13 @@ export const InputLabel = styled.label`
   font-size: 0.8rem;
   color: #9e9e9e;
 `;
+
 export const InputField = styled.input`
+  z-index: 0;
   width: 100%;
-  padding: 10px 15px;
+  padding: 10px 0 10px 15px; /* Add padding-right to avoid overlap */
   font-size: 16px;
-  border: 1px solid #c0c0c0; /* Light gray color for border */
+  border: 3px solid #c0c0c0; /* Light gray color for border */
   border-radius: 5px; /* Rounded corners */
   color: #9e9e9e; /* Placeholder color */
   height: 25px;
@@ -53,21 +60,42 @@ export const InputField = styled.input`
   }
 
   &:focus::placeholder {
-    opacity: 0; /* Hide placeholder on focus */
+    opacity: 0;
   }
 
   &:focus {
-    border: 2px solid ${theme.color.primary};
+    border: 3px solid ${theme.color.primary};
     outline: none;
   }
 `;
 
-export const ConfirmButton = styled.button`
+export const DuplicateCheckButton = styled.button`
+  background: none;
+  position: absolute;
+  right: 8px;
+  bottom: 1rem;
+  top: 50%; /* Center vertically */
+  transform: translateY(-50%); /* Adjust position to align with input */
+  border: none;
+  color: ${theme.color.primary};
+  border-radius: 5px;
+  cursor: pointer;
+  height: 80%;
+  z-index: 1;
+`;
+
+export const ErrorMessage = styled.p`
+  color: ${theme.color.warning};
+`;
+
+export const ConfirmButton = styled.button<{ isEnabled: boolean }>`
   width: 330px;
   height: 50px;
   border-radius: 5px; /* Rounded corners */
-  background: ${theme.color.primary};
+  background: ${({ isEnabled }) =>
+    isEnabled ? theme.color.primary : theme.color.disabled};
   font-weight: 900;
   color: white;
   border: none;
+  margin-top: 20px;
 `;
