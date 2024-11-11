@@ -9,8 +9,8 @@ export const MainContainer = styled.div`
 `;
 
 export const MainTitleBanner = styled.div`
-  margin: 13% 4% 0 0;
-  padding: 10% 4% 0 50%;
+  margin: 14% 3% 0 0;
+  padding: 10% 3% 0 50%;
 `;
 
 export const MainTitle = styled.div`
@@ -20,6 +20,7 @@ export const MainTitle = styled.div`
 
   .highlight {
     color: #474747;
+    font-size: 5rem;
     font-family: "Freesentation-6SemiBold";
   }
 `;
@@ -34,7 +35,7 @@ export const MainSubTitle = styled.p`
 export const StyledButton = styled.button`
   display: flex;
   align-items: center;
-  padding: 0.7rem 2rem;
+  padding: 0.5rem 2rem;
   background-color: #1da4d9;
   color: ${theme.color.white};
   border: none;

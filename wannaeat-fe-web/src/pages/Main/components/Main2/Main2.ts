@@ -19,6 +19,7 @@ export const MainTitle = styled.div`
 
   .highlight {
     color: #e74545;
+    font-size: 5rem;
     font-family: "Freesentation-6SemiBold";
   }
 `;
