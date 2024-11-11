@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   RestaurantSeatContainer,
   RestaurantSeatInfoContainer,
@@ -17,9 +18,9 @@ import {
   ReservationDetailText,
   ReservationPriceContainer,
   ReservationDetailButton,
-  RestaurantSeatInfoImg,
 } from "./RestaurantSeat";
-import Decorate from "../../../../assets/restaurant/RestaurantDecorate.png";
+import SeatingMap from "../SeatingMap/SeatingMap.tsx";
+import SeatDecorateModal from "../SeatDecorateModal/SeatDecorateModal.tsx";
 import Clock from "../../../../assets/restaurant/Clock.svg";
 import People from "../../../../assets/restaurant/User.svg";
 import Table from "../../../../assets/restaurant/table.svg";
@@ -27,7 +28,11 @@ import Person from "../../../../assets/restaurant/person.svg";
 import Edit from "../../../../assets/restaurant/Edit Square.svg";
 
 const RestaurantSeat = () => {
+  const navigate = useNavigate();
   const [seatId, setSeatId] = useState(7);
+  const [occupiedList, setOccupiedList] = useState([]);
+  const [isSeatDecorateModalOpen, setIsSeatDecorateModalOpen] = useState(false);
+  const [isMyRestaurant, setIsMyRestaurant] = useState(true);
   const selectedTableInfo = {
     startTime: "11:30",
     endTime: "12:30",
@@ -55,13 +60,20 @@ const RestaurantSeat = () => {
       text: "예약자 " + selectedTableInfo.reservationNickname,
     },
   ];
+
+  const handle404Error = () => {
+    setIsMyRestaurant(false);
+  };
+
   return (
     <RestaurantSeatContainer>
       <RestaurantSeatInfoContainer>
-        <RestaurantSeatInfoImg src={Decorate} />
+        <SeatingMap OccupiedList={occupiedList} on404Error={handle404Error} />
       </RestaurantSeatInfoContainer>
       <RestaurantSeatDetailContainer>
-        <RestaurantDecoreateButton>
+        <RestaurantDecoreateButton
+          onClick={() => setIsSeatDecorateModalOpen(true)}
+        >
           <p>매장 꾸미기</p>
           <RestaurantDecorateButton src={Edit} />
         </RestaurantDecoreateButton>
@@ -89,6 +101,9 @@ const RestaurantSeat = () => {
           </TableInfoWrapper>
         </RestaurantSeatInfoWrapper>
       </RestaurantSeatDetailContainer>
+      {isSeatDecorateModalOpen && (
+        <SeatDecorateModal onClose={() => setIsSeatDecorateModalOpen(false)} />
+      )}
     </RestaurantSeatContainer>
   );
 };
