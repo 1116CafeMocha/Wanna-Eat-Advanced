@@ -23,6 +23,7 @@ public class PhoneCodeVerifyRequestDto {
 	@Size(min = 11, max = 11, message = "휴대폰 번호는 11자리여야 합니다.")
 	private String phone;
 
-	@NotNull(message = "인증코드는 필수 입력값입니다.")
-	private Integer code;
+	@NotEmpty(message = "인증코드는 필수 입력값입니다.")
+	@Size(min = 6, max = 6, message = "인증코드는 6자리여야 합니다.")
+	private String code;
 }
