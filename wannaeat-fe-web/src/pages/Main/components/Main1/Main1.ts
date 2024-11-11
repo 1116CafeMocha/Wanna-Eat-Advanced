@@ -14,7 +14,7 @@ export const MainTitleStyled = styled.span`
 `;
 export const MainTitleBanner = styled.div`
   margin: 4% 13% 0 0;
-  padding: 4% 13% 0 15%;
+  padding: 4% 13% 0 12%;
 `;
 
 export const MenuItemContainer = styled.div`
