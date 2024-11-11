@@ -24,5 +24,7 @@ public interface ReservationService {
 
 	ReservationDetailResponseDto registerReservation(ReservationRegisterRequestDto reservationRegisterRequestDto, Long userId);
 
+	Page<ReservationDetailResponseDto> getListReservation(Pageable pageable, Long userId);
+
 
 }
