@@ -8,26 +8,16 @@ import {
   SubTitleStyled,
   ReportContainerStyled,
   ReportWrapperStyled,
-  ReportHeaderStyled,
-  ReportTitleStyled,
-  ReportContentStyled,
-  ReportValueStyled,
-  ReportChangeWrapperStyled,
-  ReportChangeValueStyled,
-  ReportChangeTextStyled,
-  RecordStyled,
-  RecordHeaderStyled,
-  RecordContentStyled,
-  RecordContentWrapper,
-  RecordTitleStyled,
-  RecordValueStyled,
   MenuListStyled,
 } from "./Chart.ts";
-import Sidebar from "../Components/Sidebar/Sidebar.tsx";
+import Sidebar from "../components/Sidebar/Sidebar.tsx";
 
-import WEColumn from "../Components/WEColumn/WEColumn.tsx";
-import WEDonut from "../Components/WEDonut/WEDonut.tsx";
-import WEMenu from "../Components/WEMenu/WEMenu.tsx";
+import WEColumn from "../components/WEColumn/WEColumn.tsx";
+import WEDonut from "../components/WEDonut/WEDonut.tsx";
+import WEThinDonut from "../components/WEThinDonut/WEThinDonut.tsx";
+import WEMenu from "../components/WEMenu/WEMenu.tsx";
+
+// 더미데이터
 import Hamburger from "@/assets/statistics/dummy/hamburger.jpg";
 import Pizza from "@/assets/statistics/dummy/pizza.jpg";
 import Ramen from "@/assets/statistics/dummy/ramen.jpg";
@@ -35,39 +25,12 @@ import Steak from "@/assets/statistics/dummy/steak.webp";
 import Sushi from "@/assets/statistics/dummy/sushi.jpg";
 
 const Chart = () => {
-  const categories = [
-    "00",
-    "01",
-    "02",
-    "03",
-    "04",
-    "05",
-    "06",
-    "07",
-    "08",
-    "09",
-    "10",
-    "11",
-    "12",
-    "13",
-    "14",
-    "15",
-    "16",
-    "17",
-    "18",
-    "19",
-    "20",
-    "21",
-    "22",
-    "23",
-  ];
+  // 더미데이터
+  const categories = ["04", "05", "06", "07", "08"];
   const series = [
     {
-      name: "이용 건 수",
-      data: [
-        10, 12, 8, 5, 4, 3, 5, 9, 15, 20, 25, 30, 28, 26, 24, 22, 21, 25, 30,
-        35, 57, 36, 34, 31,
-      ],
+      name: "일 매출",
+      data: [15, 20, 25, 30, 28],
     },
   ];
 
@@ -122,6 +85,14 @@ const Chart = () => {
     },
   ];
 
+  const guestCountColors = [
+    "#FF8D60",
+    "#D7C4F2",
+    "#B9F6CA",
+    "#FFE59D",
+    "#FFD6A5",
+  ];
+
   return (
     <>
       <Sidebar />
@@ -158,18 +129,25 @@ const Chart = () => {
               </TitleWrapperStyled>
               <ReportWrapperStyled>
                 <ReportContainerStyled>
-                  <WEDonut
+                  <WEThinDonut
                     labels={monthData.labels}
                     series={monthData.series}
                   />
                   <div></div>
                 </ReportContainerStyled>
                 <ReportContainerStyled>
-                  <WEDonut labels={dayData.labels} series={dayData.series} />
+                  <WEThinDonut
+                    labels={dayData.labels}
+                    series={dayData.series}
+                  />
                   <div></div>
                 </ReportContainerStyled>
                 <ReportContainerStyled>
-                  <WEDonut labels={hourData.labels} series={hourData.series} />
+                  <WEThinDonut
+                    labels={hourData.labels}
+                    series={hourData.series}
+                    colors={guestCountColors}
+                  />
                   <div></div>
                 </ReportContainerStyled>
               </ReportWrapperStyled>

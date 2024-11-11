@@ -2,23 +2,23 @@ import React from "react";
 import { Component } from "react";
 import Chart from "react-apexcharts";
 import theme from "../../../../styles/theme.ts";
-import { DonutWrapperStyled } from "./WEDonut";
+import { DonutWrapperStyled } from "./WEThinDonut";
 
-interface WEDonutProps {
+interface WEThinDonutProps {
   labels?: string[];
   series?: number[];
   colors?: string[];
   type?: "time" | "default";
 }
 
-interface WEDonutState {
+interface WEThinDonutState {
   isWeb: boolean;
   options: ApexCharts.ApexOptions;
   series: number[];
 }
 
-class WEDonut extends Component<WEDonutProps, WEDonutState> {
-  constructor(props: WEDonutProps) {
+class WEThinDonut extends Component<WEThinDonutProps, WEThinDonutState> {
+  constructor(props: WEThinDonutProps) {
     super(props);
 
     const defaultColors = [
@@ -29,13 +29,39 @@ class WEDonut extends Component<WEDonutProps, WEDonutState> {
       "#F4A79D",
     ];
 
+    const sortedData = (this.props.labels || [])
+      .map((label, index) => ({
+        label,
+        value: this.props.series ? this.props.series[index] : 0,
+      }))
+      .sort((a, b) => b.value - a.value);
+
+    const sortedLabels = sortedData.map((item) => item.label);
+    const sortedSeries = sortedData.map((item) => item.value);
+
+    // const defaultColors = [
+    //   "#FF9A9F",
+    //   "#DB7895",
+    //   "#B15B8C",
+    //   "#834380",
+    //   "#522F71",
+    // ];
+
+    // const defaultColors = [
+    //   "#FFA785",
+    //   "#FF8F6B",
+    //   "#FF7852",
+    //   "#FF6528",
+    //   "#E6551F",
+    // ];
+
     this.state = {
       isWeb: window.matchMedia("(min-width: 480px)").matches,
       options: {
         plotOptions: {
           pie: {
             donut: {
-              size: "35%",
+              size: "60%",
             },
           },
         },
@@ -73,23 +99,33 @@ class WEDonut extends Component<WEDonutProps, WEDonutState> {
             enabled: false,
           },
         },
-        labels: this.props.labels || ["금", "화", "월"],
+        labels: sortedLabels || ["A", "B", "C"],
       },
-      series: this.props.series || [44, 55, 41],
+      series: sortedSeries || [1, 2, 3],
     };
   }
 
-  componentDidUpdate(prevProps: WEDonutProps) {
+  componentDidUpdate(prevProps: WEThinDonutProps) {
     if (
       prevProps.labels !== this.props.labels ||
       prevProps.series !== this.props.series
     ) {
+      const sortedData = (this.props.labels || [])
+        .map((label, index) => ({
+          label,
+          value: this.props.series ? this.props.series[index] : 0,
+        }))
+        .sort((a, b) => b.value - a.value);
+
+      const sortedLabels = sortedData.map((item) => item.label);
+      const sortedSeries = sortedData.map((item) => item.value);
+
       this.setState({
         options: {
           ...this.state.options,
-          labels: this.props.labels || ["금", "화", "월"],
+          labels: sortedLabels || ["A", "B", "C"],
         },
-        series: this.props.series || [44, 55, 41],
+        series: sortedSeries || [1, 2, 3],
       });
     }
   }
@@ -134,4 +170,4 @@ class WEDonut extends Component<WEDonutProps, WEDonutState> {
   }
 }
 
-export default WEDonut;
+export default WEThinDonut;

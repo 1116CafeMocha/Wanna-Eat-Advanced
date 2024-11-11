@@ -22,8 +22,8 @@ import {
   RecordTitleStyled,
   RecordValueStyled,
 } from "./DashBoard.ts";
-import WEColumn from "../Components/WEColumn/WEColumn.tsx";
-import Sidebar from "../Components/Sidebar/Sidebar.tsx";
+import WEColumn from "../components/WEColumn/WEColumn.tsx";
+import Sidebar from "../components/Sidebar/Sidebar.tsx";
 import SalesIcon from "@/assets/statistics/Icon-sales.svg";
 import ReservationIcon from "@/assets/statistics/Icon-reservation.svg";
 import CustomerIcon from "@/assets/statistics/Icon-customer.svg";

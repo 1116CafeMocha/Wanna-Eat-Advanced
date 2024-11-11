@@ -1,12 +1,16 @@
 import { configureStore } from "@reduxjs/toolkit";
 import loginSlice from "./loginSlice";
 import userSlice from "./userSlice";
+import modalSlice from "./modalSlice";
+import myRestaurantSlice from "./myRestaurantSlice";
 import { TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
 
 const store = configureStore({
   reducer: {
     login: loginSlice,
     user: userSlice,
+    restaurant: myRestaurantSlice,
+    modal: modalSlice,
   },
 });
 
