@@ -300,4 +300,22 @@ public class ReservationController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
+	/**
+	 * 비회원용 매장 입장 QR 생성 API
+	 *
+	 * @param qrGenerateRequestDto
+	 * @return
+	 */
+	@Operation(summary = "비회원 매장 입장 QR 생성 API")
+	@PostMapping("/public/reservations/restaurant/qr")
+	public Object generateEnterQrcode(
+		@Valid @RequestBody QrGenerateRequestDto qrGenerateRequestDto) {
+
+		Object qr = reservationService.generateEnterQrcode(qrGenerateRequestDto);
+		return ResponseEntity.ok()
+			.contentType(MediaType.IMAGE_PNG)
+			.body(qr);
+	}
+
+
 }
