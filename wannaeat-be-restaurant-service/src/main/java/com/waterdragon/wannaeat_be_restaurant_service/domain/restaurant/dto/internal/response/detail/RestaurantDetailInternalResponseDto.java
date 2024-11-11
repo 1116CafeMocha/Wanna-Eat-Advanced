@@ -8,6 +8,5 @@ import lombok.experimental.SuperBuilder;
 @Getter
 @SuperBuilder
 @NoArgsConstructor
-@AllArgsConstructor
 public class RestaurantDetailInternalResponseDto {
 }
