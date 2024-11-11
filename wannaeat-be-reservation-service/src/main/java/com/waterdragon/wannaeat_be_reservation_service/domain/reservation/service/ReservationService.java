@@ -28,5 +28,7 @@ public interface ReservationService {
 
 	ReservationDetailResponseDto getDetailReservationByUser(Long reservationId, Long userId);
 
+	ManagerReservationSummaryResponseDto getListReservationByRestaurantAndDate(LocalDate date, Pageable pageable, Long userId);
+
 
 }
