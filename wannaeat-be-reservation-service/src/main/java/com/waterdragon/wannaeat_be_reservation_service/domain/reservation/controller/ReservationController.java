@@ -86,6 +86,33 @@ public class ReservationController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
+	/**
+	 * 비회원 예약 API
+	 *
+	 * @param reservationRegisterRequestDto 예약 등록 정보
+	 * @return 등록 예약 상세 정보
+	 */
+	@Operation(summary = "비회원 예약 API")
+	@PostMapping("/public/reservations/restaurants/{restaurantId}")
+	@Transactional
+	public ResponseEntity<ResponseDto<ReservationDetailResponseDto>> registerReservation(
+		@RequestParam(value = "token", required = false) String token,
+		@Valid @RequestBody
+		ReservationRegisterRequestDto reservationRegisterRequestDto, @RequestHeader(name="userId") Long userId) {
+
+		reservationService.validateQr(token);
+
+		reservationRegisterRequestDto.setUserId(null);
+		ReservationDetailResponseDto reservationDetailResponseDto = reservationService.registerReservation(
+			reservationRegisterRequestDto, userId);
+		ResponseDto<ReservationDetailResponseDto> responseDto = ResponseDto.<ReservationDetailResponseDto>builder()
+			.status(HttpStatus.CREATED.value())
+			.message("예약이 완료되었습니다.")
+			.data(reservationDetailResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.CREATED);
+	}
 
 
 }
