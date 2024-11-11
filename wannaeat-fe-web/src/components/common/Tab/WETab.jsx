@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import { TabContainer, Tab, TabUnderline, TabHr, TabWrapper } from "./WETab.js";
 
-const WETab = ({ tabs, activeTab, setActiveTab }) => {
+const WETab = ({ tabs, activeTab, setActiveTab, fontSize }) => {
   const [underlineProps, setUnderlineProps] = useState({ width: 0, offset: 0 });
   const tabRefs = useRef([]);
   const tabContainerRef = useRef(null);
@@ -25,6 +25,7 @@ const WETab = ({ tabs, activeTab, setActiveTab }) => {
               active={activeTab === index}
               ref={(el) => (tabRefs.current[index] = el)}
               onClick={() => handleTabClick(index)}
+              fontSize={fontSize}
             >
               {tab}
             </Tab>

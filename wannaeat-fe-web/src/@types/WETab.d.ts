@@ -3,6 +3,7 @@ declare module "@/components/common/Tab/WETab.jsx" {
     tabs: string[];
     activeTab: number;
     setActiveTab: (index: number) => void;
+    fontSize?: string;
   }>;
   export default WETab;
 }
