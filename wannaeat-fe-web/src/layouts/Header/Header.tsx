@@ -34,10 +34,6 @@ const Header = () => {
     navigate(path);
   };
 
-  const handleAlarmClick = () => {
-    setIsShowAlarm((isShowAlarm) => !isShowAlarm);
-  };
-
   return (
     <HeaderStyled>
       <LogoStyled onClick={handleLogoClick} style={{ cursor: "pointer" }}>
@@ -55,11 +51,18 @@ const Header = () => {
           ))}
         </TabContainer>
         <LoginStyled>
-          {isLogin ? <UserLoginBanner /> : <GuestLoginBanner />}
+          {isLogin ? (
+            <UserLoginBanner
+              isShowAlarm={isShowAlarm}
+              setIsShowAlarm={setIsShowAlarm}
+            />
+          ) : (
+            <GuestLoginBanner />
+          )}
         </LoginStyled>
       </TabStyled>
-      {/* <img src={AlertImage} alt="알람아이콘" onClick={handleAlarmClick} />
-      {isShowAlarm && <AlarmModal />} */}
+      {/* <img src={AlertImage} alt="알람아이콘" onClick={handleAlarmClick} /> */}
+      {isShowAlarm && <AlarmModal />}
     </HeaderStyled>
   );
 };
