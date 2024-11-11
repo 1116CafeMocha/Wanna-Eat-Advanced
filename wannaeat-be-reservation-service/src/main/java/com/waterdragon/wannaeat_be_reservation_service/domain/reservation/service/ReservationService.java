@@ -1,0 +1,27 @@
+package com.waterdragon.wannaeat_be_reservation_service.domain.reservation.service;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.List;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.register.QrGenerateRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.register.ReservationRegisterRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.UrlValidationRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ManagerMainDataResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ManagerReservationSummaryResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.RecentReservationResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationCountResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationDetailResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.UrlValidationResponseDto;
+
+public interface ReservationService {
+
+	UrlValidationResponseDto validateUrl(UrlValidationRequestDto urlValidationRequestDto,
+		String participantIdFromCookie);
+
+
+
+}
