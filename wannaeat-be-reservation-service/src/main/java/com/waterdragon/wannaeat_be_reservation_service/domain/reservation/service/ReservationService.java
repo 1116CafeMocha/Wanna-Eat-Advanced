@@ -48,4 +48,6 @@ public interface ReservationService {
 
 	RecentReservationResponseDto getRecentReservation(Long userId);
 
+	ManagerMainDataResponseDto getManagerMainData(Long userId);
+
 }
