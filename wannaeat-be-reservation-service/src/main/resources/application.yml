@@ -1,0 +1,32 @@
+server:
+  port: 0
+
+spring:
+  application:
+    name: reservation-service
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_SERVER_ADDRESS}/${MYSQL_DATABASE_NAME}?useSSL=false&serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: ${MYSQL_USERNAME}
+    password: ${MYSQL_PASSWORD}
+
+  jpa:
+    properties:
+      hibernate.dialect: org.hibernate.dialect.MySQL8Dialect
+
+  #비회원 식당 QRCode 유효기간
+  qr-expiration-millis: ${QR_EXPIRATION}
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_DEFAULT_ZONE}
+
+redis:
+  host: ${REDIS_SERVER_ADDRESS}
+  port: ${REDIS_SERVER_PORT}
+
+# Redirect URL
+redirectURL: ${REDIRECT_URL}
