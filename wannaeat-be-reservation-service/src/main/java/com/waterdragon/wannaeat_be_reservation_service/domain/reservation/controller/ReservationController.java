@@ -153,6 +153,26 @@ public class ReservationController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
+	/**
+	 * 월별 예약 카운트 조회 API
+	 *
+	 * @param year 검색 연도
+	 * @param month 검색 월
+	 * @return 월별 예약 카운트 정보
+	 */
+	@Operation(summary = "월별 예약 카운트 조회 API")
+	@GetMapping("/reservations/restaurants/{restaurantId}/counts")
+	public ResponseEntity<ResponseDto<List<ReservationCountResponseDto>>> getListReservationCount(int year, int month, @RequestHeader(name="userId") Long userId) {
+		List<ReservationCountResponseDto> reservationCounts = reservationService.getListReservationCount(year, month, userId);
+
+		ResponseDto<List<ReservationCountResponseDto>> responseDto = ResponseDto.<List<ReservationCountResponseDto>>builder()
+			.status(HttpStatus.OK.value())
+			.message("월별 예약 카운트 조회 목록")
+			.data(reservationCounts)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
 
 
 }
