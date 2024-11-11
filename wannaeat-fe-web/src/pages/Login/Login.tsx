@@ -26,6 +26,7 @@ const Login: React.FC = () => {
   const dispatch = useDispatch();
   const kakaoLink = import.meta.env.VITE_KAKAO_LOGIN_URL;
   const googleLink = import.meta.env.VITE_GOOGLE_LOGIN_URL;
+  console.log(import.meta.env.VITE_KAKAO_LOGIN_URL);
   const navigate = useNavigate();
   const handleKakaoLoginButtonClick = () => {
     window.location.replace(kakaoLink);
