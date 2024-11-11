@@ -114,5 +114,25 @@ public class ReservationController {
 		return new ResponseEntity<>(responseDto, HttpStatus.CREATED);
 	}
 
+	/**
+	 * 로그인한 고객의 예약 내역을 받아오는 API
+	 *
+	 * @param pageable 페이징 정보
+	 * @return 예약 리스트 정보
+	 */
+	@Operation(summary = "로그인 사용자 예약 정보 조회 API")
+	@GetMapping("/reservations/users")
+	public ResponseEntity<ResponseDto<Page<ReservationDetailResponseDto>>> getListReservation(Pageable pageable, @RequestHeader(name="userId") Long userId) {
+		Page<ReservationDetailResponseDto> reservations = reservationService.getListReservation(pageable, userId);
+
+		ResponseDto<Page<ReservationDetailResponseDto>> responseDto = ResponseDto.<Page<ReservationDetailResponseDto>>builder()
+			.status(HttpStatus.OK.value())
+			.message("예약 리스트 조회 목록")
+			.data(reservations)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
 
 }
