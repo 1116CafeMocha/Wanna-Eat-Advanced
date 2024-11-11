@@ -44,7 +44,7 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 	Optional<Reservation> findByReservationUrlWithRestaurant(@Param("reservationUrl") String reservationUrl);
 
 	@Query(
-		"SELECT NEW com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.response.ReservationCountResponseDto(DAY(r.reservationDate), COUNT(r)) "
+		"SELECT NEW com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationCountResponseDto(DAY(r.reservationDate), COUNT(r)) "
 			+
 			"FROM Reservation r " +
 			"WHERE r.restaurantId = :restaurantId " +
