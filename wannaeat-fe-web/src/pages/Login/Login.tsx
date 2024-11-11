@@ -45,7 +45,7 @@ const Login: React.FC = () => {
         const result = await reissue();
         console.log(result);
 
-        const accessToken = result.headers["Authorization-wannaeat"];
+        const accessToken: string = result.headers["Authorization-wannaeat"];
         const decodedJWT = decodeJWT(accessToken);
 
         dispatch(updateEmail(decodedJWT.email));

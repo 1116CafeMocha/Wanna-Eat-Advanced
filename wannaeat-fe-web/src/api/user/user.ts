@@ -13,6 +13,12 @@ export const getMyInfo = async () => {
 export const reissue = async () => {
   return await authWithRefreshClientInstance
     .get("/api/users/reissue")
-    .then((result) => console.log(result))
-    .catch((error) => console.log(error));
+    .then((result) => {
+      console.log(result);
+      return result;
+    })
+    .catch((error) => {
+      console.log(error);
+      return error;
+    });
 };
