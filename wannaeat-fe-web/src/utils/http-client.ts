@@ -29,7 +29,6 @@ const createAuthWithRefreshClientInstance = () => {
     timeout: 20000,
     headers: {
       "Content-Type": "application/json",
-      "Authorization-wannaeat": accessToken,
       "Access-Control-Allow-Origin": import.meta.env.VITE_CLIENT_URL,
       "Access-Control-Allow-Credentials": "true",
     },

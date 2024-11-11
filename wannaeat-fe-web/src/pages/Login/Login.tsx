@@ -21,6 +21,7 @@ import { reissue, getMyInfo } from "@/api/user/user";
 import { decodeJWT } from "@/utils/decode-token";
 import { useDispatch } from "react-redux";
 import { login } from "@/stores/loginSlice";
+import { updateEmail } from "../../stores/userSlice";
 const Login: React.FC = () => {
   const dispatch = useDispatch();
   const kakaoLink = import.meta.env.VITE_KAKAO_LOGIN_URL;
@@ -40,10 +41,14 @@ const Login: React.FC = () => {
 
       // 회원 정보 파악하기
       const fetchMyInfo = async () => {
+        console.log("reissue start");
         const result = await reissue();
-        const accessToken = result.headers["authorization-wannaeat"];
+        console.log(result);
+
+        const accessToken: string = result.headers["Authorization-wannaeat"];
         const decodedJWT = decodeJWT(accessToken);
 
+        dispatch(updateEmail(decodedJWT.email));
         console.log("decodedJWT", decodedJWT);
         if (decodedJWT.role === "CUSTOMER") {
           console.log("손님입니다.");
@@ -67,13 +72,6 @@ const Login: React.FC = () => {
     }
   }, []);
 
-  const handleTestButtonClick = async () => {
-    const test = async () => {
-      const testResult = await getMyInfo();
-      console.log(testResult);
-    };
-    test();
-  };
   return (
     <LoginPageContainer>
       <LoginPageImgBackground src={Man} />
