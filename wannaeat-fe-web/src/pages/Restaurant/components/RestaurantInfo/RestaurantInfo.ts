@@ -2,11 +2,10 @@ import theme from "../../../../styles/theme";
 import styled from "styled-components";
 
 export const RestaurantInfoContainer = styled.div`
-  height: 55vh;
   border-radius: 10px;
   border: 1px solid ${theme.color.gray};
-  padding: 1rem;
-  margin: 2rem;
+  padding: 0.5rem;
+  margin-top: 1rem;
 `;
 
 export const RestaurantTopInputContainer = styled.div`
@@ -23,7 +22,7 @@ export const RestaurantImageInputWrapper = styled.div`
   display: flex;
   flex-direction: column;
   width: 300px;
-  margin: 0 1rem;
+  margin: 0 0.5rem;
 `;
 
 export const RestaurantImageWrapper = styled.div`
@@ -54,26 +53,25 @@ export const RestaurantInputWrapper = styled.div`
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  margin-bottom: 1rem;
+  margin-bottom: 0.3rem;
   width: 500px;
   place-items: center;
-  height: 50px;
+  height: 45px;
   margin-right: 1rem;
 `;
 
 export const RestaurantInputTitle = styled.p`
-  font-weight: 900;
   margin-top: 1rem;
   font-family: "Freesentation-5Medium";
   font-size: ${theme.fontSize.px17};
-  margin-bottom: 5px;
+  margin-bottom: 2px;
 `;
 
 export const RestaurantInputContainer = styled.div`
   text-align: center;
 
   > * {
-    margin: 1rem 0;
+    margin: 0.5rem 0;
   }
 `;
 
@@ -84,7 +82,7 @@ export const RestaurantEditButton = styled.button`
   font-family: "Freesentation-5Medium";
   font-size: ${theme.fontSize.px21};
   padding: 0.5rem;
-
+  margin: 0;
   &:hover {
     background-color: ${theme.color.primary};
     color: white;
@@ -93,7 +91,7 @@ export const RestaurantEditButton = styled.button`
 
 export const RestaurantDropdownInputTitle = styled.p`
   width: 300px;
-  margin: 0 1rem;
+  margin: 0 0.5rem;
   font-family: "Freesentation-5Medium";
   font-size: ${theme.fontSize.px17};
 `;

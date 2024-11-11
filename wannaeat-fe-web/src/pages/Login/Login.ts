@@ -2,18 +2,19 @@ import styled from "styled-components";
 import theme from "@/styles/theme";
 
 const LoginPageContainer = styled.div`
-  display: grid;
-  grid-template-rows: repeat(8, 1fr);
-  width: 30vw;
-  height: 65vh;
-  border-radius: 10px;
-  border: 1px solid ${theme.color.gray};
-  padding: 1%;
-  margin-top: 25vh;
-  justify-self: center;
-  background: ${theme.color.white};
+  display: flex;
+  flex-direction: row;
+  background: pink;
+  height: 100vh;
 `;
 
+const LoginPageImgBackground = styled.img`
+  width: 45vw;
+  height; 80vh;
+  position: fixed;
+  bottom: 0;
+  margin-left: 3rem;
+`;
 const LoginPageLogo = styled.img`
   grid-row: 3;
   width: 14rem;
@@ -34,7 +35,7 @@ const KakaoLoginButton = styled.button`
   background: none;
   color: black;
   cursor: pointer;
-
+  margin-bottom: 1rem;
   &:hover {
     transform: scale(1.05); /* 버튼 커지는 효과 */
     transition: transform 0.2s ease-in-out;
@@ -45,7 +46,7 @@ const KakaoLoginButtonImg = styled.img`
   width: 18rem;
 
   @media (min-width: 480px) {
-    width: 20rem;
+    width: 25rem;
   }
 `;
 
@@ -57,13 +58,14 @@ const GoogleLoginButton = styled.button`
   margin: 0 auto;
   grid-row: 7;
   border: none;
-  border-radius: 0.313rem;
+  border-radius: 0.5rem;
   background: white;
   color: black;
   width: 18rem;
-  height: 2.8rem;
+  height: 4rem;
   padding: 0 0.5rem;
   cursor: pointer;
+  font-size: 40px;
   transition: background-color 0.3s ease, box-shadow 0.3s ease;
 
   /* CSS 우선순위 강화 */
@@ -74,34 +76,58 @@ const GoogleLoginButton = styled.button`
   }
 
   @media (min-width: 480px) {
-    width: 20rem;
-    height: 3rem;
+    width: 25rem;
+    height: 4rem;
   }
 `;
 
 const GoogleLoginButtonImg = styled.img`
-  width: 1.5rem;
-
+  width: 2.5rem;
+  margin-left: 0.5rem;
   @media (min-width: 480px) {
     width: 2rem;
   }
 `;
 
+const LoginPageRightContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  margin-left: 60vw;
+  margin-top: 30vh;
+`;
+
 const GoogleLoginTitle = styled.p`
   margin-left: 1rem;
-  font-size: 0.9rem;
+  font-size: 1.1rem;
   font-family: "Roboto", sans-serif;
   font-weight: 500;
   font-style: normal;
   white-space: nowrap;
+`;
 
-  @media (min-width: 480px) {
-    font-size: 1rem;
+export const LogoStyled = styled.p<{ fontSize?: string }>`
+  font-weight: 400;
+  font-style: normal;
+
+  font-size: ${(props) => props.fontSize || theme.fontSize.px27};
+
+  span {
+    color: black;
   }
+
+  .highlight {
+    font-family: "Pacifico", cursive;
+    color: ${theme.color.primary};
+    font-size: ${(props) => props.fontSize || theme.fontSize.px27};
+  }
+
+  font-family: "Pacifico", cursive;
+  align-content: center;
 `;
 
 export {
   LoginPageContainer,
+  LoginPageImgBackground,
   LoginPageLogo,
   LoginPageTitle,
   KakaoLoginButton,
@@ -109,4 +135,5 @@ export {
   GoogleLoginButton,
   GoogleLoginButtonImg,
   GoogleLoginTitle,
+  LoginPageRightContainer,
 };
