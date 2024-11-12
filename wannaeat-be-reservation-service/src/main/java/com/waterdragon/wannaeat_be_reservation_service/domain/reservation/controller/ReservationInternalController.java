@@ -54,4 +54,33 @@ public class ReservationInternalController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
+	/**
+	 * 예약 테이블 조회 API
+	 * @param reservationId 예약 id
+	 * @return 예약 테이블 정보
+	 */
+	@GetMapping("/reservations/{reservationId}/table")
+	public ResponseEntity<ResponseDto<ReservationListTableNumberInternalResponseDto>> getReservationTableNumberByReservationId(
+		@PathVariable Long reservationId) {
+
+		int memberCnt = 0;
+		Optional<Reservation> reservation = reservationRepository.findById(reservationId);
+		List<Integer> tableNumbers = null;
+
+		if (reservation.isPresent()) {
+			List<ReservationTable> reservationTables = reservation.get().getReservationTables();
+			tableNumbers = reservationTables.stream().map(ReservationTable::getTableId).toList();
+		}
+
+		ResponseDto<ReservationListTableNumberInternalResponseDto> responseDto = ResponseDto.<ReservationListTableNumberInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("예약 테이블 정보")
+			.data(ReservationListTableNumberInternalResponseDto.builder()
+				.tableNumbers(tableNumbers)
+				.build())
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
 }
