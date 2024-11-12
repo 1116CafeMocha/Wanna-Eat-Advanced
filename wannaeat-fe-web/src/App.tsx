@@ -4,7 +4,7 @@ import { createGlobalStyle } from "styled-components";
 import theme from "@/styles/theme.ts";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
-import { requestPermission } from "./utils/firebase-messaging-sw.ts";
+import { requestPermission } from "./utils/firebaseCloudMessaging.ts";
 import { useEffect } from "react";
 
 export const GlobalStyle = createGlobalStyle`
@@ -82,20 +82,19 @@ export const GlobalStyle = createGlobalStyle`
 
 const App = () => {
   useEffect(() => {
-    // 알림 권한 요청
-    requestPermission();
-
     // 서비스 워커 등록
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker
-        .register(`${import.meta.env.BASE_URL}/firebase-messaging-sw.js`)
-        .then((registration) => {
+        .register(`/firebase-messaging-sw.js`)
+        .then((registration: ServiceWorkerRegistration) => {
           console.log("Firebase Service Worker 등록 완료:", registration);
         })
-        .catch((error) => {
+        .catch((error: Error) => {
           console.error("Firebase Service Worker 등록 실패:", error);
         });
     }
+    // 알림 권한 요청
+    requestPermission();
   }, []);
 
   return (

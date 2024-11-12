@@ -10,7 +10,7 @@ const LoginPageContainer = styled.div`
 
 const LoginPageImgBackground = styled.img`
   width: 45vw;
-  height; 80vh;
+  height: 80vh;
   position: fixed;
   bottom: 0;
   margin-left: 3rem;
