@@ -2,6 +2,7 @@ package com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.control
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -10,9 +11,13 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.service.MenuService;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.Restaurant;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.RestaurantStructure;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.Table;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.detail.RestaurantDetailUserIdInternalResponseDto;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.request.list.RestaurantListMenuNameImageInternalRequestDto;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.response.list.RestaurantListMenuNameImageInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.request.detail.RestaurantDetailTimeInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.response.detail.RestaurantDetailIdNameImageInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.response.detail.RestaurantDetailIdNameInternalResponseDto;
@@ -30,6 +35,7 @@ import lombok.RequiredArgsConstructor;
 public class RestaurantInternalController {
 
 	private final RestaurantService restaurantService;
+	private final MenuService menuService;
 	private final RestaurantRepository restaurantRepository;
 	private final RestaurantStructureRepository restaurantStructureRepository;
 
@@ -163,7 +169,7 @@ public class RestaurantInternalController {
 	/**
 	 * 매장 테이블 목록 조회 API
 	 *
-	 * @return restaurantDetailIdNameImageInternalResponseDto 매장명, 대표 이미지
+	 * @return RestaurantListTableNumberInternalResponseDto 매장 테이블 목록
 	 */
 	@GetMapping("/restaurants-structure/{restaurantId}/table")
 	public ResponseEntity<ResponseDto<RestaurantListTableNumberInternalResponseDto>> getListRestaurantTableNumberByRestaurantId(
@@ -185,6 +191,26 @@ public class RestaurantInternalController {
 			.status(HttpStatus.OK.value())
 			.message("매장 테이블 번호 목록 정보")
 			.data(restaurantListTableNumberInternalResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 메뉴명, 이미지 정보 조회 API
+	 * @param restaurantListMenuNameImageInternalRequestDto
+	 * @return
+	 */
+	@GetMapping("/restaurants/alarms/menus")
+	public ResponseEntity<ResponseDto<RestaurantListMenuNameImageInternalResponseDto>> getListMenuNameImageByMenuId(
+		RestaurantListMenuNameImageInternalRequestDto restaurantListMenuNameImageInternalRequestDto) {
+
+		RestaurantListMenuNameImageInternalResponseDto restaurantListMenuNameImageInternalResponseDto = menuService.getListMenuNameImageByMenuId(restaurantListMenuNameImageInternalRequestDto.getMenus());
+
+		ResponseDto<RestaurantListMenuNameImageInternalResponseDto> responseDto = ResponseDto.<RestaurantListMenuNameImageInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("메뉴명, 이미지 정보")
+			.data(restaurantListMenuNameImageInternalResponseDto)
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
