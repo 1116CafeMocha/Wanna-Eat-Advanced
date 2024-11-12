@@ -1,4 +1,4 @@
-import { authClientInstance } from "@/utils/http-client";
+import { authClientInstance, authWithRefreshClientInstance } from "@/utils/http-client";
 
 // 레스토랑 ID를 가져오는 공통 함수
 const getRestaurantId = (): number => {
@@ -20,9 +20,9 @@ const handleApiError = (error: unknown, message: string): void => {
 const prepareImageFile = (image: Blob | File | null): File | Blob | null => {
   if (!image) return null;
   if (!(image instanceof File) && image instanceof Blob) {
-    return new File([image], 'decorated_image.png', { type: 'image/png' });
+    return new File([image], "decorated_image.png", { type: "image/png" });
   }
-  if (!['image/jpeg', 'image/png', 'image/gif'].includes(image.type)) {
+  if (!["image/jpeg", "image/png", "image/gif"].includes(image.type)) {
     console.warn(`Unsupported image format: ${image.type}`);
     return null;
   }
@@ -38,140 +38,132 @@ const appendMenuDataToFormData = (
 ) => {
   formData.append(
     key,
-    new Blob([JSON.stringify({ ...data, restaurantId })], { type: 'application/json' })
+    new Blob([JSON.stringify({ ...data, restaurantId })], { type: "application/json" })
   );
 };
 
-// API 엔드포인트 상수
-const API_BASE_URL = import.meta.env.VITE_REST_API_URL;
-
 // 카테고리 조회 API
-export const fetchCategories = async (): Promise<{ menuCategoryId: number; menuCategoryName: string }[]> => {
+export const fetchCategories = async () => {
   const restaurantId = getRestaurantId();
-  try {
-    const response = await authClientInstance.get(`${API_BASE_URL}/api/public/restaurants/${restaurantId}/menu-categories`);
-    return response.data.data.menuCategories; 
-  } catch (error) {
-    handleApiError(error, 'Failed to fetch categories');
-    return []; // 에러 발생 시 빈 배열 반환
-  }
+  return await authClientInstance
+    .get("/api/public/restaurants/" + restaurantId + "/menu-categories")
+    .then((response) => response.data.data.menuCategories)
+    .catch((error) => {
+      handleApiError(error, "Failed to fetch categories");
+      return [];
+    });
 };
 
 // 카테고리 생성 API
-export const createCategory = async (categoryName: string): Promise<unknown> => {
+export const createCategory = async (categoryName: string) => {
   const restaurantId = getRestaurantId();
-  try {
-    const response = await authClientInstance.post(`${API_BASE_URL}/api/menu-categories`, {
-      menuCategoryName: categoryName,
-      restaurantId,
-    });
-    return response.data;
-  } catch (error) {
-    handleApiError(error, 'Failed to register category');
-  }
+  return await authClientInstance
+    .post("api/menus/categories", { menuCategoryName: categoryName, restaurantId })
+    .then((response) => response.data)
+    .catch((error) => handleApiError(error, "Failed to register category"));
 };
 
 // 카테고리 수정 API
-export const updateCategory = async (categoryId: number, categoryName: string): Promise<unknown> => {
-  try {
-    const response = await authClientInstance.patch(`${API_BASE_URL}/api/menu-categories/${categoryId}`, {
-      menuCategoryName: categoryName,
-    });
-    return response.data;
-  } catch (error) {
-    handleApiError(error, 'Failed to update category');
-  }
+export const updateCategory = async (categoryId: number, categoryName: string) => {
+  return await authClientInstance
+    .patch("/api/menus/categories/" + categoryId, { menuCategoryName: categoryName })
+    .then((response) => response.data)
+    .catch((error) => handleApiError(error, "Failed to update category"));
 };
 
 // 카테고리 삭제 API
-export const deleteCategory = async (categoryId: number): Promise<unknown> => {
+export const deleteCategory = async (categoryId: number) => {
+  return await authClientInstance
+    .delete("/api/menus/categories/" + categoryId)
+    .then((response) => response.data)
+    .catch((error) => handleApiError(error, "Failed to delete category"));
+};
+
+// 매장별 메뉴 목록 조회 API
+export const fetchMenuListByRestaurant = async () => {
+  const restaurantId = getRestaurantId();
   try {
-    const response = await authClientInstance.delete(`${API_BASE_URL}/api/menu-categories/${categoryId}`);
-    return response.data;
+    const response = await authClientInstance.get(`/api/public/restaurants/${restaurantId}/menus`);
+    return response.data?.data?.menuListByCategoryResponseDtos || [];
   } catch (error) {
-    handleApiError(error, 'Failed to delete category');
+    handleApiError(error, "Failed to fetch menu list by restaurant");
+    return [];
   }
 };
 
-// // 메뉴 생성 API
-// export const createMenu = async (
-//   menuData: Record<string, unknown>,
-//   menuImage: Blob | File | null
-// ): Promise<unknown> => {
-//   const restaurantId = getRestaurantId();
-//   const formData = new FormData();
-//   appendMenuDataToFormData(formData, menuData, restaurantId, 'menuRegisterRequestDto');
+// 메뉴 생성 API
+export const createMenu = async (menuData: Record<string, unknown>, menuImage: Blob | File | null) => {
+  const restaurantId = getRestaurantId();
+  const formData = new FormData();
+  appendMenuDataToFormData(formData, { ...menuData, restaurantId }, restaurantId, "menuRegisterRequestDto");
 
-//   const imageFile = prepareImageFile(menuImage);
-//   if (imageFile) {
-//     formData.append('menuImage', imageFile);
-//   }
+  const imageFile = prepareImageFile(menuImage);
+  if (imageFile) {
+    formData.append("menuImage", imageFile);
+  }
 
-//   try {
-//     const response = await authClientInstance.post(API_ENDPOINTS.MENUS, formData, {
-//       headers: { 'Content-Type': 'multipart/form-data' },
-//       timeout: 40000,
-//     });
-//     return response.data;
-//   } catch (error) {
-//     handleApiError(error, 'Failed to register menu');
-//   }
-// };
+  return await authClientInstance
+    .post("/api/menus", formData, { headers: { "Content-Type": "multipart/form-data" }, timeout: 40000 })
+    .then((response) => response.data)
+    .catch((error) => handleApiError(error, "Failed to register menu"));
+};
 
-// // 메뉴 수정 API
-// export const updateMenu = async (
-//   menuId: string,
-//   menuData: Record<string, unknown>,
-//   menuImage: Blob | File | null
-// ): Promise<unknown> => {
-//   const restaurantId = getRestaurantId();
-//   const formData = new FormData();
-//   appendMenuDataToFormData(formData, menuData, restaurantId, 'menuEditRequestDto');
+// 메뉴 수정 API
+export const updateMenu = async (menuId: string, menuData: Record<string, unknown>, menuImage: Blob | File | null) => {
+  const restaurantId = getRestaurantId();
+  const formData = new FormData();
+  appendMenuDataToFormData(formData, menuData, restaurantId, "menuEditRequestDto");
 
-//   const imageFile = prepareImageFile(menuImage);
-//   if (imageFile) {
-//     formData.append('menuImage', imageFile);
-//   }
+  const imageFile = prepareImageFile(menuImage);
+  if (imageFile) {
+    formData.append("menuImage", imageFile);
+  }
 
-//   try {
-//     const response = await authClientInstance.patch(`${API_ENDPOINTS.MENUS}/${menuId}`, formData, {
-//       headers: { 'Content-Type': 'multipart/form-data' },
-//     });
-//     return response.data;
-//   } catch (error) {
-//     handleApiError(error, 'Failed to update menu');
-//   }
-// };
+  return await authClientInstance
+    .patch("/api/menus/" + menuId, formData, { headers: { "Content-Type": "multipart/form-data" } })
+    .then((response) => response.data)
+    .catch((error) => handleApiError(error, "Failed to update menu"));
+};
 
-// // 메뉴 삭제 API
-// export const deleteMenu = async (menuId: string): Promise<unknown> => {
-//   try {
-//     const response = await authClientInstance.delete(`${API_ENDPOINTS.MENUS}/${menuId}`);
-//     return response.data;
-//   } catch (error) {
-//     handleApiError(error, 'Failed to delete menu');
-//   }
-// };
+// 메뉴 삭제 API
+export const deleteMenu = async (menuId: number) => {
+  return await authClientInstance
+    .delete("/api/menus/" + menuId)
+    .then((response) => response.data)
+    .catch((error) => handleApiError(error, "Failed to delete menu"));
+};
 
-// // 이미지 처리 API 호출
-// export const editImage = async (imageFile: Blob | File): Promise<Blob | void> => {
-//   const ngrokBaseUrl = process.env.REACT_APP_NGROK_BASE_URL;
+// 이미지 처리 API 호출 함수
+export const editImage = async (imageFile: Blob | File, timeout: number = 3000000): Promise<Blob | void> => {
+  const ngrokBaseUrl = import.meta.env.VITE_NGROK_BASE_URL;
 
-//   if (!ngrokBaseUrl) {
-//     console.error('Ngrok URL is not configured.');
-//     return;
-//   }
+  if (!ngrokBaseUrl) {
+    console.error("Ngrok URL is not configured.");
+    return;
+  }
 
-//   const formData = new FormData();
-//   formData.append('file', imageFile);
+  const formData = new FormData();
+  formData.append("file", imageFile);
 
-//   try {
-//     const response = await fetch(`${ngrokBaseUrl}/edit-image`, {
-//       method: 'POST',
-//       body: formData,
-//     });
-//     return await response.blob();
-//   } catch (error) {
-//     handleApiError(error, 'Failed to edit image');
-//   }
-// };
+  try {
+    return await fetchWithTimeout(ngrokBaseUrl + "/edit-image", {
+      method: "POST",
+      body: formData,
+    }, timeout).then((response) => response.blob());
+  } catch (error) {
+    console.error("Failed to edit image:", error);
+  }
+};
+
+// fetchWithTimeout 함수 정의 (타임아웃 처리)
+const fetchWithTimeout = async (url: string, options: RequestInit, timeout: number): Promise<Response> => {
+  const controller = new AbortController();
+  const id = setTimeout(() => controller.abort(), timeout); // timeout 이후 요청 취소
+
+  const response = await fetch(url, {
+    ...options,
+    signal: controller.signal
+  });
+  clearTimeout(id); // 요청 완료 시 타이머 클리어
+  return response;
+};
