@@ -8,4 +8,6 @@ import com.waterdragon.wannaeat_be_alarm_service.domain.alarm.dto.external.respo
 public interface AlarmService {
 
 	void registerAlarm(AlarmRegisterRequestInternalDto AlarmRegisterRequestInternalDto);
+
+	List<AlarmGetResponseDto> getListAlarmByUserId(Long userId);
 }
