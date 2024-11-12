@@ -21,12 +21,16 @@ import { reissue, getMyInfo } from "@/api/user/user";
 import { decodeJWT } from "@/utils/decode-token";
 import { useDispatch } from "react-redux";
 import { login } from "@/stores/loginSlice";
-import { updateEmail, updateNickname } from "../../stores/userSlice";
+import {
+  updateEmail,
+  updateNickname,
+  updateRestaurantName,
+  updateSocialType,
+} from "../../stores/userSlice";
 const Login: React.FC = () => {
   const dispatch = useDispatch();
   const kakaoLink = import.meta.env.VITE_KAKAO_LOGIN_URL;
   const googleLink = import.meta.env.VITE_GOOGLE_LOGIN_URL;
-  console.log(import.meta.env.VITE_KAKAO_LOGIN_URL);
   const navigate = useNavigate();
   const handleKakaoLoginButtonClick = () => {
     window.location.replace(kakaoLink);
@@ -38,23 +42,20 @@ const Login: React.FC = () => {
 
   useEffect(() => {
     const getLoginStatus = async () => {
-      console.log("hi");
-
       // 회원 정보 파악하기
       const fetchMyInfo = async () => {
-        console.log("reissue start");
         const result = await reissue();
-        console.log(result);
 
         const accessToken: string = result.headers["authorization-wannaeat"];
         const decodedJWT = decodeJWT(accessToken);
-
+        dispatch(updateEmail(decodedJWT.email));
+        dispatch(updateSocialType(decodedJWT.socialType));
         if (decodedJWT.role === "CUSTOMER") {
           navigate("/customer");
         } else if (decodedJWT.role === "MANAGER") {
           dispatch(login());
           dispatch(updateNickname(decodedJWT.nickname));
-          dispatch(updateEmail(decodedJWT.email));
+          dispatch(updateRestaurantName(decodedJWT.restaurantName));
           localStorage.setItem("restaurantId", decodedJWT.restaurantId);
           navigate("/");
         } else {
@@ -71,8 +72,13 @@ const Login: React.FC = () => {
     }
   }, []);
 
+  const handleTestButton = async () => {
+    const result = await getMyInfo();
+    console.log(result);
+  };
   return (
     <LoginPageContainer>
+      <button onClick={handleTestButton}>test</button>
       <LoginPageImgBackground src={Man} />
       <LoginPageRightContainer>
         <LogoStyled fontSize={"6rem"}>
