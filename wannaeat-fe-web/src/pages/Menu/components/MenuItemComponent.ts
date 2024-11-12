@@ -7,7 +7,7 @@ export const MenuItemContainer = styled.div`
   border-radius: 8px;
 `;
 
-export const MenuItemImage = styled.div`
+export const MenuItemImage = styled.img`
   width: 100%;
   height: 150px;
   background-color: #f0f0f0;

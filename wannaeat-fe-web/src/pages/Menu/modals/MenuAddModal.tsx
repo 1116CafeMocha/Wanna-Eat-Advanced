@@ -1,27 +1,47 @@
 import React, { useState } from 'react';
-import { ModalOverlay, ModalContent, Input, ButtonGroup, ConfirmButton, CancelButton, ImagePreview, PlusContainer, PlusIcon, HiddenFileInput } from './MenuAddModal';
+import { 
+  ModalOverlay, ModalContent, Input, ButtonGroup, ConfirmButton, 
+  CancelButton, ImagePreview, PlusContainer, PlusIcon, HiddenFileInput, Select 
+} from './MenuAddModal';
 import Plus from '@/assets/menu/Plus.svg';
+
+interface Category {
+  menuCategoryId: number;
+  menuCategoryName: string;
+}
 
 interface MenuModalProps {
   onClose: () => void;
-  onSubmit: (menu: { name: string; price: string; description: string; image: File | null }) => void;
+  onSubmit: (menu: { menuName: string; menuPrice: number; menuDescription: string; menuImage: File | null; menuCategoryId: number }) => void;
+  categories: Category[];
 }
 
-const MenuModal: React.FC<MenuModalProps> = ({ onClose, onSubmit }) => {
+const MenuModal: React.FC<MenuModalProps> = ({ onClose, onSubmit, categories }) => {
   const [name, setName] = useState('');
   const [price, setPrice] = useState('');
   const [description, setDescription] = useState('');
+  const [categoryId, setCategoryId] = useState('');
   const [image, setImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string>('');
 
   const handleConfirm = () => {
-    if (name && price && description) {
-      onSubmit({ name, price, description, image });
+    if (name && price && description && categoryId) {
+      const newMenu = {
+        menuName: name,
+        menuPrice: parseInt(price, 10),
+        menuDescription: description,
+        menuImage: image,
+        menuCategoryId: parseInt(categoryId, 10),
+      };
+
+      onSubmit(newMenu);
       setName('');
       setPrice('');
       setDescription('');
+      setCategoryId('');
       setImage(null);
       setImagePreview('');
+      onClose();
     }
   };
 
@@ -41,21 +61,18 @@ const MenuModal: React.FC<MenuModalProps> = ({ onClose, onSubmit }) => {
     <ModalOverlay>
       <ModalContent>
         <h3>새 메뉴 추가</h3>
-        <br/>
         <Input
           type="text"
           placeholder="메뉴 이름"
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-        <br/>
         <Input
           type="text"
           placeholder="가격"
           value={price}
           onChange={(e) => setPrice(e.target.value)}
         />
-        <br/>
         <Input
           type="text"
           placeholder="설명"
@@ -63,19 +80,27 @@ const MenuModal: React.FC<MenuModalProps> = ({ onClose, onSubmit }) => {
           onChange={(e) => setDescription(e.target.value)}
         />
 
+        {/* 커스텀 스타일을 적용한 카테고리 드롭다운 */}
+        <Select value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
+          <option value="">카테고리 선택</option>
+          {categories.map((category) => (
+            <option key={category.menuCategoryId} value={category.menuCategoryId}>
+              {category.menuCategoryName}
+            </option>
+          ))}
+        </Select>
+
         <HiddenFileInput
           id="fileInput"
           type="file"
           accept="image/*"
           onChange={handleImageChange}
         />
-        
-        <br/>
+
         <PlusContainer>
           <span>사진 추가</span>
           <PlusIcon src={Plus} alt="이미지 추가" onClick={triggerFileInput} />
         </PlusContainer>
-        <br/>
 
         {imagePreview && <ImagePreview src={imagePreview} alt="미리보기 이미지" />}
 

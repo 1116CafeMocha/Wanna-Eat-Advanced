@@ -19,6 +19,7 @@ interface CategoryItemProps {
   onConfirmEdit: () => void;
   onCancelEdit: () => void;
   onDelete: () => void;
+  onClick?: () => void; // 선택적 onClick prop으로 변경
 }
 
 const CategoryItem: React.FC<CategoryItemProps> = ({
@@ -30,9 +31,10 @@ const CategoryItem: React.FC<CategoryItemProps> = ({
   onConfirmEdit,
   onCancelEdit,
   onDelete,
+  onClick, // onClick prop (optional로 설정)
 }) => {
   return (
-    <CategoryItemContainer>
+    <CategoryItemContainer onClick={!isEditing && onClick ? onClick : undefined}> {/* 클릭 시 onClick 호출 */}
       {isEditing ? (
         <>
           <EditInput
@@ -50,10 +52,10 @@ const CategoryItem: React.FC<CategoryItemProps> = ({
         <>
           <span>{name}</span>
           <ButtonGroup>
-            <IconButton onClick={onEdit}>
+            <IconButton onClick={(e) => { e.stopPropagation(); onEdit(); }}> {/* stopPropagation으로 부모 클릭 방지 */}
               <img src={Edit} alt="Edit" />
             </IconButton>
-            <IconButton onClick={onDelete}>
+            <IconButton onClick={(e) => { e.stopPropagation(); onDelete(); }}> {/* stopPropagation으로 부모 클릭 방지 */}
               <img src={Delete} alt="Delete" />
             </IconButton>
           </ButtonGroup>

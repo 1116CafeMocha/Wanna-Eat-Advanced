@@ -93,3 +93,31 @@ export const ImagePreview = styled.img`
   border: 1px solid #ddd;
   display: block;
 `;
+
+export const Select = styled.select`
+  width: 100%;
+  padding: 0.5rem;
+  margin: 0.5rem 0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  appearance: none; /* 기본 드롭다운 화살표 제거 */
+  background-color: white;
+  font-size: 1rem;
+  color: #333;
+  position: relative;
+  
+  &:hover {
+    border-color: ${theme.color.primary};
+  }
+
+  &::after {
+    content: '▼';
+    font-size: 0.8rem;
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #666;
+  }
+`;
