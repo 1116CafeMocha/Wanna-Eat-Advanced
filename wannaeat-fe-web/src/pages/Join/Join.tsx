@@ -104,8 +104,8 @@ const Join = () => {
     if (result.status === 201) {
       dispatch(updateNickname(nickname));
       dispatch(login());
-      navigate("/");
       alert("회원가입을 완료했습니다");
+      navigate("/restaurant-regist");
     }
   };
   return (

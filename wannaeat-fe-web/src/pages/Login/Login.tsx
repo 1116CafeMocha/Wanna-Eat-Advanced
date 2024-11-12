@@ -21,11 +21,10 @@ import { reissue, getMyInfo } from "@/api/user/user";
 import { decodeJWT } from "@/utils/decode-token";
 import { useDispatch } from "react-redux";
 import { login } from "@/stores/loginSlice";
-import { useAppSelector } from "@/stores/store";
 import {
-  selectNickname,
   updateEmail,
   updateNickname,
+  updateRestaurantName,
   updateSocialType,
 } from "../../stores/userSlice";
 const Login: React.FC = () => {
@@ -56,6 +55,7 @@ const Login: React.FC = () => {
         } else if (decodedJWT.role === "MANAGER") {
           dispatch(login());
           dispatch(updateNickname(decodedJWT.nickname));
+          dispatch(updateRestaurantName(decodedJWT.restaurantName));
           localStorage.setItem("restaurantId", decodedJWT.restaurantId);
           navigate("/");
         } else {
