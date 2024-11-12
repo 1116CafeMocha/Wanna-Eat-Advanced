@@ -3,7 +3,7 @@ import MenuItem from './MenuItemComponent.tsx';
 import { MenuListContainer, HeaderContainer, AddButton, ItemsContainer } from './MenuListComponent.ts';
 import MenuModal from '../modals/MenuAddModal.tsx';
 import Plus from '@/assets/menu/Plus.svg';
-import { fetchMenuListByRestaurant, createMenu, fetchCategories } from '@/api/menu/menu.ts';
+import { fetchMenuListByRestaurant, createMenu, fetchCategories, deleteMenu } from '@/api/menu/menu.ts';
 
 interface Menu {
   menuId: number;
@@ -11,26 +11,26 @@ interface Menu {
   menuPrice: number;
   menuDescription: string;
   menuImage: string;
+  menuCategoryName: string;
 }
 
-interface CategoryWithId {
+interface Category {
   menuCategoryId: number;
   menuCategoryName: string;
 }
 
-interface CategoryWithoutId {
-  menuCategoryName: string;
-  menuDetailResponseDtos: Menu[];
+interface MenuListProps {
+  selectedCategoryName: string | null;
 }
 
-const MenuList: React.FC = () => {
+const MenuList: React.FC<MenuListProps> = ({ selectedCategoryName }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [menus, setMenus] = useState<(Menu & { menuCategoryName: string })[]>([]);
-  const [categories, setCategories] = useState<CategoryWithId[]>([]);
+  const [menus, setMenus] = useState<Menu[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
 
   const loadMenus = async () => {
     try {
-      const menuData: CategoryWithoutId[] = await fetchMenuListByRestaurant();
+      const menuData: { menuCategoryName: string; menuDetailResponseDtos: Menu[] }[] = await fetchMenuListByRestaurant();
       const flattenedMenus = menuData.flatMap((category) =>
         category.menuDetailResponseDtos.map((menu) => ({
           ...menu,
@@ -45,7 +45,7 @@ const MenuList: React.FC = () => {
 
   const loadCategories = async () => {
     try {
-      const categoryData: CategoryWithId[] = await fetchCategories();
+      const categoryData = await fetchCategories();
       setCategories(categoryData);
     } catch (error) {
       console.error("Failed to fetch categories:", error);
@@ -56,6 +56,10 @@ const MenuList: React.FC = () => {
     loadMenus();
     loadCategories();
   }, []);
+
+  const filteredMenus = selectedCategoryName
+    ? menus.filter((menu) => menu.menuCategoryName === selectedCategoryName)
+    : menus;
 
   const handleAddMenu = () => {
     setIsModalOpen(true);
@@ -84,6 +88,15 @@ const MenuList: React.FC = () => {
     }
   };
 
+  const handleDeleteMenu = async (menuId: number) => {
+    try {
+      await deleteMenu(menuId);
+      setMenus((prevMenus) => prevMenus.filter((menu) => menu.menuId !== menuId));
+    } catch (error) {
+      console.error("Failed to delete menu:", error);
+    }
+  };
+
   return (
     <MenuListContainer>
       <HeaderContainer>
@@ -94,7 +107,7 @@ const MenuList: React.FC = () => {
       </HeaderContainer>
       
       <ItemsContainer>
-        {menus.map((menu) => (
+        {filteredMenus.map((menu) => (
           <MenuItem
             key={menu.menuId}
             id={menu.menuId}
@@ -103,6 +116,7 @@ const MenuList: React.FC = () => {
             price={`${menu.menuPrice}원`}
             description={menu.menuDescription}
             image={menu.menuImage}
+            onDelete={() => handleDeleteMenu(menu.menuId)}
           />
         ))}
       </ItemsContainer>

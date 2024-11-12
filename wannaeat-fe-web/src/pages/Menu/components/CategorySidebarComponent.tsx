@@ -12,8 +12,18 @@ import CategoryItem from './CategoryItemComponent.tsx';
 import Plus from '@/assets/menu/Plus.svg';
 import { fetchCategories, createCategory, updateCategory, deleteCategory } from '@/api/menu/menu.ts';
 
-const CategorySidebar = () => {
-  const [categories, setCategories] = useState<{ menuCategoryId: number; menuCategoryName: string }[]>([]);
+interface CategorySidebarProps {
+  selectedCategoryName: string | null;
+  onSelectCategory: (categoryName: string) => void;
+}
+
+interface Category {
+  menuCategoryId: number;
+  menuCategoryName: string;
+}
+
+const CategorySidebar: React.FC<CategorySidebarProps> = ({ selectedCategoryName, onSelectCategory }) => {
+  const [categories, setCategories] = useState<Category[]>([]);
   const [isAdding, setIsAdding] = useState(false);
   const [newCategoryName, setNewCategoryName] = useState('');
   const [editingCategoryId, setEditingCategoryId] = useState<number | null>(null);
@@ -74,7 +84,7 @@ const CategorySidebar = () => {
   const handleDeleteCategory = async (categoryId: number) => {
     try {
       await deleteCategory(categoryId);
-      await loadCategories(); // 최신 데이터로 갱신
+      await loadCategories();
     } catch (error) {
       console.error("Failed to delete category:", error);
     }
@@ -94,6 +104,8 @@ const CategorySidebar = () => {
           <CategoryItem
             key={category.menuCategoryId}
             name={category.menuCategoryName}
+            onClick={() => onSelectCategory(category.menuCategoryName)}
+            isSelected={selectedCategoryName === category.menuCategoryName}
             isEditing={editingCategoryId === category.menuCategoryId}
             editingName={editingCategoryName}
             onEdit={() => handleEditCategory(category.menuCategoryId, category.menuCategoryName)}
