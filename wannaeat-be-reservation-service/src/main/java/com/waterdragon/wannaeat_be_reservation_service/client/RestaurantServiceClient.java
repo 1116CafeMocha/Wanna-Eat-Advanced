@@ -14,7 +14,7 @@ import com.waterdragon.wannaeat_be_reservation_service.response.ResponseDto;
 @FeignClient(name = "restaurant-service")
 public interface RestaurantServiceClient {
 
-	@GetMapping("/internal/users/{userId}/restaurants")
+	@GetMapping("/internal/users/{userId}/restaurant")
 	ResponseEntity<ResponseDto<RestaurantDetailIdNameInternalResponseDto>> getRestaurantIdNameByUserId(
 		@PathVariable(name = "userId") Long userId);
 
@@ -40,7 +40,7 @@ public interface RestaurantServiceClient {
 	boolean validateRestaurantStructureByRestaurantId(@PathVariable Long restaurantId);
 
 	@GetMapping("/internal/restaurants-structure/{restaurantId}/table")
-	public ResponseEntity<ResponseDto<RestaurantListTableNumberInternalResponseDto>> getListRestaurantTableNumberByRestaurantId(
+	ResponseEntity<ResponseDto<RestaurantListTableNumberInternalResponseDto>> getListRestaurantTableNumberByRestaurantId(
 		@PathVariable Long restaurantId);
 
 }
