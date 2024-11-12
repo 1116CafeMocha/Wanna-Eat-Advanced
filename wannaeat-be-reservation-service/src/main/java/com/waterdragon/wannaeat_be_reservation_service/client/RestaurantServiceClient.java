@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailIdNameImageInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailIdNameInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailTimeInternalResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailUserIdInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.list.RestaurantListTableNumberInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.response.ResponseDto;
 
@@ -41,6 +42,10 @@ public interface RestaurantServiceClient {
 
 	@GetMapping("/internal/restaurants-structure/{restaurantId}/table")
 	ResponseEntity<ResponseDto<RestaurantListTableNumberInternalResponseDto>> getListRestaurantTableNumberByRestaurantId(
+		@PathVariable Long restaurantId);
+
+	@GetMapping("internal/restaurants/{restaurantId}/user")
+	ResponseEntity<ResponseDto<RestaurantDetailUserIdInternalResponseDto>> getUserIdByRestaurantId(
 		@PathVariable Long restaurantId);
 
 }
