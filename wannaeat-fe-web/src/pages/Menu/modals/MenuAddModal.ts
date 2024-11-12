@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import theme from "@/styles/theme";
 
 export const ModalOverlay = styled.div`
   position: fixed;
@@ -38,34 +39,57 @@ export const ButtonGroup = styled.div`
 
 export const ConfirmButton = styled.button`
   padding: 0.5rem 1rem;
-  background-color: #4CAF50;
+  background-color: ${theme.color.primary};
   color: white;
   border: none;
   border-radius: 4px;
   cursor: pointer;
 
   &:hover {
-    background-color: #45a049;
+    background-color: ${theme.color.secondary};
   }
 `;
 
 export const CancelButton = styled.button`
   padding: 0.5rem 1rem;
-  background-color: #f44336;
-  color: white;
+  background-color: ${theme.color.gray};
   border: none;
   border-radius: 4px;
   cursor: pointer;
 
   &:hover {
-    background-color: #e53935;
+    background-color: ${theme.color.disabled};
   }
 `;
 
-export const ImagePreview = styled.img`
-  width: 100%;
-  height: auto;
+// 이미지 추가 버튼과 텍스트 컨테이너
+export const PlusContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
   margin-top: 1rem;
+
+  span {
+    margin-right: 0.5rem;
+  }
+`;
+
+export const PlusIcon = styled.img`
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+`;
+
+export const HiddenFileInput = styled.input`
+  display: none;
+`;
+
+// 이미지 미리보기 스타일
+export const ImagePreview = styled.img`
+  width: 150px;
+  height: auto;
+  margin: 1rem auto 0; // + 아이콘 아래 가운데 정렬
   border-radius: 4px;
   border: 1px solid #ddd;
+  display: block;
 `;

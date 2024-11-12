@@ -65,7 +65,10 @@ export const NewCategoryInput = styled.input`
 `;
 
 export const ConfirmButton = styled.button`
-  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.7rem;
   background-color: ${theme.color.primary};
   color: white;
   border: none;
@@ -79,9 +82,12 @@ export const ConfirmButton = styled.button`
 `;
 
 export const CancelButton = styled.button`
-  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.7rem;
   background-color: ${theme.color.gray};
-  &:color: black;
+  color: black;
   border: none;
   border-radius: 4px;
   cursor: pointer;
