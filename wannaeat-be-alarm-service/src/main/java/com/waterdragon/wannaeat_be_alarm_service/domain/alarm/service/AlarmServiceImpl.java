@@ -8,9 +8,9 @@ import org.springframework.stereotype.Service;
 
 import com.waterdragon.wannaeat_be_alarm_service.client.ReservationClient;
 import com.waterdragon.wannaeat_be_alarm_service.client.RestaurantServiceClient;
+import com.waterdragon.wannaeat_be_alarm_service.client.dto.internal.request.list.RestaurantListMenuNameImageInternalRequestDto;
 import com.waterdragon.wannaeat_be_alarm_service.client.dto.internal.request.register.AlarmRegisterRequestInternalDto;
 import com.waterdragon.wannaeat_be_alarm_service.client.dto.internal.response.list.RestaurantListMenuNameImageInternalResponseDto;
-import com.waterdragon.wannaeat_be_alarm_service.client.dto.internal.response.request.list.RestaurantListMenuNameImageInternalRequestDto;
 import com.waterdragon.wannaeat_be_alarm_service.domain.alarm.domain.Alarm;
 import com.waterdragon.wannaeat_be_alarm_service.domain.alarm.dto.external.response.list.AlarmGetResponseDto;
 import com.waterdragon.wannaeat_be_alarm_service.domain.alarm.repository.AlarmRepository;
@@ -27,6 +27,7 @@ public class AlarmServiceImpl implements AlarmService {
 	private final RestaurantServiceClient restaurantServiceClient;
 	private final ReservationClient reservationClient;
 
+	@Override
 	public void registerAlarm(AlarmRegisterRequestInternalDto alarmRegisterRequestInternalDto) {
 		alarmRepository.save(Alarm.builder()
 			.userId(alarmRegisterRequestInternalDto.getUserId())
