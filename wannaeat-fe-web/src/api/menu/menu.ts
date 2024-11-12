@@ -126,16 +126,16 @@ export const updateMenu = async (menuId: string, menuData: Record<string, unknow
 };
 
 // 메뉴 삭제 API
-export const deleteMenu = async (menuId: string) => {
+export const deleteMenu = async (menuId: number) => {
   return await authClientInstance
     .delete("/api/menus/" + menuId)
     .then((response) => response.data)
     .catch((error) => handleApiError(error, "Failed to delete menu"));
 };
 
-// 이미지 처리 API 호출
-export const editImage = async (imageFile: Blob | File): Promise<Blob | void> => {
-  const ngrokBaseUrl = process.env.REACT_APP_NGROK_BASE_URL;
+// 이미지 처리 API 호출 함수
+export const editImage = async (imageFile: Blob | File, timeout: number = 3000000): Promise<Blob | void> => {
+  const ngrokBaseUrl = import.meta.env.VITE_NGROK_BASE_URL;
 
   if (!ngrokBaseUrl) {
     console.error("Ngrok URL is not configured.");
@@ -145,7 +145,25 @@ export const editImage = async (imageFile: Blob | File): Promise<Blob | void> =>
   const formData = new FormData();
   formData.append("file", imageFile);
 
-  return await fetch(ngrokBaseUrl + "/edit-image", { method: "POST", body: formData })
-    .then((response) => response.blob())
-    .catch((error) => handleApiError(error, "Failed to edit image"));
+  try {
+    return await fetchWithTimeout(ngrokBaseUrl + "/edit-image", {
+      method: "POST",
+      body: formData,
+    }, timeout).then((response) => response.blob());
+  } catch (error) {
+    console.error("Failed to edit image:", error);
+  }
+};
+
+// fetchWithTimeout 함수 정의 (타임아웃 처리)
+const fetchWithTimeout = async (url: string, options: RequestInit, timeout: number): Promise<Response> => {
+  const controller = new AbortController();
+  const id = setTimeout(() => controller.abort(), timeout); // timeout 이후 요청 취소
+
+  const response = await fetch(url, {
+    ...options,
+    signal: controller.signal
+  });
+  clearTimeout(id); // 요청 완료 시 타이머 클리어
+  return response;
 };
