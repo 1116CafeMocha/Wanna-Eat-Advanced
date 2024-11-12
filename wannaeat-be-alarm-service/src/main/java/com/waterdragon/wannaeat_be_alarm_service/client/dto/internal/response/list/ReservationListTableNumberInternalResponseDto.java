@@ -11,7 +11,7 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 @NoArgsConstructor
 @AllArgsConstructor
-public class RestaurantListTableNumberInternalResponseDto {
+public class ReservationListTableNumberInternalResponseDto {
 
 	private List<Integer> tableNumbers;
 
