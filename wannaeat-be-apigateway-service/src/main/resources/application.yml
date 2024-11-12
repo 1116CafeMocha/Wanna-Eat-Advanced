@@ -64,6 +64,11 @@ spring:
           predicates:
             - Path=${GATEWAY_RESERVATION_PUBLIC_PREDICATES_PATH}
 
+        - id: alarm-service
+          uri: ${GATEWAY_ALARM_URI}
+          predicates:
+            - Path=${GATEWAY_ALARM_PREDICATES_PATH}
+
       globalcors:
         cors-configurations:
           '[/**]':
