@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { 
   ModalOverlay, ModalContent, Input, ButtonGroup, ConfirmButton, 
-  CancelButton, ImagePreview, PlusContainer, PlusIcon, HiddenFileInput, Select 
+  CancelButton, ImagePreview, PlusContainer, PlusIcon, HiddenFileInput, Select, AICorrectionButton
 } from './MenuAddModal';
 import Plus from '@/assets/menu/Plus.svg';
+import { editImage } from '@/api/menu/menu.ts';
 
 interface Category {
   menuCategoryId: number;
@@ -23,6 +24,7 @@ const MenuModal: React.FC<MenuModalProps> = ({ onClose, onSubmit, categories }) 
   const [categoryId, setCategoryId] = useState('');
   const [image, setImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string>('');
+  const [isAICorrected, setIsAICorrected] = useState(false);
 
   const handleConfirm = () => {
     if (name && price && description && categoryId) {
@@ -41,6 +43,7 @@ const MenuModal: React.FC<MenuModalProps> = ({ onClose, onSubmit, categories }) 
       setCategoryId('');
       setImage(null);
       setImagePreview('');
+      setIsAICorrected(false);
       onClose();
     }
   };
@@ -50,11 +53,29 @@ const MenuModal: React.FC<MenuModalProps> = ({ onClose, onSubmit, categories }) 
     if (file) {
       setImage(file);
       setImagePreview(URL.createObjectURL(file));
+      setIsAICorrected(false); // 새 이미지가 업로드될 때 AI 보정 상태 초기화
     }
   };
 
   const triggerFileInput = () => {
     document.getElementById('fileInput')?.click();
+  };
+
+  const handleAICorrection = async () => {
+    if (!image) return;
+
+    try {
+      const correctedImageBlob = await editImage(image);
+
+      if (correctedImageBlob) {
+        const correctedFile = new File([correctedImageBlob], image.name, { type: image.type });
+        setImage(correctedFile); // 보정된 이미지 파일로 업데이트
+        setImagePreview(URL.createObjectURL(correctedImageBlob)); // 미리보기를 보정된 이미지로 변경
+        setIsAICorrected(true);
+      }
+    } catch (error) {
+      console.error("Failed to apply AI correction:", error);
+    }
   };
 
   return (
@@ -80,7 +101,6 @@ const MenuModal: React.FC<MenuModalProps> = ({ onClose, onSubmit, categories }) 
           onChange={(e) => setDescription(e.target.value)}
         />
 
-        {/* 커스텀 스타일을 적용한 카테고리 드롭다운 */}
         <Select value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
           <option value="">카테고리 선택</option>
           {categories.map((category) => (
@@ -102,7 +122,14 @@ const MenuModal: React.FC<MenuModalProps> = ({ onClose, onSubmit, categories }) 
           <PlusIcon src={Plus} alt="이미지 추가" onClick={triggerFileInput} />
         </PlusContainer>
 
-        {imagePreview && <ImagePreview src={imagePreview} alt="미리보기 이미지" />}
+        {imagePreview && (
+          <div style={{ display: 'flex', alignItems: 'center', marginTop: '1rem' }}>
+            <ImagePreview src={imagePreview} alt="미리보기 이미지" />
+            <AICorrectionButton onClick={handleAICorrection} disabled={isAICorrected}>
+              AI 보정
+            </AICorrectionButton>
+          </div>
+        )}
 
         <ButtonGroup>
           <ConfirmButton onClick={handleConfirm}>추가</ConfirmButton>
