@@ -25,5 +25,3 @@ eureka:
 firebase:
   path: ${FCM_SECRET_KEY_PATH}
 
-# Redirect URL
-redirectURL: ${REDIRECT_URL}
