@@ -15,4 +15,6 @@ public interface AlarmServiceClient {
 	@PostMapping("/internal/alarms")
 	void registerAlarm(@RequestBody AlarmRegisterRequestInternalDto alarmRegisterRequestInternalDto);
 
+	@PostMapping("/internal/alarms/fcm")
+	void sendFcm(@RequestBody AlarmFcmSendRequestInternalDto alarmFcmSendRequestInternalDto);
 }
