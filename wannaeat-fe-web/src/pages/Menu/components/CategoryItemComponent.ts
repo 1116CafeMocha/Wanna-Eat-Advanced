@@ -1,4 +1,5 @@
-import styled from 'styled-components';
+import theme from "@/styles/theme";
+import styled from "styled-components";
 
 export const CategoryItemContainer = styled.div`
   display: flex;
@@ -37,5 +38,46 @@ export const IconButton = styled.button`
 
   &:hover img {
     opacity: 0.8;
+  }
+`;
+
+export const EditInput = styled.input`
+  flex: 1;
+  padding: 4px 8px;
+  margin-right: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+`;
+
+export const ConfirmButton = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.3rem;
+  background-color: ${theme.color.primary};
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-right: 0.5rem;
+
+  &:hover {
+    background-color: ${theme.color.secondary};
+  }
+`;
+
+export const CancelButton = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.3rem;
+  background-color: ${theme.color.gray};
+  color: black;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: ${theme.color.disabled};
   }
 `;
