@@ -18,14 +18,18 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.waterdragon.wannaeat_be_reservation_service.client.AlarmServiceClient;
 import com.waterdragon.wannaeat_be_reservation_service.client.RestaurantServiceClient;
 import com.waterdragon.wannaeat_be_reservation_service.client.UserServiceClient;
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.request.register.AlarmFcmSendRequestInternalDto;
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.request.register.AlarmRegisterRequestInternalDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailIdNameImageInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailIdNameInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailTimeInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.UserDetailIdNameInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.UserDetailRoleInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.list.RestaurantListTableNumberInternalResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.client.enums.AlarmType;
 import com.waterdragon.wannaeat_be_reservation_service.client.enums.Role;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.Reservation;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.ReservationParticipant;
@@ -83,6 +87,7 @@ public class ReservationServiceImpl implements ReservationService {
 	@Value("${spring.qr-expiration-millis}")
 	private int qrCodeExpirationMillis;
 
+	private final AlarmServiceClient alarmServiceClient;
 	private final ReservationRepository reservationRepository;
 	private final ReservationTableRepository reservationTableRepository;
 	private final ReservationParticipantRepository reservationParticipantRepository;
@@ -229,10 +234,27 @@ public class ReservationServiceImpl implements ReservationService {
 
 		registerReservationTable(reservation, reservationRegisterRequestDto.getTableList());
 
-		// alarmService.registerAlarm(reservation, AlarmType.RESERVATION_CONFIRMED);
+		Long ownerId = restaurantServiceClient.getUserIdByRestaurantId(reservation.getRestaurantId()).getBody().getData()
+			.getUserId();
 
-		// fcmUtil.sendFcm(reservation.getUser(), AlarmType.RESERVATION_CONFIRMED);
-		// fcmUtil.sendFcm(reservation.getRestaurant().getUser(), AlarmType.RESERVATION_CONFIRMED);
+		alarmServiceClient.registerAlarm(AlarmRegisterRequestInternalDto.builder()
+			.userId(ownerId)
+			.reservationId(reservation.getReservationId())
+			.menuId(null)
+			.alarmType(AlarmType.RESERVATION_CONFIRMED)
+			.build());
+
+		alarmServiceClient.sendFcm(AlarmFcmSendRequestInternalDto.builder()
+			.userId(ownerId)
+			.reservationId(reservation.getReservationId())
+			.alarmType(AlarmType.RESERVATION_CONFIRMED)
+			.build());
+
+		alarmServiceClient.sendFcm(AlarmFcmSendRequestInternalDto.builder()
+			.userId(userId)
+			.reservationId(reservation.getReservationId())
+			.alarmType(AlarmType.RESERVATION_CONFIRMED)
+			.build());
 
 		ResponseEntity<ResponseDto<UserDetailIdNameInternalResponseDto>> userEntity = userServiceClient.getUserNameByUserId(
 			userId);
@@ -639,6 +661,7 @@ public class ReservationServiceImpl implements ReservationService {
 	 * @param reservationId 취소 예약 아이디
 	 */
 	@Override
+	@Transactional
 	public void removeReservation(Long reservationId, Long userId) {
 		if (reservationId == null) {
 			throw new ReservationNotFoundException("해당 예약이 존재하지 않습니다.");
@@ -663,7 +686,6 @@ public class ReservationServiceImpl implements ReservationService {
 		// }
 
 		List<ReservationTable> reservationTables = reservation.getReservationTables();
-		log.info(reservationTables.toString());
 		// 예약 객체에서 테이블 리스트를 비움
 		reservation.getReservationTables().clear();
 
@@ -674,9 +696,19 @@ public class ReservationServiceImpl implements ReservationService {
 		reservation.remove();
 		reservationRepository.save(reservation);
 
-		// alarmService.registerAlarm(reservation, AlarmType.RESERVATION_CANCELED);
+		alarmServiceClient.registerAlarm(AlarmRegisterRequestInternalDto.builder()
+			.userId(userId)
+			.reservationId(reservationId)
+			.menuId(null)
+			.alarmType(AlarmType.RESERVATION_CANCELED)
+			.build());
 
-		// fcmUtil.sendFcm(reservation.getRestaurant().getUser(), AlarmType.RESERVATION_CANCELED);
+		alarmServiceClient.sendFcm(AlarmFcmSendRequestInternalDto.builder()
+				.userId(userId)
+				.reservationId(reservationId)
+				.alarmType(AlarmType.RESERVATION_CANCELED)
+			.build());
+
 	}
 
 	/**
@@ -700,9 +732,22 @@ public class ReservationServiceImpl implements ReservationService {
 		reservation.edit();
 		reservationRepository.save(reservation);
 
-		// alarmService.registerAlarm(reservation, AlarmType.EXIT_COMPLETED);
-		// fcmUtil.sendFcm(reservation.getRestaurant().getUser(), reservation, AlarmType.EXIT_COMPLETED);
 
+		Long ownerId = restaurantServiceClient.getUserIdByRestaurantId(reservation.getRestaurantId()).getBody().getData()
+			.getUserId();
+
+		alarmServiceClient.registerAlarm(AlarmRegisterRequestInternalDto.builder()
+			.userId(ownerId)
+			.reservationId(reservation.getReservationId())
+			.menuId(null)
+			.alarmType(AlarmType.EXIT_COMPLETED)
+			.build());
+
+		alarmServiceClient.sendFcm(AlarmFcmSendRequestInternalDto.builder()
+			.userId(ownerId)
+			.reservationId(reservation.getReservationId())
+			.alarmType(AlarmType.EXIT_COMPLETED)
+			.build());
 	}
 
 	/**
