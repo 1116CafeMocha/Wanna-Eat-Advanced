@@ -270,13 +270,18 @@ public class JwtService {
 	 * @param response
 	 */
 	public void removeRefreshTokenCookie(HttpServletResponse response) {
-		Cookie refreshTokenCookie = new Cookie(refreshHeader, null);
+		Cookie refreshTokenCookie = new Cookie("refreshHeader", null);
 		refreshTokenCookie.setHttpOnly(true);
-		refreshTokenCookie.setSecure(true); // HTTPS 환경에서만 전송
+		refreshTokenCookie.setSecure(false); // HTTPS가 아닌 환경에서도 전송
 		refreshTokenCookie.setPath("/");
 		refreshTokenCookie.setMaxAge(0); // 쿠키 만료 시간 0으로 설정하여 삭제
 
 		response.addCookie(refreshTokenCookie);
+
+		// SameSite=None 추가
+		response.addHeader("Set-Cookie", String.format("%s=%s; Path=%s; Max-Age=0; HttpOnly; SameSite=None",
+			"refreshHeader", "", "/"));
 	}
+
 
 }
