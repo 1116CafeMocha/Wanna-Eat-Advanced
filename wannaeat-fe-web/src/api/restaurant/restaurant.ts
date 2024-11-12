@@ -34,3 +34,17 @@ export const registRestaurantInfo = async (
     .then((result) => result)
     .catch((error) => error);
 };
+
+export const getRestaurantInfo = async (restaurantId: number) => {
+  return await authClientInstance
+    .get("/api/public/restaurants/" + restaurantId)
+    .then((result) => result)
+    .catch((error) => error);
+};
+
+export const fetchRestaurantInfo = async (restaurantId: number) => {
+  return await authClientInstance
+    .patch("/api/restaurants/" + restaurantId)
+    .then((result) => result)
+    .catch((error) => error);
+};
