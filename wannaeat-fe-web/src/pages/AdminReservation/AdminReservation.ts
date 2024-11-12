@@ -48,6 +48,14 @@ export const ReservationList = styled.div`
   display: flex;
   flex-direction: column;
   gap: 10px;
+  max-height: 51vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 `;
 
 export const ReservationItem = styled.div`
