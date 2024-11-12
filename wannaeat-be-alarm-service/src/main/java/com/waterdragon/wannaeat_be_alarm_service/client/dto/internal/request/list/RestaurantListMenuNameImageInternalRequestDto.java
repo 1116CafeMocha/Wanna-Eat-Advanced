@@ -1,4 +1,4 @@
-package com.waterdragon.wannaeat_be_alarm_service.client.dto.internal.response.request.list;
+package com.waterdragon.wannaeat_be_alarm_service.client.dto.internal.request.list;
 
 import java.util.List;
 
