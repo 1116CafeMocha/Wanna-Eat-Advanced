@@ -32,6 +32,9 @@ export const getReservationInfoByDay = async (
   size: number
 ) => {
   try {
+    // const response = await authClientInstance.get(
+    //   `/api/reservations/restaurants?date=${date}&page=${page}&size=${size}`
+    // );
     const response = await authClientInstance.get(
       `/api/restaurants/reservation?date=${date}&page=${page}&size=${size}`
     );

@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import Calendar from "react-calendar";
 import {
   AdminReservationContainer,
-  CalendarSection,
   ReservationSection,
   FilterButtons,
   FilterButton,
@@ -25,7 +24,6 @@ import moment from "moment";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchReservationByDay } from "@/stores/reservationSlice";
-// import { getReservationInfoByDay } from "@/api/reservation/reservation";
 import { RootState, AppDispatch } from "@/stores/store";
 
 interface Reservation {
@@ -44,7 +42,6 @@ type Value = ValuePiece | [ValuePiece, ValuePiece];
 const AdminReservation: React.FC = () => {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [filter, setFilter] = useState<string>("전체");
-  // const dispatch = useDispatch();
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
 
