@@ -84,7 +84,6 @@ export const fetchMenuListByRestaurant = async () => {
   const restaurantId = getRestaurantId();
   try {
     const response = await authClientInstance.get(`/api/public/restaurants/${restaurantId}/menus`);
-    // 응답 데이터가 있고, `menuListByCategoryResponseDtos`가 포함되어 있는지 확인합니다.
     return response.data?.data?.menuListByCategoryResponseDtos || [];
   } catch (error) {
     handleApiError(error, "Failed to fetch menu list by restaurant");
