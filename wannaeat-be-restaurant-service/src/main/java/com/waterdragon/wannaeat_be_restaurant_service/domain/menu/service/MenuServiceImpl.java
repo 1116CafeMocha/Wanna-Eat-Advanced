@@ -21,6 +21,7 @@ import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.exception.erro
 import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.repository.MenuCategoryRepository;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.repository.MenuRepository;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.Restaurant;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.response.list.RestaurantListMenuNameImageInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.exception.error.RestaurantNotFoundException;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.repository.RestaurantCategoryRepository;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.repository.RestaurantRepository;
@@ -230,5 +231,27 @@ public class MenuServiceImpl implements MenuService {
 		// 메뉴 삭제
 		menu.delete();
 		menuRepository.save(menu);
+	}
+
+	@Override
+	public RestaurantListMenuNameImageInternalResponseDto getListMenuNameImageByMenuId(List<Long> menus) {
+		// 메뉴 ID 리스트에 해당하는 메뉴들을 조회
+		List<Menu> menuList = menuRepository.findByMenuIdIn(menus);
+
+		// 메뉴명과 이미지 URL을 저장할 맵 생성
+		Map<Long, String> menuNames = new HashMap<>();
+		Map<Long, String> menuImages = new HashMap<>();
+
+		// 각 메뉴에서 menuId, menuName, imageUrl을 추출하여 맵에 저장
+		for (Menu menu : menuList) {
+			menuNames.put(menu.getMenuId(), menu.getName());
+			menuImages.put(menu.getMenuId(), menu.getImage());
+		}
+
+		// RestaurantListMenuNameImageInternalResponseDto 객체 생성
+		return RestaurantListMenuNameImageInternalResponseDto.builder()
+			.menuNames(menuNames)
+			.menuImages(menuImages)
+			.build();
 	}
 }

@@ -1,10 +1,13 @@
 package com.waterdragon.wannaeat_be_restaurant_service.domain.menu.service;
 
+import java.util.List;
+
 import org.springframework.web.multipart.MultipartFile;
 
 import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.dto.external.request.edit.MenuEditRequestDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.dto.external.request.register.MenuRegisterRequestDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.dto.external.response.list.MenuListResponseDto;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.response.list.RestaurantListMenuNameImageInternalResponseDto;
 
 public interface MenuService {
 
@@ -15,4 +18,6 @@ public interface MenuService {
 	void editMenu(Long menuId, MenuEditRequestDto menuEditRequestDto, MultipartFile multipartFile, Long userId);
 
 	void removeMenu(Long menuId, Long userId);
+
+	RestaurantListMenuNameImageInternalResponseDto getListMenuNameImageByMenuId(List<Long> menus);
 }
