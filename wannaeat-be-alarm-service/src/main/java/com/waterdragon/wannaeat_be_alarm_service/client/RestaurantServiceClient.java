@@ -5,7 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import com.waterdragon.wannaeat_be_alarm_service.client.dto.internal.response.list.RestaurantListMenuNameImageInternalResponseDto;
-import com.waterdragon.wannaeat_be_alarm_service.client.dto.internal.response.request.list.RestaurantListMenuNameImageInternalRequestDto;
+import com.waterdragon.wannaeat_be_alarm_service.client.dto.internal.request.list.RestaurantListMenuNameImageInternalRequestDto;
 import com.waterdragon.wannaeat_be_alarm_service.response.ResponseDto;
 
 @FeignClient(name = "restaurant-service")

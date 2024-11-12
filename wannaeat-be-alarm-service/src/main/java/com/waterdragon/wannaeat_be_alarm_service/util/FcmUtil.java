@@ -9,11 +9,11 @@ import org.springframework.stereotype.Service;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.firebase.messaging.FirebaseMessagingException;
 import com.google.firebase.messaging.Message;
-import com.waterdragon.wannaeat_be_alarm_service.client.RestaurantServiceClient;
+import com.waterdragon.wannaeat_be_alarm_service.client.ReservationClient;
 import com.waterdragon.wannaeat_be_alarm_service.client.UserServiceClient;
 import com.waterdragon.wannaeat_be_alarm_service.client.dto.internal.request.register.AlarmFcmSendRequestInternalDto;
 import com.waterdragon.wannaeat_be_alarm_service.client.dto.internal.response.detail.UserDetailFcmInternalResponseDto;
-import com.waterdragon.wannaeat_be_alarm_service.client.dto.internal.response.list.RestaurantListTableNumberInternalResponseDto;
+import com.waterdragon.wannaeat_be_alarm_service.client.dto.internal.response.list.ReservationListTableNumberInternalResponseDto;
 import com.waterdragon.wannaeat_be_alarm_service.response.ResponseDto;
 
 import lombok.RequiredArgsConstructor;
@@ -25,7 +25,7 @@ import lombok.extern.slf4j.Slf4j;
 public class FcmUtil {
 
 	private final UserServiceClient userServiceClient;
-	private final RestaurantServiceClient restaurantServiceClient;
+	private final ReservationClient reservationClient;
 
 	public void sendFcm(AlarmFcmSendRequestInternalDto alarmFcmSendRequestInternalDto) {
 
@@ -47,12 +47,12 @@ public class FcmUtil {
 		if (alarmFcmSendRequestInternalDto.getReservationId() != null) {
 			List<Integer> tableIds = null;
 			// 테이블 번호들을 추출하여 문자열로 변환
-			ResponseEntity<ResponseDto<RestaurantListTableNumberInternalResponseDto>> responseEntity =
-				restaurantServiceClient.getListRestaurantTableNumberByRestaurantId(
+			ResponseEntity<ResponseDto<ReservationListTableNumberInternalResponseDto>> responseEntity =
+				reservationClient.getReservationTableNumberByReservationId(
 					alarmFcmSendRequestInternalDto.getReservationId());
 
 			if (responseEntity.getStatusCode().value() == 200 && responseEntity.getBody() != null) {
-				ResponseDto<RestaurantListTableNumberInternalResponseDto> responseDto = responseEntity.getBody();
+				ResponseDto<ReservationListTableNumberInternalResponseDto> responseDto = responseEntity.getBody();
 				if (responseDto.getData() != null) {
 					tableIds = responseDto.getData().getTableNumbers();
 				}

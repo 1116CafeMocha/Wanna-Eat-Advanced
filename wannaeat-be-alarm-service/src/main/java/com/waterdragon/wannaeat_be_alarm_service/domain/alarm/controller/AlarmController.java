@@ -27,7 +27,7 @@ public class AlarmController {
 	 * @return
 	 */
 	@GetMapping("/")
-	public List<AlarmGetResponseDto> getListAlarmByUserId(@RequestHeader(name="userId") Long userId) {
+	public List<AlarmGetResponseDto> getListAlarmByUserId(@RequestHeader(name = "userId") Long userId) {
 		return alarmService.getListAlarmByUserId(userId);
 	}
 }
