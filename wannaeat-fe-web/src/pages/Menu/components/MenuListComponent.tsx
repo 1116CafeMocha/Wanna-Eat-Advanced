@@ -13,20 +13,30 @@ interface Menu {
   menuImage: string;
 }
 
-interface Category {
+interface CategoryWithId {
   menuCategoryId: number;
   menuCategoryName: string;
 }
 
+interface CategoryWithoutId {
+  menuCategoryName: string;
+  menuDetailResponseDtos: Menu[];
+}
+
 const MenuList: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [menus, setMenus] = useState<Menu[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]); // 카테고리 상태 추가
+  const [menus, setMenus] = useState<(Menu & { menuCategoryName: string })[]>([]);
+  const [categories, setCategories] = useState<CategoryWithId[]>([]);
 
   const loadMenus = async () => {
     try {
-      const menuData = await fetchMenuListByRestaurant();
-      const flattenedMenus = menuData.flatMap((category: { menuDetailResponseDtos: Menu[] }) => category.menuDetailResponseDtos);
+      const menuData: CategoryWithoutId[] = await fetchMenuListByRestaurant();
+      const flattenedMenus = menuData.flatMap((category) =>
+        category.menuDetailResponseDtos.map((menu) => ({
+          ...menu,
+          menuCategoryName: category.menuCategoryName,
+        }))
+      );
       setMenus(flattenedMenus);
     } catch (error) {
       console.error("Failed to fetch menu list:", error);
@@ -35,7 +45,7 @@ const MenuList: React.FC = () => {
 
   const loadCategories = async () => {
     try {
-      const categoryData = await fetchCategories();
+      const categoryData: CategoryWithId[] = await fetchCategories();
       setCategories(categoryData);
     } catch (error) {
       console.error("Failed to fetch categories:", error);
@@ -87,7 +97,9 @@ const MenuList: React.FC = () => {
         {menus.map((menu) => (
           <MenuItem
             key={menu.menuId}
+            id={menu.menuId}
             name={menu.menuName}
+            category={menu.menuCategoryName}
             price={`${menu.menuPrice}원`}
             description={menu.menuDescription}
             image={menu.menuImage}
