@@ -6,6 +6,20 @@ const setAccessToken = (newAccessToken: string) => {
   accessToken = newAccessToken;
 };
 
+const createClientInstance = () => {
+  const instance = axios.create({
+    baseURL: import.meta.env.VITE_REST_API_URL,
+    timeout: 20000,
+    headers: {
+      "Content-Type": "application/json",
+      "Access-Control-Allow-Origin": import.meta.env.VITE_CLIENT_URL,
+      "Access-Control-Allow-Credentials": "true",
+    },
+    withCredentials: false,
+  });
+  return instance;
+};
+
 // access만 보낼때
 const createAuthClientInstance = () => {
   const instance = axios.create({
@@ -37,6 +51,7 @@ const createAuthWithRefreshClientInstance = () => {
   return instance;
 };
 
+export const clientInstance = createClientInstance();
 export const authClientInstance = createAuthClientInstance();
 export const authWithRefreshClientInstance =
   createAuthWithRefreshClientInstance();
@@ -45,7 +60,7 @@ export const authWithRefreshClientInstance =
 authClientInstance.interceptors.request.use(
   (request) => {
     // access token 헤더에 저장
-    request.headers["Authorization-wannaeat"] = accessToken;
+    request.headers["authorization-wannaeat"] = accessToken;
     return request;
   },
   (error) => {
@@ -107,6 +122,9 @@ authClientInstance.interceptors.response.use(
 authWithRefreshClientInstance.interceptors.response.use(
   // 성공 시, 정상적으로 결과 반환
   (response) => {
+    console.dir(response);
+    console.dir(response.headers);
+
     if (response.headers["authorization-wannaeat"]) {
       setAccessToken("Bearer " + response.headers["authorization-wannaeat"]);
       console.log("access token 있음", accessToken);

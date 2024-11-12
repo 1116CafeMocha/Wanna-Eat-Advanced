@@ -30,11 +30,6 @@ export const InputContainer = styled.div<{ focus: boolean; isEmpty: boolean }>`
     display: ${({ focus, isEmpty }) =>
       focus || !isEmpty ? "inline-block" : "none"};
   }
-
-  > button {
-    display: ${({ focus, isEmpty }) =>
-      focus || !isEmpty ? "inline-block" : "none"};
-  }
 `;
 export const InputLabel = styled.label`
   position: absolute;
@@ -69,13 +64,22 @@ export const InputField = styled.input`
   }
 `;
 
-export const DuplicateCheckButton = styled.button`
+export const DuplicateCheckButton = styled.button<{
+  showButton: boolean;
+  focus: boolean;
+  isEmpty: boolean;
+}>`
+  display: ${({ focus, isEmpty, showButton }) => {
+    if (showButton) return "none";
+    if (focus || !isEmpty) return "inline-block";
+    else return "none";
+  }};
+
   background: none;
   position: absolute;
-  right: 8px;
-  bottom: 1rem;
-  top: 50%; /* Center vertically */
-  transform: translateY(-50%); /* Adjust position to align with input */
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
   border: none;
   color: ${theme.color.primary};
   border-radius: 5px;

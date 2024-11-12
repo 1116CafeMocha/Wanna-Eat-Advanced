@@ -3,6 +3,17 @@ import {
   authWithRefreshClientInstance,
 } from "@/utils/http-client";
 
+export const signUp = async (nickname: string, phone: string) => {
+  return await authClientInstance
+    .post("/api/users/signup", {
+      nickname: nickname,
+      phone: phone,
+      role: "MANAGER",
+    })
+    .then((result) => result)
+    .catch((error) => error);
+};
+
 export const getMyInfo = async () => {
   return await authClientInstance
     .get("/api/users")
@@ -13,12 +24,43 @@ export const getMyInfo = async () => {
 export const reissue = async () => {
   return await authWithRefreshClientInstance
     .get("/api/users/reissue")
-    .then((result) => {
-      console.log(result);
-      return result;
+    .then((result) => result)
+    .catch((error) => error);
+};
+
+export const checkNicknameDuplicate = async (nickname: string) => {
+  return await authClientInstance
+    .post("/api/public/users/check-nickname", {
+      nickname: nickname,
     })
-    .catch((error) => {
-      console.log(error);
-      return error;
-    });
+    .then((result) => result)
+    .catch((error) => error);
+};
+
+export const sendPhoneNumberCode = async (
+  phoneNumber: string,
+  socialType: string
+) => {
+  return await authClientInstance
+    .post("/api/public/users/send-code", {
+      phone: phoneNumber,
+      socialType: socialType,
+    })
+    .then((result) => result)
+    .catch((error) => error);
+};
+
+export const verifyPhoneNumber = async (
+  phoneNumber: string,
+  socialType: string,
+  code: string
+) => {
+  return await authClientInstance
+    .post("/api/public/users/verify-code", {
+      phone: phoneNumber,
+      socialType: socialType,
+      code: code,
+    })
+    .then((result) => result)
+    .catch((error) => error);
 };

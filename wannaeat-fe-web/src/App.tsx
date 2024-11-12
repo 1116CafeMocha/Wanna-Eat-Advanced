@@ -2,8 +2,6 @@ import Router from "../src/routers/Router.tsx";
 import Header from "./layouts/Header/Header.tsx";
 import { createGlobalStyle } from "styled-components";
 import theme from "@/styles/theme.ts";
-import { Provider } from "react-redux";
-import store from "./stores/store.ts";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 import { requestPermission } from "./utils/firebase-messaging-sw.ts";
@@ -102,13 +100,11 @@ const App = () => {
 
   return (
     <>
-      <Provider store={store}>
-        <DndProvider backend={HTML5Backend}>
-          <GlobalStyle />
-          <Header />
-          <Router />
-        </DndProvider>
-      </Provider>
+      <DndProvider backend={HTML5Backend}>
+        <GlobalStyle />
+        <Header />
+        <Router />
+      </DndProvider>
     </>
   );
 };
