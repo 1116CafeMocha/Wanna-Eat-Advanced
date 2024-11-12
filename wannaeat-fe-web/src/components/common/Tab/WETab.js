@@ -14,19 +14,13 @@ const TabContainer = styled.div`
   max-width: 100vw;
   box-sizing: border-box;
   position: relative;
-
-  @media (min-width: 480px) {
-    max-width: 480px;
-    justify-self: center;
-    box-sizing: border-box;
-  }
 `;
 
 const Tab = styled.button`
-  width: 4rem;
+  width: 3.5rem;
   flex: 0 0 auto;
   margin: 0 0.625rem;
-  font-size: ${theme.fontSize.px21};
+  font-size: ${(props) => props.fontSize || theme.fontSize.px21};
   font-weight: ${(props) => (props.active ? 700 : 500)};
   border: none;
   background-color: transparent;
