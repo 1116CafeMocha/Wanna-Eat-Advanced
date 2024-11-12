@@ -26,4 +26,8 @@ public class FcmInternalController {
 		alarmService.registerAlarm(alarmRegisterRequestInternalDto);
 	}
 
+	@PostMapping("/alarms/fcm")
+	public void sendFcm(AlarmFcmSendRequestInternalDto alarmFcmSendRequestInternalDto) {
+		fcmUtil.sendFcm(alarmFcmSendRequestInternalDto);
+	}
 }
