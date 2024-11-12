@@ -9,11 +9,14 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.waterdragon.wannaeat_be_user_service.client.dto.internal.detail.UserDetailFcmInternalResponseDto;
 import com.waterdragon.wannaeat_be_user_service.domain.User;
+import com.waterdragon.wannaeat_be_user_service.domain.UserToken;
 import com.waterdragon.wannaeat_be_user_service.dto.external.response.ResponseDto;
 import com.waterdragon.wannaeat_be_user_service.dto.internal.response.detail.UserDetailIdNameInternalResponseDto;
 import com.waterdragon.wannaeat_be_user_service.dto.internal.response.detail.UserDetailRoleInternalResponseDto;
 import com.waterdragon.wannaeat_be_user_service.repository.UserRepository;
+import com.waterdragon.wannaeat_be_user_service.repository.UserTokenRepository;
 import com.waterdragon.wannaeat_be_user_service.service.UserService;
 
 import lombok.RequiredArgsConstructor;
@@ -27,7 +30,13 @@ public class UserInternalController {
 
 	private final UserService userService;
 	private final UserRepository userRepository;
+	private final UserTokenRepository userTokenRepository;
 
+	/**
+	 * 사용자 권한 조회 API
+	 * @param userId 사용자 id
+	 * @return 권한 정보
+	 */
 	@GetMapping("/users/{userId}/role")
 	public ResponseEntity<ResponseDto<UserDetailRoleInternalResponseDto>> getUserRoleByUserId(
 		@PathVariable Long userId) {
@@ -41,6 +50,11 @@ public class UserInternalController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
+	/**
+	 * 사용자 아이디 유효성 검증 API
+	 * @param userId 사용자 id
+	 * @return 검증 결과
+	 */
 	@GetMapping("/users/{userId}/validate")
 	public boolean validateUser(@PathVariable Long userId) {
 		Optional<User> user = userRepository.findByUserId(userId);
@@ -48,6 +62,11 @@ public class UserInternalController {
 
 	}
 
+	/**
+	 * 사용자 닉네임 조회 API
+	 * @param userId 사용자 id
+	 * @return 닉네임 정보
+	 */
 	@GetMapping("/users/{userId}/name")
 	public ResponseEntity<ResponseDto<UserDetailIdNameInternalResponseDto>> getUserNameByUserId(
 		@PathVariable Long userId) {
@@ -63,6 +82,35 @@ public class UserInternalController {
 			.status(HttpStatus.OK.value())
 			.message("유저 닉네임 정보")
 			.data(userDetailIdNameInternalResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 사용자 FcmToken 조회 API
+	 * @param userId 사용자 id
+	 * @return FcmToken 정보
+	 */
+	@GetMapping("/users/{userId}/fcm")
+	public ResponseEntity<ResponseDto<UserDetailFcmInternalResponseDto>> getUserFcmByUserId(
+		@PathVariable Long userId) {
+
+		Optional<UserToken> userToken = userTokenRepository.findById(userId);
+
+		String fcmToken = null;
+		if(userToken.isPresent()){
+			fcmToken = userToken.get().getFcmToken();
+		}
+		UserDetailFcmInternalResponseDto userDetailFcmInternalResponseDto = UserDetailFcmInternalResponseDto.builder()
+			.userId(userId)
+			.fcmToken(fcmToken)
+			.build();
+
+		ResponseDto<UserDetailFcmInternalResponseDto> responseDto = ResponseDto.<UserDetailFcmInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("유저 FCM 토큰 정보")
+			.data(userDetailFcmInternalResponseDto)
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
