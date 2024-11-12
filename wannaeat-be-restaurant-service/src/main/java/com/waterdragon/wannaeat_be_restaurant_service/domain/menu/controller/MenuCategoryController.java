@@ -37,7 +37,7 @@ public class MenuCategoryController {
 	 * @return MenuCategoryRegisterResponseDto 메뉴 카테고리 등록 후 반환 정보
 	 */
 	@Operation(summary = "메뉴 카테고리 등록 API")
-	@PostMapping("/menu-categories")
+	@PostMapping("/menus/categories")
 	public ResponseEntity<ResponseDto<MenuCategoryRegisterResponseDto>> registerMenuCategory(
 		@Valid @RequestBody MenuCategoryRegisterRequestDto menuCategoryRegisterRequestDto,
 		@RequestHeader(name = "userId") Long userId) {
@@ -83,7 +83,7 @@ public class MenuCategoryController {
 	 * @return void
 	 */
 	@Operation(summary = "메뉴 카테고리 수정 API")
-	@PatchMapping("/menu-categories/{menuCategoryId}")
+	@PatchMapping("/menus/categories/{menuCategoryId}")
 	public ResponseEntity<ResponseDto<Void>> editMenuCategory(
 		@PathVariable(name = "menuCategoryId") Long menuCategoryId,
 		@Valid @RequestBody MenuCategoryEditRequestDto menuCategoryEditRequestDto,
@@ -106,7 +106,7 @@ public class MenuCategoryController {
 	 * @return void
 	 */
 	@Operation(summary = "메뉴 카테고리 삭제 API")
-	@DeleteMapping("/menu-categories/{menuCategoryId}")
+	@DeleteMapping("/menus/categories/{menuCategoryId}")
 	public ResponseEntity<ResponseDto<Void>> removeMenuCategory(
 		@PathVariable(name = "menuCategoryId") Long menuCategoryId, @RequestHeader(name = "userId") Long userId) {
 
