@@ -1,61 +1,36 @@
-import { LogoStyled } from "../../layouts/Header/Header.ts";
-import {
-  MainContainer,
-  MainTitleBanner,
-  MainTitleStyled,
-  MenuItemContainer,
-  ArrowButton,
-  ArrowContainer,
-} from "./Main.ts";
-import MenuItem from "../Main/components/MenuItem/MenuItem.tsx";
-import Arrow from "../../assets/common/main/arrow.svg";
+import React, { useState, useEffect } from "react";
+import Main1 from "@/pages/Main/components/Main1/Main1.tsx";
+import Main2 from "@/pages/Main/components/Main2/Main2.tsx";
+import Main3 from "@/pages/Main/components/Main3/Main3.tsx";
+import { MultiPageContainer, ContainerWrapper } from "@/pages/Main/Main";
+
 const Main = () => {
-  const menuItems = [
-    {
-      icon: "reservation" as const,
-      title: "예약 관리",
-      path: "/reservation",
-    },
-    {
-      icon: "menu" as const,
-      title: "메뉴 관리",
-      path: "/restaurant",
-    },
-    {
-      icon: "time" as const,
-      title: "영업시간 관리",
-      path: "/restaurant",
-    },
-    {
-      icon: "restaurant" as const,
-      title: "매장 꾸미기",
-      path: "/restaurant",
-    },
-    {
-      icon: "statistics" as const,
-      title: "매장 통계",
-      path: "/statistics",
-    },
-  ];
+  const [pageIndex, setPageIndex] = useState(0);
+  const pages = [<Main1 />, <Main2 />, <Main3 />];
+
+  const handleScroll = (event: WheelEvent) => {
+    if (event.deltaY > 0 && pageIndex < pages.length - 1) {
+      setPageIndex(pageIndex + 1); // 아래로 스크롤
+    } else if (event.deltaY < 0 && pageIndex > 0) {
+      setPageIndex(pageIndex - 1); // 위로 스크롤
+    }
+  };
+
+  useEffect(() => {
+    window.addEventListener("wheel", handleScroll);
+    return () => window.removeEventListener("wheel", handleScroll);
+  }, [pageIndex]);
+
   return (
-    <MainContainer>
-      <MainTitleBanner>
-        <MainTitleStyled>매장 관리의 모든 것을</MainTitleStyled>
-        <LogoStyled fontSize={"5rem"}>
-          <span className="highlight">W</span>anna
-          <span className="highlight">E</span>at
-          <MainTitleStyled>에서</MainTitleStyled>
-        </LogoStyled>
-      </MainTitleBanner>
-      <MenuItemContainer>
-        {menuItems.map((item, index) => (
-          <MenuItem key={index} item={item} />
+    <ContainerWrapper>
+      <MultiPageContainer pageIndex={pageIndex}>
+        {pages.map((page, index) => (
+          <div key={index} style={{ height: "100vh" }}>
+            {page}
+          </div>
         ))}
-      </MenuItemContainer>
-      <ArrowContainer>
-        <ArrowButton src={Arrow} />
-      </ArrowContainer>
-    </MainContainer>
+      </MultiPageContainer>
+    </ContainerWrapper>
   );
 };
 

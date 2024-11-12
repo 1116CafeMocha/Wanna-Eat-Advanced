@@ -1,36 +1,93 @@
-import React, { useState } from 'react';
-import { SidebarContainer, HeaderContainer, AddButton, CategoryItemsContainer, ConfirmButton, CancelButton, NewCategoryInput } from './CategorySidebarComponent.ts';
+import React, { useState, useEffect } from 'react';
+import {
+  SidebarContainer,
+  HeaderContainer,
+  AddButton,
+  CategoryItemsContainer,
+  ConfirmButton,
+  CancelButton,
+  NewCategoryInput,
+} from './CategorySidebarComponent';
 import CategoryItem from './CategoryItemComponent.tsx';
 import Plus from '@/assets/menu/Plus.svg';
+import { fetchCategories, createCategory, updateCategory, deleteCategory } from '@/api/menu/menu.ts';
 
-const CategorySidebar = () => {
-  const [categories, setCategories] = useState([{ name: '메인메뉴' }, { name: '사이드' }, { name: '음료 / 주류' }]);
-  const [isAdding, setIsAdding] = useState(false); 
-  const [newCategoryName, setNewCategoryName] = useState(''); 
+interface CategorySidebarProps {
+  selectedCategoryName: string | null;
+  onSelectCategory: (categoryName: string) => void;
+}
 
-  const handleEditCategory = (index: number) => {
-    console.log(`Editing category at index: ${index}`);
+interface Category {
+  menuCategoryId: number;
+  menuCategoryName: string;
+}
+
+const CategorySidebar: React.FC<CategorySidebarProps> = ({ selectedCategoryName, onSelectCategory }) => {
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [isAdding, setIsAdding] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState('');
+  const [editingCategoryId, setEditingCategoryId] = useState<number | null>(null);
+  const [editingCategoryName, setEditingCategoryName] = useState('');
+
+  const loadCategories = async () => {
+    try {
+      const fetchedCategories = await fetchCategories();
+      setCategories(fetchedCategories);
+    } catch (error) {
+      console.error("Failed to load categories:", error);
+    }
   };
 
-  const handleDeleteCategory = (index: number) => {
-    setCategories(categories.filter((_, i) => i !== index));
-  };
+  useEffect(() => {
+    loadCategories();
+  }, []);
 
   const handleAddCategory = () => {
     setIsAdding(true);
   };
 
-  const handleConfirmAdd = () => {
+  const handleConfirmAdd = async () => {
     if (newCategoryName.trim()) {
-      setCategories([...categories, { name: newCategoryName }]);
-      setNewCategoryName('');
-      setIsAdding(false);
+      try {
+        await createCategory(newCategoryName);
+        await loadCategories(); 
+        setNewCategoryName('');
+        setIsAdding(false);
+      } catch (error) {
+        console.error("Failed to add category:", error);
+      }
     }
   };
 
-  const handleCancelAdd = () => {
-    setNewCategoryName('');
-    setIsAdding(false);
+  const handleEditCategory = (categoryId: number, categoryName: string) => {
+    setEditingCategoryId(categoryId);
+    setEditingCategoryName(categoryName);
+  };
+
+  const handleCancelEdit = () => {
+    setEditingCategoryId(null);
+    setEditingCategoryName('');
+  };
+
+  const handleConfirmEdit = async (categoryId: number) => {
+    if (editingCategoryName.trim()) {
+      try {
+        await updateCategory(categoryId, editingCategoryName);
+        await loadCategories();
+        handleCancelEdit();
+      } catch (error) {
+        console.error("Failed to update category:", error);
+      }
+    }
+  };
+
+  const handleDeleteCategory = async (categoryId: number) => {
+    try {
+      await deleteCategory(categoryId);
+      await loadCategories();
+    } catch (error) {
+      console.error("Failed to delete category:", error);
+    }
   };
 
   return (
@@ -43,12 +100,19 @@ const CategorySidebar = () => {
       </HeaderContainer>
       
       <CategoryItemsContainer>
-        {categories.map((category, index) => (
+        {categories.map((category) => (
           <CategoryItem
-            key={index}
-            name={category.name}
-            onEdit={() => handleEditCategory(index)}
-            onDelete={() => handleDeleteCategory(index)}
+            key={category.menuCategoryId}
+            name={category.menuCategoryName}
+            onClick={() => onSelectCategory(category.menuCategoryName)}
+            isSelected={selectedCategoryName === category.menuCategoryName}
+            isEditing={editingCategoryId === category.menuCategoryId}
+            editingName={editingCategoryName}
+            onEdit={() => handleEditCategory(category.menuCategoryId, category.menuCategoryName)}
+            onEditChange={(newName) => setEditingCategoryName(newName)}
+            onConfirmEdit={() => handleConfirmEdit(category.menuCategoryId)}
+            onCancelEdit={handleCancelEdit}
+            onDelete={() => handleDeleteCategory(category.menuCategoryId)}
           />
         ))}
         
@@ -61,7 +125,7 @@ const CategorySidebar = () => {
               placeholder="새 카테고리 이름"
             />
             <ConfirmButton onClick={handleConfirmAdd}>확인</ConfirmButton>
-            <CancelButton onClick={handleCancelAdd}>취소</CancelButton>
+            <CancelButton onClick={() => setIsAdding(false)}>취소</CancelButton>
           </div>
         )}
       </CategoryItemsContainer>

@@ -21,6 +21,12 @@ import { reissue, getMyInfo } from "@/api/user/user";
 import { decodeJWT } from "@/utils/decode-token";
 import { useDispatch } from "react-redux";
 import { login } from "@/stores/loginSlice";
+import {
+  updateEmail,
+  updateNickname,
+  updateRestaurantName,
+  updateSocialType,
+} from "../../stores/userSlice";
 const Login: React.FC = () => {
   const dispatch = useDispatch();
   const kakaoLink = import.meta.env.VITE_KAKAO_LOGIN_URL;
@@ -36,26 +42,25 @@ const Login: React.FC = () => {
 
   useEffect(() => {
     const getLoginStatus = async () => {
-      console.log("hi");
-
       // 회원 정보 파악하기
       const fetchMyInfo = async () => {
         const result = await reissue();
-        const accessToken = result.headers["authorization-wannaeat"];
-        const decodedJWT = decodeJWT(accessToken);
 
-        console.log("decodedJWT", decodedJWT);
+        const accessToken: string = result.headers["authorization-wannaeat"];
+        const decodedJWT = decodeJWT(accessToken);
+        dispatch(updateEmail(decodedJWT.email));
+        dispatch(updateSocialType(decodedJWT.socialType));
         if (decodedJWT.role === "CUSTOMER") {
-          console.log("손님입니다.");
           navigate("/customer");
         } else if (decodedJWT.role === "MANAGER") {
-          console.log("사업자입니다.");
           dispatch(login());
+          dispatch(updateNickname(decodedJWT.nickname));
+          dispatch(updateRestaurantName(decodedJWT.restaurantName));
+          localStorage.setItem("restaurantId", decodedJWT.restaurantId);
           navigate("/");
         } else {
           navigate("/sign-up");
         }
-        // role 파악하기
       };
       fetchMyInfo();
     };
@@ -67,15 +72,13 @@ const Login: React.FC = () => {
     }
   }, []);
 
-  const handleTestButtonClick = async () => {
-    const test = async () => {
-      const testResult = await getMyInfo();
-      console.log(testResult);
-    };
-    test();
+  const handleTestButton = async () => {
+    const result = await getMyInfo();
+    console.log(result);
   };
   return (
     <LoginPageContainer>
+      <button onClick={handleTestButton}>test</button>
       <LoginPageImgBackground src={Man} />
       <LoginPageRightContainer>
         <LogoStyled fontSize={"6rem"}>
