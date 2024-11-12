@@ -16,11 +16,11 @@ import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.R
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.RestaurantStructure;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.Table;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.detail.RestaurantDetailUserIdInternalResponseDto;
-import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.request.list.RestaurantListMenuNameImageInternalRequestDto;
-import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.response.list.RestaurantListMenuNameImageInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.request.detail.RestaurantDetailTimeInternalResponseDto;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.request.list.RestaurantListMenuNameImageInternalRequestDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.response.detail.RestaurantDetailIdNameImageInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.response.detail.RestaurantDetailIdNameInternalResponseDto;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.response.list.RestaurantListMenuNameImageInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.response.list.RestaurantListTableNumberInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.repository.RestaurantRepository;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.repository.RestaurantStructureRepository;
@@ -205,12 +205,39 @@ public class RestaurantInternalController {
 	public ResponseEntity<ResponseDto<RestaurantListMenuNameImageInternalResponseDto>> getListMenuNameImageByMenuId(
 		RestaurantListMenuNameImageInternalRequestDto restaurantListMenuNameImageInternalRequestDto) {
 
-		RestaurantListMenuNameImageInternalResponseDto restaurantListMenuNameImageInternalResponseDto = menuService.getListMenuNameImageByMenuId(restaurantListMenuNameImageInternalRequestDto.getMenus());
+		RestaurantListMenuNameImageInternalResponseDto restaurantListMenuNameImageInternalResponseDto = menuService.getListMenuNameImageByMenuId(
+			restaurantListMenuNameImageInternalRequestDto.getMenus());
 
 		ResponseDto<RestaurantListMenuNameImageInternalResponseDto> responseDto = ResponseDto.<RestaurantListMenuNameImageInternalResponseDto>builder()
 			.status(HttpStatus.OK.value())
 			.message("메뉴명, 이미지 정보")
 			.data(restaurantListMenuNameImageInternalResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 매장 사장 아이디 조회 API
+	 * @param restaurantId
+	 * @return
+	 */
+	@GetMapping("/restaurants/{restaurantId}/user")
+	public ResponseEntity<ResponseDto<RestaurantDetailUserIdInternalResponseDto>> getUserIdByRestaurantId(
+		@PathVariable Long restaurantId) {
+
+		Optional<Restaurant> restaurant = restaurantRepository.findByRestaurantId(restaurantId);
+		Long userId = null;
+		if (restaurant.isPresent()) {
+			userId = restaurant.get().getUserId();
+		}
+
+		ResponseDto<RestaurantDetailUserIdInternalResponseDto> responseDto = ResponseDto.<RestaurantDetailUserIdInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("사장 아이디 정보")
+			.data(RestaurantDetailUserIdInternalResponseDto.builder()
+				.userId(userId)
+				.build())
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
