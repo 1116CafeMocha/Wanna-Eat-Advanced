@@ -60,7 +60,7 @@ export const authWithRefreshClientInstance =
 authClientInstance.interceptors.request.use(
   (request) => {
     // access token 헤더에 저장
-    request.headers["Authorization-wannaeat"] = accessToken;
+    request.headers["authorization-wannaeat"] = accessToken;
     return request;
   },
   (error) => {
@@ -122,6 +122,9 @@ authClientInstance.interceptors.response.use(
 authWithRefreshClientInstance.interceptors.response.use(
   // 성공 시, 정상적으로 결과 반환
   (response) => {
+    console.dir(response);
+    console.dir(response.headers);
+
     if (response.headers["authorization-wannaeat"]) {
       setAccessToken("Bearer " + response.headers["authorization-wannaeat"]);
       console.log("access token 있음", accessToken);

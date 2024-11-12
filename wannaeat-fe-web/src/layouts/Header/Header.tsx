@@ -19,7 +19,7 @@ const Header = () => {
     "예약 관리": "/reservation",
     "통계 관리": "/statistics",
   };
-  // const dispatch = useDispatch();
+
   const isLogin = useAppSelector(selectLogin);
   const navigate = useNavigate();
   const handleLogoClick = () => {
