@@ -6,6 +6,20 @@ const setAccessToken = (newAccessToken: string) => {
   accessToken = newAccessToken;
 };
 
+const createClientInstance = () => {
+  const instance = axios.create({
+    baseURL: import.meta.env.VITE_REST_API_URL,
+    timeout: 20000,
+    headers: {
+      "Content-Type": "application/json",
+      "Access-Control-Allow-Origin": import.meta.env.VITE_CLIENT_URL,
+      "Access-Control-Allow-Credentials": "true",
+    },
+    withCredentials: false,
+  });
+  return instance;
+};
+
 // access만 보낼때
 const createAuthClientInstance = () => {
   const instance = axios.create({
@@ -37,6 +51,7 @@ const createAuthWithRefreshClientInstance = () => {
   return instance;
 };
 
+export const clientInstance = createClientInstance();
 export const authClientInstance = createAuthClientInstance();
 export const authWithRefreshClientInstance =
   createAuthWithRefreshClientInstance();

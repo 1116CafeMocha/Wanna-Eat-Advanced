@@ -13,7 +13,7 @@ import {
 } from "./Join";
 import { selectEmail } from "@/stores/userSlice";
 import { useAppSelector } from "@/stores/store";
-
+import { checkNicknameDuplicate } from "@/api/user/user";
 const Join = () => {
   const [userInfo, setUserInfo] = useState({
     nickname: "",
@@ -29,10 +29,13 @@ const Join = () => {
   const email = useAppSelector(selectEmail);
   const [nickname, setNickname] = useState("");
   const [checkNickname, setCheckNickname] = useState(false);
+  const [isVerify, setIsVerify] = useState(false);
   const [index, setIndex] = useState(0);
+  const [checkIsNicknameDuplicated, setCheckIsNicknameDuplicated] =
+    useState(false);
   const handleNicknameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const nickname = e.target.value;
-
+    setIsVerify(false);
     if (nickname.length < 2 || nickname.length > 8) {
       setErrorType("nickname");
       setErrorMessage("닉네임은 2자 이상 8자 이하입니다.");
@@ -49,6 +52,19 @@ const Join = () => {
   const handleContinueButtonClick = () => {
     console.log("handleContinueButtonClick");
     setIndex(index + 1);
+  };
+
+  const handleDuplicateNicknameCheckButton = async () => {
+    const result = await checkNicknameDuplicate(nickname);
+    if (result.status === 200) {
+      setCheckIsNicknameDuplicated(true);
+      setIsVerify(true);
+    } else {
+      setErrorType("nickname");
+      setErrorMessage("중복된 닉네임입니다.");
+      setCheckIsNicknameDuplicated(false);
+    }
+    console.log(result);
   };
 
   return (
@@ -70,7 +86,14 @@ const Join = () => {
             value={nickname}
             placeholder={"닉네임을 입력해주세요"}
           ></InputField>
-          <DuplicateCheckButton>중복검사</DuplicateCheckButton>
+          <DuplicateCheckButton
+            onClick={handleDuplicateNicknameCheckButton}
+            focus={false}
+            isEmpty={nickname === ""}
+            showButton={errorType === "nickname"}
+          >
+            중복검사
+          </DuplicateCheckButton>
         </InputContainer>
         {errorType === "nickname" && (
           <ErrorMessage>{errorMessage}</ErrorMessage>
@@ -78,8 +101,8 @@ const Join = () => {
 
         <ConfirmButton
           onClick={handleContinueButtonClick}
-          disabled={!checkNickname}
-          isEnabled={checkNickname}
+          disabled={!checkNickname || !checkIsNicknameDuplicated}
+          isEnabled={checkNickname && checkIsNicknameDuplicated}
         >
           계속하기
         </ConfirmButton>

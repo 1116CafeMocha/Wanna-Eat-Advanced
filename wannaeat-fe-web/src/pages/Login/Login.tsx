@@ -48,13 +48,13 @@ const Login: React.FC = () => {
 
         const accessToken: string = result.headers["authorization-wannaeat"];
         const decodedJWT = decodeJWT(accessToken);
+        dispatch(updateEmail(decodedJWT.email));
 
         if (decodedJWT.role === "CUSTOMER") {
           navigate("/customer");
         } else if (decodedJWT.role === "MANAGER") {
           dispatch(login());
           dispatch(updateNickname(decodedJWT.nickname));
-          dispatch(updateEmail(decodedJWT.email));
           localStorage.setItem("restaurantId", decodedJWT.restaurantId);
           navigate("/");
         } else {

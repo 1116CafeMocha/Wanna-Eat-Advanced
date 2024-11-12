@@ -1,4 +1,5 @@
 import {
+  clientInstance,
   authClientInstance,
   authWithRefreshClientInstance,
 } from "@/utils/http-client";
@@ -21,4 +22,13 @@ export const reissue = async () => {
       console.log(error);
       return error;
     });
+};
+
+export const checkNicknameDuplicate = async (nickname: string) => {
+  return await authClientInstance
+    .post("/api/public/users/check-nickname", {
+      nickname: nickname,
+    })
+    .then((result) => result)
+    .catch((error) => error);
 };
