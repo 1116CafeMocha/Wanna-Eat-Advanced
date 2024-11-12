@@ -13,9 +13,21 @@ import ArrowDown from "../../../../assets/common/arrow-down.svg";
 import { useAppSelector } from "@/stores/store";
 import { selectNickname, selectRestaurantName } from "@/stores/userSlice";
 
-const UserLoginBanner = () => {
+interface UserLoginBannerProps {
+  isShowAlarm: boolean;
+  setIsShowAlarm: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+const UserLoginBanner: React.FC<UserLoginBannerProps> = ({
+  isShowAlarm,
+  setIsShowAlarm,
+}) => {
   const nickname = useAppSelector(selectNickname);
   const restaurantName = useAppSelector(selectRestaurantName);
+
+  const handleAlarmClick = () => {
+    setIsShowAlarm(!isShowAlarm);
+  };
 
   return (
     <UserLoginWrapper>
@@ -25,7 +37,7 @@ const UserLoginBanner = () => {
         <UserRestaurantStyled>{restaurantName} 사장님</UserRestaurantStyled>
       </UserInfo>
       <UserIconWrapper>
-        <UserButtonIconImg src={Notification} />
+        <UserButtonIconImg src={Notification} onClick={handleAlarmClick} />
         <UserButtonIconImg src={ArrowDown} />
       </UserIconWrapper>
     </UserLoginWrapper>
