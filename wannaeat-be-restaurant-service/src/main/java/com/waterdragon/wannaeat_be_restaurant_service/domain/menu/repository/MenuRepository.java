@@ -13,4 +13,6 @@ public interface MenuRepository extends JpaRepository<Menu, Long> {
 	Optional<Menu> findByMenuIdAndDeletedFalse(Long MenuId);
 
 	List<Menu> findAllByRestaurantAndDeletedFalse(Restaurant restaurant);
+
+	List<Menu> findByMenuIdIn(List<Long> menus);
 }
