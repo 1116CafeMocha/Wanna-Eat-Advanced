@@ -29,13 +29,3 @@ export const MenuItemContainer = styled.div`
   padding: 0 5vw;
   align-self: center;
 `;
-
-export const ArrowButton = styled.img`
-  width: 50px;
-  height: 50px;
-`;
-
-export const ArrowContainer = styled.div`
-  display: flex;
-  justify-content: center;
-`;
