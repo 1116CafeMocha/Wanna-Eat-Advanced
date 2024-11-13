@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import Calendar from "react-calendar";
 import {
   AdminReservationContainer,
@@ -23,7 +23,11 @@ import {
 import moment from "moment";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchReservationByDay } from "@/stores/reservationSlice";
+import {
+  fetchReservationByDay,
+  addReservations,
+  resetReservations,
+} from "@/stores/reservationSlice";
 import { RootState, AppDispatch } from "@/stores/store";
 
 interface Reservation {
@@ -42,6 +46,9 @@ type Value = ValuePiece | [ValuePiece, ValuePiece];
 const AdminReservation: React.FC = () => {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [filter, setFilter] = useState<string>("전체");
+  const [page, setPage] = useState<number>(0);
+  const [hasMore, setHasMore] = useState<boolean>(true);
+  const observerRef = useRef<IntersectionObserver | null>(null);
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
 
@@ -52,7 +59,8 @@ const AdminReservation: React.FC = () => {
   useEffect(() => {
     const today = new Date().toLocaleDateString("en-CA"); // "YYYY-MM-DD" 형식으로 출력
     setSelectedDate(today);
-    dispatch(fetchReservationByDay(today));
+    dispatch(resetReservations());
+    loadReservations(today, 0); // 초기 데이터 로드
   }, []);
 
   // 현재 날짜와 시간
@@ -90,20 +98,51 @@ const AdminReservation: React.FC = () => {
       return true; // "전체" 필터일 경우
     }) || [];
 
-  const handleDateChange = (value: Value) => {
-    console.log(value);
-    if (value) {
-      // value가 배열일 수 있으므로 검사
-      const date = Array.isArray(value) ? value[0] : value;
+  const loadReservations = async (date: string, page: number) => {
+    const result = await dispatch(
+      fetchReservationByDay({ date, page, size: 5 })
+    );
+    const newReservations = result.payload.reservations;
 
-      const formattedDate = date ? moment(date).format("YYYY-MM-DD") : null;
-      console.log("formattedDate", formattedDate);
-      setSelectedDate(formattedDate);
-      if (formattedDate) {
-        dispatch(fetchReservationByDay(formattedDate));
-      }
+    if (newReservations.length < 5) {
+      setHasMore(false); // 더 이상 로드할 데이터가 없을 경우
+    } else {
+      setHasMore(true);
+    }
+
+    dispatch(addReservations(newReservations)); // 새로운 데이터만 추가
+    setPage(page + 1); // 페이지 증가
+  };
+
+  const loadMoreReservations = async () => {
+    if (hasMore && selectedDate) {
+      await loadReservations(selectedDate, page);
     }
   };
+
+  const handleDateChange = (value: Value) => {
+    const date = Array.isArray(value) ? value[0] : value;
+    const formattedDate = date ? moment(date).format("YYYY-MM-DD") : null;
+
+    if (formattedDate && formattedDate !== selectedDate) {
+      setSelectedDate(formattedDate);
+      dispatch(resetReservations()); // 날짜 변경 시 기존 데이터 초기화
+      loadReservations(formattedDate, 0);
+    }
+  };
+
+  const lastReservationElementRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      if (observerRef.current) observerRef.current.disconnect();
+      observerRef.current = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && hasMore) {
+          loadMoreReservations();
+        }
+      });
+      if (node) observerRef.current.observe(node);
+    },
+    [hasMore, page, selectedDate]
+  );
 
   const handleFilterChange = (status: string) => {
     setFilter(status);
@@ -137,9 +176,14 @@ const AdminReservation: React.FC = () => {
         </FilterButtons>
         <ReservationList>
           {filteredReservations.length > 0 ? (
-            filteredReservations.map((reservation: Reservation) => (
+            filteredReservations.map((reservation: Reservation, index) => (
               <ReservationItem
                 key={reservation.reservationId}
+                ref={
+                  index === filteredReservations.length - 1
+                    ? lastReservationElementRef
+                    : null
+                }
                 onClick={() =>
                   handleReservationClick(reservation.reservationId)
                 }

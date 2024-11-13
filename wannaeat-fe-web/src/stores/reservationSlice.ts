@@ -1,4 +1,4 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
 import { getReservationInfoByDay } from "@/api/reservation/reservation";
 
 interface Reservation {
@@ -23,8 +23,16 @@ const initialState: ReservationState = {
 // 비동기 액션
 export const fetchReservationByDay = createAsyncThunk(
   "reservation/fetchByDay",
-  async (date: string) => {
-    const response = await getReservationInfoByDay(date, 0, 10);
+  async ({
+    date,
+    page,
+    size,
+  }: {
+    date: string;
+    page: number;
+    size: number;
+  }) => {
+    const response = await getReservationInfoByDay(date, page, size);
     return response.data;
   }
 );
@@ -32,13 +40,24 @@ export const fetchReservationByDay = createAsyncThunk(
 const reservationSlice = createSlice({
   name: "reservation",
   initialState,
-  reducers: {},
+  reducers: {
+    addReservations: (state, action: PayloadAction<Reservation[]>) => {
+      state.reservations = [...state.reservations, ...action.payload];
+    },
+    resetReservations: (state) => {
+      state.reservations = [];
+    },
+  },
   extraReducers: (builder) => {
     builder.addCase(fetchReservationByDay.fulfilled, (state, action) => {
-      state.reservationDate = action.payload.reservationDate;
-      state.reservations = action.payload.reservations;
+      if (action.payload) {
+        state.reservations = action.payload.reservations;
+        state.reservationDate = action.payload.reservationDate;
+      }
     });
   },
 });
+
+export const { addReservations, resetReservations } = reservationSlice.actions;
 
 export default reservationSlice.reducer;
