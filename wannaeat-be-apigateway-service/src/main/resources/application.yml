@@ -64,6 +64,11 @@ spring:
           predicates:
             - Path=${GATEWAY_SOCKET_PREDICATES_PATH}
 
+        - id: order-service
+          uri: ${GATEWAY_ORDER_URI}
+          predicates:
+            - Path=${GATEWAY_ORDER_PREDICATES_PATH}
+
       globalcors:
         cors-configurations:
           '[/**]':
