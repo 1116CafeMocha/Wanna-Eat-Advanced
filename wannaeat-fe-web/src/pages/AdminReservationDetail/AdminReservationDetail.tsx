@@ -4,14 +4,9 @@ import Headcount from "@/assets/reservation/headcount.svg";
 import PaymentStatus from "@/assets/reservation/paymentStatus.svg";
 import ReservationPerson from "@/assets/reservation/reservationPerson.svg";
 import Table from "@/assets/reservation/table.svg";
-// import CalendarWhite from "@/assets/reservation/calendar-white.svg";
-// import ClockWhite from "@/assets/reservation/clock-white.svg";
-// import HeadcountWhite from "@/assets/reservation/headcount-white.svg";
-// import PaymentStatusWhite from "@/assets/reservation/paymentStatus-white.svg";
-// import ReservationPersonWhite from "@/assets/reservation/reservationPerson-white.svg";
-// import TableWhite from "@/assets/reservation/table-white.svg";
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
+import { getBusinessReservationDetails, serveOrders } from "@/api/reservation/reservation.ts";
 import {
   DetailContainer,
   DetailTitle,
@@ -27,113 +22,250 @@ import {
   QuantityControl,
   QuantityButton,
   TabContainerWrapper,
+  RowContainer,
+  ButtonContainer,
+  ActionButton,
 } from "./AdminReservationDetail.ts";
-import WETab from "@/components/common/Tab/WETab.jsx";
+
+interface ReservationMenu {
+  menuName: string;
+  notServedCnt: number;
+  servedCnt: number;
+  orderIdList: number[];
+}
+
+interface ReservationDetails {
+  reservationDate: string;
+  reservationStartTime: string;
+  reservationEndTime: string;
+  memberCnt: number;
+  memberName: string;
+  allPaymentsCompleted: boolean;
+  tableList: number[];
+  reservationMenuList: ReservationMenu[];
+}
 
 const AdminReservationDetail = () => {
+  const { id } = useParams<{ id: string }>();
+  const reservationId = id ? Number(id) : 0;
   const [activeTab, setActiveTab] = useState(0);
   const tabs = ["서빙 전", "서빙 완료"];
+  const [reservationDetails, setReservationDetails] = useState<ReservationDetails | null>(null);
+  const [serveCounts, setServeCounts] = useState<{ [key: string]: number }>({});
 
-  const reservationDetails = {
-    date: "11월 05일 (월)",
-    startTime: "18:00",
-    endTime: "19:00",
-    headcount: 4,
-    paymentStatus: "완료",
-    person: "김철수",
-    table: "5번",
+  useEffect(() => {
+    const fetchReservationDetails = async () => {
+      try {
+        const data = await getBusinessReservationDetails(reservationId);
+        setReservationDetails(data);
+        setServeCounts(
+          data.reservationMenuList.reduce((acc: { [key: string]: number }, item: ReservationMenu) => {
+            acc[item.menuName] = 0;
+            return acc;
+          }, {})
+        );
+      } catch (error) {
+        console.error("Failed to fetch reservation details:", error);
+      }
+    };
+    fetchReservationDetails();
+  }, [reservationId]);
+
+  const handleIncrement = (menuName: string, maxCount: number) => {
+    setServeCounts((prev) => ({
+      ...prev,
+      [menuName]: Math.min((prev[menuName] || 0) + 1, maxCount),
+    }));
+  };
+  
+  const handleDecrement = (menuName: string) => {
+    setServeCounts((prev) => ({
+      ...prev,
+      [menuName]: Math.max((prev[menuName] || 0) - 1, 0),
+    }));
+  };
+  
+
+  const handleReset = () => {
+    if (reservationDetails) {
+      setServeCounts(
+        reservationDetails.reservationMenuList.reduce((acc: { [key: string]: number }, item: ReservationMenu) => {
+          acc[item.menuName] = 0;
+          return acc;
+        }, {})
+      );
+    }
   };
 
-  const menuItems = [
-    { name: "찹스테이크", notServedCnt: 2, ServedCnt: 3 },
-    { name: "토마토해산물리조또", notServedCnt: 1, ServedCnt: 2 },
-    { name: "알리오올리오", notServedCnt: 5, ServedCnt: 0 },
-    { name: "토마토파스타", notServedCnt: 1, ServedCnt: 2 },
-  ];
+  const handleSelectAll = () => {
+    if (reservationDetails) {
+      setServeCounts(
+        reservationDetails.reservationMenuList.reduce((acc: { [key: string]: number }, item: ReservationMenu) => {
+          acc[item.menuName] = item.notServedCnt;
+          return acc;
+        }, {})
+      );
+    }
+  };
+
+  const handleServeComplete = async () => {
+    if (!reservationDetails) return;
+  
+    // 서빙할 주문 ID 목록을 구성
+    const servedOrderIds: number[] = [];
+    reservationDetails.reservationMenuList.forEach((item: ReservationMenu) => {
+      const serveCount = serveCounts[item.menuName] || 0;
+      servedOrderIds.push(...item.orderIdList.slice(0, serveCount));
+    });
+  
+    try {
+      // API 호출로 서빙 처리 요청
+      const response: OrderServeResponseDto = await serveOrders(reservationId, servedOrderIds);
+  
+      // 응답 데이터로 reservationDetails 업데이트
+      setReservationDetails((prevDetails) => {
+        if (!prevDetails) return null;
+        
+        return {
+          ...prevDetails,
+          allPaymentsCompleted: response.allPaymentsCompleted,
+          reservationMenuList: response.reservationMenuList,
+        };
+      });
+  
+      // serveCounts 초기화
+      setServeCounts(
+        response.reservationMenuList.reduce((acc: { [key: string]: number }, item: ReservationMenuResponseDto) => {
+          acc[item.menuName] = 0; // 초기화
+          return acc;
+        }, {})
+      );
+  
+      console.log("서빙 완료 후 상태가 업데이트되었습니다.");
+    } catch (error) {
+      console.error("서빙 처리 중 오류가 발생했습니다:", error);
+    }
+  };
+
+  if (!reservationDetails) {
+    return <p>Loading...</p>;
+  }
 
   return (
     <DetailContainer>
       <LeftSection>
-        <DetailTitle>예약 내역</DetailTitle>
-        <ItemContainer>
-          <DetailItem>
-            <IconWrapper>
-              <img src={Calendar} alt="Calendar Icon" />
-            </IconWrapper>
-            <DetailText>일자</DetailText>
-            <DetailText>{reservationDetails.date}</DetailText>
-          </DetailItem>
-          <DetailItem>
-            <IconWrapper>
-              <img src={Clock} alt="Clock Icon" />
-            </IconWrapper>
-            <DetailText>시간</DetailText>
-            <DetailText>
-              {reservationDetails.startTime}~{reservationDetails.endTime}
-            </DetailText>
-          </DetailItem>
-          <DetailItem>
-            <IconWrapper>
-              <img src={Headcount} alt="Headcount Icon" />
-            </IconWrapper>
-            <DetailText>인원 수</DetailText>
-            <DetailText>{reservationDetails.headcount}명</DetailText>
-          </DetailItem>
-        </ItemContainer>
-        <ItemContainer>
-          <DetailItem>
-            <IconWrapper>
-              <img src={Table} alt="Table Icon" />
-            </IconWrapper>
-            <DetailText>테이블</DetailText>
-            <DetailText>{reservationDetails.table}</DetailText>
-          </DetailItem>
-          <DetailItem>
-            <IconWrapper>
-              <img src={ReservationPerson} alt="Reservation Person Icon" />
-            </IconWrapper>
-            <DetailText>예약자</DetailText>
-            <DetailText>{reservationDetails.person}</DetailText>
-          </DetailItem>
-          <DetailItem>
-            <IconWrapper>
-              <img src={PaymentStatus} alt="Payment Status Icon" />
-            </IconWrapper>
-            <DetailText>결제 현황</DetailText>
-            <DetailText>{reservationDetails.paymentStatus}</DetailText>
-          </DetailItem>
-        </ItemContainer>
+        <RowContainer>
+          <ItemContainer>
+            <DetailItem>
+              <IconWrapper>
+                <img src={Calendar} alt="Calendar Icon" />
+              </IconWrapper>
+              <DetailText>일자</DetailText>
+              <DetailText>{reservationDetails.reservationDate}</DetailText>
+            </DetailItem>
+            <DetailItem>
+              <IconWrapper>
+                <img src={Clock} alt="Clock Icon" />
+              </IconWrapper>
+              <DetailText>시간</DetailText>
+              <DetailText>
+                {reservationDetails.reservationStartTime}~{reservationDetails.reservationEndTime}
+              </DetailText>
+            </DetailItem>
+            <DetailItem>
+              <IconWrapper>
+                <img src={Headcount} alt="Headcount Icon" />
+              </IconWrapper>
+              <DetailText>인원 수</DetailText>
+              <DetailText>{reservationDetails.memberCnt}명</DetailText>
+            </DetailItem>
+          </ItemContainer>
+
+          <ItemContainer>
+            <DetailItem>
+              <IconWrapper>
+                <img src={Table} alt="Table Icon" />
+              </IconWrapper>
+              <DetailText>테이블</DetailText>
+              <DetailText>{reservationDetails.tableList.join(", ")}번</DetailText>
+            </DetailItem>
+            <DetailItem>
+              <IconWrapper>
+                <img src={ReservationPerson} alt="Reservation Person Icon" />
+              </IconWrapper>
+              <DetailText>예약자</DetailText>
+              <DetailText>{reservationDetails.memberName}</DetailText>
+            </DetailItem>
+            <DetailItem>
+              <IconWrapper>
+                <img src={PaymentStatus} alt="Payment Status Icon" />
+              </IconWrapper>
+              <DetailText>결제 현황</DetailText>
+              <DetailText>{reservationDetails.allPaymentsCompleted ? "완료" : "미완료"}</DetailText>
+            </DetailItem>
+          </ItemContainer>
+        </RowContainer>
       </LeftSection>
+
       <RightSection>
         <MenuTitle>주문 메뉴</MenuTitle>
         <TabContainerWrapper>
-          <WETab
-            tabs={tabs}
-            activeTab={activeTab}
-            setActiveTab={setActiveTab}
-          />
+          {tabs.map((tab, index) => (
+            <span
+              key={index}
+              onClick={() => setActiveTab(index)}
+              style={{
+                marginLeft: "10px",
+                color: "#FF6528",
+                fontSize: activeTab === index ? "25px" : "20px",
+                fontWeight: activeTab === index ? "bold" : "normal",
+                cursor: "pointer",
+                padding: "8px 12px",
+                borderBottom: activeTab === index ? "2px solid #FF6528" : "none",
+              }}
+            >
+              {tab}
+            </span>
+          ))}
         </TabContainerWrapper>
+
         <MenuList>
-          {/* 갯수가 0 이상 인 것, hiddenItems에 포함되지 않은 것만 표시 */}
-          {menuItems
-            .filter(
-              (item) =>
-                (activeTab === 0 ? item.notServedCnt : item.ServedCnt) > 0
+          {reservationDetails.reservationMenuList
+            .filter((item: ReservationMenu) =>
+              activeTab === 0 ? item.notServedCnt > 0 : item.servedCnt > 0
             )
-            .map((item, index) => (
-              <MenuItem key={index}>
-                <span>{item.name}</span>
-                <QuantityControl>
-                  {activeTab === 0 && <QuantityButton>-</QuantityButton>}
+            .map((item: ReservationMenu) => (
+              <MenuItem key={item.menuName}>
+                <span
+                  style={{
+                    whiteSpace: "nowrap",
+                    fontSize: "18px",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {item.menuName} {activeTab === 0 ? `${item.notServedCnt}개` : ""}
+                </span>
 
-                  {activeTab === 0 ? item.notServedCnt : item.ServedCnt}
-
-                  {activeTab === 0 && <QuantityButton>+</QuantityButton>}
-                </QuantityControl>
-                {activeTab === 0 && <input type="checkbox" />}
+                {activeTab === 0 ? (
+                  <QuantityControl>
+                    <QuantityButton onClick={() => handleDecrement(item.menuName)}>-</QuantityButton>
+                    {serveCounts[item.menuName] || 0} 개
+                    <QuantityButton onClick={() => handleIncrement(item.menuName, item.notServedCnt)}>+</QuantityButton>
+                  </QuantityControl>
+                ) : (
+                  <span style={{ fontSize: "18px", marginLeft: "auto", whiteSpace: "nowrap" }}>{item.servedCnt}개</span>
+                )}
               </MenuItem>
             ))}
         </MenuList>
+
+        {activeTab === 0 && (
+          <ButtonContainer>
+            <ActionButton onClick={handleReset}>초기화</ActionButton>
+            <ActionButton onClick={handleSelectAll}>모두 선택</ActionButton>
+            <ActionButton onClick={handleServeComplete}>서빙 완료</ActionButton>
+          </ButtonContainer>
+        )}
       </RightSection>
     </DetailContainer>
   );
