@@ -2,7 +2,12 @@ import React, { useState, useEffect } from "react";
 import Main1 from "@/pages/Main/components/Main1/Main1.tsx";
 import Main2 from "@/pages/Main/components/Main2/Main2.tsx";
 import Main3 from "@/pages/Main/components/Main3/Main3.tsx";
-import { MultiPageContainer, ContainerWrapper } from "@/pages/Main/Main";
+import {
+  MultiPageContainer,
+  ContainerWrapper,
+  DotContainer,
+  Dot,
+} from "@/pages/Main/Main";
 
 const Main = () => {
   const [pageIndex, setPageIndex] = useState(0);
@@ -30,6 +35,11 @@ const Main = () => {
           </div>
         ))}
       </MultiPageContainer>
+      <DotContainer>
+        {pages.map((_, index) => (
+          <Dot key={index} isActive={index === pageIndex} />
+        ))}
+      </DotContainer>
     </ContainerWrapper>
   );
 };
