@@ -28,6 +28,8 @@ import {
   updateRestaurantName,
   updateSocialType,
 } from "../../stores/userSlice";
+import { getFcmToken } from "@/utils/firebaseCloudMessaging.ts";
+import { giveFcmToken } from "@/api/alarm/alarm";
 const Login: React.FC = () => {
   const dispatch = useDispatch();
   const kakaoLink = import.meta.env.VITE_KAKAO_LOGIN_URL;
@@ -59,6 +61,11 @@ const Login: React.FC = () => {
           dispatch(updateRestaurantName(decodedJWT.restaurantName));
           dispatch(updateRestaurantId(decodedJWT.restaurantId));
           localStorage.setItem("restaurantId", decodedJWT.restaurantId);
+          const fcmToken = await getFcmToken();
+          if (fcmToken) {
+            await giveFcmToken(fcmToken);
+          }
+
           navigate("/");
         } else {
           navigate("/sign-up");
