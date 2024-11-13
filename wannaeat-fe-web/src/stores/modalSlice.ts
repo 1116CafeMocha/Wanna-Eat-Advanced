@@ -6,7 +6,7 @@ interface ModalState {
   isOneButton: boolean;
   modalType: string;
   title: string;
-  alertText: ReactNode;
+  alertText: string | ReactNode;
   cancelText: string;
   confirmText: string;
   children: ReactNode;
@@ -29,10 +29,10 @@ const modalSlice = createSlice({
   name: "modal",
   initialState,
   reducers: {
-    openModal(state) {
+    open(state) {
       state.isModalVisible = true;
     },
-    closeModal(state) {
+    close(state) {
       state.isModalVisible = false;
     },
     setTitle(state, action: PayloadAction<string>) {
@@ -63,8 +63,8 @@ const modalSlice = createSlice({
 });
 
 export const {
-  openModal,
-  closeModal,
+  open,
+  close,
   setTitle,
   setModalType,
   setAlertText,
