@@ -55,4 +55,6 @@ public class RestaurantDetailResponseDto {
 	private MenuListResponseDto menuListResponseDto;
 
 	private RestaurantImageListResponseDto restaurantImageListResponseDto;
+
+	private Long restaurantCategoryId;
 }
