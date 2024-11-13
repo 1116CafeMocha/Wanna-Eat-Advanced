@@ -448,6 +448,7 @@ public class RestaurantServiceImpl implements RestaurantService {
 			.menuListResponseDto(menuListResponseDto)
 			.restaurantLike(isLiking)
 			.restaurantImageListResponseDto(restaurantImageListResponseDto)
+			.restaurantCategoryId(restaurant.getCategory().getCategoryId())
 			.build();
 	}
 
