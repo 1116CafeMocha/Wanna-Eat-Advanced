@@ -21,19 +21,25 @@ export const RestaurantBottomInputContainer = styled.div`
 export const RestaurantImageInputWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  width: 300px;
+  width: 50%;
   margin: 0 0.5rem;
 `;
 
+export const RestaurantImg = styled.img`
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+`;
 export const RestaurantImageWrapper = styled.div`
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
 `;
 
 export const RestaurantNameInput = styled.input<{
   width?: number;
   height?: number;
 }>`
-  width: ${(props) => (props.width ? props.width : "300px")};
+  width: ${(props) => (props.width ? props.width : "50%")};
   height: ${(props) => (props.height ? props.height : "30px")};
   border: 1px solid ${theme.color.disabled};
   border-radius: 5px;
@@ -54,10 +60,9 @@ export const RestaurantInputWrapper = styled.div`
   flex-direction: row;
   justify-content: space-between;
   margin-bottom: 0.3rem;
-  width: 500px;
   place-items: center;
   height: 45px;
-  margin-right: 1rem;
+  margin: 1rem;
 `;
 
 export const RestaurantInputTitle = styled.p`

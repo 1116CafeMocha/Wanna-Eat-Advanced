@@ -24,6 +24,7 @@ import { login } from "@/stores/loginSlice";
 import {
   updateEmail,
   updateNickname,
+  updateRestaurantId,
   updateRestaurantName,
   updateSocialType,
 } from "../../stores/userSlice";
@@ -56,6 +57,7 @@ const Login: React.FC = () => {
           dispatch(login());
           dispatch(updateNickname(decodedJWT.nickname));
           dispatch(updateRestaurantName(decodedJWT.restaurantName));
+          dispatch(updateRestaurantId(decodedJWT.restaurantId));
           localStorage.setItem("restaurantId", decodedJWT.restaurantId);
           navigate("/");
         } else {
@@ -72,13 +74,8 @@ const Login: React.FC = () => {
     }
   }, []);
 
-  const handleTestButton = async () => {
-    const result = await getMyInfo();
-    console.log(result);
-  };
   return (
     <LoginPageContainer>
-      <button onClick={handleTestButton}>test</button>
       <LoginPageImgBackground src={Man} />
       <LoginPageRightContainer>
         <LogoStyled fontSize={"6rem"}>

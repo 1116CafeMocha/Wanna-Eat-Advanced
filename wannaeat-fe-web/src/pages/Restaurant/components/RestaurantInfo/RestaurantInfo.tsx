@@ -1,4 +1,4 @@
-import { ChangeEvent, useEffect, useState } from "react";
+import { ChangeEvent, useEffect, useRef, useState } from "react";
 import {
   RestaurantInfoContainer,
   RestaurantInfoTitle,
@@ -13,55 +13,68 @@ import {
   RestaurantDropdownInputTitle,
   RestaurantImageWrapper,
   RestaurantImage,
+  RestaurantImg,
 } from "./RestaurantInfo";
 import Dropdown from "../../../../components/common/Dropdown/Dropdown.tsx";
-import Restaurant from "../.././../../assets/restaurant/4368708A9CC649CDB1EC5DD0C389804C.jpg";
+import {
+  getRestaurantInfo,
+  updateRestaurantInfo,
+} from "@/api/restaurant/restaurant.ts";
+import { useAppSelector } from "@/stores/store.ts";
+import { selectRestaurantId } from "@/stores/userSlice.ts";
+import PictureIcon from "@/assets/restaurant/picture-add.svg";
 const RestaurantInfo = () => {
-  const RestaurantInfos = {
-    restaurantBusinessNumber: "3453454",
-    restaurantOwnerName: "싸은우",
-    restaurantAddress: "대전광역시 유성구 동서대로 98-39",
-    restaurantPhone: "042-123-4567",
-    restaurantName: "싸은우 식당",
-    restaurantCategoryId: 1,
-    latitude: 3.3,
-    longitude: 3.3,
-    restaurantOpenTime: "10:00",
-    restaurantCloseTime: "20:00",
-    depositPerMember: 10000,
-    breakStartTime: "15:00",
-    breakEndTime: "17:30",
-    maxReservationTime: 90,
-    minMemberCount: 2,
-    maxMemberCount: 66,
-    restaurantDescription: "안녕하세요! 은우네 파스타입니다.",
-    restaurantImages: [Restaurant],
-  };
-
-  const [newRestaurantOpenTime, setNewRestaurantOpenTime] = useState("");
-  const [newRestaurantCloseTime, setNewRestaurantCloseTime] = useState("");
-  const [newDepositPerMember, setNewDepositPerMember] = useState(0);
-  const [newBreakStartTime, setNewBreakStartTime] = useState("");
-  const [newBreakEndTime, setNewBreakEndTime] = useState("");
-  const [newMaxReservationTime, setNewMaxReservationTime] = useState(0);
-  const [newMinMemberCount, setNewMinMeberCount] = useState(0);
-  const [newMaxMemberCount, setNewMaxMeberCount] = useState(0);
-  const [newRestaurantDescription, setNewRestaurantDescription] = useState("");
-  const [newRestaurantImages, setNewRestaurantImages] = useState<string[]>([]);
-  const [newRestaurantName, setNewRestaurantName] = useState("");
-
+  const restaurantId = useAppSelector(selectRestaurantId);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [restaurantBusinessNumber, setRestaurantBusinessNumber] = useState("");
+  const [restaurantOpenTime, setRestaurantOpenTime] = useState("00:00");
+  const [restaurantCloseTime, setRestaurantCloseTime] = useState("00:00");
+  const [depositPerMember, setDepositPerMember] = useState(0);
+  const [breakStartTime, setBreakStartTime] = useState("00:00");
+  const [breakEndTime, setBreakEndTime] = useState("00:00");
+  const [maxReservationTime, setMaxReservationTime] = useState("");
+  const [minMemberCount, setMinMeberCount] = useState("");
+  const [maxMemberCount, setMaxMeberCount] = useState("");
+  const [restaurantDescription, setRestaurantDescription] = useState("");
+  const [restaurantImages, setRestaurantImages] = useState<File[]>([]);
+  const [restaurantName, setRestaurantName] = useState("");
+  const [restaurantOwnerName, setRestaurantOwnerName] = useState("");
+  const [restaurantAddress, setRestaurantAddress] = useState("");
+  const [restaurantPhone, setRestaurantPhone] = useState("");
+  const [latitude, setLatitude] = useState(0);
+  const [longitude, setLongitude] = useState(0);
   useEffect(() => {
-    setNewRestaurantOpenTime(RestaurantInfos.restaurantOpenTime);
-    setNewRestaurantCloseTime(RestaurantInfos.restaurantCloseTime);
-    setNewDepositPerMember(RestaurantInfos.depositPerMember);
-    setNewBreakStartTime(RestaurantInfos.breakStartTime);
-    setNewBreakEndTime(RestaurantInfos.breakEndTime);
-    setNewMaxReservationTime(RestaurantInfos.maxReservationTime);
-    setNewMinMeberCount(RestaurantInfos.minMemberCount);
-    setNewMaxMeberCount(RestaurantInfos.maxMemberCount);
-    setNewRestaurantDescription(RestaurantInfos.restaurantDescription);
-    setNewRestaurantImages(RestaurantInfos.restaurantImages);
-    setNewRestaurantName(RestaurantInfos.restaurantName);
+    const fetchRestaurantInfo = async () => {
+      const result = await getRestaurantInfo(restaurantId);
+      const restaurant = result.data.data;
+
+      setRestaurantBusinessNumber(restaurant.restaurantBusinessNumber);
+      setRestaurantOwnerName(restaurant.restaurantOwnerName);
+      setRestaurantAddress(restaurant.restaurantAddress);
+      setRestaurantPhone(restaurant.restaurantPhone);
+      setLatitude(restaurant.latitude);
+      setLongitude(restaurant.longitude);
+      setRestaurantOpenTime(restaurant.restaurantOpenTime);
+      setRestaurantCloseTime(restaurant.restaurantCloseTime);
+      setDepositPerMember(restaurant.depositPerMember);
+      setBreakStartTime(restaurant.breakStartTime);
+      setBreakEndTime(restaurant.breakEndTime);
+      setMaxReservationTime(restaurant.maxReservationTime);
+      setMinMeberCount(restaurant.minMemberCount);
+      setMaxMeberCount(restaurant.maxMemberCount);
+      setRestaurantDescription(restaurant.restaurantDescription);
+      setRestaurantImages(
+        restaurant.restaurantImageListResponseDto.restaurantImages
+      );
+      setRestaurantName(restaurant.restaurantName);
+      setSelectedTimes({
+        openTime: getTimeIndex(restaurant.restaurantOpenTime),
+        closeTime: getTimeIndex(restaurant.restaurantCloseTime),
+        breakStartTime: getTimeIndex(restaurant.breakStartTime),
+        breakEndTime: getTimeIndex(restaurant.breakEndTime),
+      });
+    };
+    fetchRestaurantInfo();
   }, []);
 
   const [openDropdowns, setOpenDropdowns] = useState<{
@@ -87,7 +100,28 @@ const RestaurantInfo = () => {
     }));
   };
 
+  const getTimeIndex = (time: string) => {
+    return timeOptions.findIndex((option) => option === time);
+  };
+
   const handleTimeSelect = (dropdownId: string, selectedIndex: number) => {
+    console.log(
+      "dropdownId",
+      dropdownId,
+      "selectedIndex",
+      selectedIndex,
+      "timeOptions[selectedIndex]",
+      timeOptions[selectedIndex]
+    );
+    if (dropdownId === "openTime") {
+      setRestaurantOpenTime(timeOptions[selectedIndex]);
+    } else if (dropdownId === "closeTime") {
+      setRestaurantCloseTime(timeOptions[selectedIndex]);
+    } else if (dropdownId === "breakStartTime") {
+      setBreakStartTime(timeOptions[selectedIndex]);
+    } else if (dropdownId === "breakEndTime") {
+      setBreakEndTime(timeOptions[selectedIndex]);
+    }
     setSelectedTimes((prev) => ({
       ...prev,
       [dropdownId]: selectedIndex,
@@ -101,7 +135,7 @@ const RestaurantInfo = () => {
   const handleRestaurantDepositPerMember = (
     e: ChangeEvent<HTMLInputElement>
   ) => {
-    setNewDepositPerMember(parseInt(e.target.value, 10));
+    setDepositPerMember(parseInt(e.target.value, 10));
   };
 
   const timeOptions = [...Array(48).keys()].map((i) => {
@@ -111,17 +145,90 @@ const RestaurantInfo = () => {
   });
 
   const handleRestaurantNameChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setNewRestaurantName(e.target.value);
+    setRestaurantName(e.target.value);
   };
 
   const handleRestaurantDescriptionChange = (
     e: ChangeEvent<HTMLInputElement>
   ) => {
-    setNewRestaurantDescription(e.target.value);
+    setRestaurantDescription(e.target.value);
   };
 
-  const handleEditButtonClick = () => {
-    alert("매장 정보 수정을 완료했습니다.");
+  const handleEditButtonClick = async () => {
+    const formData = new FormData();
+    const restaurantEditRequestDto = {
+      restaurantId: restaurantId.toString(),
+      restaurantBusinessNumber,
+      restaurantOwnerName,
+      restaurantAddress,
+      restaurantPhone,
+      restaurantName: restaurantName,
+      restaurantCategoryId: 1,
+      latitude: latitude.toString(),
+      longitude: longitude.toString(),
+      restaurantOpenTime: restaurantOpenTime,
+      restaurantCloseTime: restaurantCloseTime,
+      depositPerMember: depositPerMember.toString(),
+      breakStartTime: breakStartTime,
+      breakEndTime: breakEndTime,
+      maxReservationTime: maxReservationTime,
+      minMemberCount: minMemberCount,
+      maxMemberCount: maxMemberCount,
+      restaurantDescription: restaurantDescription,
+    };
+
+    formData.append(
+      "restaurantEditRequestDto",
+      new Blob([JSON.stringify(restaurantEditRequestDto)], {
+        type: "application/json",
+      })
+    );
+
+    console.log("restaurantImages!!!!!", restaurantImages);
+
+    if (restaurantImages) {
+      formData.append("restaurantImages", restaurantImages);
+    }
+    try {
+      const result = await updateRestaurantInfo(restaurantId, formData);
+      console.log(result);
+      alert("매장 정보 수정을 완료했습니다.");
+    } catch (error) {
+      console.error("Error updating restaurant info:", error);
+      alert("매장 정보 수정 중 오류가 발생했습니다.");
+    }
+  };
+
+  const handlePictureAddButton = () => {
+    if (fileInputRef.current) {
+      fileInputRef.current.click();
+    }
+  };
+
+  const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
+    if (restaurantImages.length >= 10) {
+      alert("최대 10개까지 추가 가능합니다.");
+      return;
+    }
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setRestaurantImages((prevImages) => [
+          ...prevImages,
+          reader.result as string, // Add the base64 string
+        ]);
+      };
+      reader.readAsDataURL(file); // Convert file to base64
+    }
+  };
+
+  const handleMaxReservationTime = (e: ChangeEvent<HTMLInputElement>) => {
+    setMaxReservationTime(e.target.value);
+  };
+
+  const handleMinMemberCount = (e: ChangeEvent<HTMLInputElement>) => {
+    setMinMeberCount(e.target.value);
   };
 
   return (
@@ -130,24 +237,43 @@ const RestaurantInfo = () => {
       <RestaurantTopInputContainer>
         <RestaurantImageInputWrapper>
           <RestaurantInputTitle>매장 사진</RestaurantInputTitle>
-          {newRestaurantImages.length === 0 ? (
-            <div>이미지 등록하기</div>
+          {restaurantImages.length === 0 ? (
+            <RestaurantImageWrapper>
+              <RestaurantImg
+                onClick={handlePictureAddButton}
+                src={PictureIcon}
+              />
+            </RestaurantImageWrapper>
           ) : (
             <RestaurantImageWrapper>
-              <RestaurantImage src={Restaurant} />
+              {restaurantImages.map((imgSrc, index) => (
+                <RestaurantImage key={index} src={imgSrc} />
+              ))}
+              {restaurantImages.length < 10 && (
+                <RestaurantImg
+                  onClick={handlePictureAddButton}
+                  src={PictureIcon}
+                />
+              )}
             </RestaurantImageWrapper>
           )}
+          <input
+            type="file"
+            ref={fileInputRef}
+            style={{ display: "none" }}
+            onChange={handleImageUpload}
+          />
         </RestaurantImageInputWrapper>
         <RestaurantImageInputWrapper>
           <RestaurantInputTitle>식당 이름</RestaurantInputTitle>
           <RestaurantNameInput
             onChange={handleRestaurantNameChange}
-            value={newRestaurantName}
+            value={restaurantName}
           />
           <RestaurantInputTitle>식당 소개</RestaurantInputTitle>
           <RestaurantNameInput
             onChange={handleRestaurantDescriptionChange}
-            value={newRestaurantDescription}
+            value={restaurantDescription}
           />
         </RestaurantImageInputWrapper>
       </RestaurantTopInputContainer>
@@ -232,14 +358,28 @@ const RestaurantInfo = () => {
             <RestaurantDropdownInputTitle>
               최대 이용 가능 시간
             </RestaurantDropdownInputTitle>
-            <RestaurantNameInput type="number" width={60} height={30} />분
+            <RestaurantNameInput
+              type="number"
+              width={60}
+              height={30}
+              onChange={handleMaxReservationTime}
+              value={maxReservationTime}
+            />
+            분
           </RestaurantInputWrapper>
 
           <RestaurantInputWrapper>
             <RestaurantDropdownInputTitle>
               최소 이용 가능 인원 (명)
             </RestaurantDropdownInputTitle>
-            <RestaurantNameInput type="number" width={60} height={30} />명
+            <RestaurantNameInput
+              type="number"
+              width={60}
+              height={30}
+              onChange={handleMinMemberCount}
+              value={minMemberCount}
+            />
+            명
           </RestaurantInputWrapper>
           <RestaurantInputWrapper>
             <RestaurantDropdownInputTitle>
@@ -250,7 +390,7 @@ const RestaurantInfo = () => {
               width={60}
               height={30}
               onChange={handleRestaurantDepositPerMember}
-              value={newDepositPerMember}
+              value={depositPerMember}
             />
             원
           </RestaurantInputWrapper>

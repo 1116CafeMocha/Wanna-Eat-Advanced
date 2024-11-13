@@ -1,4 +1,4 @@
-import { authClientInstance } from "@/utils/http-client";
+import { authClientInstance, clientInstance } from "@/utils/http-client";
 
 export const getRestaurantCategories = async () => {
   return await authClientInstance
@@ -37,14 +37,22 @@ export const registRestaurantInfo = async (
 
 export const getRestaurantInfo = async (restaurantId: number) => {
   return await authClientInstance
-    .get("/api/public/restaurants/" + restaurantId)
+    .get("/api/restaurants/" + restaurantId)
     .then((result) => result)
     .catch((error) => error);
 };
 
-export const fetchRestaurantInfo = async (restaurantId: number) => {
-  return await authClientInstance
-    .patch("/api/restaurants/" + restaurantId)
-    .then((result) => result)
-    .catch((error) => error);
+export const updateRestaurantInfo = async (
+  restaurantId: number,
+  formData: FormData
+) => {
+  return await authClientInstance.patch(
+    "/api/restaurants/" + restaurantId,
+    formData,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    }
+  );
 };
