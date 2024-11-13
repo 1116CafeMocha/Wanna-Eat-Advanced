@@ -15,12 +15,36 @@ export const serveOrders = async (
   orderIdList: string[]
 ): Promise<{ success: boolean; data?: unknown }> => {
   try {
-    const response = await authClientInstance.post(`${API_BASE_URL}/api/reservation/${reservationId}/orders/serve`, {
-      orderIdList,
-    });
+    const response = await authClientInstance.post(
+      `/api/reservation/${reservationId}/orders/serve`,
+      {
+        orderIdList,
+      }
+    );
     return { success: true, data: response.data };
   } catch (error) {
-    handleApiError(error, 'Failed to serve orders');
+    handleApiError(error, "Failed to serve orders");
+    return { success: false };
+  }
+};
+
+// 일자별 전체 예약 현황 API
+export const getReservationInfoByDay = async (
+  date: string,
+  page: number,
+  size: number
+) => {
+  try {
+    // const response = await authClientInstance.get(
+    //   `/api/reservations/restaurants?date=${date}&page=${page}&size=${size}`
+    // );
+    const response = await authClientInstance.get(
+      `/api/restaurants/reservation?date=${date}&page=${page}&size=${size}`
+    );
+    console.log("일자별 예약", response.data);
+    return response.data;
+  } catch (error) {
+    handleApiError(error, "Failed to serve orders");
     return { success: false };
   }
 };
