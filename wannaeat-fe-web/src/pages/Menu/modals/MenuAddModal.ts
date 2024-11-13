@@ -62,7 +62,6 @@ export const CancelButton = styled.button`
   }
 `;
 
-// 이미지 추가 버튼과 텍스트 컨테이너
 export const PlusContainer = styled.div`
   display: flex;
   align-items: center;
@@ -84,12 +83,43 @@ export const HiddenFileInput = styled.input`
   display: none;
 `;
 
-// 이미지 미리보기 스타일
 export const ImagePreview = styled.img`
   width: 150px;
   height: auto;
-  margin: 1rem auto 0; // + 아이콘 아래 가운데 정렬
+  margin-right: 1rem;
   border-radius: 4px;
   border: 1px solid #ddd;
   display: block;
+`;
+
+// "AI 보정" 버튼 스타일
+export const AICorrectionButton = styled.button`
+  padding: 0.5rem;
+  background-color: ${theme.color.primary};
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  margin-left: 1rem;
+
+  &:hover {
+    background-color: ${theme.color.secondary};
+  }
+`;
+
+export const Select = styled.select`
+  width: 100%;
+  padding: 0.5rem;
+  margin: 0.5rem 0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  appearance: none;
+  background-color: white;
+  font-size: 1rem;
+  color: #333;
+
+  &:hover {
+    border-color: ${theme.color.primary};
+  }
 `;

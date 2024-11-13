@@ -11,16 +11,23 @@ const OverlayStyled = styled.div`
   justify-content: center;
   align-items: center;
   margin: 0;
-  z-index: 10001;
+  z-index: 1000;
 `;
 
 const ContentStyled = styled.div`
-  width: 600px;
-  height: 600px;
+  min-width: 550px;
+  min-height: 600px;
   padding: 20px;
   background: white;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 `;
 
-export { OverlayStyled, ContentStyled };
+const ComponentsWrapperStyled = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+`;
+
+export { OverlayStyled, ContentStyled, ComponentsWrapperStyled };

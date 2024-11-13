@@ -85,6 +85,11 @@ const Chart = () => {
     },
   ];
 
+  const genderData = {
+    labels: ["남성", "여성"],
+    series: [85, 15],
+  };
+
   const guestCountColors = [
     "#FF8D60",
     "#D7C4F2",
@@ -92,6 +97,8 @@ const Chart = () => {
     "#FFE59D",
     "#FFD6A5",
   ];
+
+  const genderCountColors = ["#8ED1FF", "#FFCDEA"];
 
   return (
     <>
@@ -130,8 +137,10 @@ const Chart = () => {
               <ReportWrapperStyled>
                 <ReportContainerStyled>
                   <WEThinDonut
-                    labels={monthData.labels}
-                    series={monthData.series}
+                    labels={genderData.labels}
+                    series={genderData.series}
+                    type={"gender"}
+                    colors={genderCountColors}
                   />
                   <div></div>
                 </ReportContainerStyled>
