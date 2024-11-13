@@ -116,8 +116,10 @@ const AdminReservation: React.FC = () => {
         fetchReservationByDay({ date: selectedDate, page: nextPage })
       );
 
-      if (result.payload.data.reservations.length > 0) {
-        // 새 데이터가 있을 경우에만 스크롤 위치를 살짝 위로 올림
+      if (
+        (result.payload as { reservations: Reservation[] }).reservations
+          .length > 0
+      ) {
         if (reservationListRef.current) {
           reservationListRef.current.scrollTop -= 2; // 스크롤 위치를 약간 위로
         }
