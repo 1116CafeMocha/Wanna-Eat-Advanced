@@ -34,7 +34,7 @@ public class S3Util {
 	private static final List<String> ALLOWED_EXTENSIONS = Arrays.asList("jpg", "jpeg", "png", "gif", "jfif");
 
 	// 최대 파일 크기 (예: 10MB)
-	private static final long MAX_FILE_SIZE = 10 * 1024 * 1024;
+	private static final long MAX_FILE_SIZE = 20 * 1024 * 1024;
 
 	// 파일 업로드 메서드
 	public String uploadFile(MultipartFile file) {
