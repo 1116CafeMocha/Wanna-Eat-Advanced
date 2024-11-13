@@ -24,8 +24,6 @@ const MenuItem: React.FC<MenuItemProps> = ({ id, name, category, price, descript
       </DeleteButton>
       <MenuItemImage src={image} alt={name} />
       <h4>{name}</h4>
-      <p>ID: {id}</p>
-      <p>Category: {category}</p>
       <p>{price}</p>
       <p>{description}</p>
     </MenuItemContainer>
