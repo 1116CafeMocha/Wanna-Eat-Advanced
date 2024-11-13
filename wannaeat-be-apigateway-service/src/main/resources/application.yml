@@ -44,16 +44,6 @@ spring:
           predicates:
             - Path=${GATEWAY_MENU_PUBLIC_PREDICATES_PATH}
 
-        - id: socket-1-service
-          uri: ${GATEWAY_SOCKET_1_URI}
-          predicates:
-            - Path=${GATEWAY_SOCKET_1_PREDICATES_PATH}
-
-        - id: socket-1-service-public
-          uri: ${GATEWAY_SOCKET_1_URI}
-          predicates:
-            - Path=${GATEWAY_SOCKET_1_PUBLIC_PREDICATES_PATH}
-
         - id: reservation-service
           uri: ${GATEWAY_RESERVATION_URI}
           predicates:
@@ -68,6 +58,11 @@ spring:
           uri: ${GATEWAY_ALARM_URI}
           predicates:
             - Path=${GATEWAY_ALARM_PREDICATES_PATH}
+
+        - id: socket-service
+          uri: ${GATEWAY_SOCKET_URI}
+          predicates:
+            - Path=${GATEWAY_SOCKET_PREDICATES_PATH}
 
       globalcors:
         cors-configurations:
