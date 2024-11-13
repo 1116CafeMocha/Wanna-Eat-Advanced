@@ -109,12 +109,22 @@ const AdminReservation: React.FC = () => {
     }
   };
 
-  const fetchMoreReservations = () => {
-    const nextPage = page + 1;
-    console.log("Fetching more reservations for page:", nextPage); // 호출 확인용
-    setPage(nextPage);
+  const fetchMoreReservations = async () => {
     if (selectedDate) {
-      dispatch(fetchReservationByDay({ date: selectedDate, page: nextPage }));
+      const nextPage = page + 1;
+      const result = await dispatch(
+        fetchReservationByDay({ date: selectedDate, page: nextPage })
+      );
+
+      if (result.payload.data.reservations.length > 0) {
+        // 새 데이터가 있을 경우에만 스크롤 위치를 살짝 위로 올림
+        if (reservationListRef.current) {
+          reservationListRef.current.scrollTop -= 2; // 스크롤 위치를 약간 위로
+        }
+      }
+
+      // 페이지 상태 업데이트
+      setPage(nextPage);
     }
   };
 
@@ -122,14 +132,6 @@ const AdminReservation: React.FC = () => {
     if (reservationListRef.current) {
       const { scrollTop, clientHeight, scrollHeight } =
         reservationListRef.current;
-      console.log(
-        "scrollTop:",
-        scrollTop,
-        "clientHeight:",
-        clientHeight,
-        "scrollHeight:",
-        scrollHeight
-      );
 
       if (scrollTop + clientHeight >= scrollHeight - 1) {
         fetchMoreReservations();

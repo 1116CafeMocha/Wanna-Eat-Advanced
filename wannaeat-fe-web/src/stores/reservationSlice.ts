@@ -13,11 +13,13 @@ interface Reservation {
 interface ReservationState {
   reservationDate: string;
   reservations: Reservation[];
+  page: number;
 }
 
 const initialState: ReservationState = {
   reservationDate: "",
   reservations: [],
+  page: 0,
 };
 
 // 비동기 액션
@@ -25,7 +27,7 @@ export const fetchReservationByDay = createAsyncThunk(
   "reservation/fetchByDay",
   async ({ date, page }: { date: string; page: number }) => {
     const response = await getReservationInfoByDay(date, page, 5);
-    return response.data;
+    return { data: response.data, page };
   }
 );
 
@@ -35,19 +37,23 @@ const reservationSlice = createSlice({
   reducers: {
     resetReservations: (state) => {
       state.reservations = []; // 예약 리스트 초기화
+      state.page = 0; // 페이지 초기화
     },
   },
 
   extraReducers: (builder) => {
     builder.addCase(fetchReservationByDay.fulfilled, (state, action) => {
-      if (state.page === 0) {
-        state.reservations = action.payload.reservations; // 첫 페이지에서는 초기화
+      console.log("Fetched data:", action.payload); // 확인용 로그 추가
+
+      if (action.payload.page === 0) {
+        state.reservations = action.payload.data.reservations; // 첫 페이지에서는 초기화
       } else {
         state.reservations = [
           ...state.reservations,
-          ...action.payload.reservations,
+          ...action.payload.data.reservations,
         ]; // 이후 페이지에서는 누적
       }
+      state.page = action.payload.page + 1; // 다음 페이지로 업데이트
     });
   },
 });
