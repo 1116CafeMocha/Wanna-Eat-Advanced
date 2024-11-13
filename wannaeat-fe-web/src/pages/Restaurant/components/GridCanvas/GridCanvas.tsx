@@ -241,41 +241,41 @@ const GridCanvas = ({
     ) {
       return;
     }
-
-    setModalType("setting");
-    setTitle(`테이블 정보 설정`);
-
-    setHandleButtonClick(handleSubmit);
-    setChildren(
-      <GridCanvasModalStyled>
-        <label>
-          테이블 번호:
-          <input
-            id="tableId"
-            type="number"
-            inputMode="numeric"
-            placeholder="테이블 번호 입력"
-            value={selectedTableId}
-            onChange={(e) => setSelectedTableId(Number(e.target.value))}
-          />
-        </label>
-        <label>
-          최대 수용 인원:
-          <input
-            id="assignedSeats"
-            type="number"
-            inputMode="numeric"
-            min="1"
-            placeholder="최대 수용 인원 입력"
-            value={selectedTableAssignedSeats}
-            onChange={(e) =>
-              setSelectedTableAssignedSeats(Number(e.target.value))
-            }
-          />
-        </label>
-      </GridCanvasModalStyled>
+    dispatch(setModalType("setting"));
+    dispatch(setTitle(`테이블 정보 설정`));
+    dispatch(setHandleButtonClick(handleSubmit));
+    dispatch(
+      setChildren(
+        <GridCanvasModalStyled>
+          <label>
+            테이블 번호:
+            <input
+              id="tableId"
+              type="number"
+              inputMode="numeric"
+              placeholder="테이블 번호 입력"
+              value={selectedTableId}
+              onChange={(e) => setSelectedTableId(Number(e.target.value))}
+            />
+          </label>
+          <label>
+            최대 수용 인원:
+            <input
+              id="assignedSeats"
+              type="number"
+              inputMode="numeric"
+              min="1"
+              placeholder="최대 수용 인원 입력"
+              value={selectedTableAssignedSeats}
+              onChange={(e) =>
+                setSelectedTableAssignedSeats(Number(e.target.value))
+              }
+            />
+          </label>
+        </GridCanvasModalStyled>
+      )
     );
-    open();
+    dispatch(open());
   }, [selectedItem]);
 
   useEffect(() => {
@@ -501,38 +501,42 @@ const GridCanvas = ({
       setSelectedTableId(item.tableId || 0);
       setSelectedTableAssignedSeats(item.assignedSeats || 0);
 
-      setModalType("setting");
-      setTitle(`테이블 정보 설정`);
+      dispatch(setModalType("setting"));
+      dispatch(setTitle(`테이블 정보 설정`));
 
-      setHandleButtonClick(handleSubmit);
-      setChildren(
-        <GridCanvasModalStyled>
-          <label>
-            테이블 번호:
-            <input
-              id="tableId"
-              type="number"
-              placeholder="테이블 번호 입력"
-              value={selectedTableId}
-              onChange={(e) => setSelectedTableId(parseInt(e.target.value, 10))}
-            />
-          </label>
-          <label>
-            최대 수용 인원:
-            <input
-              id="assignedSeats"
-              type="number"
-              min="1"
-              placeholder="최대 수용 인원 입력"
-              value={selectedTableAssignedSeats}
-              onChange={(e) =>
-                setSelectedTableAssignedSeats(parseInt(e.target.value, 10))
-              }
-            />
-          </label>
-        </GridCanvasModalStyled>
+      dispatch(setHandleButtonClick(handleSubmit));
+      dispatch(
+        setChildren(
+          <GridCanvasModalStyled>
+            <label>
+              테이블 번호:
+              <input
+                id="tableId"
+                type="number"
+                placeholder="테이블 번호 입력"
+                value={selectedTableId}
+                onChange={(e) =>
+                  setSelectedTableId(parseInt(e.target.value, 10))
+                }
+              />
+            </label>
+            <label>
+              최대 수용 인원:
+              <input
+                id="assignedSeats"
+                type="number"
+                min="1"
+                placeholder="최대 수용 인원 입력"
+                value={selectedTableAssignedSeats}
+                onChange={(e) =>
+                  setSelectedTableAssignedSeats(parseInt(e.target.value, 10))
+                }
+              />
+            </label>
+          </GridCanvasModalStyled>
+        )
       );
-      open();
+      dispatch(open());
     }
   };
 
@@ -561,7 +565,7 @@ const GridCanvas = ({
   };
 
   const handleSave = () => {
-    close();
+    dispatch(close());
     const size = (() => {
       switch (gridColumns) {
         case 5:
@@ -672,13 +676,13 @@ const GridCanvas = ({
   };
 
   const handleCanvasSave = () => {
-    setModalType("alert");
-    setIsOneButton(false);
-    setAlertText("변경 사항을 저장하시겠습니까?");
-    setCancelText("취소");
-    setConfirmText("확인");
-    setHandleButtonClick(handleSave);
-    open();
+    dispatch(setModalType("alert"));
+    dispatch(setIsOneButton(false));
+    dispatch(setAlertText("변경 사항을 저장하시겠습니까?"));
+    dispatch(setCancelText("취소"));
+    dispatch(setConfirmText("확인"));
+    dispatch(setHandleButtonClick(handleSave));
+    dispatch(open());
   };
 
   // const handleClearFloor = () => {

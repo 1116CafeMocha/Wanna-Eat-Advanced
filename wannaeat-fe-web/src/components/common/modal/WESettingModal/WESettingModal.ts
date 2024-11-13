@@ -5,7 +5,7 @@ const SettingModalContainer = styled.div`
   background-color: ${theme.color.white};
   position: fixed;
   top: 25%;
-  height: 40%;
+  height: 42%;
   width: 80%;
   justify-self: center;
 
@@ -17,6 +17,8 @@ const SettingModalContainer = styled.div`
   }
 
   justify-content: space-between;
+
+  box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
 `;
 
 const ButtonWrapper = styled.div`

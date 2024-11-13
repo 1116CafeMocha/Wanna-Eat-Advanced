@@ -14,7 +14,7 @@ const WESettingModal = () => {
   return (
     <SettingModalContainer>
       <ModalContentWrapper>
-        <ModalTitleStyled fontSize="13px">{title}</ModalTitleStyled>
+        <ModalTitleStyled fontSize="15px">{title}</ModalTitleStyled>
         <HrStyled />
         <div>{children || <div>내용이 없습니다.</div>}</div>
       </ModalContentWrapper>
@@ -24,9 +24,6 @@ const WESettingModal = () => {
           onClick={() => handleButtonClick && handleButtonClick()}
         >
           확인
-        </Button>
-        <Button size="long" onClick={() => dispatch(close())}>
-          닫기
         </Button>
       </ButtonWrapper>
     </SettingModalContainer>
