@@ -33,6 +33,8 @@ const gridSlice = createSlice({
       const isTableItem =
         item.itemType === "SQUARE" || item.itemType === "ROUNDED";
 
+      console.log("floor: ", floor, "item: ", item);
+
       state.itemsByFloor[floor] = [
         ...(state.itemsByFloor[floor] || []),
         {

@@ -145,7 +145,7 @@ const GridCanvas = ({
         items: itemsByFloor[currentFloor] || [],
       })
     );
-  }, [currentFloor, dispatch, itemsByFloor]);
+  }, [currentFloor]);
 
   useEffect(() => {
     restaurantId = window.localStorage.getItem("restaurantId");
@@ -154,6 +154,9 @@ const GridCanvas = ({
       !itemsByFloor[currentFloor] ||
       itemsByFloor[currentFloor].length === 0
     ) {
+      console.log(
+        "요청url: " + `/api/public/restaurants/${restaurantId}/structure`
+      );
       authClientInstance
         .get(`/api/public/restaurants/${restaurantId}/structure`)
         .then((response) => {
@@ -161,6 +164,8 @@ const GridCanvas = ({
             tableDetailResponseDtos = [],
             elementDetailResponseDtos = [],
           } = response.data.data;
+
+          console.log("response: ", response);
 
           tableDetailResponseDtos.forEach((table: Item) => {
             const { floor, itemId, itemType, x, y, tableId, assignedSeats } =
@@ -173,17 +178,19 @@ const GridCanvas = ({
               (!itemsByFloor[floor] ||
                 !itemsByFloor[floor].some((item) => item.itemId === itemId))
             ) {
-              addItem({
-                floor,
-                item: {
-                  itemId,
-                  itemType: itemType.toUpperCase(),
-                  x,
-                  y,
-                  tableId,
-                  assignedSeats,
-                },
-              });
+              dispatch(
+                addItem({
+                  floor,
+                  item: {
+                    itemId,
+                    itemType: itemType.toUpperCase(),
+                    x,
+                    y,
+                    tableId,
+                    assignedSeats,
+                  },
+                })
+              );
             }
           });
 
@@ -195,15 +202,17 @@ const GridCanvas = ({
               !itemsByFloor[floor] ||
               !itemsByFloor[floor].some((item) => item.itemId === itemId)
             ) {
-              addItem({
-                floor,
-                item: {
-                  itemId,
-                  itemType: itemType.toUpperCase(),
-                  x,
-                  y,
-                },
-              });
+              dispatch(
+                addItem({
+                  floor,
+                  item: {
+                    itemId,
+                    itemType: itemType.toUpperCase(),
+                    x,
+                    y,
+                  },
+                })
+              );
             }
           });
 
@@ -383,14 +392,16 @@ const GridCanvas = ({
       tableIdSet.add(tableId);
       console.log("추가 성공!: ", tableIdSet);
 
-      updateItem({
-        floor: currentFloor,
-        itemId: selectedItem.itemId,
-        newData: {
-          tableId,
-          assignedSeats,
-        },
-      });
+      dispatch(
+        updateItem({
+          floor: currentFloor,
+          itemId: selectedItem.itemId,
+          newData: {
+            tableId,
+            assignedSeats,
+          },
+        })
+      );
 
       close();
     } else {
@@ -427,22 +438,34 @@ const GridCanvas = ({
         // }
 
         if (item.type === "PALETTE_ITEM") {
+          console.log("PALETTE_ITEM이야!");
           const selectedItem = paletteItems.find(
             (paletteItem) => paletteItem.itemId === item.itemId
           );
 
+          console.log("selectedItem: ", selectedItem);
+
           if (selectedItem) {
+            console.log("selectedItem: ", selectedItem);
             const newItemId = uuid();
-            addItem({
-              floor: currentFloor,
-              item: {
-                itemId: newItemId,
-                itemType: item.itemType,
-                x,
-                y,
-                icon: selectedItem.icon,
-              },
-            });
+
+            dispatch(
+              addItem({
+                floor: currentFloor,
+                item: {
+                  itemId: newItemId,
+                  itemType: item.itemType,
+                  x,
+                  y,
+                  icon: selectedItem.icon,
+                },
+              })
+            );
+
+            console.log(
+              currentFloor + "층 아이템: ",
+              JSON.stringify(itemsByFloor[currentFloor], null, 2)
+            );
 
             if (
               selectedItem.itemType === "SQUARE" ||
@@ -457,12 +480,14 @@ const GridCanvas = ({
             }
           }
         } else if (item.type === "GRID_ITEM") {
-          updateItemPosition({
-            floor: currentFloor,
-            itemId: item.itemId,
-            newX: x,
-            newY: y,
-          });
+          dispatch(
+            updateItemPosition({
+              floor: currentFloor,
+              itemId: item.itemId,
+              newX: x,
+              newY: y,
+            })
+          );
         }
 
         setIsDragging(false);
@@ -513,24 +538,26 @@ const GridCanvas = ({
 
   const handleCancel = () => {
     Object.keys(itemsByFloor).forEach((floor) => {
-      clearItemsByFloor(parseInt(floor, 10));
+      dispatch(clearItemsByFloor(parseInt(floor, 10)));
     });
 
     tableIdSet.clear();
 
     close();
 
-    navigate("/manager");
+    navigate(0);
   };
 
   const handleGotoMain = () => {
-    setModalType("alert");
-    setIsOneButton(false);
-    setAlertText("변경 사항을 저장하지 않고 나가시겠습니까?");
-    setCancelText("취소");
-    setConfirmText("확인");
-    setHandleButtonClick(handleCancel);
-    open();
+    console.log("삭제버튼 눌렸어요. ");
+
+    dispatch(setModalType("alert"));
+    dispatch(setIsOneButton(false));
+    dispatch(setAlertText("변경 사항을 저장하지 않고 나가시겠습니까?"));
+    dispatch(setCancelText("취소"));
+    dispatch(setConfirmText("확인"));
+    dispatch(setHandleButtonClick(handleCancel));
+    dispatch(open());
   };
 
   const handleSave = () => {
@@ -707,8 +734,8 @@ const GridCanvas = ({
           </GridBackgroundStyled>
         </ZoomableGridWrapperStyled>
         <ButtonWrapperStyled>
-          <SaveButtonStyled onClick={handleCanvasSave}>저장</SaveButtonStyled>
-          <CancelButtonStyled onClick={handleGotoMain}>취소</CancelButtonStyled>
+          <SaveButtonStyled onClick={handleCanvasSave} />
+          <CancelButtonStyled onClick={handleGotoMain} />
         </ButtonWrapperStyled>
       </GridWrapperStyled>
     </div>

@@ -1,6 +1,10 @@
 import React, { useState } from "react";
 import { useLocation } from "react-router-dom";
-import { OverlayStyled, ContentStyled } from "./SeatDecorateModal.ts";
+import {
+  OverlayStyled,
+  ContentStyled,
+  ComponentsWrapperStyled,
+} from "./SeatDecorateModal.ts";
 import ItemPalette from "../ItemPalette/ItemPalette.tsx";
 import FloorSelector from "../FloorSelector/FloorSelector.tsx";
 import GridCanvas from "../GridCanvas/GridCanvas.tsx";
@@ -32,20 +36,20 @@ const SeatDecorateModal = ({ onClose }: ModalProps) => {
   return (
     <OverlayStyled onClick={onClose}>
       <ContentStyled onClick={(e) => e.stopPropagation()}>
-        <div>
+        <ComponentsWrapperStyled>
           <ItemPalette />
           <FloorSelector
             floors={floors}
             currentFloor={currentFloor}
             onFloorChange={setCurrentFloor}
           />
-          {/* <GridCanvas
+          <GridCanvas
             currentFloor={currentFloor}
             gridColumns={gridC}
             gridRows={gridR}
             floorCnt={floor || 1}
-          /> */}
-        </div>
+          />
+        </ComponentsWrapperStyled>
       </ContentStyled>
     </OverlayStyled>
   );

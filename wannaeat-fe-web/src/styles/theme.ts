@@ -55,7 +55,7 @@ const theme = {
   },
 
   zIndex: {
-    modal: 1000,
+    modal: 1001,
     blackLayout: 900,
     stepLine: -1,
     password: 10000,

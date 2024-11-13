@@ -42,6 +42,7 @@ const ItemPaletteContainerStyled = styled.div`
   align-items: center;
   position: relative;
   width: 100%;
+  height: 100%;
 `;
 
 const ItemPaletteStyled = styled.div`
@@ -50,7 +51,7 @@ const ItemPaletteStyled = styled.div`
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: 9vh;
+  height: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   background-color: transparent;
@@ -69,15 +70,11 @@ const PaletteItemStyled = styled.div<StyledProps>`
   align-items: center;
   padding: 5px;
   text-align: center;
-  width: 50px;
+  width: 70px;
   height: 100%;
   flex: 0 0 auto;
   scroll-snap-align: start;
   opacity: ${(props) => (props.isDragging ? 0.5 : 1)};
-  @media (min-width: 480px) {
-    width: 80px;
-    height: 100%;
-  }
 `;
 
 const PaletteItemIconStyled = styled.div`
@@ -85,14 +82,8 @@ const PaletteItemIconStyled = styled.div`
   height: 40px;
   cursor: grab;
   svg {
-    width: 80%;
-    height: 80%;
-  }
-  @media (min-width: 480px) {
-    svg {
-      width: 100%;
-      height: 100%;
-    }
+    width: 100%;
+    height: 100%;
   }
 `;
 

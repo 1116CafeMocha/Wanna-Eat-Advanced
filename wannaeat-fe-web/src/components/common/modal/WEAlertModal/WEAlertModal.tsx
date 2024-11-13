@@ -1,4 +1,3 @@
-// WEAlertModal.tsx
 import {
   ModalStyled,
   TitleStyled,

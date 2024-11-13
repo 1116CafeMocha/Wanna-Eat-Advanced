@@ -11,9 +11,9 @@ const SettingModalContainer = styled.div`
 
   border-radius: ${theme.borderRadius.default};
   padding: 0.5rem 0;
+
   @media (min-width: 480px) {
     width: 400px;
-    justify-self: center;
   }
 
   justify-content: space-between;

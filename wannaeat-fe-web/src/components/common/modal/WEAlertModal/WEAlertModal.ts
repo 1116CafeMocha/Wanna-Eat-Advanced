@@ -15,6 +15,8 @@ const ModalStyled = styled.div`
   top: 50%;
   transform: translate(-50%, -50%);
 
+  z-index: 1001;
+
   @media (min-width: 480px) {
     padding: 0;
     width: 80%;
