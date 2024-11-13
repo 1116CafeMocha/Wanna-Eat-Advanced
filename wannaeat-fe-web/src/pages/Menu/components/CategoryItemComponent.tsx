@@ -12,6 +12,7 @@ import Delete from '@/assets/menu/Delete.svg';
 
 interface CategoryItemProps {
   name: string;
+  isSelected: boolean;
   isEditing: boolean;
   editingName: string;
   onEdit: () => void;
@@ -19,10 +20,12 @@ interface CategoryItemProps {
   onConfirmEdit: () => void;
   onCancelEdit: () => void;
   onDelete: () => void;
+  onClick?: () => void;
 }
 
 const CategoryItem: React.FC<CategoryItemProps> = ({
   name,
+  isSelected,
   isEditing,
   editingName,
   onEdit,
@@ -30,9 +33,15 @@ const CategoryItem: React.FC<CategoryItemProps> = ({
   onConfirmEdit,
   onCancelEdit,
   onDelete,
+  onClick,
 }) => {
   return (
-    <CategoryItemContainer>
+    <CategoryItemContainer
+      onClick={!isEditing && onClick ? onClick : undefined}
+      style={{
+        backgroundColor: isSelected ? '#d3d3d3' : '#f9f9f9', // 선택 시 색상과 기본 색상 지정
+      }}
+    >
       {isEditing ? (
         <>
           <EditInput
@@ -50,10 +59,10 @@ const CategoryItem: React.FC<CategoryItemProps> = ({
         <>
           <span>{name}</span>
           <ButtonGroup>
-            <IconButton onClick={onEdit}>
+            <IconButton onClick={(e) => { e.stopPropagation(); onEdit(); }}>
               <img src={Edit} alt="Edit" />
             </IconButton>
-            <IconButton onClick={onDelete}>
+            <IconButton onClick={(e) => { e.stopPropagation(); onDelete(); }}>
               <img src={Delete} alt="Delete" />
             </IconButton>
           </ButtonGroup>

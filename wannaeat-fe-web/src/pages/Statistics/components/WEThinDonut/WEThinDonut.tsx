@@ -2,13 +2,13 @@ import React from "react";
 import { Component } from "react";
 import Chart from "react-apexcharts";
 import theme from "../../../../styles/theme.ts";
-import { DonutWrapperStyled } from "./WEThinDonut";
+import { DonutWrapperStyled } from "./WEThinDonut.ts";
 
 interface WEThinDonutProps {
   labels?: string[];
   series?: number[];
   colors?: string[];
-  type?: "time" | "default";
+  type?: "time" | "gender" | "default";
 }
 
 interface WEThinDonutState {
@@ -61,7 +61,18 @@ class WEThinDonut extends Component<WEThinDonutProps, WEThinDonutState> {
         plotOptions: {
           pie: {
             donut: {
-              size: "60%",
+              size: "70%",
+              labels:
+                this.props.type === "gender"
+                  ? {
+                      show: true,
+                      total: {
+                        show: true,
+                        label: "남성",
+                        formatter: () => "85%",
+                      },
+                    }
+                  : {},
             },
           },
         },
@@ -72,7 +83,7 @@ class WEThinDonut extends Component<WEThinDonutProps, WEThinDonutState> {
           show: false,
         },
         dataLabels: {
-          enabled: true,
+          enabled: props.type === "gender" ? false : true,
           formatter: (
             val: number,
             opts: { w: { config: { labels: string[] } }; seriesIndex: number }

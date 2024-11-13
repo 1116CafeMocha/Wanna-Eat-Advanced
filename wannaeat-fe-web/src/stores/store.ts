@@ -4,6 +4,7 @@ import userSlice from "./userSlice";
 import modalSlice from "./modalSlice";
 import myRestaurantSlice from "./myRestaurantSlice";
 import reservationSlice from "./reservationSlice";
+import gridReducer from "./gridSlice";
 import { TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
 
 const store = configureStore({
@@ -13,6 +14,7 @@ const store = configureStore({
     restaurant: myRestaurantSlice,
     modal: modalSlice,
     reservation: reservationSlice,
+    grid: gridReducer,
   },
 });
 

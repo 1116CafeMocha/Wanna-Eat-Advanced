@@ -2,7 +2,7 @@ import React from "react";
 import { Component } from "react";
 import Chart from "react-apexcharts";
 import theme from "../../../../styles/theme.ts";
-import { DonutWrapperStyled } from "./WEDonut";
+import { DonutWrapperStyled } from "./WEDonut.ts";
 
 interface WEDonutProps {
   labels?: string[];
