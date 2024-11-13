@@ -10,8 +10,10 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.detail.ReservationDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.Reservation;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.ReservationTable;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationDetailResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.response.detail.ReservationDetailMemberCountInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.response.list.ReservationListTableNumberInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.repository.ReservationRepository;
@@ -25,6 +27,7 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/internal")
 public class ReservationInternalController {
 
+	private final ReservationService reservationService;
 	private final ReservationRepository reservationRepository;
 
 	/**
@@ -78,6 +81,38 @@ public class ReservationInternalController {
 			.data(ReservationListTableNumberInternalResponseDto.builder()
 				.tableNumbers(tableNumbers)
 				.build())
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 예약 존재여부 검증 API
+	 *
+	 * @return boolean 매장 존재 여부
+	 */
+	@GetMapping("/reservations/{reservationId}/validate")
+	public boolean validateReservationByReservationId(@PathVariable Long reservationId) {
+		return reservationRepository.findByReservationId(reservationId).isPresent();
+	}
+
+	/**
+	 * 사업자 예약 상세 API
+	 *
+	 * @param reservationId
+	 * @return
+	 */
+	@GetMapping("/reservations/{reservationId}")
+	ResponseEntity<ResponseDto<ReservationDetailInternalResponseDto>> getDetailReservationById(
+		@PathVariable(name = "reservationId") Long reservationId) {
+
+		ReservationDetailInternalResponseDto reservationDetailInternalResponseDto =
+			reservationService.getDetailReservationById(reservationId);
+
+		ResponseDto<ReservationDetailInternalResponseDto> responseDto = ResponseDto.<ReservationDetailInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("사업자 예약 상세 정보")
+			.data(reservationDetailInternalResponseDto)
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
