@@ -7,6 +7,7 @@ import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.detail.ReservationDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.UrlValidationRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.register.QrGenerateRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.register.ReservationRegisterRequestDto;
@@ -50,5 +51,7 @@ public interface ReservationService {
 	RecentReservationResponseDto getRecentReservation(Long userId);
 
 	ManagerMainDataResponseDto getManagerMainData(Long userId);
+
+	ReservationDetailInternalResponseDto getDetailReservationById(Long reservationId);
 
 }

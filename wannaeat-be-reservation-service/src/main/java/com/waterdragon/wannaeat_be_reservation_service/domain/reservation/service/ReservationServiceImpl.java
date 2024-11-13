@@ -4,6 +4,7 @@ import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
@@ -21,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.waterdragon.wannaeat_be_reservation_service.client.AlarmServiceClient;
 import com.waterdragon.wannaeat_be_reservation_service.client.RestaurantServiceClient;
 import com.waterdragon.wannaeat_be_reservation_service.client.UserServiceClient;
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.detail.ReservationDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.request.register.AlarmFcmSendRequestInternalDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.request.register.AlarmRegisterRequestInternalDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailIdNameImageInternalResponseDto;
@@ -983,6 +985,40 @@ public class ReservationServiceImpl implements ReservationService {
 		return (int)reservations.stream()
 			.filter(reservation -> reservation.getStartTime().isBefore(now))
 			.count();
+	}
+
+	@Override
+	public ReservationDetailInternalResponseDto getDetailReservationById(Long reservationId) {
+
+		Reservation reservation = reservationRepository.findByReservationId(reservationId)
+			.orElse(null);
+		ReservationDetailInternalResponseDto reservationDetailInternalResponseDto = null;
+
+		if (reservation != null) {
+			List<ReservationTable> reservationTables = reservation.getReservationTables();
+			List<Integer> result = new ArrayList<>();
+			for (ReservationTable reservationTable : reservationTables) {
+				result.add(reservationTable.getTableId());
+			}
+
+			ReservationDetailInternalResponseDto dto = ReservationDetailInternalResponseDto.builder()
+				.reservationId(reservation.getReservationId())
+				.restaurantId(reservation.getRestaurantId())
+				.userId(reservation.getUserId())
+				.reservationDate(reservation.getReservationDate())
+				.startTime(reservation.getStartTime())
+				.endTime(reservation.getEndTime())
+				.memberCnt(reservation.getMemberCnt())
+				.reservationUrl(reservation.getReservationUrl())
+				.registTime(reservation.getRegistTime())
+
+				.tableIds(result)
+				.build();
+
+			reservationDetailInternalResponseDto = dto;
+		}
+
+		return reservationDetailInternalResponseDto;
 	}
 
 }
