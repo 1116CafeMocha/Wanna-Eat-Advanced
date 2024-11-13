@@ -14,3 +14,14 @@ export const getAlarms = async () => {
     handleApiError(error, "Failed to get alarms");
   }
 };
+
+export const giveFcmToken = async (token: string) => {
+  try {
+    const response = await authClientInstance.post("api/users/alarms", {
+      fcmToken: token,
+    });
+    return response.data;
+  } catch (error) {
+    handleApiError(error, "Failed to give fcm token");
+  }
+};

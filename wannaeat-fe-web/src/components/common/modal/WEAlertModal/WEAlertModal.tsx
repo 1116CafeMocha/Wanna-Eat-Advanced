@@ -9,14 +9,9 @@ import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "@/stores/store.ts";
 import { close } from "@/stores/modalSlice";
 
-interface WEAlertModalProps {
-  isOneButton: boolean;
-}
-
-const WEAlertModal = ({ isOneButton }: WEAlertModalProps) => {
-  const { alertText, cancelText, confirmText, handleButtonClick } = useSelector(
-    (state: RootState) => state.modal
-  );
+const WEAlertModal = () => {
+  const { alertText, cancelText, confirmText, isOneButton, handleButtonClick } =
+    useSelector((state: RootState) => state.modal);
   const dispatch = useDispatch();
 
   return (
@@ -26,7 +21,12 @@ const WEAlertModal = ({ isOneButton }: WEAlertModalProps) => {
         <OneButtonContainerStyled>
           <WEButton
             size="long"
-            onClick={() => handleButtonClick && handleButtonClick()}
+            onClick={() => {
+              if (handleButtonClick) {
+                handleButtonClick();
+              }
+              dispatch(close());
+            }}
           >
             {confirmText}
           </WEButton>
@@ -43,7 +43,12 @@ const WEAlertModal = ({ isOneButton }: WEAlertModalProps) => {
           </WEButton>
           <WEButton
             size="modal"
-            onClick={() => handleButtonClick && handleButtonClick()}
+            onClick={() => {
+              if (handleButtonClick) {
+                handleButtonClick();
+              }
+              dispatch(close());
+            }}
           >
             {confirmText}
           </WEButton>
