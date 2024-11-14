@@ -27,6 +27,18 @@ import {
   ActionButton,
 } from "./AdminReservationDetail.ts";
 
+export interface OrderServeResponseDto {
+  allPaymentsCompleted: boolean;
+  reservationMenuList: ReservationMenuResponseDto[];
+}
+
+export interface ReservationMenuResponseDto {
+  menuName: string;
+  notServedCnt: number;
+  servedCnt: number;
+  orderIdList: number[];
+}
+
 interface ReservationMenu {
   menuName: string;
   notServedCnt: number;
