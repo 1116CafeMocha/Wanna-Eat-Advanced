@@ -6,21 +6,36 @@ const handleApiError = (error: unknown, message: string): void => {
   throw error;
 };
 
-// API 엔드포인트 상수
-const API_BASE_URL = import.meta.env.VITE_REST_API_URL;
-
 // 서빙 처리 API
-export const serveOrders = async (
-  reservationId: string,
-  orderIdList: string[]
-): Promise<{ success: boolean; data?: unknown }> => {
+export const serveOrders = async (reservationId: number, orderIdList: number[]) => {
+  return await authClientInstance
+    .post("/api/orders/reservation/" + reservationId + "/serve", { orderIdList })
+    .then((response) => response.data.data)
+    .catch((error) => handleApiError(error, "Failed to serve orders"));
+};
+
+// 사업자 예약 상세 조회 API
+export const getBusinessReservationDetails = async (reservationId: number) => {
+  return await authClientInstance
+    .get("/api/orders/manager/reservation/" + reservationId)
+    .then((response) => response.data.data)
+    .catch((error) => handleApiError(error, "Failed to fetch business reservation details"));
+};
+
+// 일자별 전체 예약 현황 API
+export const getReservationInfoByDay = async (
+  date: string,
+  page: number,
+  size: number
+) => {
   try {
-    const response = await authClientInstance.post(`${API_BASE_URL}/api/reservation/${reservationId}/orders/serve`, {
-      orderIdList,
-    });
-    return { success: true, data: response.data };
+    const response = await authClientInstance.get(
+      `/api/reservations/restaurants?date=${date}&page=${page}&size=${size}`
+    );
+    console.log("일자별 예약", response.data);
+    return response.data;
   } catch (error) {
-    handleApiError(error, 'Failed to serve orders');
+    handleApiError(error, "Failed to serve orders");
     return { success: false };
   }
 };

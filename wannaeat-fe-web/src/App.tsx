@@ -4,6 +4,13 @@ import { createGlobalStyle } from "styled-components";
 import theme from "@/styles/theme.ts";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
+import {
+  requestPermission,
+  onForegroundMessage,
+} from "./utils/firebaseCloudMessaging.ts";
+import { useEffect } from "react";
+import useAlert from "./utils/alert.ts";
+import { MessagePayload } from "firebase/messaging";
 
 export const GlobalStyle = createGlobalStyle`
 @font-face {
@@ -79,6 +86,40 @@ export const GlobalStyle = createGlobalStyle`
 `;
 
 const App = () => {
+  const showAlert = useAlert();
+
+  useEffect(() => {
+    // 서비스 워커 등록
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker
+        .register(`/web/firebase-messaging-sw.js`)
+        .then((registration) => {
+          console.log("Firebase Service Worker 등록 완료:", registration);
+        })
+        .catch((error) => {
+          console.error("Firebase Service Worker 등록 실패:", error);
+        });
+    }
+
+    // 알림 권한 요청
+    requestPermission();
+
+    // 포그라운드 메세지 처리 호출
+    onForegroundMessage((payload: MessagePayload) => {
+      const title = payload.notification?.title || "알림";
+      const body = payload.notification?.body || "내용 없음";
+
+      // FCM 알림 내용을 모달로 표시
+      showAlert(
+        <>
+          {title}
+          <br />
+          {body}
+        </>
+      );
+    });
+  }, [showAlert]);
+
   return (
     <>
       <DndProvider backend={HTML5Backend}>

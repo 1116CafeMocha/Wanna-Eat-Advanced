@@ -5,11 +5,9 @@ import {
   MainTitleBanner,
   MainTitleStyled,
   MenuItemContainer,
-  ArrowButton,
-  ArrowContainer,
 } from "./Main1.ts";
 import MenuItem from "../MenuItem/MenuItem.tsx";
-import Arrow from "@/assets/common/main/arrow.svg";
+
 const Main = () => {
   const menuItems = [
     {
@@ -53,9 +51,6 @@ const Main = () => {
           <MenuItem key={index} item={item} />
         ))}
       </MenuItemContainer>
-      <ArrowContainer>
-        <ArrowButton src={Arrow} />
-      </ArrowContainer>
     </MainContainer>
   );
 };

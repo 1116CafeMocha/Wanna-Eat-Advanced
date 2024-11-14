@@ -28,8 +28,9 @@ export const FilterButtons = styled.div`
 `;
 
 export const FilterButton = styled.button<{ isActive: boolean }>`
-  padding: 8px 16px;
-  border-radius: 20px;
+  margin-bottom: 3%;
+  padding: 0.5rem 1.563rem;
+  border-radius: 1.25rem;
   border: ${({ isActive }) =>
     isActive
       ? `1px solid ${theme.color.primary}`
@@ -48,6 +49,14 @@ export const ReservationList = styled.div`
   display: flex;
   flex-direction: column;
   gap: 10px;
+  max-height: 51vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 `;
 
 export const ReservationItem = styled.div`
@@ -77,6 +86,7 @@ export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  margin-left: 3%;
 `;
 
 export const ReservationUser = styled.p`

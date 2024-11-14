@@ -24,9 +24,12 @@ import { login } from "@/stores/loginSlice";
 import {
   updateEmail,
   updateNickname,
+  updateRestaurantId,
   updateRestaurantName,
   updateSocialType,
 } from "../../stores/userSlice";
+import { getFcmToken } from "@/utils/firebaseCloudMessaging.ts";
+import { giveFcmToken } from "@/api/alarm/alarm";
 const Login: React.FC = () => {
   const dispatch = useDispatch();
   const kakaoLink = import.meta.env.VITE_KAKAO_LOGIN_URL;
@@ -56,7 +59,13 @@ const Login: React.FC = () => {
           dispatch(login());
           dispatch(updateNickname(decodedJWT.nickname));
           dispatch(updateRestaurantName(decodedJWT.restaurantName));
+          dispatch(updateRestaurantId(decodedJWT.restaurantId));
           localStorage.setItem("restaurantId", decodedJWT.restaurantId);
+          const fcmToken = await getFcmToken();
+          if (fcmToken) {
+            await giveFcmToken(fcmToken);
+          }
+
           navigate("/");
         } else {
           navigate("/sign-up");
@@ -72,13 +81,8 @@ const Login: React.FC = () => {
     }
   }, []);
 
-  const handleTestButton = async () => {
-    const result = await getMyInfo();
-    console.log(result);
-  };
   return (
     <LoginPageContainer>
-      <button onClick={handleTestButton}>test</button>
       <LoginPageImgBackground src={Man} />
       <LoginPageRightContainer>
         <LogoStyled fontSize={"6rem"}>

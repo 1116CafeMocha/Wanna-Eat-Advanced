@@ -54,9 +54,9 @@ export const StepButton = styled.button<StepButtonProps>`
 `;
 
 export const ContentContainer = styled.div`
-  width: 40%;
-  height: 70%;
-  margin: 3% 13%;
+  width: 35%;
+  height: 67%;
+  margin: 3% 16%;
   padding: 2rem;
   background-color: ${theme.color.white};
   border-radius: 10px;
@@ -79,15 +79,16 @@ export const StepWrapper = styled.div`
 export const StepContext = styled.div`
   display: flex;
   flex-direction: column;
+  margin-bottom: 5px;
 `;
 
 export const StepText = styled.p`
-  font-size: ${theme.fontSize.px21};
+  font-size: ${theme.fontSize.px17};
   font-family: "Freesentation-6SemiBold";
-  margin-bottom: ${theme.fontSize.px10};
+  margin-bottom: ${theme.fontSize.px11};
 `;
 
 export const StepContent = styled.p`
-  font-size: ${theme.fontSize.px25};
+  font-size: ${theme.fontSize.px21};
   font-family: "Freesentation-6SemiBold";
 `;

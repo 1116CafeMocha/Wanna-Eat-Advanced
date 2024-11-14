@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Calendar from "react-calendar";
 import {
   AdminReservationContainer,
-  CalendarSection,
   ReservationSection,
   FilterButtons,
   FilterButton,
@@ -23,6 +22,9 @@ import {
 } from "@/pages/AdminReservation/AdminReservation";
 import moment from "moment";
 import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchReservationByDay } from "@/stores/reservationSlice";
+import { RootState, AppDispatch } from "@/stores/store";
 
 interface Reservation {
   reservationId: number;
@@ -33,11 +35,6 @@ interface Reservation {
   tableList: number[];
 }
 
-interface Data {
-  reservationDate: string;
-  reservations: Reservation[];
-}
-
 type ValuePiece = Date | null;
 
 type Value = ValuePiece | [ValuePiece, ValuePiece];
@@ -45,54 +42,22 @@ type Value = ValuePiece | [ValuePiece, ValuePiece];
 const AdminReservation: React.FC = () => {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [filter, setFilter] = useState<string>("전체");
+  const [page, setPage] = useState<number>(0);
   const navigate = useNavigate();
+  const dispatch = useDispatch<AppDispatch>();
+
+  // Redux 상태에서 예약 데이터 가져오기
+  const { reservations } = useSelector((state: RootState) => state.reservation);
+
+  // 예약 리스트에 스크롤 이벤트 추가
+  const reservationListRef = useRef<HTMLDivElement>(null);
 
   // 페이지에 들어왔을 때 오늘의 날짜를 기본값으로 설정
   useEffect(() => {
     const today = new Date().toLocaleDateString("en-CA"); // "YYYY-MM-DD" 형식으로 출력
     setSelectedDate(today);
+    dispatch(fetchReservationByDay({ date: today, page: 0 }));
   }, []);
-
-  // 더미 데이터
-  const data: Data[] = [
-    {
-      reservationDate: "2024-11-07",
-      reservations: [
-        {
-          reservationId: 20,
-          userName: "비회원",
-          reservationStartTime: "14:05:00",
-          reservationEndTime: "19:38:00",
-          memberCnt: 2,
-          tableList: [1, 2, 3],
-        },
-        {
-          reservationId: 21,
-          userName: "테무천우희",
-          reservationStartTime: "14:09:00",
-          reservationEndTime: "14:10:00",
-          memberCnt: 1,
-          tableList: [5],
-        },
-        {
-          reservationId: 22,
-          userName: "비회원",
-          reservationStartTime: "09:00:00",
-          reservationEndTime: "11:04:00",
-          memberCnt: 3,
-          tableList: [5],
-        },
-        {
-          reservationId: 23,
-          userName: "비회원",
-          reservationStartTime: "23:00:00",
-          reservationEndTime: "23:31:00",
-          memberCnt: 3,
-          tableList: [5],
-        },
-      ],
-    },
-  ];
 
   // 현재 날짜와 시간
   const currentDateTime = new Date();
@@ -108,44 +73,85 @@ const AdminReservation: React.FC = () => {
     : undefined;
 
   // 선택된 날짜에 해당하는 예약 필터링 및 상태 필터링
-  const selectedReservations =
-    data
-      .find((d) => d.reservationDate === selectedDate)
-      ?.reservations.filter((reservation) => {
-        const startDateTime = new Date(
-          `${selectedDate}T${reservation.reservationStartTime}`
-        );
-        const endDateTime = new Date(
-          `${selectedDate}T${reservation.reservationEndTime}`
-        );
+  const filteredReservations =
+    reservations.filter((reservation: Reservation) => {
+      const startDateTime = new Date(
+        `${selectedDate}T${reservation.reservationStartTime}`
+      );
+      const endDateTime = new Date(
+        `${selectedDate}T${reservation.reservationEndTime}`
+      );
 
-        if (filter === "방문예정") {
-          return startDateTime > currentDateTime;
-        } else if (filter === "방문중") {
-          return (
-            startDateTime <= currentDateTime && endDateTime > currentDateTime
-          );
-        } else if (filter === "방문완료") {
-          return endDateTime <= currentDateTime;
-        }
-        return true; // "전체" 필터일 경우
-      }) || [];
+      if (filter === "방문예정") {
+        return startDateTime > currentDateTime;
+      } else if (filter === "방문중") {
+        return (
+          startDateTime <= currentDateTime && endDateTime > currentDateTime
+        );
+      } else if (filter === "방문완료") {
+        return endDateTime <= currentDateTime;
+      }
+      return true; // "전체" 필터일 경우
+    }) || [];
 
   const handleDateChange = (value: Value) => {
-    console.log(value);
-    if (value) {
-      // value가 배열일 수 있으므로 검사
-      const date = Array.isArray(value) ? value[0] : value;
+    const date = Array.isArray(value) ? value[0] : value;
+    const formattedDate = date ? moment(date).format("YYYY-MM-DD") : null;
 
-      const formattedDate = date ? moment(date).format("YYYY-MM-DD") : null;
-      console.log("formattedDate", formattedDate);
+    if (formattedDate) {
       setSelectedDate(formattedDate);
+      setPage(0);
+
+      // 새로운 날짜 선택 시 기존 예약 데이터 초기화
+      dispatch({ type: "reservation/resetReservations" });
+
+      dispatch(fetchReservationByDay({ date: formattedDate, page: 0 }));
     }
   };
 
-  const handleFilterChange = (status: string) => {
-    setFilter(status);
+  const fetchMoreReservations = async () => {
+    if (selectedDate) {
+      const nextPage = page + 1;
+      const result = await dispatch(
+        fetchReservationByDay({ date: selectedDate, page: nextPage })
+      );
+
+      if (
+        (result.payload as { reservations: Reservation[] }).reservations
+          .length > 0
+      ) {
+        if (reservationListRef.current) {
+          reservationListRef.current.scrollTop -= 2; // 스크롤 위치를 약간 위로
+        }
+      }
+
+      // 페이지 상태 업데이트
+      setPage(nextPage);
+    }
   };
+
+  const handleScroll = () => {
+    if (reservationListRef.current) {
+      const { scrollTop, clientHeight, scrollHeight } =
+        reservationListRef.current;
+
+      if (scrollTop + clientHeight >= scrollHeight - 1) {
+        fetchMoreReservations();
+      }
+    }
+  };
+
+  // ReservationList에 스크롤 이벤트 추가
+  useEffect(() => {
+    if (reservationListRef.current) {
+      reservationListRef.current.addEventListener("scroll", handleScroll);
+    }
+    return () => {
+      if (reservationListRef.current) {
+        reservationListRef.current.removeEventListener("scroll", handleScroll);
+      }
+    };
+  }, [page, selectedDate, filter]);
 
   const handleReservationClick = (reservationId: number) => {
     navigate(`/reservation/detail/${reservationId}`);
@@ -167,15 +173,15 @@ const AdminReservation: React.FC = () => {
             <FilterButton
               key={status}
               isActive={filter === status}
-              onClick={() => handleFilterChange(status)}
+              onClick={() => setFilter(status)}
             >
               {status}
             </FilterButton>
           ))}
         </FilterButtons>
-        <ReservationList>
-          {selectedReservations.length > 0 ? (
-            selectedReservations.map((reservation) => (
+        <ReservationList ref={reservationListRef}>
+          {filteredReservations.length > 0 ? (
+            filteredReservations.map((reservation: Reservation) => (
               <ReservationItem
                 key={reservation.reservationId}
                 onClick={() =>

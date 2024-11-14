@@ -20,7 +20,7 @@ const WEModal = () => {
 
   return (
     <ModalStyled isModalVisible={isModalVisible}>
-      {modalType === "alert" && <WEAlertModal isOneButton={false} />}
+      {modalType === "alert" && <WEAlertModal />}
       {modalType === "sheet" && <WESheetModal />}
       {modalType === "setting" && <WESettingModal />}
     </ModalStyled>

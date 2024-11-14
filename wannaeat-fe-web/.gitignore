@@ -27,5 +27,4 @@ dist-ssr
 *.sln
 *.sw?
 
-# Firebase
 firebase-messaging-sw.js

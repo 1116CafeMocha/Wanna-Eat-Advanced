@@ -46,3 +46,26 @@ export const ArrowContainer = styled.div`
   display: flex;
   justify-content: center;
 `;
+
+export const DotContainer = styled.div`
+  position: absolute;
+  top: 50%;
+  right: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform: translateY(-50%);
+`;
+
+interface DotProps {
+  isActive: boolean;
+}
+
+export const Dot = styled.div<DotProps>`
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: ${({ isActive }) =>
+    isActive ? "#000" : "#ccc"}; // 활성화된 페이지의 색상 구분
+  transition: background-color 0.3s;
+`;
