@@ -6,12 +6,14 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestResolver;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsUtils;
 
 import com.waterdragon.wannaeat_be_user_service.auth.jwt.filter.JwtAuthenticationProcessingFilter;
 import com.waterdragon.wannaeat_be_user_service.auth.jwt.service.JwtService;
+import com.waterdragon.wannaeat_be_user_service.auth.oauth2.handler.CustomOAuth2AuthorizationRequestResolver;
 import com.waterdragon.wannaeat_be_user_service.auth.oauth2.handler.OAuth2LoginFailureHandler;
 import com.waterdragon.wannaeat_be_user_service.auth.oauth2.handler.OAuth2LoginSuccessHandler;
 import com.waterdragon.wannaeat_be_user_service.auth.oauth2.service.CustomOAuth2UserService;
@@ -30,6 +32,7 @@ public class SecurityConfig {
 	private final CustomOAuth2UserService customOAuth2UserService;
 	private final OAuth2LoginSuccessHandler oAuth2LoginSuccessHandler;
 	private final OAuth2LoginFailureHandler oAuth2LoginFailureHandler;
+	private final CustomOAuth2AuthorizationRequestResolver customOAuth2AuthorizationRequestResolver;
 
 	private final UserRepository userRepository;
 	private final UserTokenRepository userTokenRepository;
@@ -70,11 +73,12 @@ public class SecurityConfig {
 
 			// 소셜 로그인
 			.oauth2Login(oauth2 -> oauth2
+				.authorizationEndpoint(authorizationEndpoint ->
+					authorizationEndpoint
+						.authorizationRequestResolver(customOAuth2AuthorizationRequestResolver))
 				.userInfoEndpoint(userInfoEndpoint -> userInfoEndpoint.userService(customOAuth2UserService))
 				.successHandler(oAuth2LoginSuccessHandler)
 				.failureHandler(oAuth2LoginFailureHandler)
-				.authorizationEndpoint().baseUri("/api/public/users/oauth2/authorization")
-				.and()
 				.redirectionEndpoint().baseUri("/api/public/users/login/oauth2/code/**")
 			)
 
