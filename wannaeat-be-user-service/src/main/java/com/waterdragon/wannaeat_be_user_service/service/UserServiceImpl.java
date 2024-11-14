@@ -78,7 +78,7 @@ public class UserServiceImpl implements UserService {
 			.userId(user.getUserId())
 			.email(user.getEmail())
 			.nickname(user.getNickname())
-			.phone(user.getPhone())
+			.phone(encryptUtil.decryptData(user.getPhone()))
 			.role(user.getRole())
 			.socialType(user.getSocialType())
 			.build();
