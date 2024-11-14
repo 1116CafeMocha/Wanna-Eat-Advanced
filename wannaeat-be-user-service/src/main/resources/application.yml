@@ -25,7 +25,8 @@ eureka:
     service-url:
       defaultZone: ${EUREKA_DEFAULT_ZONE}
 
-redirectURL: ${REDIRECT_URL}
+webRedirectURL: ${WEB_REDIRECT_URL}
+appRedirectURL: ${APP_REDIRECT_URL}
 
 symmetric:
   key: ${SYMMETRIC_KEY}
