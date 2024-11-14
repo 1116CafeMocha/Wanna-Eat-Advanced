@@ -230,15 +230,9 @@ export const InputWrapperStyled = styled.div`
 `;
 
 export const LabelStyled = styled.div`
-  font-size: ${theme.fontSize.px11};
+  font-size: ${theme.fontSize.px17};
   font-weight: ${theme.fontWeight.bold};
-  margin-block: 25px;
-
-  @media (min-width: 480px) {
-    font-size: ${theme.fontSize.px17};
-    font-weight: ${theme.fontWeight.bold};
-    margin-block: 35px;
-  }
+  margin-block: 35px;
 `;
 
 export const InputFloorWrapperStyled = styled.div`
@@ -349,17 +343,10 @@ export const HrStyled = styled.hr`
 `;
 
 export const ModalTitleStyled = styled.div`
-  font-size: ${theme.fontSize.px11};
+  text-align: start;
+  font-size: ${theme.fontSize.px15};
   font-weight: ${theme.fontWeight.bold};
   height: 1.5rem;
-
-  @media (min-width: 480px) {
-    text-align: start;
-    font-size: ${theme.fontSize.px13};
-
-    font-weight: ${theme.fontWeight.bold};
-    height: 1.5rem;
-  }
 `;
 
 export const ModalContentWrapper = styled.div`
