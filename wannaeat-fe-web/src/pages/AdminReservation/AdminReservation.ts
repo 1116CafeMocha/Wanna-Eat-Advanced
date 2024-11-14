@@ -149,6 +149,11 @@ export const CalendarStyled = styled(Calendar)`
   }
   .react-calendar__tile.react-calendar__month-view__days__day.react-calendar__month-view__days__day--neighboringMonth {
     color: white;
+
+    &:hover {
+      color: white;
+      background: white;
+    }
   }
 
   /* Navigation section (Year and Month) */
