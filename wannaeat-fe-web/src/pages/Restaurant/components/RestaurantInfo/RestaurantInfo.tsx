@@ -21,13 +21,17 @@ import {
   updateRestaurantInfo,
 } from "@/api/restaurant/restaurant.ts";
 import { useAppSelector } from "@/stores/store.ts";
-import { selectRestaurantId } from "@/stores/userSlice.ts";
+import {
+  selectRestaurantId,
+  updateRestaurantName,
+} from "@/stores/userSlice.ts";
 import PictureIcon from "@/assets/restaurant/picture-add.svg";
+import { useDispatch } from "react-redux";
 
 const RestaurantInfo = () => {
   const restaurantId = useAppSelector(selectRestaurantId);
   const fileInputRef = useRef<HTMLInputElement>(null);
-
+  const dispatch = useDispatch();
   const [restaurantBusinessNumber, setRestaurantBusinessNumber] = useState("");
   const [restaurantOpenTime, setRestaurantOpenTime] = useState("00:00");
   const [restaurantCloseTime, setRestaurantCloseTime] = useState("00:00");
@@ -138,6 +142,7 @@ const RestaurantInfo = () => {
       const result = await updateRestaurantInfo(restaurantId, formData);
       console.log(result);
       alert("매장 정보 수정을 완료했습니다.");
+      dispatch(updateRestaurantName(restaurantName));
     } catch (error) {
       console.error("Error updating restaurant info:", error);
       alert("매장 정보 수정 중 오류가 발생했습니다.");
