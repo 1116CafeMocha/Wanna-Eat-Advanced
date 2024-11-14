@@ -64,3 +64,19 @@ export const verifyPhoneNumber = async (
     .then((result) => result)
     .catch((error) => error);
 };
+
+export const signOut = async () => {
+  return await authClientInstance
+    .post("/api/users/signout")
+    .then((result) => result)
+    .catch((error) => error);
+};
+
+export const editNickname = async (newNickname: string) => {
+  return await authClientInstance
+    .patch("/api/users/nickname", {
+      nickname: newNickname,
+    })
+    .then((result) => result)
+    .catch((error) => error);
+};

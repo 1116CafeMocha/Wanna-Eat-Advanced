@@ -9,6 +9,7 @@ import Restaurant from "@/pages/Restaurant/Restaurant.tsx";
 import AdminReservation from "@/pages/AdminReservation/AdminReservation.tsx";
 import Join from "@/pages/Join/Join.tsx";
 import RestaurantRegist from "@/pages/RestaurantRegist/RestaurantRegist.tsx";
+import MyPage from "@/pages/MyPage/MyPage.tsx";
 const Router = () => {
   return (
     <Routes>
@@ -25,6 +26,7 @@ const Router = () => {
       />
       <Route path="/sign-up" element={<Join />} />
       <Route path="/restaurant-regist" element={<RestaurantRegist />} />
+      <Route path="my-page" element={<MyPage />} />
     </Routes>
   );
 };
