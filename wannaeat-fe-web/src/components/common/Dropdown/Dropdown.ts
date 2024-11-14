@@ -45,6 +45,7 @@ const IconStyled = styled.img`
 `;
 
 const DropdownSelectOptions = styled.ul<DropdownSelectOptionsProps>`
+  position: absolute;
   display: ${(props) => (props.isShowOption ? "block" : "none")};
   max-height: 93px;
   overflow-y: auto;
