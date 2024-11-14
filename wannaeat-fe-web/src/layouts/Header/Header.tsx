@@ -11,7 +11,7 @@ import {
 import HeaderTab from "./components/HeaderTab/HeaderTab.tsx";
 import { useNavigate } from "react-router-dom";
 import AlarmModal from "@/layouts/Header/components/AlarmModal/AlarmModal.tsx";
-
+import UserModal from "@/layouts/Header/components/UserModal/UserModal.tsx";
 import { useDispatch, useSelector } from "react-redux";
 import { useAppSelector } from "@/stores/store.ts";
 import { selectLogin } from "@/stores/loginSlice.ts";
@@ -23,12 +23,16 @@ const Header = () => {
   };
 
   const [isShowAlarm, setIsShowAlarm] = useState(false);
+  const [isShowUser, setIsShowUser] = useState(false);
 
   const closeModal = () => {
     setIsShowAlarm(false);
   };
 
-  // const dispatch = useDispatch();
+  const closeUserModal = () => {
+    setIsShowUser(false);
+  };
+
   const isLogin = useAppSelector(selectLogin);
   const navigate = useNavigate();
 
@@ -61,14 +65,21 @@ const Header = () => {
             <UserLoginBanner
               isShowAlarm={isShowAlarm}
               setIsShowAlarm={setIsShowAlarm}
+              isShowUser={isShowUser}
+              setIsShowUser={setIsShowUser}
             />
           ) : (
             <GuestLoginBanner />
           )}
         </LoginStyled>
       </TabStyled>
-      {/* <img src={AlertImage} alt="알람아이콘" onClick={handleAlarmClick} /> */}
       {isShowAlarm && <AlarmModal closeModal={closeModal} />}
+      {isShowUser && (
+        <UserModal closeModal={closeUserModal}>
+          <div>회원정보 수정</div>
+          <div>로그아웃</div>
+        </UserModal>
+      )}
     </HeaderStyled>
   );
 };

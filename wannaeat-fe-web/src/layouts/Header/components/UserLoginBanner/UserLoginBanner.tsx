@@ -16,18 +16,22 @@ import {
   selectRestaurantName,
   updateNickname,
 } from "@/stores/userSlice";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { getMyInfo } from "@/api/user/user";
 import { useDispatch } from "react-redux";
 
 interface UserLoginBannerProps {
   isShowAlarm: boolean;
   setIsShowAlarm: React.Dispatch<React.SetStateAction<boolean>>;
+  isShowUser: boolean;
+  setIsShowUser: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const UserLoginBanner: React.FC<UserLoginBannerProps> = ({
   isShowAlarm,
   setIsShowAlarm,
+  isShowUser,
+  setIsShowUser,
 }) => {
   const nickname = useAppSelector(selectNickname);
   const restaurantName = useAppSelector(selectRestaurantName);
@@ -44,6 +48,9 @@ const UserLoginBanner: React.FC<UserLoginBannerProps> = ({
     setIsShowAlarm(!isShowAlarm);
   };
 
+  const handleUserClick = () => {
+    setIsShowUser(!isShowUser);
+  };
   return (
     <UserLoginWrapper>
       <UserImg src={Profile} />
@@ -53,7 +60,7 @@ const UserLoginBanner: React.FC<UserLoginBannerProps> = ({
       </UserInfo>
       <UserIconWrapper>
         <UserButtonIconImg src={Notification} onClick={handleAlarmClick} />
-        <UserButtonIconImg src={ArrowDown} />
+        <UserButtonIconImg src={ArrowDown} onClick={handleUserClick} />
       </UserIconWrapper>
     </UserLoginWrapper>
   );
