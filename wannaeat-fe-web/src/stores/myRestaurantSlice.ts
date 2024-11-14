@@ -1,5 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { RootState } from "@/stores/store";
 
+// 상태 인터페이스 정의
 interface ManagerFormData {
   name: string;
   number: string;
@@ -14,16 +16,18 @@ interface ManagerFormData {
   depositPerMember: string;
 }
 
-interface RestaurantState {
+interface MyRestaurantState {
   managerFormData: ManagerFormData;
-  reservationDetails: any[];
+  reservationDetails: any[]; // 실제 데이터 타입에 맞춰 수정
   restaurantId: number | null;
   restaurantSize: string;
   restaurantFloorCnt: number;
-  reservationList: any[];
+  reservationList: any[]; // 실제 데이터 타입에 맞춰 수정
+  isRegistered: boolean;
 }
 
-const initialState: RestaurantState = {
+// 초기 상태 정의
+const initialState: MyRestaurantState = {
   managerFormData: {
     name: "",
     number: "",
@@ -42,10 +46,12 @@ const initialState: RestaurantState = {
   restaurantSize: "",
   restaurantFloorCnt: -1,
   reservationList: [],
+  isRegistered: false,
 };
 
-const restaurantSlice = createSlice({
-  name: "restaurant",
+// 슬라이스 생성
+const myRestaurantSlice = createSlice({
+  name: "myRestaurant",
   initialState,
   reducers: {
     setReservationList(state, action: PayloadAction<any[]>) {
@@ -59,16 +65,16 @@ const restaurantSlice = createSlice({
     },
     setManagerFormData(
       state,
-      action: PayloadAction<{ field: string; value: string | number }>
+      action: PayloadAction<{ field: keyof ManagerFormData; value: any }>
     ) {
       const { field, value } = action.payload;
-      (state.managerFormData as any)[field] = value;
+      state.managerFormData[field] = value;
     },
     setReservationDetails(state, action: PayloadAction<any[]>) {
       state.reservationDetails = action.payload;
     },
     setIsRegistered(state, action: PayloadAction<boolean>) {
-      // 이후 수정
+      state.isRegistered = action.payload;
     },
     setRestaurantId(state, action: PayloadAction<number | null>) {
       state.restaurantId = action.payload;
@@ -76,12 +82,23 @@ const restaurantSlice = createSlice({
   },
 });
 
+// 액션 생성자 내보내기
 export const {
   setReservationList,
   setRestaurantSize,
   setRestaurantFloorCnt,
   setManagerFormData,
   setReservationDetails,
+  setIsRegistered,
   setRestaurantId,
-} = restaurantSlice.actions;
-export default restaurantSlice.reducer;
+} = myRestaurantSlice.actions;
+
+// 상태 선택자 내보내기
+export const selectMyRestaurant = (state: RootState) => state.restaurant;
+export const selectRestaurantSize = (state: RootState) =>
+  state.restaurant.restaurantSize;
+export const selectRestaurantFloorCnt = (state: RootState) =>
+  state.restaurant.restaurantFloorCnt;
+
+// 리듀서 내보내기
+export default myRestaurantSlice.reducer;
