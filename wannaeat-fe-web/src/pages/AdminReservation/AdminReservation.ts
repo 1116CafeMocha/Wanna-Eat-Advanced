@@ -147,6 +147,9 @@ export const CalendarStyled = styled(Calendar)`
     text-align: -webkit-center;
     box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
   }
+  .react-calendar__tile.react-calendar__month-view__days__day.react-calendar__month-view__days__day--neighboringMonth {
+    color: white;
+  }
 
   /* Navigation section (Year and Month) */
   .react-calendar__navigation {
