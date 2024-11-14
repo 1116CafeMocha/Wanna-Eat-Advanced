@@ -5,7 +5,6 @@ const SettingModalContainer = styled.div`
   background-color: ${theme.color.white};
   position: fixed;
   top: 25%;
-  height: 42%;
   width: 80%;
   justify-self: center;
 

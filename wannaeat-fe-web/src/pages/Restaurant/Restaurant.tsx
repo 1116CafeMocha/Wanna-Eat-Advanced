@@ -10,8 +10,11 @@ import { useState } from "react";
 import RestaurantSeat from "./components/RestaurantSeat/RestaurantSeat.tsx";
 import RestaurantMenu from "../Menu/Menu.tsx";
 import RestaurantInfo from "./components/RestaurantInfo/RestaurantInfo.tsx";
+import { useDispatch } from "react-redux";
+import { useAppSelector } from "@/stores/store.ts";
+import { selectRestaurantName } from "@/stores/userSlice.ts";
 const Restaurant = () => {
-  const restaurantName = "탕화쿵푸 마라탕";
+  const restaurantName = useAppSelector(selectRestaurantName);
   const restaurantManageButtonTitles = {
     restaurant: {
       index: 0,
