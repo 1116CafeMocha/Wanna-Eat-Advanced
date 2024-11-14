@@ -16,6 +16,7 @@ interface DropdownSelectOptionsProps {
 
 interface DropdownSelectOptionProps {
   height: string;
+  width: string;
 }
 
 const DropdownContainer = styled.div<DropdownContainerProps>`
@@ -62,8 +63,8 @@ const DropdownSelectOption = styled.li<DropdownSelectOptionProps>`
   padding: 0 10px;
   color: ${theme.color.info};
   align-content: center;
-  width: 100px;
-  :hover {
+  width: ${(props) => props.width};
+  &:hover {
     color: ${theme.color.white};
     background-color: ${theme.color.primary};
   }

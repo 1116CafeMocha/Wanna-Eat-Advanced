@@ -163,6 +163,8 @@ export const ButtonContainerStyled = styled.div`
   align-items: center;
   width: 80%;
   height: 80%;
+  -webkit-user-drag: none;
+  user-select: none;
 
   .speech-bubble {
     position: absolute;
@@ -175,6 +177,8 @@ export const ButtonContainerStyled = styled.div`
 export const BubbleTextStyled = styled.div`
   font-size: ${theme.fontSize.px23};
   margin-bottom: 10%;
+  -webkit-user-drag: none;
+  user-select: none;
 `;
 
 export const BubbleTextWrapperStyled = styled.div`
@@ -194,6 +198,7 @@ export const ManImageWrapperStyled = styled.div`
     width: 400px;
     height: 400px;
     -webkit-user-drag: none;
+    user-select: none;
   }
 `;
 

@@ -57,7 +57,7 @@ const RestaurantSeat = () => {
   const [isSeatDecorateModalOpen, setIsSeatDecorateModalOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMyRestaurant, setIsMyRestaurant] = useState(true);
-  const [mappedIndex, setMappedIndex] = useState<number | undefined>(undefined);
+  const [mappedIndex, setMappedIndex] = useState<number | undefined>(1);
   const [floor, setFloor] = useState<number | undefined>(undefined);
 
   const [dropdownItems, setDropdownItems] = useState<string[]>([]);
@@ -78,9 +78,9 @@ const RestaurantSeat = () => {
       "중형 (50m² ~ 150m²)",
       "대형 (150m² 이상)",
     ]);
-    setDropdownWidth("10.375rem");
+    setDropdownWidth("11.375rem");
     setSelectedDropdownId(1);
-  }, [dropdownItems, dropdownWidth, dropdownWidth, selectedDropdownId]);
+  }, []);
 
   const selectedTableInfo = {
     startTime: "11:30",
@@ -137,11 +137,14 @@ const RestaurantSeat = () => {
       setIsSeatDecorateModalOpen(true);
     }
 
+    console.log("mappedIndexValue: ", mappedIndex);
+
     setIsModalOpen(true);
   };
 
   const handleSubmit = () => {
     console.log("floor: ", floor);
+    console.log("restaurantSize: ", restaurantSize);
     if (floor === undefined || isNaN(floor) || floor == null) {
       window.alert("층을 입력해 주세요");
       return;
@@ -150,6 +153,17 @@ const RestaurantSeat = () => {
       window.alert("층 수를 입력해 주세요");
       return;
     }
+    console.log("selectedDropdownId: ", selectedDropdownId);
+    if (
+      selectedDropdownId === undefined ||
+      isNaN(selectedDropdownId) ||
+      selectedDropdownId == null
+    ) {
+      window.alert("크기를 선택해 주세요");
+      return;
+    }
+    setMappedIndex(selectedDropdownId);
+    console.log("현재 MappedIndex: ", mappedIndex);
     close();
     setIsSeatDecorateModalOpen(true);
   };
