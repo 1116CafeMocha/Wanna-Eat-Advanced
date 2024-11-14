@@ -69,12 +69,10 @@ export const InputField = styled.input`
 `;
 
 export const DuplicateCheckButton = styled.button<{
-  showButton: boolean;
   focus: boolean;
   isEmpty: boolean;
 }>`
-  display: ${({ focus, isEmpty, showButton }) => {
-    if (showButton) return "none";
+  display: ${({ focus, isEmpty }) => {
     if (focus || !isEmpty) return "inline-block";
     else return "none";
   }};
