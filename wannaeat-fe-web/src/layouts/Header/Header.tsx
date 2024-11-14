@@ -74,12 +74,7 @@ const Header = () => {
         </LoginStyled>
       </TabStyled>
       {isShowAlarm && <AlarmModal closeModal={closeModal} />}
-      {isShowUser && (
-        <UserModal closeModal={closeUserModal}>
-          <div>회원정보 수정</div>
-          <div>로그아웃</div>
-        </UserModal>
-      )}
+      {isShowUser && <UserModal closeModal={closeUserModal}></UserModal>}
     </HeaderStyled>
   );
 };
