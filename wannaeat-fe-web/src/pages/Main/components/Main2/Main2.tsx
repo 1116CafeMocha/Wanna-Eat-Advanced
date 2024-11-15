@@ -6,16 +6,19 @@ import {
   StepsContainer,
   StepButton,
   ContentContainer,
+  StyledImg,
   StepBox,
   StepWrapper,
   StepText,
   StepContent,
   StepContext,
 } from "@/pages/Main/components/Main2/Main2";
-import Sub1 from "./components/Sub1/Sub1";
-import Sub2 from "./components/Sub2/Sub2";
-import Sub3 from "./components/Sub3/Sub3";
-import Sub4 from "./components/Sub4/Sub4";
+
+import image1 from "@/assets/common/main/laptop_manageRegist.svg";
+import image2 from "@/assets/common/main/laptop_restaurantRegist.svg";
+import image3 from "@/assets/common/Man.png";
+import image4 from "@/assets/common/loading.svg";
+
 const Main2 = () => {
   const [activeStep, setActiveStep] = useState(1);
 
@@ -23,19 +26,11 @@ const Main2 = () => {
     setActiveStep(step);
   };
 
+  const images = [image1, image2, image3, image4];
   const renderContent = () => {
-    switch (activeStep) {
-      case 1:
-        return <Sub1 />;
-      case 2:
-        return <Sub2 />;
-      case 3:
-        return <Sub3 />;
-      case 4:
-        return <Sub4 />;
-      default:
-        return null;
-    }
+    return (
+      <StyledImg src={images[activeStep - 1]} alt={`Step ${activeStep}`} />
+    );
   };
 
   return (
@@ -49,54 +44,25 @@ const Main2 = () => {
       </MainTitleBanner>
       <StepBox>
         <StepsContainer>
-          <StepWrapper>
-            <StepButton
-              active={activeStep === 1}
-              onClick={() => handleStepClick(1)}
-            >
-              1
-            </StepButton>
-            <StepContext>
-              <StepText>Step01</StepText>
-              <StepContent>사업자 등록</StepContent>
-            </StepContext>
-          </StepWrapper>
-          <StepWrapper>
-            <StepButton
-              active={activeStep === 2}
-              onClick={() => handleStepClick(2)}
-            >
-              2
-            </StepButton>
-            <StepContext>
-              <StepText>Step02</StepText>
-              <StepContent>매장 정보 및 메뉴 등록</StepContent>
-            </StepContext>
-          </StepWrapper>
-          <StepWrapper>
-            <StepButton
-              active={activeStep === 3}
-              onClick={() => handleStepClick(3)}
-            >
-              3
-            </StepButton>
-            <StepContext>
-              <StepText>Step03</StepText>
-              <StepContent>매장 구조도 등록</StepContent>
-            </StepContext>
-          </StepWrapper>
-          <StepWrapper>
-            <StepButton
-              active={activeStep === 4}
-              onClick={() => handleStepClick(4)}
-            >
-              4
-            </StepButton>
-            <StepContext>
-              <StepText>Step04</StepText>
-              <StepContent>매장 관리 준비 완료</StepContent>
-            </StepContext>
-          </StepWrapper>
+          {[1, 2, 3, 4].map((step) => (
+            <StepWrapper key={step}>
+              <StepButton
+                active={activeStep === step}
+                onClick={() => handleStepClick(step)}
+              >
+                {step}
+              </StepButton>
+              <StepContext>
+                <StepText active={activeStep === step}>Step0{step}</StepText>
+                <StepContent active={activeStep === step}>
+                  {step === 1 && "사업자 등록"}
+                  {step === 2 && "매장 정보 및 메뉴 등록"}
+                  {step === 3 && "매장 구조도 등록"}
+                  {step === 4 && "매장 관리 준비 완료"}
+                </StepContent>
+              </StepContext>
+            </StepWrapper>
+          ))}
         </StepsContainer>
         <ContentContainer>{renderContent()}</ContentContainer>
       </StepBox>
