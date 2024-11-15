@@ -19,7 +19,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { updateRestaurantName } from "@/stores/userSlice";
-import MapModal from "@/pages/RestaurantRegist/components/MapModal.jsx";
+import MapModal from "@/pages/RestaurantRegist/components/MapModal.tsx";
 
 interface BusinessTypeOption {
   restaurantCategoryId: number;
