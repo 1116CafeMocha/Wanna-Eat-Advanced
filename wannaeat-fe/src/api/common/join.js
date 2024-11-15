@@ -1,5 +1,6 @@
 import { clientInstance, authClientInstance } from '../../utils/http-client';
 
+// 닉네임 중복 체크(변경 완)
 export const checkNickname = async (nickname) => {
   return await authClientInstance
     .post('/api/public/users/check-nickname', { nickname: nickname })
@@ -7,6 +8,7 @@ export const checkNickname = async (nickname) => {
     .catch((error) => error);
 };
 
+// 인증코드 전송(변경 완)
 export const sendCode = async (phoneNumber, socialType) => {
   return await authClientInstance
     .post('/api/public/users/send-code', {
@@ -17,6 +19,7 @@ export const sendCode = async (phoneNumber, socialType) => {
     .catch((error) => error);
 };
 
+// 인증코드 검증(변경 완)
 export const verifyCode = async (code, phone, socialType) => {
   return await authClientInstance
     .post('/api/public/users/verify-code', {
@@ -28,6 +31,7 @@ export const verifyCode = async (code, phone, socialType) => {
     .catch((error) => error);
 };
 
+// 회원가입(변경 완)
 export const signUp = async (request) => {
   return await authClientInstance
     .post('/api/users/signup', request)
