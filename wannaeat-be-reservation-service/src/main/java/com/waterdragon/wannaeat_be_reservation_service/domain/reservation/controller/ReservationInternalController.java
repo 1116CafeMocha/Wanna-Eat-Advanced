@@ -146,4 +146,27 @@ public class ReservationInternalController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
+	/**
+	 * 특정 연월 예약 목록 조회 API
+	 *
+	 * @param reservationListByDateInternalRequestDto 검색 조건
+	 * @return List<ReservationDetailAllInternalResponseDto>> 예약 목록 정보
+	 */
+	@PostMapping("/reservations/statistics/date")
+	ResponseEntity<ResponseDto<List<ReservationDetailAllInternalResponseDto>>> getListReservationByDate(
+		@RequestBody ReservationListByDateInternalRequestDto reservationListByDateInternalRequestDto) {
+
+		List<ReservationDetailAllInternalResponseDto> reservationDetailInternalResponseDtos =
+			reservationService.getListReservationByDate(reservationListByDateInternalRequestDto);
+
+		ResponseDto<List<ReservationDetailAllInternalResponseDto>> responseDto = ResponseDto.<List<ReservationDetailAllInternalResponseDto>>builder()
+			.status(HttpStatus.OK.value())
+			.message(reservationListByDateInternalRequestDto.getYear() + "년 "
+				+ reservationListByDateInternalRequestDto.getMonth() + "월 예약 목록 정보")
+			.data(reservationDetailInternalResponseDtos)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
 }
