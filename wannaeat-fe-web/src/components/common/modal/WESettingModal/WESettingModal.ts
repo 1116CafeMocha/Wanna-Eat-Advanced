@@ -5,15 +5,11 @@ const SettingModalContainer = styled.div`
   background-color: ${theme.color.white};
   position: fixed;
   top: 25%;
-  width: 80%;
+  width: 400px;
   justify-self: center;
 
   border-radius: ${theme.borderRadius.default};
   padding: 0.5rem 0;
-
-  @media (min-width: 480px) {
-    width: 400px;
-  }
 
   justify-content: space-between;
 
@@ -21,6 +17,9 @@ const SettingModalContainer = styled.div`
 `;
 
 const ButtonWrapper = styled.div`
+  width: 100%;
+  height: 100%;
+  position: relative;
   margin-top: auto;
 `;
 

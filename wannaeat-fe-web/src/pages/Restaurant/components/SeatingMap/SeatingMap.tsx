@@ -1,5 +1,6 @@
 import React from "react";
 import { useState, useEffect } from "react";
+import { AxiosError } from "axios";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/stores/store.ts";
@@ -79,7 +80,6 @@ const SeatingMap: React.FC<SeatingMapProps> = ({
   );
 
   useEffect(() => {
-    console.log("요청할 restaurantId: ", restaurantId);
     if (restaurantId >= 0) {
       fetchFloorData(restaurantId);
     }
@@ -134,11 +134,13 @@ const SeatingMap: React.FC<SeatingMapProps> = ({
           : 10;
       setIconWidth(tempValue);
       setIconHeight(tempValue);
-    } catch (error: any) {
-      if (error.response?.status === 404) {
+    } catch (error) {
+      const axiosError = error as AxiosError;
+      if (axiosError.response?.status === 404) {
         on404Error();
+      } else {
+        console.error("배치 정보 요청 오류:", error);
       }
-      console.error("배치 정보 요청 오류:", error);
       setLoading(false);
     }
   };
