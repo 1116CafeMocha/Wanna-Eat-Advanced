@@ -8,8 +8,13 @@ import {
   DotContainer,
   Dot,
 } from "@/pages/Main/Main";
+import { useNavigate } from "react-router-dom";
+import { useAppSelector } from "@/stores/store.ts";
+import { selectLogin } from "@/stores/loginSlice.ts";
 
 const Main = () => {
+  const navigate = useNavigate();
+  const isLogin = useAppSelector(selectLogin);
   const [pageIndex, setPageIndex] = useState(0);
   const pages = [<Main1 />, <Main2 />, <Main3 />];
 
@@ -22,6 +27,10 @@ const Main = () => {
   };
 
   useEffect(() => {
+    const restaurantId = localStorage.getItem("restaurantId");
+    if (isLogin && restaurantId === "null") {
+      navigate("/restaurant-regist");
+    }
     window.addEventListener("wheel", handleScroll);
     return () => window.removeEventListener("wheel", handleScroll);
   }, [pageIndex]);

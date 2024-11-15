@@ -19,6 +19,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { updateRestaurantName } from "@/stores/userSlice";
+import MapModal from "@/pages/RestaurantRegist/components/MapModal.jsx";
 
 interface BusinessTypeOption {
   restaurantCategoryId: number;
@@ -33,6 +34,8 @@ const RestaurantRegist = () => {
   const [ownerName, setOwnerName] = useState("");
   const [businessNumber, setBusinessNumber] = useState("");
   const [businessAddress, setBusinessAddress] = useState("");
+  const [lat, setLat] = useState(37.5665);
+  const [lng, setLng] = useState(126.978);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [storeName, setStoreName] = useState("");
   const [businessType, setBusinessType] = useState("");
@@ -40,8 +43,17 @@ const RestaurantRegist = () => {
   const [businessTypeOptions, setBusinessTypeOptions] = useState<
     BusinessTypeOption[]
   >([]);
+  const [isMapModalOpen, setIsMapModalOpen] = useState(false);
+
   const handleContinueButtonClick = () => {
     setStep((prevStep) => prevStep + 1);
+  };
+
+  const handleMapModalConfirm = (lat: number, lng: number, address: string) => {
+    setBusinessAddress(address);
+    setLat(lat);
+    setLng(lng);
+    setIsMapModalOpen(false);
   };
 
   const handleRegistButtonClick = async () => {
@@ -54,13 +66,14 @@ const RestaurantRegist = () => {
       businessTypeOptions.filter(
         (option) => option.restaurantCategoryName === businessType
       )[0].restaurantCategoryId,
-      0,
-      0
+      lat,
+      lng
     );
     console.log(result);
     if (result.status === 201) {
       alert("매장 등록 성공!");
       dispatch(updateRestaurantName(storeName));
+      localStorage.setItem("restaurantId", result.data.data);
       navigate("/");
     }
   };
@@ -108,10 +121,18 @@ const RestaurantRegist = () => {
             <InputField
               type="text"
               value={businessAddress}
-              onChange={(e) => setBusinessAddress(e.target.value)}
+              readOnly
+              onClick={() => setIsMapModalOpen(true)}
               placeholder="사업장 주소"
             />
           </InputContainer>
+        )}
+        {isMapModalOpen && (
+          <MapModal
+            isOpen={isMapModalOpen}
+            onClose={() => setIsMapModalOpen(false)}
+            onConfirm={handleMapModalConfirm}
+          />
         )}
         {step >= 3 && (
           <InputContainer focus={false} isEmpty={phoneNumber === ""}>
