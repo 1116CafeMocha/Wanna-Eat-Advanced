@@ -1,10 +1,21 @@
-import React, { useState } from 'react';
-import { 
-  ModalOverlay, ModalContent, Input, ButtonGroup, ConfirmButton, 
-  CancelButton, ImagePreview, PlusContainer, PlusIcon, HiddenFileInput, Select, AICorrectionButton
-} from './MenuAddModal';
-import Plus from '@/assets/menu/Plus.svg';
-import { editImage } from '@/api/menu/menu.ts';
+import React, { useState } from "react";
+import {
+  ModalOverlay,
+  ModalContent,
+  Input,
+  ButtonGroup,
+  ConfirmButton,
+  CancelButton,
+  ImagePreview,
+  PlusContainer,
+  PlusIcon,
+  HiddenFileInput,
+  Select,
+  AICorrectionButton,
+} from "./MenuAddModal";
+import Plus from "@/assets/menu/Plus.svg";
+import { editImage } from "@/api/menu/menu.ts";
+import { errorNotify, notify } from "@/utils/notify";
 
 interface Category {
   menuCategoryId: number;
@@ -13,17 +24,27 @@ interface Category {
 
 interface MenuModalProps {
   onClose: () => void;
-  onSubmit: (menu: { menuName: string; menuPrice: number; menuDescription: string; menuImage: File | null; menuCategoryId: number }) => void;
+  onSubmit: (menu: {
+    menuName: string;
+    menuPrice: number;
+    menuDescription: string;
+    menuImage: File | null;
+    menuCategoryId: number;
+  }) => void;
   categories: Category[];
 }
 
-const MenuModal: React.FC<MenuModalProps> = ({ onClose, onSubmit, categories }) => {
-  const [name, setName] = useState('');
-  const [price, setPrice] = useState('');
-  const [description, setDescription] = useState('');
-  const [categoryId, setCategoryId] = useState('');
+const MenuModal: React.FC<MenuModalProps> = ({
+  onClose,
+  onSubmit,
+  categories,
+}) => {
+  const [name, setName] = useState("");
+  const [price, setPrice] = useState("");
+  const [description, setDescription] = useState("");
+  const [categoryId, setCategoryId] = useState("");
   const [image, setImage] = useState<File | null>(null);
-  const [imagePreview, setImagePreview] = useState<string>('');
+  const [imagePreview, setImagePreview] = useState<string>("");
   const [isAICorrected, setIsAICorrected] = useState(false);
 
   const handleConfirm = () => {
@@ -37,12 +58,12 @@ const MenuModal: React.FC<MenuModalProps> = ({ onClose, onSubmit, categories }) 
       };
 
       onSubmit(newMenu);
-      setName('');
-      setPrice('');
-      setDescription('');
-      setCategoryId('');
+      setName("");
+      setPrice("");
+      setDescription("");
+      setCategoryId("");
       setImage(null);
-      setImagePreview('');
+      setImagePreview("");
       setIsAICorrected(false);
       onClose();
     }
@@ -58,7 +79,7 @@ const MenuModal: React.FC<MenuModalProps> = ({ onClose, onSubmit, categories }) 
   };
 
   const triggerFileInput = () => {
-    document.getElementById('fileInput')?.click();
+    document.getElementById("fileInput")?.click();
   };
 
   const handleAICorrection = async () => {
@@ -68,13 +89,16 @@ const MenuModal: React.FC<MenuModalProps> = ({ onClose, onSubmit, categories }) 
       const correctedImageBlob = await editImage(image);
 
       if (correctedImageBlob) {
-        const correctedFile = new File([correctedImageBlob], image.name, { type: image.type });
+        const correctedFile = new File([correctedImageBlob], image.name, {
+          type: image.type,
+        });
+        notify("사진 보정에 성공했습니다!");
         setImage(correctedFile); // 보정된 이미지 파일로 업데이트
         setImagePreview(URL.createObjectURL(correctedImageBlob)); // 미리보기를 보정된 이미지로 변경
         setIsAICorrected(true);
       }
     } catch (error) {
-      console.error("Failed to apply AI correction:", error);
+      errorNotify("Failed to apply AI correction:" + error);
     }
   };
 
@@ -101,10 +125,16 @@ const MenuModal: React.FC<MenuModalProps> = ({ onClose, onSubmit, categories }) 
           onChange={(e) => setDescription(e.target.value)}
         />
 
-        <Select value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
+        <Select
+          value={categoryId}
+          onChange={(e) => setCategoryId(e.target.value)}
+        >
           <option value="">카테고리 선택</option>
           {categories.map((category) => (
-            <option key={category.menuCategoryId} value={category.menuCategoryId}>
+            <option
+              key={category.menuCategoryId}
+              value={category.menuCategoryId}
+            >
               {category.menuCategoryName}
             </option>
           ))}
@@ -123,9 +153,14 @@ const MenuModal: React.FC<MenuModalProps> = ({ onClose, onSubmit, categories }) 
         </PlusContainer>
 
         {imagePreview && (
-          <div style={{ display: 'flex', alignItems: 'center', marginTop: '1rem' }}>
+          <div
+            style={{ display: "flex", alignItems: "center", marginTop: "1rem" }}
+          >
             <ImagePreview src={imagePreview} alt="미리보기 이미지" />
-            <AICorrectionButton onClick={handleAICorrection} disabled={isAICorrected}>
+            <AICorrectionButton
+              onClick={handleAICorrection}
+              disabled={isAICorrected}
+            >
               AI 보정
             </AICorrectionButton>
           </div>

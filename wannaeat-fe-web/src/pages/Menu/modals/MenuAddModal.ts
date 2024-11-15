@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 import theme from "@/styles/theme";
 
 export const ModalOverlay = styled.div`
@@ -29,6 +29,19 @@ export const Input = styled.input`
   margin: 0.5rem 0;
   border: 1px solid #ddd;
   border-radius: 4px;
+
+  ::placeholder {
+    color: #c0c0c0;
+  }
+
+  &:focus::placeholder {
+    opacity: 0;
+  }
+
+  &:focus {
+    border: 3px solid ${theme.color.primary};
+    outline: none;
+  }
 `;
 
 export const ButtonGroup = styled.div`

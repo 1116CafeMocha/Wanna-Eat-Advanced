@@ -1,4 +1,5 @@
 import axios from "axios";
+import { errorNotify } from "./notify";
 
 let accessToken: string = "";
 
@@ -108,7 +109,7 @@ authClientInstance.interceptors.response.use(
       } else {
         console.log("AccessToken Reissue 실패");
         localStorage.setItem("isReissueRequested", "false");
-        alert("로그인 해주세요");
+        errorNotify("로그인 해주세요");
         window.location.href = "/";
         return;
       }

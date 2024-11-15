@@ -16,12 +16,14 @@ import {
   setConfirmText,
 } from "@/stores/modalSlice.ts";
 import MyPage from "@/pages/MyPage/MyPage.tsx";
+import { notify } from "@/utils/notify";
 
 interface CloseModalProps {
   closeModal: () => void;
 }
 const UserModal = ({ closeModal }: CloseModalProps) => {
   const navigate = useNavigate();
+
   const dispatch = useDispatch();
   const handleSubmit = () => {
     dispatch(close());
@@ -37,20 +39,23 @@ const UserModal = ({ closeModal }: CloseModalProps) => {
   const handleLogoutButtonClick = async () => {
     const result = await signOut();
     if (result.status === 200) {
-      alert("로그아웃 성공");
+      console.log("성공");
+      notify("로그아웃 되었습니다!");
     }
     dispatch(logout());
     closeModal();
   };
   return (
-    <UserModalContainer>
-      <UserModalButton onClick={handleMyPageButtonClick}>
-        내 정보
-      </UserModalButton>
-      <UserModalButton onClick={handleLogoutButtonClick}>
-        로그아웃
-      </UserModalButton>
-    </UserModalContainer>
+    <div>
+      <UserModalContainer>
+        <UserModalButton onClick={handleMyPageButtonClick}>
+          내 정보
+        </UserModalButton>
+        <UserModalButton onClick={handleLogoutButtonClick}>
+          로그아웃
+        </UserModalButton>
+      </UserModalContainer>
+    </div>
   );
 };
 
