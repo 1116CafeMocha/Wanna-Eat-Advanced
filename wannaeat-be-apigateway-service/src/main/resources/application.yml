@@ -79,6 +79,13 @@ spring:
           predicates:
             - Path=${GATEWAY_PAYMENT_PUBLIC_PREDICATES_PATH}
 
+        - id: statistic-service
+          uri: ${GATEWAY_STATISTIC_URI}
+          predicates:
+            - Path=${GATEWAY_STATISTIC_PREDICATES_PATH}
+
+
+
       globalcors:
         cors-configurations:
           '[/**]':
