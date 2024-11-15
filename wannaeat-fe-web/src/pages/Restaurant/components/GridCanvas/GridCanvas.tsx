@@ -103,10 +103,14 @@ const GridCanvas = ({
   const [scale, setScale] = useState(1);
   const [isDragging, setIsDragging] = useState(false);
   const [lastPos, setLastPos] = useState({ x: 0, y: 0 });
-  const [selectedTableId, setSelectedTableId] = useState(0);
+  const [selectedTableId, setSelectedTableId] = useState<string>("");
   const [selectedItem, setSelectedItem] = useState<Item | undefined>(undefined);
   const [selectedTableAssignedSeats, setSelectedTableAssignedSeats] =
     useState(1);
+
+  useEffect(() => {
+    console.log("SelectedTableId: ", selectedTableId);
+  }, [selectedTableId]);
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -254,8 +258,6 @@ const GridCanvas = ({
               type="number"
               inputMode="numeric"
               placeholder="테이블 번호 입력"
-              value={selectedTableId}
-              onChange={(e) => setSelectedTableId(Number(e.target.value))}
             />
           </label>
           <label>
@@ -289,8 +291,6 @@ const GridCanvas = ({
               type="number"
               inputMode="numeric"
               placeholder="테이블 번호 입력"
-              value={selectedTableId}
-              onChange={(e) => setSelectedTableId(Number(e.target.value))}
             />
           </label>
           <label>
@@ -314,7 +314,7 @@ const GridCanvas = ({
 
   useEffect(() => {
     if (selectedItem) {
-      setSelectedTableId(selectedItem.tableId || 0);
+      setSelectedTableId(String(selectedItem.tableId) || "");
       setSelectedTableAssignedSeats(selectedItem.assignedSeats || 1);
     }
   }, [selectedItem]);
@@ -403,7 +403,7 @@ const GridCanvas = ({
         })
       );
 
-      close();
+      dispatch(close());
     } else {
       console.error("selectedItem이 설정되지 않았습니다.");
     }
@@ -498,7 +498,7 @@ const GridCanvas = ({
   const handleClick = (item: Item) => {
     setSelectedItem(item);
     if (item.itemType === "SQUARE" || item.itemType === "ROUNDED") {
-      setSelectedTableId(item.tableId || 0);
+      setSelectedTableId(String(item.tableId) || "");
       setSelectedTableAssignedSeats(item.assignedSeats || 0);
 
       dispatch(setModalType("setting"));
@@ -514,10 +514,6 @@ const GridCanvas = ({
                 id="tableId"
                 type="number"
                 placeholder="테이블 번호 입력"
-                value={selectedTableId}
-                onChange={(e) =>
-                  setSelectedTableId(parseInt(e.target.value, 10))
-                }
               />
             </label>
             <label>
@@ -527,10 +523,6 @@ const GridCanvas = ({
                 type="number"
                 min="1"
                 placeholder="최대 수용 인원 입력"
-                value={selectedTableAssignedSeats}
-                onChange={(e) =>
-                  setSelectedTableAssignedSeats(parseInt(e.target.value, 10))
-                }
               />
             </label>
           </GridCanvasModalStyled>
@@ -547,7 +539,7 @@ const GridCanvas = ({
 
     tableIdSet.clear();
 
-    close();
+    dispatch(close());
 
     navigate(0);
   };

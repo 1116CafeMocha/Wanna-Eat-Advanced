@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { useLocation } from "react-router-dom";
 import {
   OverlayStyled,
   ContentStyled,
@@ -11,17 +10,11 @@ import GridCanvas from "../GridCanvas/GridCanvas.tsx";
 
 interface ModalProps {
   onClose: () => void;
-}
-
-interface LocationState {
   dropdownId?: number;
   floor?: number;
 }
 
-const SeatDecorateModal = ({ onClose }: ModalProps) => {
-  const location = useLocation();
-  const { dropdownId, floor } = (location.state || {}) as LocationState;
-
+const SeatDecorateModal = ({ onClose, dropdownId, floor }: ModalProps) => {
   const gridSizes: Record<number, number> = {
     0: 5,
     1: 10,

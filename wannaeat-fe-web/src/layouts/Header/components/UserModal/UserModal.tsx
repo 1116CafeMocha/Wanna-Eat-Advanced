@@ -43,6 +43,7 @@ const UserModal = ({ closeModal }: CloseModalProps) => {
       notify("로그아웃 되었습니다!");
     }
     dispatch(logout());
+    localStorage.clear();
     closeModal();
   };
   return (
