@@ -17,6 +17,10 @@ import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.ex
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.RecentReservationResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationCountResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationDetailResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByDateInternalRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByRangeInternalRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByUserIdAndDateInternalRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.response.detail.ReservationDetailAllInternalResponseDto;
 
 public interface ReservationService {
 
@@ -53,5 +57,14 @@ public interface ReservationService {
 	ManagerMainDataResponseDto getManagerMainData(Long userId);
 
 	ReservationDetailInternalResponseDto getDetailReservationById(Long reservationId);
+
+	List<ReservationDetailAllInternalResponseDto> getListReservationByDate(
+		ReservationListByDateInternalRequestDto reservationListByDateInternalRequestDto);
+
+	List<ReservationDetailAllInternalResponseDto> getListReservationByRange(
+		ReservationListByRangeInternalRequestDto reservationListByRangeInternalRequestDto);
+
+	List<ReservationDetailAllInternalResponseDto> getListReservationByUserIdAndDate(
+		ReservationListByUserIdAndDateInternalRequestDto reservationListByUserIdAndDateInternalRequestDto);
 
 }
