@@ -344,7 +344,7 @@ export const HrStyled = styled.hr`
 
 export const ModalTitleStyled = styled.div`
   text-align: start;
-  font-size: ${theme.fontSize.px15};
+  font-size: ${theme.fontSize.px17};
   font-weight: ${theme.fontWeight.bold};
   height: 1.5rem;
 `;
