@@ -108,7 +108,6 @@ const MainPage = () => {
   useEffect(() => {
     const fetchMyReservationList = async () => {
       const result = await getTop5Reservations();
-      console.log(result);
 
       if (result.status === 200) {
         console.log('내 예약 정보 불러오기 성공');
@@ -128,6 +127,7 @@ const MainPage = () => {
       }
 
       const data = result.data.data;
+
       if (!data) {
         setHasPriorityVisitingRestaurant(false);
       } else {
@@ -138,7 +138,7 @@ const MainPage = () => {
         setReservationId(data.reservationId);
       }
 
-      console.log(data);
+      console.log('data', data);
     };
     const fetchMyInfo = async () => {
       const response = await getMyInfo();
@@ -268,20 +268,22 @@ const MainPage = () => {
       <CategoryWrapper>
         <CategoryTitle>무엇을 드시고 싶으세요?</CategoryTitle>
         <CategoryContainer>
-          {restaurantCategories.map((category, index) => (
-            <div
-              key={index}
-              onClick={() =>
-                handleClickCategoryItem(category.restaurantCategoryName)
-              }
-            >
-              <CategoryImage
-                src={categories[category.restaurantCategoryId]}
-                alt={category.restaurantCategoryName}
-              />
-              <CategoryName>{category.restaurantCategoryName}</CategoryName>
-            </div>
-          ))}
+          {restaurantCategories &&
+            restaurantCategories.length > 0 &&
+            restaurantCategories.map((category, index) => (
+              <div
+                key={index}
+                onClick={() =>
+                  handleClickCategoryItem(category.restaurantCategoryName)
+                }
+              >
+                <CategoryImage
+                  src={categories[category.restaurantCategoryId]}
+                  alt={category.restaurantCategoryName}
+                />
+                <CategoryName>{category.restaurantCategoryName}</CategoryName>
+              </div>
+            ))}
         </CategoryContainer>
       </CategoryWrapper>
       <RestaurantWrapper>
