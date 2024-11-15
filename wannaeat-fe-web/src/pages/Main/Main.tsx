@@ -41,7 +41,9 @@ const Main = () => {
     // 페이지가 변경될 때 애니메이션 실행 대상 설정
     setAnimateIndex(pageIndex);
     setAnimateKey((prev) => prev + 1); // 트리거 키 변경
-    const timer = setTimeout(() => setAnimateIndex(null), 600); // 0.6초 후 애니메이션 해제
+    const timer = setTimeout(() => {
+      setAnimateIndex(null);
+    }, 600); // 0.6초 후 애니메이션 해제
     return () => clearTimeout(timer);
   }, [pageIndex]);
 
