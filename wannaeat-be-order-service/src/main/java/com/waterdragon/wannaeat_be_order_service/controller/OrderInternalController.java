@@ -8,17 +8,25 @@ import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.request.OrderListLockInternalRequestDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.request.OrderPaidCntEditListInternalRequestDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderDetailInternalResponseDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderListLockInternalResponseDto;
 import com.waterdragon.wannaeat_be_order_service.domain.Order;
 import com.waterdragon.wannaeat_be_order_service.dto.internal.request.list.OrderListByReservationIdInternalRequestDto;
 import com.waterdragon.wannaeat_be_order_service.dto.internal.response.detail.OrderDetailMenuInternalResponseDto;
 import com.waterdragon.wannaeat_be_order_service.dto.response.ResponseDto;
 import com.waterdragon.wannaeat_be_order_service.repository.OrderRepository;
+import com.waterdragon.wannaeat_be_order_service.service.OrderService;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -26,6 +34,7 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/internal")
 public class OrderInternalController {
 
+	private final OrderService orderService;
 	private final OrderRepository orderRepository;
 
 	/**
@@ -63,6 +72,63 @@ public class OrderInternalController {
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * orderId로 orderId, totalCnt, paidCnt 불러오기 메서드
+	 *
+	 * @param orderId
+	 * @return
+	 */
+	@GetMapping("/orders/{orderId}")
+	ResponseEntity<ResponseDto<OrderDetailInternalResponseDto>> getDetailOrderById(
+		@PathVariable(name = "orderId") Long orderId) {
+
+		OrderDetailInternalResponseDto orderDetailInternalResponseDto =
+			orderService.getDetailOrderById(orderId);
+
+		ResponseDto<OrderDetailInternalResponseDto> responseDto = ResponseDto.<OrderDetailInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("주문이 성공적으로 조회되었습니다.")
+			.data(orderDetailInternalResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * orderIds 배열에 해당하는 orderId, totalCnt, paidCnt 배열 가져오기 (비관적 쓰기 락 적용)
+	 *
+	 * @param orderListLockInternalRequestDto
+	 * @return
+	 */
+	@PostMapping("/orders/lock")
+	ResponseEntity<ResponseDto<OrderListLockInternalResponseDto>> getListLockOrderByIds(
+		@Valid @RequestBody OrderListLockInternalRequestDto orderListLockInternalRequestDto) {
+
+		OrderListLockInternalResponseDto orderListLockInternalResponseDto =
+			orderService.getListLockOrderByIds(orderListLockInternalRequestDto);
+
+		ResponseDto<OrderListLockInternalResponseDto> responseDto = ResponseDto.<OrderListLockInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("주문들이 비관적으로 성공적으로 조회되었습니다.")
+			.data(orderListLockInternalResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 결제 수량에 따라 주문 수량 업데이트 API
+	 *
+	 * @param orderPaidCntEditListInternalRequestDto
+	 * @return
+	 */
+	@PostMapping("/orders/edit-paidcnt")
+	public boolean editOrderPaidCnt(
+		@Valid @RequestBody OrderPaidCntEditListInternalRequestDto orderPaidCntEditListInternalRequestDto) {
+
+		return orderService.editOrderPaidCnt(orderPaidCntEditListInternalRequestDto);
 	}
 
 }
