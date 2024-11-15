@@ -20,7 +20,7 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.waterdragon.wannaeat_be_restaurant_service.client.UserServiceClient;
-import com.waterdragon.wannaeat_be_restaurant_service.client.dto.internal.detail.UserDetailRoleInternalResponseDto;
+import com.waterdragon.wannaeat_be_restaurant_service.client.dto.internal.response.UserDetailRoleInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.client.enums.Role;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.dto.external.response.list.MenuListResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.repository.MenuRepository;
@@ -36,6 +36,7 @@ import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.exte
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.response.detail.SsafyRestaurantResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.response.list.RestaurantCategoryListResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.response.list.RestaurantImageListResponseDto;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.detail.RestaurantDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.request.detail.RestaurantDetailTimeInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.exception.error.DuplicateBusinessNumberException;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.exception.error.FailureRegistRestaurantToSsafyException;
@@ -684,5 +685,42 @@ public class RestaurantServiceImpl implements RestaurantService {
 
 		// 20자리로 자르기
 		return numericUUID.substring(0, length);
+	}
+
+	/**
+	 * 식당 id로 비관적 쓰기 락을 적용하여 식당 가져오기
+	 * 
+	 * @param restaurantId
+	 * @return
+	 */
+	@Override
+	public RestaurantDetailInternalResponseDto getRestaurantDetailByIdWithLock(Long restaurantId) {
+		Restaurant restaurant = restaurantRepository.findByRestaurantIdWithLock(restaurantId)
+			.orElse(null);
+
+		if (restaurant == null) return null;
+
+		return RestaurantDetailInternalResponseDto.builder()
+			.restaurantId(restaurant.getRestaurantId())
+			.userId(restaurant.getUserId())
+			.restaurantCategoryId(restaurant.getCategory().getCategoryId())
+			.businessNumber(restaurant.getBusinessNumber())
+			.ownerName(restaurant.getOwnerName())
+			.name(restaurant.getName())
+			.address(restaurant.getAddress())
+			.phone(restaurant.getPhone())
+			.openTime(restaurant.getOpenTime())
+			.closeTime(restaurant.getCloseTime())
+			.breakStartTime(restaurant.getBreakStartTime())
+			.breakEndTime(restaurant.getBreakEndTime())
+			.maxReservationTime(restaurant.getMaxReservationTime())
+			.minMemberCount(restaurant.getMinMemberCount())
+			.maxMemberCount(restaurant.getMaxMemberCount())
+			.depositPerMember(restaurant.getDepositPerMember())
+			.description(restaurant.getDescription())
+			.latitude(restaurant.getLatitude())
+			.longitude(restaurant.getLongitude())
+			.merchantId(restaurant.getMerchantId())
+			.build();
 	}
 }

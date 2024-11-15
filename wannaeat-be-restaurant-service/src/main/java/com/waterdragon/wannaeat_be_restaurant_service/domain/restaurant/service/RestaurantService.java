@@ -8,6 +8,7 @@ import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.exte
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.request.register.RestaurantRegisterRequestDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.response.detail.RestaurantDetailResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.response.list.RestaurantCategoryListResponseDto;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.detail.RestaurantDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.request.detail.RestaurantDetailTimeInternalResponseDto;
 
 public interface RestaurantService {
@@ -22,5 +23,7 @@ public interface RestaurantService {
 		List<MultipartFile> multipartFiles, Long userId);
 
 	RestaurantDetailTimeInternalResponseDto getRestaurantDetailTimeByRestaurantId(Long restaurantId);
+
+	RestaurantDetailInternalResponseDto getRestaurantDetailByIdWithLock(Long restaurantId);
 
 }
