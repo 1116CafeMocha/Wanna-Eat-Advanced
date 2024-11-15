@@ -152,12 +152,19 @@ export const QuantityButton = styled.button`
   align-items: center;
   justify-content: center;
   font-size: 20px;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: scale(1.1); /* 크기 확대 */
+    background-color: rgba(255, 101, 40, 0.2); /* 배경색 변경 */
+    box-shadow: 0 2px 8px rgba(255, 101, 40, 0.5); /* 그림자 효과 */
+  }
+
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }
 `;
-
 export const TabContainerWrapper = styled.div`
   width: 100%;
   height: 40px;

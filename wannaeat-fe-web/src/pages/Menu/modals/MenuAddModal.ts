@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { keyframes } from 'styled-components';
 import theme from "@/styles/theme";
 
 export const ModalOverlay = styled.div`
@@ -13,14 +13,6 @@ export const ModalOverlay = styled.div`
   align-items: center;
 `;
 
-export const CategoryOption = styled.option`
-  outline: none;
-  border: 3px solid ${theme.color.primary};
-  &:focus {
-    border: 3px solid ${theme.color.primary};
-    outline: none;
-  }
-`;
 export const ModalContent = styled.div`
   background: white;
   padding: 2rem;
@@ -37,19 +29,6 @@ export const Input = styled.input`
   margin: 0.5rem 0;
   border: 1px solid #ddd;
   border-radius: 4px;
-
-  ::placeholder {
-    color: #c0c0c0;
-  }
-
-  &:focus::placeholder {
-    opacity: 0;
-  }
-
-  &:focus {
-    border: 3px solid ${theme.color.primary};
-    outline: none;
-  }
 `;
 
 export const ButtonGroup = styled.div`
@@ -104,6 +83,49 @@ export const HiddenFileInput = styled.input`
   display: none;
 `;
 
+const zoomInOut = keyframes`
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+`;
+
+const fancyAnimation = keyframes`
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.5;
+    box-shadow: 0 0 10px ${theme.color.primary};
+  }
+  25% {
+    transform: scale(1.1) rotate(5deg);
+    opacity: 0.8;
+    box-shadow: 0 0 20px ${theme.color.secondary};
+  }
+  50% {
+    transform: scale(1.2) rotate(-5deg);
+    opacity: 1;
+    box-shadow: 0 0 30px ${theme.color.primary};
+  }
+  75% {
+    transform: scale(1.1) rotate(5deg);
+    opacity: 0.8;
+    box-shadow: 0 0 20px ${theme.color.secondary};
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.5;
+    box-shadow: 0 0 10px ${theme.color.primary};
+  }
+`;
+
 export const ImagePreview = styled.img`
   width: 150px;
   height: auto;
@@ -111,9 +133,12 @@ export const ImagePreview = styled.img`
   border-radius: 4px;
   border: 1px solid #ddd;
   display: block;
+
+  &.animate {
+    animation: ${fancyAnimation} 1.5s ease-in-out;
+  }
 `;
 
-// "AI 보정" 버튼 스타일
 export const AICorrectionButton = styled.button`
   padding: 0.5rem;
   background-color: ${theme.color.primary};
