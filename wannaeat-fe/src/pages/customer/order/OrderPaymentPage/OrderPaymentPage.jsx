@@ -40,6 +40,7 @@ const OrderPaymentPage = () => {
         setCards([{ cardName: '카카오페이카드', cardNo: '0' }]);
         return;
       }
+      console.log(result);
       const cards = result.data.REC;
       setCards([...cards, { cardName: '카카오페이카드', cardNo: '0' }]);
     };
