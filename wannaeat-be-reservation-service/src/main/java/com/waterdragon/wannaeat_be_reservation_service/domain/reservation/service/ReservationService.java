@@ -27,8 +27,7 @@ public interface ReservationService {
 	UrlValidationResponseDto validateUrl(UrlValidationRequestDto urlValidationRequestDto,
 		String participantIdFromCookie);
 
-	ReservationDetailResponseDto registerReservation(ReservationRegisterRequestDto reservationRegisterRequestDto,
-		Long userId);
+	ReservationDetailResponseDto registerReservation(ReservationRegisterRequestDto reservationRegisterRequestDto);
 
 	Page<ReservationDetailResponseDto> getListReservation(Pageable pageable, Long userId);
 
