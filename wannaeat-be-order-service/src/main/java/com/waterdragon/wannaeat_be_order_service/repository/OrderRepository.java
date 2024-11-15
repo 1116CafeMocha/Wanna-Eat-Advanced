@@ -13,4 +13,6 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
 	List<Order> findAllByReservationId(Long reservationId);
 
+	Optional<List<Order>> findByReservationIdIn(List<Long> reservationIds);
+
 }
