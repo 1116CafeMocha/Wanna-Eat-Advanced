@@ -12,6 +12,7 @@ import {
   HiddenFileInput,
   Select,
   AICorrectionButton,
+  CategoryOption,
 } from "./MenuAddModal";
 import Plus from "@/assets/menu/Plus.svg";
 import { editImage } from "@/api/menu/menu.ts";
@@ -129,7 +130,7 @@ const MenuModal: React.FC<MenuModalProps> = ({
           value={categoryId}
           onChange={(e) => setCategoryId(e.target.value)}
         >
-          <option value="">카테고리 선택</option>
+          <CategoryOption value="">카테고리 선택</CategoryOption>
           {categories.map((category) => (
             <option
               key={category.menuCategoryId}

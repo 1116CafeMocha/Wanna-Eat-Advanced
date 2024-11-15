@@ -181,20 +181,6 @@ const RestaurantInfo = () => {
     }
   };
 
-  const handleDeleteImage = (index: number) => {
-    setRestaurantImages((prevImages) => {
-      const updatedImages = [...prevImages];
-      updatedImages.splice(index, 1);
-      return updatedImages;
-    });
-
-    setRestaurantImageUrls((prevUrls) => {
-      const updatedUrls = [...prevUrls];
-      updatedUrls.splice(index, 1);
-      return updatedUrls;
-    });
-  };
-
   const handleTimeSelect = (dropdownId: string, selectedIndex: number) => {
     console.log(
       "dropdownId",
