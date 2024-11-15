@@ -4,10 +4,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.waterdragon.wannaeat_be_restaurant_service.client.dto.internal.request.MenuNameMapInternalRequestDto;
+import com.waterdragon.wannaeat_be_restaurant_service.client.dto.internal.response.MenuDetailIdPriceRestaurantNameInternalResponseDto;
+import com.waterdragon.wannaeat_be_restaurant_service.client.dto.internal.response.MenuNameMapInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.domain.Menu;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.domain.MenuCategory;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.dto.external.request.edit.MenuEditRequestDto;
@@ -252,6 +256,60 @@ public class MenuServiceImpl implements MenuService {
 		return RestaurantListMenuNameImageInternalResponseDto.builder()
 			.menuNames(menuNames)
 			.menuImages(menuImages)
+			.build();
+	}
+
+	/**
+	 * 메뉴 id로 id, price 상세 조회 메서드
+	 * 
+	 * @param menuId
+	 * @return
+	 */
+	@Override
+	public MenuDetailIdPriceRestaurantNameInternalResponseDto getDetailMenuIdPriceById(Long menuId) {
+
+		Menu menu = menuRepository.findByMenuIdAndDeletedFalse(menuId)
+			.orElse(null);
+		if (menu == null) return null;
+
+		Restaurant restaurant = restaurantRepository.findByRestaurantId(menu.getRestaurant().getRestaurantId())
+			.orElse(null);
+		if (restaurant == null) return null;
+
+		return MenuDetailIdPriceRestaurantNameInternalResponseDto.builder()
+			.menuId(menu.getMenuId())
+			.menuPrice(menu.getPrice())
+			.restaurantName(restaurant.getName())
+			.build();
+	}
+
+	/**
+	 * 메뉴 id set에 해당하는 메뉴 이름 Map 불러오기 메서드
+	 * 
+	 * @param menuNameMapInternalRequestDto
+	 * @return
+	 */
+	@Override
+	public MenuNameMapInternalResponseDto getMapMenuNameByIds(
+		MenuNameMapInternalRequestDto menuNameMapInternalRequestDto) {
+
+		log.info("menuNameMapInternalRequestDto : " + menuNameMapInternalRequestDto);
+		log.info("menuIds : " + menuNameMapInternalRequestDto.getMenuIds());
+		// 메뉴id 별 메뉴명 Map
+		Map<Long, String> map = new HashMap<>();
+		Set<Long> menuIds = menuNameMapInternalRequestDto.getMenuIds();
+		for (Long menuId : menuIds) {
+			Menu menu = menuRepository.findByMenuIdAndDeletedFalse(menuId)
+				.orElse(null);
+
+			if (menu == null) continue;
+			if (map.containsKey(menuId)) continue;
+
+			map.put(menuId, menu.getName());
+		}
+
+		return MenuNameMapInternalResponseDto.builder()
+			.menuNameMap(map)
 			.build();
 	}
 }
