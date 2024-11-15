@@ -8,7 +8,7 @@ export const getToken = async () => {
   return await authWithRefreshClientInstance
     .get('/api/users/reissue')
     .then((result) => result)
-    .catch((error) => error);
+    .catch((error) => console.log(error));
 };
 
 // fcm 토큰 갱신
