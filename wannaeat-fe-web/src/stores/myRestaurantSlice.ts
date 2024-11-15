@@ -24,6 +24,7 @@ interface MyRestaurantState {
   restaurantFloorCnt: number;
   // reservationList: any[]; // 실제 데이터 타입에 맞춰 수정
   isRegistered: boolean;
+  selectedIndex: number;
 }
 
 // 초기 상태 정의
@@ -47,6 +48,7 @@ const initialState: MyRestaurantState = {
   restaurantFloorCnt: -1,
   // reservationList: [],
   isRegistered: false,
+  selectedIndex: 0,
 };
 
 // 슬라이스 생성
@@ -79,6 +81,9 @@ const myRestaurantSlice = createSlice({
     setRestaurantId(state, action: PayloadAction<number | null>) {
       state.restaurantId = action.payload;
     },
+    setSelectedIndex(state, action: PayloadAction<number>) {
+      state.selectedIndex = action.payload;
+    },
   },
 });
 
@@ -91,6 +96,7 @@ export const {
   // setReservationDetails,
   setIsRegistered,
   setRestaurantId,
+  setSelectedIndex,
 } = myRestaurantSlice.actions;
 
 // 상태 선택자 내보내기

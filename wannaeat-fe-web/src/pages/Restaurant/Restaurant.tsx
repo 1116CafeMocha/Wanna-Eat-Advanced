@@ -6,17 +6,27 @@ import {
   RestaurantManageButton,
   RestaurantInfoContainer,
 } from "./Restaurant.ts";
+<<<<<<< HEAD
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
+=======
+>>>>>>> 53f196511065b9ed604221960f2a43ca4eced3a9
 import RestaurantSeat from "./components/RestaurantSeat/RestaurantSeat.tsx";
 import RestaurantMenu from "../Menu/Menu.tsx";
 import RestaurantInfo from "./components/RestaurantInfo/RestaurantInfo.tsx";
 import { useDispatch, useSelector } from "react-redux";
+<<<<<<< HEAD
 import { useAppSelector } from "@/stores/store.ts";
 import { selectRestaurantName } from "@/stores/userSlice.ts";
 import { selectLogin } from "@/stores/loginSlice.ts";
 
+=======
+import { RootState, useAppSelector } from "@/stores/store.ts";
+import { selectRestaurantName } from "@/stores/userSlice.ts";
+import { setSelectedIndex } from "@/stores/myRestaurantSlice.ts";
+>>>>>>> 53f196511065b9ed604221960f2a43ca4eced3a9
 const Restaurant = () => {
+  const dispatch = useDispatch();
   const restaurantName = useAppSelector(selectRestaurantName);
   const restaurantManageButtonTitles = {
     restaurant: {
@@ -35,10 +45,12 @@ const Restaurant = () => {
       component: <RestaurantInfo />,
     },
   };
-  const [selectedIdx, setSelectedIdx] = useState(0);
+  const selectedIndex = useSelector(
+    (state: RootState) => state.restaurant.selectedIndex
+  );
 
   const handleRestaurnatManageButtonClick = (idx: number) => {
-    setSelectedIdx(idx);
+    dispatch(setSelectedIndex(idx));
   };
 
   const isLogin = useSelector(selectLogin);
@@ -58,7 +70,7 @@ const Restaurant = () => {
         <RestaurantManageButtonContainer>
           {Object.entries(restaurantManageButtonTitles).map(([key, value]) => (
             <RestaurantManageButton
-              isSelected={selectedIdx === value.index}
+              isSelected={selectedIndex === value.index}
               onClick={() => handleRestaurnatManageButtonClick(value.index)}
             >
               {value.name}
@@ -67,7 +79,7 @@ const Restaurant = () => {
         </RestaurantManageButtonContainer>
       </RestaurantInfoWrapper>
       <RestaurantInfoContainer>
-        {Object.values(restaurantManageButtonTitles)[selectedIdx].component}
+        {Object.values(restaurantManageButtonTitles)[selectedIndex].component}
       </RestaurantInfoContainer>
     </RestaurantContainer>
   );

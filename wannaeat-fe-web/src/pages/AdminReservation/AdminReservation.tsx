@@ -25,7 +25,8 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchReservationByDay } from "@/stores/reservationSlice";
 import { RootState, AppDispatch } from "@/stores/store";
-
+import { selectRestaurantId } from "@/stores/userSlice";
+import { getMonthReservations } from "@/api/reservation/reservation";
 interface Reservation {
   reservationId: number;
   userName: string;
@@ -45,7 +46,7 @@ const AdminReservation: React.FC = () => {
   const [page, setPage] = useState<number>(0);
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
-
+  const restaurantId = localStorage.getItem("restaurantId");
   // Redux 상태에서 예약 데이터 가져오기
   const { reservations } = useSelector((state: RootState) => state.reservation);
 
@@ -54,9 +55,20 @@ const AdminReservation: React.FC = () => {
 
   // 페이지에 들어왔을 때 오늘의 날짜를 기본값으로 설정
   useEffect(() => {
+    // 현재 날짜 가져오기
+    const currentDate = moment();
+    // 년도와 월 숫자 파싱
+    const currentYear = currentDate.year();
+    const currentMonth = currentDate.month() + 1; // month()는 0부터 시작하므로 +1
+
+    const getReservations = async () => {
+      const result = await getMonthReservations(45, currentYear, currentMonth);
+      console.log(result);
+    };
     const today = new Date().toLocaleDateString("en-CA"); // "YYYY-MM-DD" 형식으로 출력
     setSelectedDate(today);
     dispatch(fetchReservationByDay({ date: today, page: 0 }));
+    getReservations();
   }, []);
 
   // 현재 날짜와 시간

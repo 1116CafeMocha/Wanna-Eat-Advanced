@@ -7,6 +7,7 @@ export const AdminReservationContainer = styled.div`
   height: 90vh;
   margin-top: 10vh;
   padding: 0 10vw;
+  position: absolute;
 `;
 
 export const CalendarSection = styled.div`
@@ -146,6 +147,14 @@ export const CalendarStyled = styled(Calendar)`
     line-height: 1.125em;
     text-align: -webkit-center;
     box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  .react-calendar__tile.react-calendar__month-view__days__day.react-calendar__month-view__days__day--neighboringMonth {
+    color: white;
+
+    &:hover {
+      color: white;
+      background: white;
+    }
   }
 
   /* Navigation section (Year and Month) */

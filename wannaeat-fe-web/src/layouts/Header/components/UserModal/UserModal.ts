@@ -14,7 +14,7 @@ export const UserModalContainer = styled.div`
   border: 1px solid ${theme.color.disabled};
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   border-radius: 10px;
-  z-index: 10000;
+  z-index: 100000;
   overflow-y: auto;
   scrollbar-width: none;
 

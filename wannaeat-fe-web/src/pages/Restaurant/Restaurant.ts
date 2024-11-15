@@ -2,7 +2,9 @@ import theme from "@/styles/theme";
 import styled from "styled-components";
 
 export const RestaurantContainer = styled.div`
+  position: fixed;
   margin-top: 10vh;
+  width: 100vw;
 `;
 
 export const RestaurantInfoWrapper = styled.div`
