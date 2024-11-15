@@ -73,6 +73,7 @@ const RestaurantRegist = () => {
     if (result.status === 201) {
       alert("매장 등록 성공!");
       dispatch(updateRestaurantName(storeName));
+      localStorage.setItem("restaurantId", result.data.data);
       navigate("/");
     }
   };
