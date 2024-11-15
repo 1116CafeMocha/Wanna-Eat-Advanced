@@ -16,6 +16,7 @@ const Main = () => {
   const navigate = useNavigate();
   const isLogin = useAppSelector(selectLogin);
   const [pageIndex, setPageIndex] = useState(0);
+  const [animateIndex, setAnimateIndex] = useState<number | null>(null); // 애니메이션 대상
   const pages = [<Main1 setPageIndex={setPageIndex} />, <Main2 />, <Main3 />];
 
   const handleScroll = (event: WheelEvent) => {
@@ -35,6 +36,13 @@ const Main = () => {
     return () => window.removeEventListener("wheel", handleScroll);
   }, [pageIndex]);
 
+  useEffect(() => {
+    // 페이지가 변경될 때 애니메이션 실행 대상 설정
+    setAnimateIndex(pageIndex);
+    const timer = setTimeout(() => setAnimateIndex(null), 600); // 0.6초 후 애니메이션 해제
+    return () => clearTimeout(timer);
+  }, [pageIndex]);
+
   return (
     <ContainerWrapper>
       <MultiPageContainer pageIndex={pageIndex}>
@@ -46,7 +54,11 @@ const Main = () => {
       </MultiPageContainer>
       <DotContainer>
         {pages.map((_, index) => (
-          <Dot key={index} isActive={index === pageIndex} />
+          <Dot
+            key={index}
+            isActive={index === pageIndex}
+            shouldAnimate={index === animateIndex}
+          />
         ))}
       </DotContainer>
     </ContainerWrapper>
