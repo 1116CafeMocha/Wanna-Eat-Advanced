@@ -1,11 +1,24 @@
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
+
+// 애니메이션 정의
+const hoverAnimation = keyframes`
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+`;
 
 export const MenuItemContainer = styled.div`
   width: 200px;
   padding: 1rem;
   border: 1px solid #ddd;
   border-radius: 8px;
-  position: relative; /* for positioning Delete button */
+  position: relative; /* DeleteButton 위치를 위해 필요 */
 `;
 
 export const MenuItemImage = styled.img`
@@ -26,5 +39,10 @@ export const DeleteButton = styled.button`
   img {
     width: 40px;
     height: 40px;
+    transition: transform 0.3s ease-in-out; /* 기본 상태에서 부드러운 전환 */
+  }
+
+  &:hover img {
+    animation: ${hoverAnimation} 0.6s ease-in-out; /* hover 시 애니메이션 실행 */
   }
 `;
