@@ -1,0 +1,58 @@
+package com.waterdragon.wannaeat_be_statistic_service.domain.statistic.controller;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.waterdragon.wannaeat_be_statistic_service.client.UserServiceClient;
+import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.MainStatisticResponseDto;
+import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.PeekStatisticResponseDto;
+import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.ReservationCountStatisticResponseDto;
+import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.RevenueStatisticResponseDto;
+import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.UserRestaurantVisitStatisticResponseDto;
+import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.service.StatisticService;
+import com.waterdragon.wannaeat_be_statistic_service.global.exception.error.InvalidFilterTimeSequenceException;
+import com.waterdragon.wannaeat_be_statistic_service.global.response.ResponseDto;
+
+import io.swagger.v3.oas.annotations.Operation;
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/api")
+public class StatisticController {
+
+	private final StatisticService statisticService;
+	private final UserServiceClient userServiceClient;
+
+	/**
+	 * 식당 메인 통계 조회 API
+	 *
+	 * @return 메인 통계 정보
+	 */
+	@Operation(summary = "식당 메인 통계 조회 API")
+	@GetMapping("/statistics/restaurants")
+	public ResponseEntity<ResponseDto<MainStatisticResponseDto>> getStatisticsByMain(
+		@RequestHeader(name = "userId") Long userId) {
+
+		statisticService.validateUserRoleByUserId(userId);
+		Long restaurantId = statisticService.getRestaurantIdByUserId(userId);
+
+		MainStatisticResponseDto mainStatisticResponseDto = statisticService.getStatisticsByMain(restaurantId);
+		ResponseDto<MainStatisticResponseDto> responseDto = ResponseDto.<MainStatisticResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("메인 통계 데이터.")
+			.data(mainStatisticResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+}
