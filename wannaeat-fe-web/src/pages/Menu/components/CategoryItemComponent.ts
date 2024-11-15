@@ -5,14 +5,14 @@ export const CategoryItemContainer = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.75rem 1rem;  
-  margin: 0.5rem 0;       
-  border-radius: 4px;     
-  background-color: #f9f9f9; 
+  padding: 0.75rem 1rem;
+  margin: 0.5rem 0;
+  border-radius: 4px;
+  background-color: #f9f9f9;
   cursor: pointer;
-  
+
   &:hover {
-    background-color: #f1f1f1; 
+    background-color: #f1f1f1;
   }
 `;
 
@@ -47,6 +47,19 @@ export const EditInput = styled.input`
   margin-right: 8px;
   border: 1px solid #ccc;
   border-radius: 4px;
+
+  ::placeholder {
+    color: #c0c0c0;
+  }
+
+  &:focus::placeholder {
+    opacity: 0;
+  }
+
+  &:focus {
+    border: 3px solid ${theme.color.primary};
+    outline: none;
+  }
 `;
 
 export const ConfirmButton = styled.button`

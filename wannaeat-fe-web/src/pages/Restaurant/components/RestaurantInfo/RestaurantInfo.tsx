@@ -27,6 +27,7 @@ import {
 } from "@/stores/userSlice.ts";
 import PictureIcon from "@/assets/restaurant/picture-add.svg";
 import { useDispatch } from "react-redux";
+import { errorNotify, notify } from "@/utils/notify.ts";
 
 const RestaurantInfo = () => {
   const restaurantId = useAppSelector(selectRestaurantId);
@@ -141,11 +142,11 @@ const RestaurantInfo = () => {
     try {
       const result = await updateRestaurantInfo(restaurantId, formData);
       console.log(result);
-      alert("매장 정보 수정을 완료했습니다.");
+      notify("매장 정보 수정을 완료했습니다.");
       dispatch(updateRestaurantName(restaurantName));
     } catch (error) {
       console.error("Error updating restaurant info:", error);
-      alert("매장 정보 수정 중 오류가 발생했습니다.");
+      errorNotify("매장 정보 수정 중 오류가 발생했습니다.");
     }
   };
 
@@ -163,7 +164,7 @@ const RestaurantInfo = () => {
 
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     if (restaurantImages.length >= 10) {
-      alert("최대 10개까지 추가 가능합니다.");
+      errorNotify("최대 10개까지 추가 가능합니다.");
       return;
     }
     const files = e.target.files;
@@ -178,20 +179,6 @@ const RestaurantInfo = () => {
       const newImageUrls = newImages.map((file) => URL.createObjectURL(file));
       setRestaurantImageUrls(newImageUrls);
     }
-  };
-
-  const handleDeleteImage = (index: number) => {
-    setRestaurantImages((prevImages) => {
-      const updatedImages = [...prevImages];
-      updatedImages.splice(index, 1);
-      return updatedImages;
-    });
-
-    setRestaurantImageUrls((prevUrls) => {
-      const updatedUrls = [...prevUrls];
-      updatedUrls.splice(index, 1);
-      return updatedUrls;
-    });
   };
 
   const handleTimeSelect = (dropdownId: string, selectedIndex: number) => {
@@ -370,7 +357,7 @@ const RestaurantInfo = () => {
             <RestaurantNameInput
               type="number"
               width={60}
-              height={30}
+              height={"40px"}
               onChange={handleMaxReservationTime}
               value={maxReservationTime}
             />
@@ -384,7 +371,7 @@ const RestaurantInfo = () => {
             <RestaurantNameInput
               type="number"
               width={60}
-              height={30}
+              height={"40px"}
               onChange={handleMinMemberCount}
               value={minMemberCount}
             />
@@ -397,7 +384,7 @@ const RestaurantInfo = () => {
             <RestaurantNameInput
               type="number"
               width={60}
-              height={30}
+              height={"40px"}
               onChange={handleRestaurantDepositPerMember}
               value={depositPerMember}
             />
