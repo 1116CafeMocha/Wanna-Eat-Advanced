@@ -69,10 +69,22 @@ spring:
           predicates:
             - Path=${GATEWAY_ORDER_PREDICATES_PATH}
 
+        - id: payment-service
+          uri: ${GATEWAY_PAYMENT_URI}
+          predicates:
+            - Path=${GATEWAY_PAYMENT_PREDICATES_PATH}
+
+        - id: payment-service-public
+          uri: ${GATEWAY_PAYMENT_URI}
+          predicates:
+            - Path=${GATEWAY_PAYMENT_PUBLIC_PREDICATES_PATH}
+
       globalcors:
         cors-configurations:
           '[/**]':
-            allowedOrigins: ${ALLOWED_ORIGIN} # 혹은 허용할 프론트엔드 도메인
+            allowedOrigins:
+              - ${ALLOWED_ORIGIN_1}
+              - ${ALLOWED_ORIGIN_2}
             allowedMethods:
               - GET
               - POST
