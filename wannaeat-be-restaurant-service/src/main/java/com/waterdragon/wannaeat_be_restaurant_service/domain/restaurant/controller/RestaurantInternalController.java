@@ -156,6 +156,7 @@ public class RestaurantInternalController {
 		RestaurantDetailIdNameImageInternalResponseDto restaurantDetailIdNameImageInternalResponseDto = RestaurantDetailIdNameImageInternalResponseDto.builder()
 			.restaurantId(restaurantId)
 			.restaurantName(restaurantName)
+			.categoryName(restaurant.getCategory().getCategoryName())
 			.image(image)
 			.build();
 
