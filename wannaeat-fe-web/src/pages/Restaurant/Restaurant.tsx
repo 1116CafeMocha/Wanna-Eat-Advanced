@@ -10,8 +10,9 @@ import RestaurantSeat from "./components/RestaurantSeat/RestaurantSeat.tsx";
 import RestaurantMenu from "../Menu/Menu.tsx";
 import RestaurantInfo from "./components/RestaurantInfo/RestaurantInfo.tsx";
 import { useDispatch, useSelector } from "react-redux";
-import { RootState, useAppSelector } from "@/stores/store.ts";
 import { selectRestaurantName } from "@/stores/userSlice.ts";
+
+import { RootState, useAppSelector } from "@/stores/store.ts";
 import { setSelectedIndex } from "@/stores/myRestaurantSlice.ts";
 const Restaurant = () => {
   const dispatch = useDispatch();
@@ -40,6 +41,7 @@ const Restaurant = () => {
   const handleRestaurnatManageButtonClick = (idx: number) => {
     dispatch(setSelectedIndex(idx));
   };
+
   return (
     <RestaurantContainer>
       <RestaurantInfoWrapper>

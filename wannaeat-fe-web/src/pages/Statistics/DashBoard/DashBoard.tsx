@@ -24,6 +24,7 @@ import {
 } from "./DashBoard.ts";
 import WEColumn from "../components/WEColumn/WEColumn.tsx";
 import Sidebar from "../components/Sidebar/Sidebar.tsx";
+
 import SalesIcon from "@/assets/statistics/Icon-sales.svg";
 import ReservationIcon from "@/assets/statistics/Icon-reservation.svg";
 import CustomerIcon from "@/assets/statistics/Icon-customer.svg";

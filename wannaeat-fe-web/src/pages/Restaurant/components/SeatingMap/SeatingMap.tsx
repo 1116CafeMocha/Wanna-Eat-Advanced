@@ -21,8 +21,8 @@ import SquareTablePointedIcon from "@/assets/restaurant/table-square.svg?react";
 import RoundTablePointedIcon from "@/assets/restaurant/table-rounded.svg?react";
 
 import {
-  openModal,
-  closeModal,
+  open,
+  close,
   setAlertText,
   setModalType,
   setConfirmText,
@@ -104,7 +104,7 @@ const SeatingMap: React.FC<SeatingMapProps> = ({
       );
       dispatch(setModalType("alert"));
       dispatch(setConfirmText("예약 상세"));
-      dispatch(openModal());
+      dispatch(open());
     }
   }, [reservationId, reservationStartTime, reservationEndTime]);
 
@@ -164,7 +164,7 @@ const SeatingMap: React.FC<SeatingMapProps> = ({
   };
 
   const handleGotoReservationDetail = () => {
-    dispatch(closeModal());
+    dispatch(close());
     navigate(`/manager/reservation/reservation-detail/${reservationId}`);
   };
 

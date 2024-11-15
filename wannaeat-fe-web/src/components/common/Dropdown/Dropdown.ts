@@ -22,6 +22,7 @@ const DropdownContainer = styled.div<DropdownContainerProps>`
   position: relative;
   width: ${(props) => props.width};
   margin: 0 auto;
+  margin-bottom: 30px;
 `;
 
 const DropdownLabelStyled = styled.div<DropdownLabelProps>`
@@ -44,11 +45,13 @@ const IconStyled = styled.img`
 `;
 
 const DropdownSelectOptions = styled.ul<DropdownSelectOptionsProps>`
+  position: absolute;
   display: ${(props) => (props.isShowOption ? "block" : "none")};
   max-height: 93px;
   overflow-y: auto;
   width: 100%;
   padding-inline-start: 0;
+  z-index: 100;
 `;
 
 const DropdownSelectOption = styled.li<DropdownSelectOptionProps>`
@@ -62,11 +65,18 @@ const DropdownSelectOption = styled.li<DropdownSelectOptionProps>`
   padding: 0 10px;
   color: ${theme.color.info};
   align-content: center;
-  width: 100px;
-  :hover {
+  width: auto;
+  &:hover {
     color: ${theme.color.white};
     background-color: ${theme.color.primary};
   }
+  z-index: 100;
+`;
+
+const DropdownWrapperStyled = styled.div`
+  width: 100%;
+  height: 100%;
+  position: absolute;
 `;
 
 export {
@@ -75,4 +85,5 @@ export {
   IconStyled,
   DropdownSelectOptions,
   DropdownSelectOption,
+  DropdownWrapperStyled,
 };

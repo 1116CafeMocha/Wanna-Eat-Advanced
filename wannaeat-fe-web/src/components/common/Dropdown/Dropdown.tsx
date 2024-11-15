@@ -5,6 +5,7 @@ import {
   IconStyled,
   DropdownSelectOptions,
   DropdownSelectOption,
+  DropdownWrapperStyled,
 } from "./Dropdown";
 
 import ArrowUp from "../../../assets/restaurant/arrow-up.svg";
@@ -72,23 +73,25 @@ const Dropdown: React.FC<DropdownProps> = ({
       width={width}
       onClick={handleLabelClick}
     >
-      <DropdownLabelStyled height={height}>
-        <div>{selectedId === -1 ? placeholder : items[selectedId]}</div>
-        <IconStyled src={isShowOption ? ArrowUp : ArrowDown} />
-      </DropdownLabelStyled>
-      {isShowOption && (
-        <DropdownSelectOptions isShowOption={isShowOption}>
-          {items.map((item, index) => (
-            <DropdownSelectOption
-              height={height}
-              key={index}
-              onClick={() => handleOptionClick(index)}
-            >
-              {item}
-            </DropdownSelectOption>
-          ))}
-        </DropdownSelectOptions>
-      )}
+      <DropdownWrapperStyled>
+        <DropdownLabelStyled height={height}>
+          <div>{selectedId === -1 ? placeholder : items[selectedId]}</div>
+          <IconStyled src={isShowOption ? ArrowUp : ArrowDown} />
+        </DropdownLabelStyled>
+        {isShowOption && (
+          <DropdownSelectOptions isShowOption={isShowOption}>
+            {items.map((item, index) => (
+              <DropdownSelectOption
+                height={height}
+                key={index}
+                onClick={() => handleOptionClick(index)}
+              >
+                {item}
+              </DropdownSelectOption>
+            ))}
+          </DropdownSelectOptions>
+        )}
+      </DropdownWrapperStyled>
     </DropdownContainer>
   );
 };

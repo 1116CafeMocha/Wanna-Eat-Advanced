@@ -1,5 +1,11 @@
+import { Backend } from "./../../../../../node_modules/dnd-core/dist/interfaces.d";
 import theme from "@/styles/theme";
+import exp from "constants";
 import styled from "styled-components";
+
+interface ModalOverlayProps {
+  isModalOpen: boolean;
+}
 
 export const RestaurantSeatContainer = styled.div`
   display: flex;
@@ -84,7 +90,7 @@ export const ReservationDetailContainer = styled.div`
   display: flex;
   flex-direction: row;
   justify-content: space-evenly;
-  justify-ites: center;
+  justify-items: center;
   > * {
     text-align: center;
   }
@@ -137,4 +143,213 @@ export const ReservationDetailButton = styled.button`
     background-color: ${theme.color.primary};
     color: white;
   }
+`;
+
+export const DecoratePlzStyled = styled.div`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  bottom: 0;
+  width: 80%;
+  height: 100%;
+`;
+
+export const ButtonContainerStyled = styled.div`
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  width: 80%;
+  height: 80%;
+  -webkit-user-drag: none;
+  user-select: none;
+
+  .speech-bubble {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+`;
+
+export const BubbleTextStyled = styled.div`
+  font-size: ${theme.fontSize.px23};
+  margin-bottom: 10%;
+  -webkit-user-drag: none;
+  user-select: none;
+`;
+
+export const BubbleTextWrapperStyled = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  margin-bottom: 11%;
+`;
+
+export const ManImageWrapperStyled = styled.div`
+  margin-left: 10%;
+
+  img {
+    width: 400px;
+    height: 400px;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+`;
+
+export const ModalOverlayStyled = styled.div<ModalOverlayProps>`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  margin: 0;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.65);
+  width: 100%;
+  height: 100%;
+  display: ${({ isModalOpen }) => {
+    if (!isModalOpen) return "none";
+  }};
+`;
+
+export const InfoFormStyled = styled.div``;
+
+export const InputWrapperStyled = styled.div`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+`;
+
+export const LabelStyled = styled.div`
+  font-size: ${theme.fontSize.px17};
+  font-weight: ${theme.fontWeight.bold};
+  margin-block: 35px;
+`;
+
+export const InputFloorWrapperStyled = styled.div`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  .floor-label {
+    font-size: ${theme.fontSize.px11};
+    font-weight: ${theme.fontWeight.bold};
+    margin-left: 8px;
+  }
+
+  @media (min-width: 480px) {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    .floor-label {
+      font-size: ${theme.fontSize.px17};
+      font-weight: ${theme.fontWeight.bold};
+      margin-left: 10px;
+    }
+  }
+`;
+
+export const InputFloorStyled = styled.input`
+  width: 5.75rem;
+  height: 25px;
+  border: 0.5px solid #d4d4d4;
+  border-radius: 0.3rem;
+  font-size: 0.813rem;
+  padding: 0 10px;
+  text-align: center;
+
+  :active {
+    outline-color: ${theme.color.primary};
+    border-color: ${theme.color.primary};
+  }
+
+  :hover {
+    outline-color: ${theme.color.primary};
+    border-color: ${theme.color.primary};
+  }
+
+  :focus {
+    outline-color: ${theme.color.primary};
+    border-color: ${theme.color.primary};
+  }
+
+  @media (min-width: 480px) {
+    width: 6.75rem;
+    height: 30px;
+    border: 0.5px solid #d4d4d4;
+    border-radius: 0.3rem;
+    font-size: 0.813rem;
+    padding: 0 10px;
+    text-align: center;
+
+    :active {
+      outline-color: ${theme.color.primary};
+      border-color: ${theme.color.primary};
+    }
+
+    :hover {
+      outline-color: ${theme.color.primary};
+      border-color: ${theme.color.primary};
+    }
+
+    :focus {
+      outline-color: ${theme.color.primary};
+      border-color: ${theme.color.primary};
+    }
+  }
+`;
+
+export const SettingModalContainer = styled.div`
+  background-color: ${theme.color.white};
+  position: fixed;
+  top: 25%;
+  height: 40%;
+  width: 80%;
+  justify-self: center;
+
+  border-radius: ${theme.borderRadius.default};
+  padding: 0.5rem 0;
+
+  @media (min-width: 480px) {
+    width: 400px;
+    justify-self: center;
+  }
+
+  justify-content: space-between;
+`;
+
+export const ButtonWrapper = styled.div`
+  margin-top: auto;
+`;
+
+export const HrStyled = styled.hr`
+  color: ${theme.color.primary};
+  background: ${theme.color.primary};
+  height: 2px;
+  width: 100%;
+  border: none;
+  margin-bottom: 0.5rem;
+  align-self: center;
+`;
+
+export const ModalTitleStyled = styled.div`
+  text-align: start;
+  font-size: ${theme.fontSize.px15};
+  font-weight: ${theme.fontWeight.bold};
+  height: 1.5rem;
+`;
+
+export const ModalContentWrapper = styled.div`
+  z-index: ${theme.zIndex.modal};
+  padding: 1rem;
 `;
