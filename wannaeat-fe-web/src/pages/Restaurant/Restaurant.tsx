@@ -6,14 +6,15 @@ import {
   RestaurantManageButton,
   RestaurantInfoContainer,
 } from "./Restaurant.ts";
-import { useState } from "react";
 import RestaurantSeat from "./components/RestaurantSeat/RestaurantSeat.tsx";
 import RestaurantMenu from "../Menu/Menu.tsx";
 import RestaurantInfo from "./components/RestaurantInfo/RestaurantInfo.tsx";
-import { useDispatch } from "react-redux";
-import { useAppSelector } from "@/stores/store.ts";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState, useAppSelector } from "@/stores/store.ts";
 import { selectRestaurantName } from "@/stores/userSlice.ts";
+import { setSelectedIndex } from "@/stores/myRestaurantSlice.ts";
 const Restaurant = () => {
+  const dispatch = useDispatch();
   const restaurantName = useAppSelector(selectRestaurantName);
   const restaurantManageButtonTitles = {
     restaurant: {
@@ -32,10 +33,12 @@ const Restaurant = () => {
       component: <RestaurantInfo />,
     },
   };
-  const [selectedIdx, setSelectedIdx] = useState(0);
+  const selectedIndex = useSelector(
+    (state: RootState) => state.restaurant.selectedIndex
+  );
 
   const handleRestaurnatManageButtonClick = (idx: number) => {
-    setSelectedIdx(idx);
+    dispatch(setSelectedIndex(idx));
   };
   return (
     <RestaurantContainer>
@@ -44,7 +47,7 @@ const Restaurant = () => {
         <RestaurantManageButtonContainer>
           {Object.entries(restaurantManageButtonTitles).map(([key, value]) => (
             <RestaurantManageButton
-              isSelected={selectedIdx === value.index}
+              isSelected={selectedIndex === value.index}
               onClick={() => handleRestaurnatManageButtonClick(value.index)}
             >
               {value.name}
@@ -53,7 +56,7 @@ const Restaurant = () => {
         </RestaurantManageButtonContainer>
       </RestaurantInfoWrapper>
       <RestaurantInfoContainer>
-        {Object.values(restaurantManageButtonTitles)[selectedIdx].component}
+        {Object.values(restaurantManageButtonTitles)[selectedIndex].component}
       </RestaurantInfoContainer>
     </RestaurantContainer>
   );

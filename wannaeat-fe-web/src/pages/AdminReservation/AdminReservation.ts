@@ -7,6 +7,7 @@ export const AdminReservationContainer = styled.div`
   height: 90vh;
   margin-top: 10vh;
   padding: 0 10vw;
+  position: absolute;
 `;
 
 export const CalendarSection = styled.div`

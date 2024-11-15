@@ -21,6 +21,7 @@ interface RestaurantState {
   restaurantSize: string;
   restaurantFloorCnt: number;
   reservationList: any[];
+  selectedIndex: number;
 }
 
 const initialState: RestaurantState = {
@@ -42,6 +43,7 @@ const initialState: RestaurantState = {
   restaurantSize: "",
   restaurantFloorCnt: -1,
   reservationList: [],
+  selectedIndex: 0,
 };
 
 const restaurantSlice = createSlice({
@@ -73,6 +75,9 @@ const restaurantSlice = createSlice({
     setRestaurantId(state, action: PayloadAction<number | null>) {
       state.restaurantId = action.payload;
     },
+    setSelectedIndex(state, action: PayloadAction<number>) {
+      state.selectedIndex = action.payload;
+    },
   },
 });
 
@@ -83,5 +88,6 @@ export const {
   setManagerFormData,
   setReservationDetails,
   setRestaurantId,
+  setSelectedIndex,
 } = restaurantSlice.actions;
 export default restaurantSlice.reducer;
