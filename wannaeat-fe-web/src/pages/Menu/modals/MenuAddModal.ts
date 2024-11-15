@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 import theme from "@/styles/theme";
 
 export const ModalOverlay = styled.div`
@@ -13,6 +13,14 @@ export const ModalOverlay = styled.div`
   align-items: center;
 `;
 
+export const CategoryOption = styled.option`
+  outline: none;
+  border: 3px solid ${theme.color.primary};
+  &:focus {
+    border: 3px solid ${theme.color.primary};
+    outline: none;
+  }
+`;
 export const ModalContent = styled.div`
   background: white;
   padding: 2rem;
@@ -29,6 +37,19 @@ export const Input = styled.input`
   margin: 0.5rem 0;
   border: 1px solid #ddd;
   border-radius: 4px;
+
+  ::placeholder {
+    color: #c0c0c0;
+  }
+
+  &:focus::placeholder {
+    opacity: 0;
+  }
+
+  &:focus {
+    border: 3px solid ${theme.color.primary};
+    outline: none;
+  }
 `;
 
 export const ButtonGroup = styled.div`
