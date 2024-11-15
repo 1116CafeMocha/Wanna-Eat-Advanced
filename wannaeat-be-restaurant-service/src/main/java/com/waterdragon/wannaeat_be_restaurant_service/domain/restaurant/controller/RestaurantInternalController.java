@@ -11,10 +11,12 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.waterdragon.wannaeat_be_restaurant_service.client.dto.internal.response.RestaurantDetailDepositNameInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.service.MenuService;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.Restaurant;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.RestaurantStructure;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.Table;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.detail.RestaurantDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.detail.RestaurantDetailUserIdInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.request.detail.RestaurantDetailTimeInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.request.list.RestaurantListMenuNameImageInternalRequestDto;
@@ -154,7 +156,6 @@ public class RestaurantInternalController {
 		RestaurantDetailIdNameImageInternalResponseDto restaurantDetailIdNameImageInternalResponseDto = RestaurantDetailIdNameImageInternalResponseDto.builder()
 			.restaurantId(restaurantId)
 			.restaurantName(restaurantName)
-			.categoryName(restaurant.getCategory().getCategoryName())
 			.image(image)
 			.build();
 
@@ -239,6 +240,58 @@ public class RestaurantInternalController {
 			.data(RestaurantDetailUserIdInternalResponseDto.builder()
 				.userId(userId)
 				.build())
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 식당 id로 보증금, 식당 이름 가져오기 메서드
+	 *
+	 * @param restaurantId
+	 * @return
+	 */
+	@GetMapping("/restaurants/{restaurantId}/deposit-name")
+	ResponseEntity<ResponseDto<RestaurantDetailDepositNameInternalResponseDto>> getDetailDepositNameById(
+		@PathVariable(name = "restaurantId") Long restaurantId) {
+
+		Restaurant restaurant = restaurantRepository.findByRestaurantId(restaurantId).orElse(null);
+		RestaurantDetailDepositNameInternalResponseDto restaurantDetailDepositNameInternalResponseDto = null;
+
+		if (restaurant != null) {
+			restaurantDetailDepositNameInternalResponseDto = RestaurantDetailDepositNameInternalResponseDto.builder()
+				.restaurantId(restaurant.getRestaurantId())
+				.depositPerMember(restaurant.getDepositPerMember())
+				.restaurantName(restaurant.getName())
+				.build();
+		}
+
+		ResponseDto<RestaurantDetailDepositNameInternalResponseDto> responseDto = ResponseDto.<RestaurantDetailDepositNameInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("식당 보증금, 이름 정보")
+			.data(restaurantDetailDepositNameInternalResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 식당 id로 비관적 쓰기 락을 적용한 식당 가져오기 메서드
+	 *
+	 * @param restaurantId
+	 * @return
+	 */
+	@GetMapping("/internal/restaurants/{restaurantId}/lock")
+	ResponseEntity<ResponseDto<RestaurantDetailInternalResponseDto>> getRestaurantDetailByIdWithLock(
+		@PathVariable(name = "restaurantId") Long restaurantId) {
+
+		RestaurantDetailInternalResponseDto restaurantDetailInternalResponseDto =
+			restaurantService.getRestaurantDetailByIdWithLock(restaurantId);
+
+		ResponseDto<RestaurantDetailInternalResponseDto> responseDto = ResponseDto.<RestaurantDetailInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("식당 상세 정보 (비관적 쓰기 락 적용)")
+			.data(restaurantDetailInternalResponseDto)
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
