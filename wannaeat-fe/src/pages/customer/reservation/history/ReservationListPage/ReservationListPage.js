@@ -62,6 +62,7 @@ const ReservationDetailButton = styled.button`
   font-weight: bold;
   color: #c0c0c0;
   height: 1.5rem;
+  width: 5rem;
   margin: 0.5rem 0;
   padding: 0% 3%;
 `;

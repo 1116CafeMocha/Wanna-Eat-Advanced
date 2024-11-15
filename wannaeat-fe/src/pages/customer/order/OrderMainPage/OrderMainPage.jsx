@@ -269,7 +269,7 @@ const OrderMainPage = () => {
       return await new Promise((resolve, reject) => {
         console.log('reservationUrl', reservationUrl);
         const socket = new SockJS(
-          `${process.env.REACT_APP_REST_API_URL}/api/public/ws`
+          `${process.env.REACT_APP_REST_API_URL}/api/public/sockets/ws`
         );
         const client = Stomp.over(socket);
         client.connect(

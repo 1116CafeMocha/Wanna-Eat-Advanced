@@ -85,7 +85,7 @@ const TimeSelectPage = () => {
   const checkSeatData = async (restaurantId, date, startTime, endTime) => {
     try {
       const response = await authClientInstance.get(
-        `/api/restaurants/${restaurantId}/reservations/available-tables?date=${date}&startTime=${startTime}&endTime=${endTime}`
+        `/api/reservations/restaurants/${restaurantId}/available-tables?date=${date}&startTime=${startTime}&endTime=${endTime}`
       );
 
       if (response.status === 200) {

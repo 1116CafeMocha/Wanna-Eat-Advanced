@@ -124,7 +124,7 @@ const OrderCartPage = () => {
 
   const initializeConnection = () => {
     const socket = new SockJS(
-      `${process.env.REACT_APP_REST_API_URL}/api/public/ws`
+      `${process.env.REACT_APP_REST_API_URL}/api/public/sockets/ws`
     );
     const client = Stomp.over(socket);
 

@@ -69,7 +69,6 @@ const createAuthClientInstance = () => {
     timeout: 200000,
     headers: {
       'Content-Type': 'application/json',
-      'Authorization-wannaeat': accessToken,
       'Access-Control-Allow-Origin': process.env.REACT_APP_CLIENT_URL,
       'Access-Control-Allow-Credentials': 'true',
     },
@@ -82,10 +81,9 @@ const createAuthClientInstance = () => {
 const createAuthWithRefreshClientInstance = () => {
   const instance = axios.create({
     baseURL: process.env.REACT_APP_REST_API_URL,
-    timeout: 200000,
+    timeout: 20000,
     headers: {
       'Content-Type': 'application/json',
-      'Authorization-wannaeat': accessToken,
       'Access-Control-Allow-Origin': process.env.REACT_APP_CLIENT_URL,
       'Access-Control-Allow-Credentials': 'true',
     },
@@ -105,6 +103,7 @@ export const authWithRefreshClientInstance =
 authClientInstance.interceptors.request.use(
   (request) => {
     // access token 헤더에 저장
+    console.log('AUTH CLIENT INSTANCE ACCESS TOKEN: ', accessToken);
     request.headers['Authorization-wannaeat'] = accessToken;
     return request;
   },
@@ -124,10 +123,15 @@ authClientInstance.interceptors.response.use(
   async (error) => {
     console.log(error);
     const { response, config } = error;
+    console.log('response!!!', response);
     console.log('authClientInstance 응답 실패');
 
     // 인증 실패 (401에러) 시
     if (response.status === 401) {
+      console.log(
+        'isReissueRequested',
+        localStorage.getItem('isReissueRequested')
+      );
       // 처음 401 에러가 발생했을 경우 isReissueRequested == false
       if (localStorage.getItem('isReissueRequested') === 'false') {
         // interceptor에서 reissue 재요청
@@ -147,6 +151,7 @@ authClientInstance.interceptors.response.use(
         }
         //  AccessToken Reissue 실패
         else {
+          localStorage.setItem('isReissueRequested', false);
           return Promise.reject(error);
         }
       } else {
@@ -157,6 +162,8 @@ authClientInstance.interceptors.response.use(
         return;
       }
     } else {
+      localStorage.setItem('isReissueRequested', false);
+
       return Promise.reject(error);
     }
   }
@@ -166,14 +173,16 @@ authClientInstance.interceptors.response.use(
 authWithRefreshClientInstance.interceptors.response.use(
   // 성공 시, 정상적으로 결과 반환
   (response) => {
-    if (response.headers.get('authorization-wannaeat')) {
+    console.dir('REFRESH response.headers', response.headers);
+
+    if (response.headers.get('Authorization-wannaeat')) {
       setAccessToken(
-        'Bearer ' + response.headers.get('authorization-wannaeat')
+        'Bearer ' + response.headers.get('Authorization-wannaeat')
       );
       console.log(accessToken);
     } else {
       console.log('access token 없음');
-      console.log(response.headers.get('authorization-wannaeat'));
+      console.log(response.headers.get('Authorization-wannaeat'));
     }
     return response;
   },
@@ -203,14 +212,16 @@ ssafyClient.interceptors.response.use(
 
   // 실패
   async (error) => {
-    console.log(error);
     const { response, config } = error;
-    console.log('authClientInstance 응답 실패');
+    console.log('response!!!', response);
+    console.log('ssafyClient 응답 실패');
 
     // 인증 실패 (401에러) 시
     if (response.status === 401) {
-      console.log(localStorage.getItem('isReissueRequested'));
-      console.log(typeof localStorage.getItem('isReissueRequested'));
+      console.log(
+        'localStorage.getItem(isReissueRequested)',
+        localStorage.getItem('isReissueRequested')
+      );
       // 처음 401 에러가 발생했을 경우 isReissueRequested == false
       if (localStorage.getItem('isReissueRequested') === 'false') {
         localStorage.setItem('isReissueRequested', true);

@@ -50,7 +50,7 @@ export const getReservationTableByDate = async (
 // 본인이 에약 많이 한 식당 5개 조회(변경 완)
 export const getTop5Reservations = async () => {
   return await authClientInstance
-    .get('/api/users/reservations/statistics')
+    .get('/api/statistics/users/reservations')
     .then((result) => result)
     .catch((error) => error);
 };

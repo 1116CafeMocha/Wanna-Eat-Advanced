@@ -13,7 +13,7 @@ export const getRestaurants = async (searchCondition) => {
 // 매장 상세 조회 api(변경 완)
 export const getRestaurantInfo = async (restaurantId) => {
   return await authClientInstance
-    .get('/api/public/restaurants/' + restaurantId)
+    .get('/api/restaurants/' + restaurantId)
     .then((result) => result)
     .catch((error) => error);
 };
@@ -21,16 +21,15 @@ export const getRestaurantInfo = async (restaurantId) => {
 // 매장 메뉴 목록 조회 api(변경 완)
 export const getRestaurantMenus = async (restaurantId) => {
   return await authClientInstance
-    .get('/api/public/restaurants/' + restaurantId + '/menus')
+    .get('/api/restaurants/' + restaurantId + '/menus')
     .then((result) => result.data)
     .catch((error) => error);
 };
 
 // 매장별 메뉴 카테고리 목록 조회 api(변경 완)
 export const getRestaurantCategories = async () => {
-  const restaurantId = window.localStorage.getItem('restaurantId');
-  return await authClientInstance
-    .get(`/api/public/restaurants/${restaurantId}/menu-categories`)
+  return await clientInstance
+    .get(`/api/restaurants/categories`)
     .then((result) => result)
     .catch((error) => error);
 };

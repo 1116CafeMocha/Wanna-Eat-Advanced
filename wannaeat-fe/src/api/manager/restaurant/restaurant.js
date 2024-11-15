@@ -11,7 +11,7 @@ export const registRestaurant = async (restaurantData) => {
 // 매장 상세 조회(변경 완)
 export const getRestaurantData = async (restaurantId) => {
   return await authClientInstance
-    .get(`/api/public/restaurants/${restaurantId}`)
+    .get(`/api/restaurants/${restaurantId}`)
     .then((result) => result)
     .catch((error) => error);
 };
