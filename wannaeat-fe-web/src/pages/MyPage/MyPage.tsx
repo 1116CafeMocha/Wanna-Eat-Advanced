@@ -18,8 +18,8 @@ import {
   checkNicknameDuplicate,
 } from "../../api/user/user";
 import { selectNickname, updateNickname } from "@/stores/userSlice";
-
 import { useDispatch } from "react-redux";
+import { errorNotify, notify } from "@/utils/notify";
 const MyPage = () => {
   const dispatch = useDispatch();
   useEffect(() => {
@@ -51,15 +51,15 @@ const MyPage = () => {
     const result = await checkNicknameDuplicate(newNickname);
     if (result.status === 200) {
       setIsCheckNickname(true);
-      alert("사용 가능한 닉네임입니다");
+      notify("사용 가능한 닉네임입니다");
     } else {
-      alert(result.response.data.message);
+      errorNotify(result.response.data.message);
     }
   };
 
   const handleEditConfirmButtonClick = async () => {
     if (!isCheckNickname) {
-      alert("닉네임 중복 검사를 해주세요");
+      errorNotify("닉네임 중복 검사를 해주세요");
       return;
     }
     const result = await editNickname(newNickname);
@@ -67,9 +67,9 @@ const MyPage = () => {
       setIsEditNickname(false);
       dispatch(updateNickname(newNickname));
       setNickname(newNickname);
-      alert("닉네임 변경 성공");
+      notify("닉네임 변경 성공");
     } else {
-      alert(result.response.data.message);
+      errorNotify(result.response.data.message);
     }
   };
   const handleEditCancelButtonClick = () => {

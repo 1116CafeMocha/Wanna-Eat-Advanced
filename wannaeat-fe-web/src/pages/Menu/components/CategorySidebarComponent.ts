@@ -62,6 +62,19 @@ export const NewCategoryInput = styled.input`
   border: 1px solid #ddd;
   border-radius: 4px;
   flex-grow: 1;
+
+  ::placeholder {
+    color: #c0c0c0;
+  }
+
+  &:focus::placeholder {
+    opacity: 0;
+  }
+
+  &:focus {
+    border: 3px solid ${theme.color.primary};
+    outline: none;
+  }
 `;
 
 export const ConfirmButton = styled.button`

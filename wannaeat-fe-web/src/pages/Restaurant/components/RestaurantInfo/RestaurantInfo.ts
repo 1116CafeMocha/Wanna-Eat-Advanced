@@ -37,17 +37,17 @@ export const RestaurantImageWrapper = styled.div`
 
 export const RestaurantNameInput = styled.input<{
   width?: number;
-  height?: number;
+  height?: string;
 }>`
   width: ${(props) => (props.width ? props.width : "50%")};
-  height: ${(props) => (props.height ? props.height : "30px")};
+  height: ${(props) => (props.height ? props.height : "40px")};
   border: 1px solid ${theme.color.disabled};
   border-radius: 5px;
   margin-right: 0.5rem;
   padding: 0 0.5rem;
   &:focus {
     outline: none;
-    border: 2px solid ${theme.color.primary};
+    border: 3px solid ${theme.color.primary};
   }
 `;
 export const RestaurantInfoTitle = styled.p`

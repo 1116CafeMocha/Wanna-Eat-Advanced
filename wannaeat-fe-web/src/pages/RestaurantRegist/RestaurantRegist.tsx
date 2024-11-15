@@ -19,7 +19,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { updateRestaurantName } from "@/stores/userSlice";
-import MapModal from "@/pages/RestaurantRegist/components/MapModal.jsx";
+import { notify } from "@/utils/notify";
 
 interface BusinessTypeOption {
   restaurantCategoryId: number;
@@ -71,7 +71,7 @@ const RestaurantRegist = () => {
     );
     console.log(result);
     if (result.status === 201) {
-      alert("매장 등록 성공!");
+      notify("매장 등록 성공!");
       dispatch(updateRestaurantName(storeName));
       localStorage.setItem("restaurantId", result.data.data);
       navigate("/");
