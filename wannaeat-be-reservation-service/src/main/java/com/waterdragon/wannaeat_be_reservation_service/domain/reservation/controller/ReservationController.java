@@ -98,13 +98,13 @@ public class ReservationController {
 	public ResponseEntity<ResponseDto<ReservationDetailResponseDto>> registerReservation(
 		@RequestParam(value = "token", required = false) String token,
 		@Valid @RequestBody
-		ReservationRegisterRequestDto reservationRegisterRequestDto, @RequestHeader(name = "userId") Long userId) {
+		ReservationRegisterRequestDto reservationRegisterRequestDto) {
 
 		reservationService.validateQr(token);
 
 		reservationRegisterRequestDto.setUserId(null);
 		ReservationDetailResponseDto reservationDetailResponseDto = reservationService.registerReservation(
-			reservationRegisterRequestDto, userId);
+			reservationRegisterRequestDto);
 		ResponseDto<ReservationDetailResponseDto> responseDto = ResponseDto.<ReservationDetailResponseDto>builder()
 			.status(HttpStatus.CREATED.value())
 			.message("예약이 완료되었습니다.")
