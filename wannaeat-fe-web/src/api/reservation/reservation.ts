@@ -7,9 +7,14 @@ const handleApiError = (error: unknown, message: string): void => {
 };
 
 // 서빙 처리 API
-export const serveOrders = async (reservationId: number, orderIdList: number[]) => {
+export const serveOrders = async (
+  reservationId: number,
+  orderIdList: number[]
+) => {
   return await authClientInstance
-    .post("/api/orders/reservation/" + reservationId + "/serve", { orderIdList })
+    .post("/api/orders/reservation/" + reservationId + "/serve", {
+      orderIdList,
+    })
     .then((response) => response.data.data)
     .catch((error) => handleApiError(error, "Failed to serve orders"));
 };
@@ -19,7 +24,9 @@ export const getBusinessReservationDetails = async (reservationId: number) => {
   return await authClientInstance
     .get("/api/orders/manager/reservation/" + reservationId)
     .then((response) => response.data.data)
-    .catch((error) => handleApiError(error, "Failed to fetch business reservation details"));
+    .catch((error) =>
+      handleApiError(error, "Failed to fetch business reservation details")
+    );
 };
 
 // 일자별 전체 예약 현황 API
@@ -38,4 +45,21 @@ export const getReservationInfoByDay = async (
     handleApiError(error, "Failed to serve orders");
     return { success: false };
   }
+};
+
+export const getMonthReservations = async (
+  restaurantId: number,
+  year: number,
+  month: number
+) => {
+  return await authClientInstance
+    .get(
+      "/api/restaurants/statistics/reservation-count" +
+        "?year=" +
+        year +
+        "&month=" +
+        month
+    )
+    .then((response) => response.data.data)
+    .catch((error) => error);
 };

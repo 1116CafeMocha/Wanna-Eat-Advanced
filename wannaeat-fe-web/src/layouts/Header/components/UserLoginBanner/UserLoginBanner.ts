@@ -13,6 +13,8 @@ export const UserLoginWrapper = styled.div`
   border-radius: 10px;
   height: 7vh;
   padding: 5px;
+  z-index: 10001;
+  position: relative;
 `;
 
 export const UserNicknameStyled = styled.p`
