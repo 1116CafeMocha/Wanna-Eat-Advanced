@@ -135,11 +135,11 @@ const RestaurantSeat = () => {
       setMappedIndex(mappedIndexValue);
 
       setIsSeatDecorateModalOpen(true);
+    } else {
+      setIsModalOpen(true);
     }
 
     console.log("mappedIndexValue: ", mappedIndex);
-
-    setIsModalOpen(true);
   };
 
   const handleSubmit = () => {

@@ -30,7 +30,7 @@ const Dropdown: React.FC<DropdownProps> = ({
   isShowOption,
   items,
   selectedId,
-  placeholder = "Select time",
+  placeholder = "00:00",
   onOpen,
   onClose,
   onSelect,
