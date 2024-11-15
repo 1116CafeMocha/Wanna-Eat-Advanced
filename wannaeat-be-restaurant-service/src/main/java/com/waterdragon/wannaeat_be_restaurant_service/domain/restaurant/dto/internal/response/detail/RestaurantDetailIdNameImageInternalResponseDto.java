@@ -12,6 +12,10 @@ import lombok.NoArgsConstructor;
 public class RestaurantDetailIdNameImageInternalResponseDto {
 
 	private Long restaurantId;
+
 	private String restaurantName;
+
+	private String categoryName;
+
 	private String image;
 }
