@@ -34,6 +34,7 @@ import {
   HrStyled,
   ModalTitleStyled,
   ModalContentWrapper,
+  ModalButtonContainerStyled,
 } from "./RestaurantSeat";
 import SeatingMap from "../SeatingMap/SeatingMap.tsx";
 import SeatDecorateModal from "../SeatDecorateModal/SeatDecorateModal.tsx";
@@ -303,11 +304,13 @@ const RestaurantSeat = () => {
                 </InfoFormStyled>
               </div>
             </ModalContentWrapper>
-            <ButtonWrapper>
-              <Button size="long" onClick={handleSubmit}>
-                확인
-              </Button>
-            </ButtonWrapper>
+            <ModalButtonContainerStyled>
+              <ButtonWrapper>
+                <Button size="long" onClick={handleSubmit}>
+                  확인
+                </Button>
+              </ButtonWrapper>
+            </ModalButtonContainerStyled>
           </SettingModalContainer>
         </ModalOverlayStyled>
       )}
