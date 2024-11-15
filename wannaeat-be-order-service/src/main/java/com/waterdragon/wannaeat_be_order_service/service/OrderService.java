@@ -1,5 +1,9 @@
 package com.waterdragon.wannaeat_be_order_service.service;
 
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.request.OrderListLockInternalRequestDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.request.OrderPaidCntEditListInternalRequestDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderDetailInternalResponseDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderListLockInternalResponseDto;
 import com.waterdragon.wannaeat_be_order_service.dto.request.OrderServeRequestDto;
 import com.waterdragon.wannaeat_be_order_service.dto.response.ManagerReservationDetailResponseDto;
 import com.waterdragon.wannaeat_be_order_service.dto.response.OrderServeResponseDto;
@@ -9,4 +13,11 @@ public interface OrderService {
 	OrderServeResponseDto serveOrder(Long reservationId, OrderServeRequestDto orderServeRequestDto);
 
 	ManagerReservationDetailResponseDto getReservationListByManager(Long reservationId);
+
+	OrderDetailInternalResponseDto getDetailOrderById(Long orderId);
+
+	OrderListLockInternalResponseDto getListLockOrderByIds(
+		OrderListLockInternalRequestDto orderListLockInternalRequestDto);
+
+	boolean editOrderPaidCnt(OrderPaidCntEditListInternalRequestDto orderPaidCntEditListInternalRequestDto);
 }

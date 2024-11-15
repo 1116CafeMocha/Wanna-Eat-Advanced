@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -14,7 +15,13 @@ import org.springframework.stereotype.Service;
 import com.waterdragon.wannaeat_be_order_service.client.ReservationServiceClient;
 import com.waterdragon.wannaeat_be_order_service.client.RestaurantServiceClient;
 import com.waterdragon.wannaeat_be_order_service.client.UserServiceClient;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.request.OrderListLockInternalRequestDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.request.OrderPaidCntEditInternalRequestDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.request.OrderPaidCntEditListInternalRequestDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.MenuDetailNameInternalResponseDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderDetailInternalResponseDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderDetailLockInternalResponseDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderListLockInternalResponseDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.ReservationDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.UserDetailIdNameInternalResponseDto;
 import com.waterdragon.wannaeat_be_order_service.domain.Order;
@@ -30,6 +37,7 @@ import com.waterdragon.wannaeat_be_order_service.exception.error.ReservationNotF
 import com.waterdragon.wannaeat_be_order_service.exception.error.UserNameNotFoundException;
 import com.waterdragon.wannaeat_be_order_service.repository.OrderRepository;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -231,4 +239,81 @@ public class OrderServiceImpl implements OrderService {
 			.reservationMenuList(new ArrayList<>(menuMap.values())) // 메뉴 리스트
 			.build();
 	}
+
+	/**
+	 * 주문 id로 Order 찾기 메서드
+	 * 
+	 * @param orderId
+	 * @return
+	 */
+	@Override
+	public OrderDetailInternalResponseDto getDetailOrderById(Long orderId) {
+		Order order = orderRepository.findByOrderId(orderId)
+			.orElse(null);
+
+		if (order == null) return null;
+
+		return OrderDetailInternalResponseDto.builder()
+			.orderId(order.getOrderId())
+			.totalCnt(order.getTotalCnt())
+			.paidCnt(order.getPaidCnt())
+			.build();
+	}
+
+	/**
+	 * 주문 id 배열로 비관적 쓰기 락을 적용한 주문 정보들 불러오기 메서드
+	 * 
+	 * @param orderListLockInternalRequestDto
+	 * @return
+	 */
+	@Transactional
+	@Override
+	public OrderListLockInternalResponseDto getListLockOrderByIds(
+		OrderListLockInternalRequestDto orderListLockInternalRequestDto) {
+
+		List<Order> orders = orderRepository.findByOrderIdsWithLock(orderListLockInternalRequestDto.getOrderIds());
+
+		List<OrderDetailLockInternalResponseDto> orderDetailLockInternalResponseDtos = orders.stream()
+			.map(order -> OrderDetailLockInternalResponseDto.builder()
+				.orderId(order.getOrderId())
+				.totalCnt(order.getTotalCnt())
+				.paidCnt(order.getPaidCnt())
+				.menuId(order.getMenuId())
+				.build())
+			.collect(Collectors.toList());
+
+		return OrderListLockInternalResponseDto.builder()
+			.orderDetailLockInternalResponseDtos(orderDetailLockInternalResponseDtos)
+			.build();
+	}
+
+	/**
+	 * 결제 요청에 대한 주문 항목들 paidCnt 업데이트 메서드
+	 * 
+	 * @param orderPaidCntEditListInternalRequestDto
+	 * @return
+	 */
+	@Override
+	@Transactional
+	public boolean editOrderPaidCnt(OrderPaidCntEditListInternalRequestDto orderPaidCntEditListInternalRequestDto) {
+		List<OrderPaidCntEditInternalRequestDto> orderPaidCntEditInternalRequestDtos =
+			orderPaidCntEditListInternalRequestDto.getOrderPaidCntEditInternalRequestDtos();
+
+		for (OrderPaidCntEditInternalRequestDto dto : orderPaidCntEditInternalRequestDtos) {
+			Order order = orderRepository.findByOrderId(dto.getOrderId())
+				.orElse(null);
+			if (order == null) return false;
+
+			// 혹시나 결제된 수량이 남은 미결제 수량보다 적거나 같은지 확인 (Controller에서 1차적으로 결제 전에 막긴 하지만)
+			if (dto.getPaidMenuCnt() > order.getTotalCnt() - order.getPaidCnt()) {
+				return false;
+			}
+
+			order.updatePaidCnt(dto.getPaidMenuCnt());
+			orderRepository.save(order);
+		}
+
+		return true;
+	}
+
 }
