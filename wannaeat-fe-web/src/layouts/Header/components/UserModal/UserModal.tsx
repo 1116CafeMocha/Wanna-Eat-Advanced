@@ -40,6 +40,7 @@ const UserModal = ({ closeModal }: CloseModalProps) => {
       alert("로그아웃 성공");
     }
     dispatch(logout());
+    localStorage.clear();
     closeModal();
   };
   return (

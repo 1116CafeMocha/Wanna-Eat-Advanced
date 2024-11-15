@@ -80,7 +80,7 @@ const SeatingMap: React.FC<SeatingMapProps> = ({
 
   useEffect(() => {
     console.log("요청할 restaurantId: ", restaurantId);
-    if (restaurantId > 0) {
+    if (restaurantId >= 0) {
       fetchFloorData(restaurantId);
     }
   }, [restaurantId]);
@@ -164,7 +164,7 @@ const SeatingMap: React.FC<SeatingMapProps> = ({
   };
 
   const handleGotoReservationDetail = () => {
-    dispatch(closeModal());
+    dispatch(close());
     navigate(`/manager/reservation/reservation-detail/${reservationId}`);
   };
 

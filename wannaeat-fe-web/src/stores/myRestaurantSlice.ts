@@ -18,11 +18,11 @@ interface ManagerFormData {
 
 interface MyRestaurantState {
   managerFormData: ManagerFormData;
-  reservationDetails: any[]; // 실제 데이터 타입에 맞춰 수정
+  // reservationDetails: any[]; // 실제 데이터 타입에 맞춰 수정
   restaurantId: number | null;
   restaurantSize: string;
   restaurantFloorCnt: number;
-  reservationList: any[]; // 실제 데이터 타입에 맞춰 수정
+  // reservationList: any[]; // 실제 데이터 타입에 맞춰 수정
   isRegistered: boolean;
 }
 
@@ -41,11 +41,11 @@ const initialState: MyRestaurantState = {
     restaurantCloseTime: "",
     depositPerMember: "",
   },
-  reservationDetails: [],
+  // reservationDetails: [],
   restaurantId: null,
   restaurantSize: "",
   restaurantFloorCnt: -1,
-  reservationList: [],
+  // reservationList: [],
   isRegistered: false,
 };
 
@@ -54,25 +54,25 @@ const myRestaurantSlice = createSlice({
   name: "myRestaurant",
   initialState,
   reducers: {
-    setReservationList(state, action: PayloadAction<any[]>) {
-      state.reservationList = action.payload;
-    },
+    // setReservationList(state, action: PayloadAction<any[]>) {
+    //   state.reservationList = action.payload;
+    // },
     setRestaurantSize(state, action: PayloadAction<string>) {
       state.restaurantSize = action.payload;
     },
     setRestaurantFloorCnt(state, action: PayloadAction<number>) {
       state.restaurantFloorCnt = action.payload;
     },
-    setManagerFormData(
-      state,
-      action: PayloadAction<{ field: keyof ManagerFormData; value: any }>
-    ) {
-      const { field, value } = action.payload;
-      state.managerFormData[field] = value;
-    },
-    setReservationDetails(state, action: PayloadAction<any[]>) {
-      state.reservationDetails = action.payload;
-    },
+    // setManagerFormData(
+    //   state,
+    //   action: PayloadAction<{ field: keyof ManagerFormData; value: any }>
+    // ) {
+    //   const { field, value } = action.payload;
+    //   state.managerFormData[field] = value;
+    // },
+    // setReservationDetails(state, action: PayloadAction<any[]>) {
+    //   state.reservationDetails = action.payload;
+    // },
     setIsRegistered(state, action: PayloadAction<boolean>) {
       state.isRegistered = action.payload;
     },
@@ -84,11 +84,11 @@ const myRestaurantSlice = createSlice({
 
 // 액션 생성자 내보내기
 export const {
-  setReservationList,
+  // setReservationList,
   setRestaurantSize,
   setRestaurantFloorCnt,
-  setManagerFormData,
-  setReservationDetails,
+  // setManagerFormData,
+  // setReservationDetails,
   setIsRegistered,
   setRestaurantId,
 } = myRestaurantSlice.actions;

@@ -6,13 +6,16 @@ import {
   RestaurantManageButton,
   RestaurantInfoContainer,
 } from "./Restaurant.ts";
-import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
 import RestaurantSeat from "./components/RestaurantSeat/RestaurantSeat.tsx";
 import RestaurantMenu from "../Menu/Menu.tsx";
 import RestaurantInfo from "./components/RestaurantInfo/RestaurantInfo.tsx";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useAppSelector } from "@/stores/store.ts";
 import { selectRestaurantName } from "@/stores/userSlice.ts";
+import { selectLogin } from "@/stores/loginSlice.ts";
+
 const Restaurant = () => {
   const restaurantName = useAppSelector(selectRestaurantName);
   const restaurantManageButtonTitles = {
@@ -37,6 +40,17 @@ const Restaurant = () => {
   const handleRestaurnatManageButtonClick = (idx: number) => {
     setSelectedIdx(idx);
   };
+
+  const isLogin = useSelector(selectLogin);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!isLogin) {
+      alert("로그인이 필요합니다!!");
+      navigate("/login");
+    }
+  }, []);
+
   return (
     <RestaurantContainer>
       <RestaurantInfoWrapper>

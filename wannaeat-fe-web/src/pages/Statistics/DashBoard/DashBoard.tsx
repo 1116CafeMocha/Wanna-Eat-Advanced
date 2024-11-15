@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import {
   DashBoardStyled,
   DashBoardContainerStyled,
@@ -24,6 +25,11 @@ import {
 } from "./DashBoard.ts";
 import WEColumn from "../components/WEColumn/WEColumn.tsx";
 import Sidebar from "../components/Sidebar/Sidebar.tsx";
+
+import { selectLogin } from "@/stores/loginSlice.ts";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+
 import SalesIcon from "@/assets/statistics/Icon-sales.svg";
 import ReservationIcon from "@/assets/statistics/Icon-reservation.svg";
 import CustomerIcon from "@/assets/statistics/Icon-customer.svg";
@@ -69,6 +75,16 @@ const DashBoard = () => {
       ],
     },
   ];
+
+  const isLogin = useSelector(selectLogin);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!isLogin) {
+      alert("로그인이 필요합니다!!");
+      navigate("/login");
+    }
+  }, []);
 
   return (
     <>
