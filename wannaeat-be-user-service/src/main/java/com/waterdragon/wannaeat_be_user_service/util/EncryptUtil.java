@@ -23,12 +23,18 @@ public class EncryptUtil {
 
 	// 암호화
 	public String encryptData(String data) {
+		if (data == null) {
+			return null;
+		}
 		byte[] encrypt = encryptor.encrypt(data.getBytes(StandardCharsets.UTF_8));
 		return byteArrayToString(encrypt);
 	}
 
 	// 복호화
 	public String decryptData(String data) {
+		if (data == null) {
+			return null;
+		}
 		byte[] decryptBytes = stringToByteArray(data);
 		byte[] decrypt = encryptor.decrypt(decryptBytes);
 		return new String(decrypt, StandardCharsets.UTF_8);
