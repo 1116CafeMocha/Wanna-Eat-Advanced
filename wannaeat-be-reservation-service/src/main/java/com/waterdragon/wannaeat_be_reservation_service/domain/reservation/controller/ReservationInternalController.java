@@ -169,4 +169,26 @@ public class ReservationInternalController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
+	/**
+	 * 사용자 최근 1년 예약 목록 조회 API
+	 *
+	 * @param reservationListByUserIdAndDateInternalRequestDto 검색 조건
+	 * @return List<ReservationDetailAllInternalResponseDto>> 예약 목록 정보
+	 */
+	@PostMapping("/reservations/statistics/user")
+	ResponseEntity<ResponseDto<List<ReservationDetailAllInternalResponseDto>>> getListReservationByUserIdAndDate(
+		@RequestBody ReservationListByUserIdAndDateInternalRequestDto reservationListByUserIdAndDateInternalRequestDto) {
+
+		List<ReservationDetailAllInternalResponseDto> reservationDetailInternalResponseDtos =
+			reservationService.getListReservationByUserIdAndDate(reservationListByUserIdAndDateInternalRequestDto);
+
+		ResponseDto<List<ReservationDetailAllInternalResponseDto>> responseDto = ResponseDto.<List<ReservationDetailAllInternalResponseDto>>builder()
+			.status(HttpStatus.OK.value())
+			.message("최근 12개월 예약 목록 정보")
+			.data(reservationDetailInternalResponseDtos)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
 }
