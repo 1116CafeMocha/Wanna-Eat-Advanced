@@ -5,10 +5,17 @@ import {
   MainTitleBanner,
   MainTitleStyled,
   MenuItemContainer,
+  ArrowButton,
+  ArrowContainer,
 } from "./Main1.ts";
 import MenuItem from "../MenuItem/MenuItem.tsx";
+import Arrow from "@/assets/common/main/arrow.svg";
 
-const Main = () => {
+interface Main1Props {
+  setPageIndex: (index: number) => void;
+}
+
+const Main1: React.FC<Main1Props> = ({ setPageIndex }) => {
   const menuItems = [
     {
       icon: "reservation" as const,
@@ -36,6 +43,11 @@ const Main = () => {
       path: "/statistics",
     },
   ];
+
+  const handleArrowButtonClick = () => {
+    setPageIndex(1);
+  };
+
   return (
     <MainContainer>
       <MainTitleBanner>
@@ -51,8 +63,11 @@ const Main = () => {
           <MenuItem key={index} item={item} />
         ))}
       </MenuItemContainer>
+      <ArrowContainer>
+        <ArrowButton src={Arrow} onClick={handleArrowButtonClick} />
+      </ArrowContainer>
     </MainContainer>
   );
 };
 
-export default Main;
+export default Main1;
