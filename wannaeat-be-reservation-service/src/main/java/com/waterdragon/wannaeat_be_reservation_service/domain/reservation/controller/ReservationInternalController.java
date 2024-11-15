@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.detail.ReservationDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.Reservation;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.ReservationTable;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.register.ReservationRegisterRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationDetailResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByDateInternalRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByRangeInternalRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByUserIdAndDateInternalRequestDto;
@@ -25,6 +27,7 @@ import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.reposi
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.service.ReservationService;
 import com.waterdragon.wannaeat_be_reservation_service.response.ResponseDto;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -96,9 +99,9 @@ public class ReservationInternalController {
 	 *
 	 * @return boolean 매장 존재 여부
 	 */
-	@GetMapping("/reservations/{reservationId}/validate")
-	public boolean validateReservationByReservationId(@PathVariable Long reservationId) {
-		return reservationRepository.findByReservationId(reservationId).isPresent();
+	@GetMapping("/reservations/{reservationUrl}/url-validate")
+	public boolean validateReservationByReservationURL(@PathVariable(name = "reservationUrl") String reservationUrl) {
+		return reservationRepository.findByReservationUrl(reservationUrl).isPresent();
 	}
 
 	/**
@@ -121,6 +124,27 @@ public class ReservationInternalController {
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 결제 요청을 받고, 예약하기 메서드
+	 *
+	 * @param reservationRegisterRequestDto
+	 * @return
+	 */
+	@PostMapping("/reservations/register")
+	ResponseEntity<ResponseDto<ReservationDetailResponseDto>> registerReservation(
+		@Valid @RequestBody ReservationRegisterRequestDto reservationRegisterRequestDto) {
+
+		ReservationDetailResponseDto reservationDetailResponseDto = reservationService.registerReservation(
+			reservationRegisterRequestDto);
+		ResponseDto<ReservationDetailResponseDto> responseDto = ResponseDto.<ReservationDetailResponseDto>builder()
+			.status(HttpStatus.CREATED.value())
+			.message("예약이 완료되었습니다.")
+			.data(reservationDetailResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.CREATED);
 	}
 
 	/**

@@ -162,7 +162,7 @@ public class ReservationServiceImpl implements ReservationService {
 	@Override
 	@Transactional
 	public ReservationDetailResponseDto registerReservation(
-		ReservationRegisterRequestDto reservationRegisterRequestDto, Long userId) {
+		ReservationRegisterRequestDto reservationRegisterRequestDto) {
 
 		ResponseEntity<ResponseDto<RestaurantDetailTimeInternalResponseDto>> responseEntity =
 			restaurantServiceClient.getRestaurantDetailTimeByRestaurantId(
@@ -207,7 +207,7 @@ public class ReservationServiceImpl implements ReservationService {
 		}
 
 		// 식당 테이블 체크 : 유효한 테이블인지 확인
-		if (restaurantServiceClient.validateRestaurantStructureByRestaurantId(restaurant.getRestaurantId())) {
+		if (!restaurantServiceClient.validateRestaurantStructureByRestaurantId(restaurant.getRestaurantId())) {
 			throw new RestaurantStructureNotFoundException("매장 구조 정보가 존재하지 않습니다.");
 		}
 
@@ -230,7 +230,7 @@ public class ReservationServiceImpl implements ReservationService {
 		Reservation reservation = reservationRepository.saveAndFlush(
 			Reservation.builder()
 				.restaurantId(restaurant.getRestaurantId())
-				.userId(userId)
+				.userId(reservationRegisterRequestDto.getUserId())
 				.reservationDate(reservationRegisterRequestDto.getReservationDate())
 				.startTime(reservationRegisterRequestDto.getReservationStartTime())
 				.endTime(reservationRegisterRequestDto.getReservationEndTime())
@@ -257,13 +257,13 @@ public class ReservationServiceImpl implements ReservationService {
 			.build());
 
 		alarmServiceClient.sendFcm(AlarmFcmSendRequestInternalDto.builder()
-			.userId(userId)
+			.userId(reservationRegisterRequestDto.getUserId())
 			.reservationId(reservation.getReservationId())
 			.alarmType(AlarmType.RESERVATION_CONFIRMED)
 			.build());
 
 		ResponseEntity<ResponseDto<UserDetailIdNameInternalResponseDto>> userEntity = userServiceClient.getUserNameByUserId(
-			userId);
+			reservationRegisterRequestDto.getUserId());
 		UserDetailIdNameInternalResponseDto user = null;
 		if (userEntity.getStatusCode().value() == 200 && userEntity.getBody() != null) {
 			ResponseDto<UserDetailIdNameInternalResponseDto> responseDto = userEntity.getBody();
@@ -710,9 +710,9 @@ public class ReservationServiceImpl implements ReservationService {
 			.build());
 
 		alarmServiceClient.sendFcm(AlarmFcmSendRequestInternalDto.builder()
-				.userId(userId)
-				.reservationId(reservationId)
-				.alarmType(AlarmType.RESERVATION_CANCELED)
+			.userId(userId)
+			.reservationId(reservationId)
+			.alarmType(AlarmType.RESERVATION_CANCELED)
 			.build());
 
 	}
@@ -1024,7 +1024,6 @@ public class ReservationServiceImpl implements ReservationService {
 
 		return reservationDetailInternalResponseDto;
 	}
-
 
 	@Override
 	public List<ReservationDetailAllInternalResponseDto> getListReservationByDate(
