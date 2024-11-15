@@ -167,6 +167,27 @@ public class StatisticController {
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
+	/**
+	 * 고객별 많이 방문한 식당 목록 조회 API
+	 * @param userId 사용자 id
+	 * @return 고객별 식당 방문 수 통계
+	 */
+	@Operation(summary = "고객별 많이 방문한 식당 목록 조회 API")
+	@GetMapping("/statistics/users/reservations")
+	public ResponseEntity<ResponseDto<List<UserRestaurantVisitStatisticResponseDto>>> getRestaurantVisitStatisticsByUser(
+		@RequestHeader(name = "userId") Long userId
+	) {
+		userServiceClient.validateUser(userId);
 
+		List<UserRestaurantVisitStatisticResponseDto> userRestaurantVisitStatisticResponseDto = statisticService.getRestaurantVisitStatisticsByUserId(
+			userId);
+		ResponseDto<List<UserRestaurantVisitStatisticResponseDto>> responseDto = ResponseDto.<List<UserRestaurantVisitStatisticResponseDto>>builder()
+			.status(HttpStatus.OK.value())
+			.message("가장 많이 방문한 식당 목록.")
+			.data(userRestaurantVisitStatisticResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
 
 }
