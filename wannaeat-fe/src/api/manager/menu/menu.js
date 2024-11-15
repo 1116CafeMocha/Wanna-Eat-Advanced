@@ -1,6 +1,6 @@
 import { clientInstance, authClientInstance } from 'utils/http-client';
 
-// 모든 메뉴 조회
+// 모든 메뉴 조회(변경 완)
 export const getMenu = async () => {
   const restaurantId = window.localStorage.getItem('restaurantId');
 
@@ -13,12 +13,12 @@ export const getMenu = async () => {
   }
 };
 
-// 카테고리 등록 API
+// 카테고리 등록 API(변경 완)
 export const registerCategory = async (menuCategoryName) => {
   const restaurantId = window.localStorage.getItem('restaurantId');
 
   try {
-    const result = await authClientInstance.post(`/api/menu-categories`, {
+    const result = await authClientInstance.post(`/api/menus/categories`, {
       restaurantId,
       menuCategoryName,
     });
@@ -29,7 +29,7 @@ export const registerCategory = async (menuCategoryName) => {
   }
 };
 
-// 카테고리 조회 API
+// 카테고리 조회 API(변경 완)
 export const getCategoryList = async () => {
   const restaurantId = window.localStorage.getItem('restaurantId');
 
@@ -42,10 +42,10 @@ export const getCategoryList = async () => {
   }
 };
 
-// 카테고리 수정 API
+// 카테고리 수정 API(변경 완)
 export const editMenuCategory = async (menuCategoryId, menuCategoryName) => {
   try {
-    const result = await authClientInstance.patch(`/api/menu-categories/${menuCategoryId}`, { menuCategoryName });
+    const result = await authClientInstance.patch(`/api/menus/categories/${menuCategoryId}`, { menuCategoryName });
     return result.data;
   } catch (error) {
     console.error('Error editing category:', error);
@@ -53,10 +53,10 @@ export const editMenuCategory = async (menuCategoryId, menuCategoryName) => {
   }
 };
 
-// 카테고리 삭제 API
+// 카테고리 삭제 API(변경 완)
 export const removeMenuCategory = async (menuCategoryId) => {
   try {
-    const result = await authClientInstance.delete(`/api/menu-categories/${menuCategoryId}`);
+    const result = await authClientInstance.delete(`/api/menus/categories/${menuCategoryId}`);
     return result.data;
   } catch (error) {
     console.error('Error deleting category:', error);
@@ -64,7 +64,7 @@ export const removeMenuCategory = async (menuCategoryId) => {
   }
 };
 
-// 메뉴 등록 API
+// 메뉴 등록 API(변경 완)
 export const registerMenu = async (menuData, menuImage) => {
   const restaurantId = window.localStorage.getItem('restaurantId');
 
@@ -110,7 +110,7 @@ export const registerMenu = async (menuData, menuImage) => {
 };
 
 
-// 메뉴 수정
+// 메뉴 수정(변경 완)
 export const updateMenu = async (menuId, menuData, menuImage) => {
   const restaurantId = window.localStorage.getItem('restaurantId');
 
@@ -142,7 +142,7 @@ export const updateMenu = async (menuId, menuData, menuImage) => {
   }
 };
 
-// 메뉴 삭제 API
+// 메뉴 삭제 API(변경 완)
 export const deleteMenu = async (menuId) => {
   try {
     const result = await authClientInstance.delete(`/api/menus/${menuId}`);
@@ -153,7 +153,7 @@ export const deleteMenu = async (menuId) => {
   }
 };
 
-// 이미지 처리 API 호출
+// 이미지 처리 API 호출(변경 완)
 export const editImage = async (imageFile) => {
   const ngrokBaseUrl = process.env.REACT_APP_NGROK_BASE_URL;
 

@@ -1,14 +1,14 @@
 import { authClientInstance } from '../../utils/http-client';
 
-// 내가 찜한 매장 조회 api
+// 내가 찜한 매장 조회 api(변경 완)
 export const getMyZzimRestaurants = async () => {
   return await authClientInstance
-    .get('/api/users/like')
+    .get('/api/restaurants/like')
     .then((result) => result)
     .catch((error) => error);
 };
 
-// 매장 찜 등록
+// 매장 찜 등록(변경 완)
 export const addZzimRestaurant = async (restaurantId) => {
   return await authClientInstance
     .post(`/api/restaurants/${restaurantId}/like`)
@@ -16,7 +16,7 @@ export const addZzimRestaurant = async (restaurantId) => {
     .catch((error) => error);
 };
 
-// 매장 찜 삭제
+// 매장 찜 삭제(변경 완)
 export const removeZzimRestaurant = async (restaurantId) => {
   return await authClientInstance
     .delete(`/api/restaurants/${restaurantId}/like`)

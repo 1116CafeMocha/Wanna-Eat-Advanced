@@ -3,6 +3,7 @@ import {
   authWithRefreshClientInstance,
 } from '../../utils/http-client';
 
+// access, refresh 토큰 재발급 요청(변경 완)
 export const getToken = async () => {
   return await authWithRefreshClientInstance
     .get('/api/users/reissue')
@@ -10,6 +11,7 @@ export const getToken = async () => {
     .catch((error) => error);
 };
 
+// fcm 토큰 갱신
 export const giveFcmToken = async (token) => {
   return await authClientInstance
     .post('api/users/alarms', { fcmToken: token })
