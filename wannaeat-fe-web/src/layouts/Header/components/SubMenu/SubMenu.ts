@@ -10,6 +10,18 @@ export const SubMenuContainer = styled.div`
   width: 95%;
   background: rgba(255, 255, 255, 0.9);
   padding: 0 0 0 5%;
+  animation: slideDown 0.3s ease forwards;
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 `;
 
 export const LogoStyled = styled.p<{ fontSize?: string }>`
