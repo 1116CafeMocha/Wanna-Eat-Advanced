@@ -23,7 +23,7 @@ const Header = (apiName, userKey = '') => {
 // 가맹점 등록 위한 카테고리 조회
 export const getMerchantCategories = async () => {
   return await ssafyClient
-    .post('/ssafy/api/v1/edu/creditCard/inquireCategoryList', {
+    .post('/api/v1/edu/creditCard/inquireCategoryList', {
       Header: Header('inquireCategoryList'),
     })
     .then((result) => {
@@ -47,7 +47,7 @@ export const registerMerchant = async (merchantName) => {
 // 카드 상품 조회
 export const getCreditCardList = async () => {
   return await ssafyClient
-    .post('/ssafy/api/v1/edu/creditCard/inquireCreditCardList', {
+    .post('/api/v1/edu/creditCard/inquireCreditCardList', {
       Header: Header('inquireCreditCardList'),
     })
     .then((result) => result)
@@ -57,7 +57,7 @@ export const getCreditCardList = async () => {
 // 카드사 조회
 export const getCreditCardIssuerList = async () => {
   return await ssafyClient
-    .post('/ssafy/api/v1/edu/creditCard/inquireCardIssuerCodesList', {
+    .post('/api/v1/edu/creditCard/inquireCardIssuerCodesList', {
       Header: Header('inquireCardIssuerCodesList'),
     })
     .then((result) => result)
@@ -67,7 +67,7 @@ export const getCreditCardIssuerList = async () => {
 // 카드가 이미 존재하는지 확인
 export const isCreditCardExist = async (cardName) => {
   return await ssafyClient
-    .post('/ssafy/api/v1/edu/creditCard/inquireCreditCardList', {
+    .post('/api/v1/edu/creditCard/inquireCreditCardList', {
       Header: Header('inquireCreditCardList'),
     })
     .then((result) => {
@@ -92,8 +92,9 @@ export const createCreditCardProduct = async (request) => {
     alert('이미 있는 카드입니다. ');
     return;
   }
+
   return await ssafyClient
-    .post('/ssafy/api/v1/edu/creditCard/createCreditCardProduct', {
+    .post('/api/v1/edu/creditCard/createCreditCardProduct', {
       Header: Header('createCreditCardProduct'),
       cardIssuerCode: request.cardIssuerCode,
       cardName: request.cardName,
@@ -119,7 +120,7 @@ export const createCreditCard = async (
   }
 
   return await ssafyClient
-    .post('/ssafy/api/v1/edu/creditCard/createCreditCard', {
+    .post('/api/v1/edu/creditCard/createCreditCard', {
       Header: Header('createCreditCard', localStorage.getItem('userKey')),
       cardUniqueNo: cardUniqueNo,
       withdrawalAccountNo: localStorage.getItem('accountNo'),
@@ -136,7 +137,7 @@ export const getMyCreditCardList = async () => {
   }
 
   return await ssafyClient
-    .post('/ssafy/api/v1/edu/creditCard/inquireSignUpCreditCardList', {
+    .post('/api/v1/edu/creditCard/inquireSignUpCreditCardList', {
       Header: Header(
         'inquireSignUpCreditCardList',
         localStorage.getItem('userKey')
@@ -159,7 +160,7 @@ export const payByCreditCard = async (
   }
 
   return await ssafyClient
-    .post('/ssafy/api/v1/edu/creditCard/createCreditCardTransaction', {
+    .post('/api/v1/edu/creditCard/createCreditCardTransaction', {
       Header: Header(
         'createCreditCardTransaction',
         localStorage.getItem('userKey')
