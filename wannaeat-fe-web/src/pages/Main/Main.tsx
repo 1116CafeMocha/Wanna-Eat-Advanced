@@ -16,7 +16,7 @@ const Main = () => {
   const navigate = useNavigate();
   const isLogin = useAppSelector(selectLogin);
   const [pageIndex, setPageIndex] = useState(0);
-  const pages = [<Main1 />, <Main2 />, <Main3 />];
+  const pages = [<Main1 setPageIndex={setPageIndex} />, <Main2 />, <Main3 />];
 
   const handleScroll = (event: WheelEvent) => {
     if (event.deltaY > 0 && pageIndex < pages.length - 1) {
