@@ -69,8 +69,10 @@ export const SubMenuText = styled.p`
   margin-bottom: 1.5rem;
 
   transition: color 0.3s ease-in-out;
+  transition: transform 0.2s ease-in-out;
 
   &:hover {
     color: ${theme.color.primary};
+    transform: scale(1.08);
   }
 `;
