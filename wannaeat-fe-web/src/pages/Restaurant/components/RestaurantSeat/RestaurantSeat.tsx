@@ -273,7 +273,7 @@ const RestaurantSeat = () => {
                   <InputWrapperStyled>
                     <LabelStyled>층 수</LabelStyled>
                     <InputFloorWrapperStyled>
-                      <InputFloorStyled
+                      {/* <InputFloorStyled
                         type="number"
                         min={1}
                         max={5}
@@ -296,7 +296,7 @@ const RestaurantSeat = () => {
                             }
                           }
                         }}
-                      />
+                      /> */}
                       <div className="floor-label">층</div>
                     </InputFloorWrapperStyled>
                   </InputWrapperStyled>

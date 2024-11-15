@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import ProtectedRoute from "@/components/common/protectedroute/ProtectedRoute.tsx";
 import Main from "@/pages/Main/Main.tsx";
 import Login from "@/pages/Login/Login.tsx";
 import DashBoard from "@/pages/Statistics/DashBoard/DashBoard.tsx";
@@ -15,10 +16,28 @@ const Router = () => {
     <Routes>
       <Route path="/" element={<Main />} />
       <Route path="/login" element={<Login />} />
-      <Route path="/statistics" element={<DashBoard />} />
-      <Route path="/statistics/chart" element={<Chart />} />
-      <Route path="/statistics/calendar" element={<Calendar />} />
-      <Route path="/restaurant" element={<Restaurant />} />
+      <Route
+        path="/statistics"
+        element={
+          <ProtectedRoute element={<DashBoard />} redirectPath="/login" />
+        }
+      />
+      <Route
+        path="/statistics/chart"
+        element={<ProtectedRoute element={<Chart />} redirectPath="/login" />}
+      />
+      <Route
+        path="/statistics/calendar"
+        element={
+          <ProtectedRoute element={<Calendar />} redirectPath="/login" />
+        }
+      />
+      <Route
+        path="/restaurant"
+        element={
+          <ProtectedRoute element={<Restaurant />} redirectPath="/login" />
+        }
+      />
       <Route path="/reservation" element={<AdminReservation />} />
       <Route
         path="/reservation/detail/:id"
