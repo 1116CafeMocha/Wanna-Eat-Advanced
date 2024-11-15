@@ -219,7 +219,7 @@ const RestaurantSeat = () => {
               <ReservationInfoTitle>예약 정보</ReservationInfoTitle>
               <ReservationDetailContainer>
                 {reservationDetails.map((content, index) => (
-                  <ReservationDetail>
+                  <ReservationDetail key={index}>
                     <ReservationDetailImage src={content.img} alt="img" />
                     <ReservationDetailText>
                       {content.text}
@@ -274,17 +274,17 @@ const RestaurantSeat = () => {
                   <InputWrapperStyled>
                     <LabelStyled>층 수</LabelStyled>
                     <InputFloorWrapperStyled>
-                      {/* <InputFloorStyled
+                      <InputFloorStyled
                         type="number"
                         min={1}
                         max={5}
-                        value={floor > 0 ? floor : ""}
+                        value={floor !== undefined && floor > 0 ? floor : ""}
                         inputMode="numeric"
                         onChange={(e) => {
                           const value = e.target.value;
 
                           if (value === "") {
-                            setFloor("");
+                            setFloor(undefined);
                           } else {
                             const numericValue = parseInt(value, 10);
 
@@ -297,7 +297,7 @@ const RestaurantSeat = () => {
                             }
                           }
                         }}
-                      /> */}
+                      />
                       <div className="floor-label">층</div>
                     </InputFloorWrapperStyled>
                   </InputWrapperStyled>
