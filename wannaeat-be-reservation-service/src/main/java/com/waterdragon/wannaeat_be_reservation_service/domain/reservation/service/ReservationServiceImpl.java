@@ -47,6 +47,10 @@ import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.ex
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationCountResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationDetailResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationSummaryResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByDateInternalRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByRangeInternalRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByUserIdAndDateInternalRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.response.detail.ReservationDetailAllInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.exception.error.AlreadyCancelledReservationException;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.exception.error.DuplicateReservationTableException;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.exception.error.FailureGenerateQrCodeException;
@@ -1019,6 +1023,87 @@ public class ReservationServiceImpl implements ReservationService {
 		}
 
 		return reservationDetailInternalResponseDto;
+	}
+
+
+	@Override
+	public List<ReservationDetailAllInternalResponseDto> getListReservationByDate(
+		ReservationListByDateInternalRequestDto reservationListByDateInternalRequestDto) {
+		Long restaurantId = reservationListByDateInternalRequestDto.getRestaurantId();
+		int year = reservationListByDateInternalRequestDto.getYear();
+		int month = reservationListByDateInternalRequestDto.getMonth();
+		boolean containCancelled = reservationListByDateInternalRequestDto.isContainCancelled();
+
+		List<Reservation> reservations = new ArrayList<>();
+
+		if(containCancelled) {
+			reservations = reservationRepository.findReservationsByRestaurantAndYearAndMonth(restaurantId, year, month);
+		}else{
+			reservations = reservationRepository.findNotCancelledReservationsByRestaurantAndYearAndMonth(restaurantId, year, month);
+		}
+
+		// Reservation 리스트를 DTO 리스트로 변환
+		return reservations.stream()
+			.map(reservation -> ReservationDetailAllInternalResponseDto.builder()
+				.restaurantId(reservation.getRestaurantId())
+				.reservationId(reservation.getReservationId())
+				.userId(reservation.getUserId())
+				.reservationDate(reservation.getReservationDate())
+				.startTime(reservation.getStartTime())
+				.endTime(reservation.getEndTime())
+				.memberCnt(reservation.getMemberCnt())
+				.cancelled(reservation.isCancelled())
+				.build())
+			.collect(Collectors.toList());
+
+	}
+
+	@Override
+	public List<ReservationDetailAllInternalResponseDto> getListReservationByRange(
+		ReservationListByRangeInternalRequestDto reservationListByRangeInternalRequestDto) {
+		Long restaurantId = reservationListByRangeInternalRequestDto.getRestaurantId();
+		LocalDate startDate = reservationListByRangeInternalRequestDto.getStartDate();
+		LocalDate endDate = reservationListByRangeInternalRequestDto.getEndDate();
+		List<Reservation> reservations = reservationRepository.findReservationsForRestaurantWithinDateRange(
+			restaurantId, startDate, endDate
+		);
+
+		// Reservation 리스트를 DTO 리스트로 변환
+		return reservations.stream()
+			.map(reservation -> ReservationDetailAllInternalResponseDto.builder()
+				.restaurantId(reservation.getRestaurantId())
+				.reservationId(reservation.getReservationId())
+				.userId(reservation.getUserId())
+				.reservationDate(reservation.getReservationDate())
+				.startTime(reservation.getStartTime())
+				.endTime(reservation.getEndTime())
+				.memberCnt(reservation.getMemberCnt())
+				.cancelled(reservation.isCancelled())
+				.build())
+			.collect(Collectors.toList());
+
+	}
+
+	@Override
+	public List<ReservationDetailAllInternalResponseDto> getListReservationByUserIdAndDate(
+		ReservationListByUserIdAndDateInternalRequestDto reservationListByUserIdAndDateInternalRequestDto) {
+		Long userId = reservationListByUserIdAndDateInternalRequestDto.getUserId();
+		LocalDate startDate = reservationListByUserIdAndDateInternalRequestDto.getStartDate();
+		List<Reservation> reservations = reservationRepository.findReservationsByUserIdAndDate(userId, startDate);
+
+		// Reservation 리스트를 DTO 리스트로 변환
+		return reservations.stream()
+			.map(reservation -> ReservationDetailAllInternalResponseDto.builder()
+				.restaurantId(reservation.getRestaurantId())
+				.reservationId(reservation.getReservationId())
+				.userId(reservation.getUserId())
+				.reservationDate(reservation.getReservationDate())
+				.startTime(reservation.getStartTime())
+				.endTime(reservation.getEndTime())
+				.memberCnt(reservation.getMemberCnt())
+				.cancelled(reservation.isCancelled())
+				.build())
+			.collect(Collectors.toList());
 	}
 
 }

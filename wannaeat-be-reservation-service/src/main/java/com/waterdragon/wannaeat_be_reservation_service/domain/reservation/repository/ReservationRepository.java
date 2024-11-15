@@ -61,10 +61,10 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 	List<Reservation> findByRestaurantIdAndReservationDateAndCancelledFalseAndStartTimeLessThanEqualAndEndTimeGreaterThanEqual(
 		Long restaurantId, LocalDate reservationDate, LocalTime now, LocalTime now2);
 
-	@Query("SELECT r FROM Reservation r WHERE r.restaurantId = :restaurant " +
+	@Query("SELECT r FROM Reservation r WHERE r.restaurantId = :restaurantId " +
 		"AND r.cancelled = false " +
 		"AND r.reservationDate BETWEEN :startDate AND :endDate")
-	List<Reservation> findReservationsForRestaurantWithinDateRange(@Param("restaurant") Long restaurant,
+	List<Reservation> findReservationsForRestaurantWithinDateRange(@Param("restaurantId") Long restaurant,
 		@Param("startDate") LocalDate startDate,
 		@Param("endDate") LocalDate endDate);
 
@@ -77,10 +77,10 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 		@Param("year") int year,
 		@Param("month") int month);
 
-	@Query("SELECT r FROM Reservation r WHERE r.restaurantId = :restaurant " +
+	@Query("SELECT r FROM Reservation r WHERE r.restaurantId = :restaurantId " +
 		"AND FUNCTION('YEAR', r.reservationDate) = :year " +
 		"AND FUNCTION('MONTH', r.reservationDate) = :month")
-	List<Reservation> findReservationsByRestaurantAndYearAndMonth(@Param("restaurant") Long restaurant,
+	List<Reservation> findReservationsByRestaurantAndYearAndMonth(@Param("restaurantId") Long restaurantId,
 		@Param("year") int year,
 		@Param("month") int month);
 
@@ -93,15 +93,15 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 		@Param("now") LocalTime now, Pageable pageable);
 
 	// 오늘 현재 시간 범위 내에 있는 예약 중 가장 빠른 예약을 찾음 (reservationDate + startTime 기준)
-	@Query("SELECT r FROM Reservation r WHERE r.userId = :user AND r.reservationDate = :today "
+	@Query("SELECT r FROM Reservation r WHERE r.userId = :userId AND r.reservationDate = :today "
 		+ "AND r.startTime <= :now AND r.endTime >= :now "
 		+ "ORDER BY r.reservationDate ASC, r.startTime ASC")
-	Page<Reservation> findFirstOngoingReservation(@Param("user") Long user, @Param("today") LocalDate today,
+	Page<Reservation> findFirstOngoingReservation(@Param("userId") Long userId, @Param("today") LocalDate today,
 		@Param("now") LocalTime now, Pageable pageable);
 
-	@Query("SELECT r FROM Reservation r WHERE r.userId = :user " +
+	@Query("SELECT r FROM Reservation r WHERE r.userId = :userId " +
 		"AND r.cancelled = false " +
 		"AND r.reservationDate >= :date")
-	List<Reservation> findReservationsByUserAndDate(@Param("user") Long user,
+	List<Reservation> findReservationsByUserIdAndDate(@Param("userId") Long userId,
 		@Param("date") LocalDate date);
 }

@@ -7,13 +7,18 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.detail.ReservationDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.Reservation;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.ReservationTable;
-import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationDetailResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByDateInternalRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByRangeInternalRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByUserIdAndDateInternalRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.response.detail.ReservationDetailAllInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.response.detail.ReservationDetailMemberCountInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.response.list.ReservationListTableNumberInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.repository.ReservationRepository;
@@ -113,6 +118,74 @@ public class ReservationInternalController {
 			.status(HttpStatus.OK.value())
 			.message("사업자 예약 상세 정보")
 			.data(reservationDetailInternalResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 날짜 범위 예약 목록 조회 API
+	 *
+	 * @param reservationListByRangeInternalRequestDto 검색 조건
+	 * @return List<ReservationDetailAllInternalResponseDto>> 예약 목록 정보
+	 */
+	@PostMapping("/reservations/statistics/range")
+	ResponseEntity<ResponseDto<List<ReservationDetailAllInternalResponseDto>>> getListReservationByRange(
+		@RequestBody ReservationListByRangeInternalRequestDto reservationListByRangeInternalRequestDto) {
+
+		List<ReservationDetailAllInternalResponseDto> reservationDetailInternalResponseDtos =
+			reservationService.getListReservationByRange(reservationListByRangeInternalRequestDto);
+
+		ResponseDto<List<ReservationDetailAllInternalResponseDto>> responseDto = ResponseDto.<List<ReservationDetailAllInternalResponseDto>>builder()
+			.status(HttpStatus.OK.value())
+			.message(reservationListByRangeInternalRequestDto.getStartDate() + " ~ "
+				+ reservationListByRangeInternalRequestDto.getEndDate() + " 예약 목록 정보")
+			.data(reservationDetailInternalResponseDtos)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 특정 연월 예약 목록 조회 API
+	 *
+	 * @param reservationListByDateInternalRequestDto 검색 조건
+	 * @return List<ReservationDetailAllInternalResponseDto>> 예약 목록 정보
+	 */
+	@PostMapping("/reservations/statistics/date")
+	ResponseEntity<ResponseDto<List<ReservationDetailAllInternalResponseDto>>> getListReservationByDate(
+		@RequestBody ReservationListByDateInternalRequestDto reservationListByDateInternalRequestDto) {
+
+		List<ReservationDetailAllInternalResponseDto> reservationDetailInternalResponseDtos =
+			reservationService.getListReservationByDate(reservationListByDateInternalRequestDto);
+
+		ResponseDto<List<ReservationDetailAllInternalResponseDto>> responseDto = ResponseDto.<List<ReservationDetailAllInternalResponseDto>>builder()
+			.status(HttpStatus.OK.value())
+			.message(reservationListByDateInternalRequestDto.getYear() + "년 "
+				+ reservationListByDateInternalRequestDto.getMonth() + "월 예약 목록 정보")
+			.data(reservationDetailInternalResponseDtos)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 사용자 최근 1년 예약 목록 조회 API
+	 *
+	 * @param reservationListByUserIdAndDateInternalRequestDto 검색 조건
+	 * @return List<ReservationDetailAllInternalResponseDto>> 예약 목록 정보
+	 */
+	@PostMapping("/reservations/statistics/user")
+	ResponseEntity<ResponseDto<List<ReservationDetailAllInternalResponseDto>>> getListReservationByUserIdAndDate(
+		@RequestBody ReservationListByUserIdAndDateInternalRequestDto reservationListByUserIdAndDateInternalRequestDto) {
+
+		List<ReservationDetailAllInternalResponseDto> reservationDetailInternalResponseDtos =
+			reservationService.getListReservationByUserIdAndDate(reservationListByUserIdAndDateInternalRequestDto);
+
+		ResponseDto<List<ReservationDetailAllInternalResponseDto>> responseDto = ResponseDto.<List<ReservationDetailAllInternalResponseDto>>builder()
+			.status(HttpStatus.OK.value())
+			.message("최근 12개월 예약 목록 정보")
+			.data(reservationDetailInternalResponseDtos)
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
