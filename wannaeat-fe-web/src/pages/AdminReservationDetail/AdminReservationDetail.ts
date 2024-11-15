@@ -5,9 +5,13 @@ export const DetailContainer = styled.div`
   display: flex;
   justify-content: space-between;
   height: 80vh;
-  margin-top: 15vh;
-  padding: 0 10vw;
+  top: 15vh;
+  left: 10vw;
+  right: 10vw;
   border-radius: 10px;
+  padding: 0 10vw;
+  position: absolute;
+  box-sizing: border-box;
 `;
 
 export const DetailTitle = styled.p`
