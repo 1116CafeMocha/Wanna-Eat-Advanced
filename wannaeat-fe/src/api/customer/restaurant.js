@@ -1,6 +1,6 @@
 import { authClientInstance, clientInstance } from '../../utils/http-client';
 
-// 검색 조건별 매장 목록 조회 api
+// 검색 조건별 매장 목록 조회 api(변경 완)
 export const getRestaurants = async (searchCondition) => {
   // 객체 형식의 searchCondition을 queryString으로 변환
   const queryString = new URLSearchParams(searchCondition);
@@ -10,15 +10,15 @@ export const getRestaurants = async (searchCondition) => {
     .catch((error) => error);
 };
 
-// 매장 정보 상세 조회 api
+// 매장 상세 조회 api(변경 완)
 export const getRestaurantInfo = async (restaurantId) => {
   return await authClientInstance
-    .get('/api/restaurants/' + restaurantId)
+    .get('/api/public/restaurants/' + restaurantId)
     .then((result) => result)
     .catch((error) => error);
 };
 
-// 매장 메뉴 목록 조회 api
+// 매장 메뉴 목록 조회 api(변경 완)
 export const getRestaurantMenus = async (restaurantId) => {
   return await authClientInstance
     .get('/api/public/restaurants/' + restaurantId + '/menus')
@@ -26,10 +26,11 @@ export const getRestaurantMenus = async (restaurantId) => {
     .catch((error) => error);
 };
 
-// 매장 카테고리 목록 조회 api
+// 매장별 메뉴 카테고리 목록 조회 api(변경 완)
 export const getRestaurantCategories = async () => {
+  const restaurantId = window.localStorage.getItem('restaurantId');
   return await authClientInstance
-    .get('/api/public/restaurants/categories')
+    .get(`/api/public/restaurants/${restaurantId}/menu-categories`)
     .then((result) => result)
     .catch((error) => error);
 };
