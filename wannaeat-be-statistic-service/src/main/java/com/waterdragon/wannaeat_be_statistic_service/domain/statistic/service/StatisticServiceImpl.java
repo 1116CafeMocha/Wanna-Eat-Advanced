@@ -1,6 +1,5 @@
 package com.waterdragon.wannaeat_be_statistic_service.domain.statistic.service;
 
-import java.awt.*;
 import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.LocalDate;
@@ -11,11 +10,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
@@ -137,10 +134,14 @@ public class StatisticServiceImpl implements StatisticService {
 		List<ReservationDetailAllInternalResponseDto> reservations = getReservationDto(
 			reservationServiceClient.getListReservationsByDate(requestDto));
 
-		CompletableFuture<Map<String, Long>> dayStatsFuture = CompletableFuture.supplyAsync(() -> getDayOfWeekStatsByMonths(reservations));
-		CompletableFuture<Map<String, Long>> hourStatsFuture = CompletableFuture.supplyAsync(() -> getHourlyStatsByMonths(restaurantId, reservations));
-		CompletableFuture<Double> turnoverRateFuture = CompletableFuture.supplyAsync(() -> getTurnoverRate(restaurantId, reservations));
-		CompletableFuture<Integer> averageUsageTimeFuture = CompletableFuture.supplyAsync(() -> getAverageUsageTime(reservations));
+		CompletableFuture<Map<String, Long>> dayStatsFuture = CompletableFuture.supplyAsync(
+			() -> getDayOfWeekStatsByMonths(reservations));
+		CompletableFuture<Map<String, Long>> hourStatsFuture = CompletableFuture.supplyAsync(
+			() -> getHourlyStatsByMonths(restaurantId, reservations));
+		CompletableFuture<Double> turnoverRateFuture = CompletableFuture.supplyAsync(
+			() -> getTurnoverRate(restaurantId, reservations));
+		CompletableFuture<Integer> averageUsageTimeFuture = CompletableFuture.supplyAsync(
+			() -> getAverageUsageTime(reservations));
 
 		try {
 			Map<String, Long> dayStatistics = dayStatsFuture.get();
@@ -213,7 +214,7 @@ public class StatisticServiceImpl implements StatisticService {
 			if (reservationOrders != null) {
 				dailyRevenue = reservationOrders.stream()
 					.mapToLong(order -> {
-						return (long) menuMap.get(order.getMenuId()).getPrice() * order.getTotalCnt();
+						return (long)menuMap.get(order.getMenuId()).getPrice() * order.getTotalCnt();
 					})
 					.sum();
 			}
@@ -536,7 +537,6 @@ public class StatisticServiceImpl implements StatisticService {
 			reservationIds.add(reservation.getReservationId());
 		}
 
-
 		Map<Long, List<OrderDetailMenuInternalResponseDto>> orders = orderServiceClient.getListOrderDetailByReservationIds(
 			OrderListByReservationIdInternalRequestDto.builder()
 				.reservationIds(reservationIds)
@@ -546,7 +546,8 @@ public class StatisticServiceImpl implements StatisticService {
 		// 각 예약에 연결된 Orders 처리
 		for (ReservationDetailAllInternalResponseDto reservation : reservations) {
 			List<OrderDetailMenuInternalResponseDto> orderList = orders.get(reservation.getReservationId());
-			if(orderList == null) continue;
+			if (orderList == null)
+				continue;
 			for (OrderDetailMenuInternalResponseDto order : orderList) {
 				Long menuId = order.getMenuId();
 				Long orderCnt = (long)order.getTotalCnt();
