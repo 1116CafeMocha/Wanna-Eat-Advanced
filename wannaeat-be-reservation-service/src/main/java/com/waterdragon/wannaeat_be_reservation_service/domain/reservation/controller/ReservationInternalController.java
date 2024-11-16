@@ -12,7 +12,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.detail.ReservationDetailInternalResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.ReservationDetailInternalResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.ReservationIdRestaurantIdDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.Reservation;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.ReservationTable;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.register.ReservationRegisterRequestDto;
@@ -213,6 +214,37 @@ public class ReservationInternalController {
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 예약 url로 식당 id 가져오기 API
+	 *
+	 * @param reservationUrl
+	 * @return
+	 */
+	@GetMapping("/reservations/{reservationUrl}/restaurant-id")
+	ResponseEntity<ResponseDto<ReservationIdRestaurantIdDetailInternalResponseDto>> getDetailRestaurantIdByUrl(
+		@PathVariable(name = "reservationUrl") String reservationUrl) {
+
+		ReservationIdRestaurantIdDetailInternalResponseDto dto = null;
+
+		Reservation reservation = reservationRepository.findByReservationUrl(reservationUrl)
+			.orElse(null);
+		if (reservation != null) {
+			dto = ReservationIdRestaurantIdDetailInternalResponseDto.builder()
+				.reservationId(reservation.getReservationId())
+				.restaurantId(reservation.getRestaurantId())
+				.build();
+		}
+
+		ResponseDto<ReservationIdRestaurantIdDetailInternalResponseDto> responseDto = ResponseDto.<ReservationIdRestaurantIdDetailInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("해당 예약의 식당 id 정보")
+			.data(dto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+
 	}
 
 }

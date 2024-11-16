@@ -22,9 +22,9 @@ import org.springframework.transaction.annotation.Transactional;
 import com.waterdragon.wannaeat_be_reservation_service.client.AlarmServiceClient;
 import com.waterdragon.wannaeat_be_reservation_service.client.RestaurantServiceClient;
 import com.waterdragon.wannaeat_be_reservation_service.client.UserServiceClient;
-import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.detail.ReservationDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.request.register.AlarmFcmSendRequestInternalDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.request.register.AlarmRegisterRequestInternalDto;
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.ReservationDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailIdNameImageInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailIdNameInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailTimeInternalResponseDto;
@@ -240,7 +240,9 @@ public class ReservationServiceImpl implements ReservationService {
 
 		registerReservationTable(reservation, reservationRegisterRequestDto.getTableList());
 
-		Long ownerId = restaurantServiceClient.getUserIdByRestaurantId(reservation.getRestaurantId()).getBody().getData()
+		Long ownerId = restaurantServiceClient.getUserIdByRestaurantId(reservation.getRestaurantId())
+			.getBody()
+			.getData()
 			.getUserId();
 
 		alarmServiceClient.registerAlarm(AlarmRegisterRequestInternalDto.builder()
@@ -738,8 +740,9 @@ public class ReservationServiceImpl implements ReservationService {
 		reservation.edit();
 		reservationRepository.save(reservation);
 
-
-		Long ownerId = restaurantServiceClient.getUserIdByRestaurantId(reservation.getRestaurantId()).getBody().getData()
+		Long ownerId = restaurantServiceClient.getUserIdByRestaurantId(reservation.getRestaurantId())
+			.getBody()
+			.getData()
 			.getUserId();
 
 		alarmServiceClient.registerAlarm(AlarmRegisterRequestInternalDto.builder()
@@ -1035,10 +1038,11 @@ public class ReservationServiceImpl implements ReservationService {
 
 		List<Reservation> reservations = new ArrayList<>();
 
-		if(containCancelled) {
+		if (containCancelled) {
 			reservations = reservationRepository.findReservationsByRestaurantAndYearAndMonth(restaurantId, year, month);
-		}else{
-			reservations = reservationRepository.findNotCancelledReservationsByRestaurantAndYearAndMonth(restaurantId, year, month);
+		} else {
+			reservations = reservationRepository.findNotCancelledReservationsByRestaurantAndYearAndMonth(restaurantId,
+				year, month);
 		}
 
 		// Reservation 리스트를 DTO 리스트로 변환
