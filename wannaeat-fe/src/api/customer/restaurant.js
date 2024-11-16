@@ -29,7 +29,7 @@ export const getRestaurantMenus = async (restaurantId) => {
 // 매장별 메뉴 카테고리 목록 조회 api(변경 완)
 export const getRestaurantCategories = async () => {
   return await clientInstance
-    .get(`/api/restaurants/categories`)
+    .get(`/api/public/restaurants/categories`)
     .then((result) => result)
     .catch((error) => error);
 };
