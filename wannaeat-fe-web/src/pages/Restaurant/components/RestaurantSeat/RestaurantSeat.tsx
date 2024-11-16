@@ -86,6 +86,7 @@ const RestaurantSeat = () => {
     ]);
     setDropdownWidth("11.375rem");
     setSelectedDropdownId(1);
+    setFloor(undefined);
   }, []);
 
   useEffect(() => {
@@ -150,6 +151,13 @@ const RestaurantSeat = () => {
     }
 
     console.log("mappedIndexValue: ", mappedIndex);
+  };
+
+  const handleSettingModalClose = () => {
+    console.log("입력 값 초기화");
+    setSelectedDropdownId(1);
+    setFloor(undefined);
+    close();
   };
 
   const handleSubmit = () => {
@@ -255,7 +263,10 @@ const RestaurantSeat = () => {
       )}
 
       {isModalOpen && (
-        <ModalOverlayStyled isModalOpen={isModalOpen} onClick={close}>
+        <ModalOverlayStyled
+          $isModalOpen={isModalOpen}
+          onClick={() => handleSettingModalClose()}
+        >
           <SettingModalContainer onClick={(e) => e.stopPropagation()}>
             <ModalContentWrapper>
               <ModalTitleStyled>

@@ -11,7 +11,7 @@ type ButtonStyledProps = {
   fontSize?: string;
   color?: string;
   activeColor?: string;
-  outlined?: boolean;
+  $outlined?: boolean;
   disabled?: boolean;
   miniOutlined?: boolean;
   fontWeight?: number;
@@ -25,14 +25,14 @@ const ButtonStyled = styled.button<ButtonStyledProps>`
 
   background-color: ${(props) => {
     if (props.disabled) return "#D4D4D4";
-    if (props.outlined) return "transparent";
+    if (props.$outlined) return "transparent";
     return props.backgroundColor || "#FF6528";
   }};
 
   color: ${(props) => {
     if (props.color) return props.color;
     if (props.disabled) return "white";
-    if (props.outlined) return "#FF6528";
+    if (props.$outlined) return "#FF6528";
     return props.color || "white";
   }};
 
@@ -58,12 +58,12 @@ const ButtonStyled = styled.button<ButtonStyledProps>`
   }};
 
   border: ${(props) => {
-    if (props.borderColor && props.outlined)
+    if (props.borderColor && props.$outlined)
       return `2px solid ${props.borderColor}`;
     if (props.miniOutlined)
       return `1px solid ${props.borderColor || "#FF6528"}`;
-    if (props.disabled && props.outlined) return "2px solid #D4D4D4";
-    if (props.outlined) return "2px solid #FF6528";
+    if (props.disabled && props.$outlined) return "2px solid #D4D4D4";
+    if (props.$outlined) return "2px solid #FF6528";
     return "none";
   }};
   border-radius: ${theme.borderRadius.default};
