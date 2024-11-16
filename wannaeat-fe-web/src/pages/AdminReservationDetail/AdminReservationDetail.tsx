@@ -123,7 +123,6 @@ const AdminReservationDetail = () => {
   const handleServeComplete = async () => {
     if (!reservationDetails) return;
   
-    // 서빙할 주문 ID 목록을 구성
     const servedOrderIds: number[] = [];
     reservationDetails.reservationMenuList.forEach((item: ReservationMenu) => {
       const serveCount = serveCounts[item.menuName] || 0;
@@ -131,10 +130,8 @@ const AdminReservationDetail = () => {
     });
   
     try {
-      // API 호출로 서빙 처리 요청
       const response: OrderServeResponseDto = await serveOrders(reservationId, servedOrderIds);
   
-      // 응답 데이터로 reservationDetails 업데이트
       setReservationDetails((prevDetails) => {
         if (!prevDetails) return null;
         
@@ -145,10 +142,9 @@ const AdminReservationDetail = () => {
         };
       });
   
-      // serveCounts 초기화
       setServeCounts(
         response.reservationMenuList.reduce((acc: { [key: string]: number }, item: ReservationMenuResponseDto) => {
-          acc[item.menuName] = 0; // 초기화
+          acc[item.menuName] = 0;
           return acc;
         }, {})
       );

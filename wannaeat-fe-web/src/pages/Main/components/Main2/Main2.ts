@@ -1,6 +1,14 @@
 import styled from "styled-components";
 import theme from "@/styles/theme";
 
+interface StepButtonProps {
+  active: boolean;
+}
+
+interface StepTextProps {
+  active: boolean;
+}
+
 export const MainContainer = styled.div`
   display: flex;
   flex-direction: column;
@@ -32,10 +40,6 @@ export const StepsContainer = styled.div`
   padding-left: 10%;
 `;
 
-interface StepButtonProps {
-  active: boolean;
-}
-
 export const StepButton = styled.button<StepButtonProps>`
   width: 60px;
   height: 60px;
@@ -43,7 +47,7 @@ export const StepButton = styled.button<StepButtonProps>`
   font-size: ${theme.fontSize.px25};
   font-family: "Freesentation-6SemiBold";
   color: white;
-  background-color: ${({ active }) => (active ? "#e74545" : "#333333")};
+  background-color: ${({ active }) => (active ? "#F24040" : "#333333")};
   border: none;
   cursor: pointer;
   transition: background-color 0.3s ease;
@@ -54,25 +58,36 @@ export const StepButton = styled.button<StepButtonProps>`
 `;
 
 export const ContentContainer = styled.div`
-  width: 35%;
-  height: 67%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; /* 넘치는 이미지 숨기기 */
+  position: relative; /* 자식 요소 정렬을 위한 상대 위치 지정 */
+  width: 40%;
+  height: 85%;
   margin: 3% 16%;
-  padding: 2rem;
-  background-color: ${theme.color.white};
+  background-color: #feb8b8;
   border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+`;
+
+export const StyledImg = styled.img`
+  max-width: 100%; /* 컨테이너 너비에 맞춤 */
+  max-height: 100%; /* 컨테이너 높이에 맞춤 */
+  object-fit: contain; /* 비율 유지하며 축소 */
+  position: absolute; /* 컨테이너 내 위치 정렬 */
 `;
 
 export const StepBox = styled.div`
   display: flex;
   justify-content: space-between;
   width: 100%;
-  padding: 0 2rem;
+  padding-left: 0 2rem;
 `;
 
 export const StepWrapper = styled.div`
   display: flex;
   align-items: center;
+  margin-top: auto;
   gap: 2rem;
 `;
 
@@ -82,13 +97,17 @@ export const StepContext = styled.div`
   margin-bottom: 5px;
 `;
 
-export const StepText = styled.p`
+export const StepText = styled.p<StepTextProps>`
   font-size: ${theme.fontSize.px17};
   font-family: "Freesentation-6SemiBold";
   margin-bottom: ${theme.fontSize.px11};
+  color: ${({ active }) =>
+    active ? "#F24040" : "black"}; /* active 상태에 따라 색상 변경 */
 `;
 
-export const StepContent = styled.p`
+export const StepContent = styled.p<StepTextProps>`
   font-size: ${theme.fontSize.px21};
   font-family: "Freesentation-6SemiBold";
+  color: ${({ active }) =>
+    active ? "#F24040" : "black"}; /* active 상태에 따라 색상 변경 */
 `;
