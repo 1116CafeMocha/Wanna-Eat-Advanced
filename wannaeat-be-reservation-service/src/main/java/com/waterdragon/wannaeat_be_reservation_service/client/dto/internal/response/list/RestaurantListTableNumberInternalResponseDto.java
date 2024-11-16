@@ -2,8 +2,6 @@ package com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.resp
 
 import java.util.List;
 
-import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.list.RestaurantListInternalResponseDto;
-
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
