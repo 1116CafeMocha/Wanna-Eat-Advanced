@@ -4,7 +4,7 @@ import exp from "constants";
 import styled from "styled-components";
 
 interface ModalOverlayProps {
-  isModalOpen: boolean;
+  $isModalOpen: boolean;
 }
 
 export const RestaurantSeatContainer = styled.div`
@@ -153,6 +153,12 @@ export const DecoratePlzStyled = styled.div`
   bottom: 0;
   width: 80%;
   height: 100%;
+
+  transition: transform 0.2s ease-in-out;
+
+  &:hover {
+    transform: scale(1.02);
+  }
 `;
 
 export const ButtonContainerStyled = styled.div`
@@ -203,7 +209,7 @@ export const ManImageWrapperStyled = styled.div`
 `;
 
 export const ModalOverlayStyled = styled.div<ModalOverlayProps>`
-  display: flex;
+  display: ${({ $isModalOpen }) => ($isModalOpen ? "flex" : "none")};
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -215,9 +221,6 @@ export const ModalOverlayStyled = styled.div<ModalOverlayProps>`
   background-color: rgba(0, 0, 0, 0.65);
   width: 100%;
   height: 100%;
-  display: ${({ isModalOpen }) => {
-    if (!isModalOpen) return "none";
-  }};
 `;
 
 export const InfoFormStyled = styled.div``;

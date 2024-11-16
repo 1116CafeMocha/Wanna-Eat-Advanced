@@ -11,7 +11,7 @@ const OverlayStyled = styled.div`
   justify-content: center;
   align-items: center;
   margin: 0;
-  z-index: 1000;
+  z-index: 1001;
 `;
 
 const ContentStyled = styled.div`

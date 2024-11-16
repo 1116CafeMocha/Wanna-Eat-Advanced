@@ -5,7 +5,7 @@ export const SubMenuContainer = styled.div`
   display: flex;
   position: absolute;
   flex-direction: row;
-  z-index: 1000;
+  z-index: 1;
   margin-top: 10vh;
   width: 95%;
   background: rgba(255, 255, 255, 0.9);
@@ -69,8 +69,10 @@ export const SubMenuText = styled.p`
   margin-bottom: 1.5rem;
 
   transition: color 0.3s ease-in-out;
+  transition: transform 0.2s ease-in-out;
 
   &:hover {
     color: ${theme.color.primary};
+    transform: scale(1.08);
   }
 `;

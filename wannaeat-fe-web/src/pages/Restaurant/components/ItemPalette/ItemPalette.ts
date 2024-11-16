@@ -33,7 +33,7 @@ const paletteItems: PaletteItem[] = [
 ];
 
 interface StyledProps {
-  isDragging?: boolean;
+  $isDragging?: boolean;
   disabled?: boolean;
 }
 
@@ -74,7 +74,7 @@ const PaletteItemStyled = styled.div<StyledProps>`
   height: 100%;
   flex: 0 0 auto;
   scroll-snap-align: start;
-  opacity: ${(props) => (props.isDragging ? 0.5 : 1)};
+  opacity: ${(props) => (props.$isDragging ? 0.5 : 1)};
 `;
 
 const PaletteItemIconStyled = styled.div`

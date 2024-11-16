@@ -14,6 +14,8 @@ const LoginPageImgBackground = styled.img`
   position: fixed;
   bottom: 0;
   margin-left: 3rem;
+  user-select: none;
+  -webkit-user-drag: none;
 `;
 const LoginPageLogo = styled.img`
   grid-row: 3;
@@ -48,6 +50,9 @@ const KakaoLoginButtonImg = styled.img`
   @media (min-width: 480px) {
     width: 25rem;
   }
+
+  user-select: none;
+  -webkit-user-drag: none;
 `;
 
 const GoogleLoginButton = styled.button`
@@ -87,6 +92,9 @@ const GoogleLoginButtonImg = styled.img`
   @media (min-width: 480px) {
     width: 2rem;
   }
+
+  user-select: none;
+  -webkit-user-drag: none;
 `;
 
 const LoginPageRightContainer = styled.div`
@@ -103,6 +111,9 @@ const GoogleLoginTitle = styled.p`
   font-weight: 500;
   font-style: normal;
   white-space: nowrap;
+
+  user-select: none;
+  -webkit-user-drag: none;
 `;
 
 export const LogoStyled = styled.p<{ fontSize?: string }>`

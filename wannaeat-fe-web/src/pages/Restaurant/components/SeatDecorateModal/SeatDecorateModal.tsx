@@ -27,7 +27,7 @@ const SeatDecorateModal = ({ onClose, dropdownId, floor }: ModalProps) => {
   const floors = Array.from({ length: floor || 1 }, (_, i) => i + 1);
 
   return (
-    <OverlayStyled onClick={onClose}>
+    <OverlayStyled>
       <ContentStyled onClick={(e) => e.stopPropagation()}>
         <ComponentsWrapperStyled>
           <ItemPalette />
@@ -41,6 +41,7 @@ const SeatDecorateModal = ({ onClose, dropdownId, floor }: ModalProps) => {
             gridColumns={gridC}
             gridRows={gridR}
             floorCnt={floor || 1}
+            closeModal={() => onClose()}
           />
         </ComponentsWrapperStyled>
       </ContentStyled>

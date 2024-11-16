@@ -13,6 +13,7 @@ const WEModal = () => {
   );
 
   const ModalStyled = styled.div<{ isModalVisible: boolean }>`
+    display: flex;
     position: relative;
     z-index: ${theme.zIndex.modal};
     display: ${({ isModalVisible }) => (isModalVisible ? "grid" : "none")};

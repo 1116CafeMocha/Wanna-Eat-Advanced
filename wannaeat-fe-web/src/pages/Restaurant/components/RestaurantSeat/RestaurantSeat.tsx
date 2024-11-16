@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { RootState } from "@/stores/store.ts";
 import { useSelector } from "react-redux";
 import {
   RestaurantSeatContainer,
@@ -69,6 +70,10 @@ const RestaurantSeat = () => {
   const restaurantSize = useSelector(selectRestaurantSize);
   const restaurantFloorCnt = useSelector(selectRestaurantFloorCnt);
 
+  const reRenderPlz = useSelector(
+    (state: RootState) => state.reRenderPlz.reRender
+  );
+
   useEffect(() => {
     setFloor(restaurantFloorCnt);
   }, [restaurantFloorCnt]);
@@ -81,7 +86,12 @@ const RestaurantSeat = () => {
     ]);
     setDropdownWidth("11.375rem");
     setSelectedDropdownId(1);
+    setFloor(undefined);
   }, []);
+
+  useEffect(() => {
+    setIsMyRestaurant(true);
+  }, [reRenderPlz]);
 
   const selectedTableInfo = {
     startTime: "11:30",
@@ -137,10 +147,16 @@ const RestaurantSeat = () => {
 
       setIsSeatDecorateModalOpen(true);
     } else {
+      setSelectedDropdownId(1);
+      setFloor(undefined);
       setIsModalOpen(true);
     }
 
     console.log("mappedIndexValue: ", mappedIndex);
+  };
+
+  const handleSettingModalClose = () => {
+    close();
   };
 
   const handleSubmit = () => {
@@ -164,7 +180,6 @@ const RestaurantSeat = () => {
       return;
     }
     setMappedIndex(selectedDropdownId);
-    console.log("현재 MappedIndex: ", mappedIndex);
     close();
     setIsSeatDecorateModalOpen(true);
   };
@@ -246,7 +261,10 @@ const RestaurantSeat = () => {
       )}
 
       {isModalOpen && (
-        <ModalOverlayStyled isModalOpen={isModalOpen} onClick={close}>
+        <ModalOverlayStyled
+          $isModalOpen={isModalOpen}
+          onClick={() => handleSettingModalClose()}
+        >
           <SettingModalContainer onClick={(e) => e.stopPropagation()}>
             <ModalContentWrapper>
               <ModalTitleStyled>
