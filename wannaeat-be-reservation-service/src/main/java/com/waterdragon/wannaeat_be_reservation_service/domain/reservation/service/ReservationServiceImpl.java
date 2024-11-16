@@ -22,7 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.waterdragon.wannaeat_be_reservation_service.client.AlarmServiceClient;
 import com.waterdragon.wannaeat_be_reservation_service.client.RestaurantServiceClient;
 import com.waterdragon.wannaeat_be_reservation_service.client.UserServiceClient;
-import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.detail.ReservationDetailInternalResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.ReservationDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.request.register.AlarmFcmSendRequestInternalDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.request.register.AlarmRegisterRequestInternalDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailIdNameImageInternalResponseDto;
