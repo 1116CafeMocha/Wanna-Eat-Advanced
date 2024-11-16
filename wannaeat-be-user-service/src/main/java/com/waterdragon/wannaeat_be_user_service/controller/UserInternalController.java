@@ -4,12 +4,16 @@ import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.waterdragon.wannaeat_be_user_service.client.dto.internal.detail.UserDetailFcmInternalResponseDto;
+import com.waterdragon.wannaeat_be_user_service.client.dto.internal.request.validate.SsafyPaymentPasswordValidateRequestDto;
+import com.waterdragon.wannaeat_be_user_service.client.dto.internal.response.detail.UserDetailFcmInternalResponseDto;
 import com.waterdragon.wannaeat_be_user_service.domain.User;
 import com.waterdragon.wannaeat_be_user_service.domain.UserToken;
 import com.waterdragon.wannaeat_be_user_service.dto.external.response.ResponseDto;
@@ -19,6 +23,7 @@ import com.waterdragon.wannaeat_be_user_service.repository.UserRepository;
 import com.waterdragon.wannaeat_be_user_service.repository.UserTokenRepository;
 import com.waterdragon.wannaeat_be_user_service.service.UserService;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -31,6 +36,7 @@ public class UserInternalController {
 	private final UserService userService;
 	private final UserRepository userRepository;
 	private final UserTokenRepository userTokenRepository;
+	private final PasswordEncoder passwordEncoder;
 
 	/**
 	 * 사용자 권한 조회 API
@@ -99,7 +105,7 @@ public class UserInternalController {
 		Optional<UserToken> userToken = userTokenRepository.findById(userId);
 
 		String fcmToken = null;
-		if(userToken.isPresent()){
+		if (userToken.isPresent()) {
 			fcmToken = userToken.get().getFcmToken();
 		}
 		UserDetailFcmInternalResponseDto userDetailFcmInternalResponseDto = UserDetailFcmInternalResponseDto.builder()
@@ -114,6 +120,22 @@ public class UserInternalController {
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	@PostMapping("/users/validate-payment-password")
+	boolean validatePaymentPassword(
+		@Valid @RequestBody SsafyPaymentPasswordValidateRequestDto ssafyPaymentPasswordValidateRequestDto) {
+
+		User user = userRepository.findByUserId(ssafyPaymentPasswordValidateRequestDto.getUserId())
+			.orElse(null);
+		if (user == null)
+			return false;
+		if (!passwordEncoder.matches(ssafyPaymentPasswordValidateRequestDto.getUserPassword(),
+			user.getPaymentPassword())) {
+			return false;
+		}
+
+		return true;
 	}
 
 }

@@ -51,7 +51,8 @@ public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
 	 * @param oAuth2User
 	 * @throws IOException
 	 */
-	private void handleLoginSuccess(HttpServletResponse response, CustomOAuth2User oAuth2User, boolean isWebRequest) throws IOException {
+	private void handleLoginSuccess(HttpServletResponse response, CustomOAuth2User oAuth2User,
+		boolean isWebRequest) throws IOException {
 
 		// refreshToken 재발급 및 저장
 		String refreshToken = jwtService.reIssueAndUpdateRefreshToken(oAuth2User.getEmail(),
