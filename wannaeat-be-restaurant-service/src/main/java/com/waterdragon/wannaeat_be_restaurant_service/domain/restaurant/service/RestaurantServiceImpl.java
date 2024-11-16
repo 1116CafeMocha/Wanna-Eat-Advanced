@@ -689,7 +689,7 @@ public class RestaurantServiceImpl implements RestaurantService {
 
 	/**
 	 * 식당 id로 비관적 쓰기 락을 적용하여 식당 가져오기
-	 * 
+	 *
 	 * @param restaurantId
 	 * @return
 	 */
@@ -698,7 +698,8 @@ public class RestaurantServiceImpl implements RestaurantService {
 		Restaurant restaurant = restaurantRepository.findByRestaurantIdWithLock(restaurantId)
 			.orElse(null);
 
-		if (restaurant == null) return null;
+		if (restaurant == null)
+			return null;
 
 		return RestaurantDetailInternalResponseDto.builder()
 			.restaurantId(restaurant.getRestaurantId())

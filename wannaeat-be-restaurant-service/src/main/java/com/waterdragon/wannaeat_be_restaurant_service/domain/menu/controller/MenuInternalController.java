@@ -75,7 +75,6 @@ public class MenuInternalController {
 	ResponseEntity<ResponseDto<MenuNameMapInternalResponseDto>> getMapMenuNameByIds(
 		@Valid @RequestBody MenuNameMapInternalRequestDto menuNameMapInternalRequestDto) {
 
-
 		MenuNameMapInternalResponseDto menuNameMapInternalResponseDto =
 			menuService.getMapMenuNameByIds(menuNameMapInternalRequestDto);
 

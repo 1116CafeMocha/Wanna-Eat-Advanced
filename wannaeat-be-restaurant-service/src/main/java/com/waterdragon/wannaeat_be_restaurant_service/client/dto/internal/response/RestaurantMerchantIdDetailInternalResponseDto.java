@@ -12,6 +12,6 @@ import lombok.NoArgsConstructor;
 public class RestaurantMerchantIdDetailInternalResponseDto {
 
 	private Long restaurantId;
-	private Long  merchantId;
+	private Long merchantId;
 	private Integer depositPerMember;
 }
