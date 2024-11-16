@@ -695,22 +695,22 @@ const GridCanvas = ({
         onMouseDown={handleDragStart}
         onMouseMove={handleDragMove}
         onMouseUp={handleDragEnd}
-        gridColumns={gridColumns}
-        gridRows={gridRows}
-        gridSize={gridSize}
+        $gridColumns={gridColumns}
+        $gridRows={gridRows}
+        $gridSize={gridSize}
         scale={scale}
       >
         <ZoomableGridWrapperStyled
           scale={scale}
-          gridColumns={gridColumns}
-          gridRows={gridRows}
-          gridSize={gridSize}
+          $gridColumns={gridColumns}
+          $gridRows={gridRows}
+          $gridSize={gridSize}
         >
           <GridBackgroundStyled
             ref={dropRef}
-            gridColumns={gridColumns}
-            gridRows={gridRows}
-            gridSize={gridSize}
+            $gridColumns={gridColumns}
+            $gridRows={gridRows}
+            $gridSize={gridSize}
             scale={scale}
           >
             {Array.from({ length: gridColumns * gridRows }).map((_, index) => (
@@ -801,7 +801,7 @@ const GridItem = ({
     <GridItemStyled
       ref={drag}
       gridSize={gridSize}
-      isDragging={isDragging}
+      $isDragging={isDragging}
       x={item.x}
       y={item.y}
       onClick={() => onClick(item)}

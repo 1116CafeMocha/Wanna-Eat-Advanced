@@ -47,7 +47,7 @@ const PaletteItem = ({ item }: PaletteItemProps) => {
   }));
 
   return (
-    <PaletteItemStyled isDragging={isDragging}>
+    <PaletteItemStyled $isDragging={isDragging}>
       <PaletteItemIconStyled ref={drag}>
         <item.icon />
       </PaletteItemIconStyled>

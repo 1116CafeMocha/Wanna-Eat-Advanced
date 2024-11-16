@@ -12,8 +12,8 @@ import WEBlackOutLayout from "@/layouts/WEBlackOutLayout/WEBlackOutLayout.tsx";
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <Provider store={store}>
-      <WEModal />
       <WEBlackOutLayout />
+      <WEModal />
       <BrowserRouter basename="/web">
         <ToastContainer
           position="top-center"

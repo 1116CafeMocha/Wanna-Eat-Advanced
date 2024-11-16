@@ -4,7 +4,9 @@ import theme from "@/styles/theme.ts";
 const SettingModalContainer = styled.div`
   background-color: ${theme.color.white};
   position: fixed;
-  top: 25%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   width: 400px;
   justify-self: center;
 
