@@ -147,6 +147,8 @@ const RestaurantSeat = () => {
 
       setIsSeatDecorateModalOpen(true);
     } else {
+      setSelectedDropdownId(1);
+      setFloor(undefined);
       setIsModalOpen(true);
     }
 
@@ -154,9 +156,6 @@ const RestaurantSeat = () => {
   };
 
   const handleSettingModalClose = () => {
-    console.log("입력 값 초기화");
-    setSelectedDropdownId(1);
-    setFloor(undefined);
     close();
   };
 
@@ -181,7 +180,6 @@ const RestaurantSeat = () => {
       return;
     }
     setMappedIndex(selectedDropdownId);
-    console.log("현재 MappedIndex: ", mappedIndex);
     close();
     setIsSeatDecorateModalOpen(true);
   };
