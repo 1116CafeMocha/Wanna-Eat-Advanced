@@ -20,7 +20,7 @@ public interface OrderServiceClient {
 
 	/**
 	 * orderId로 orderId, totalCnt, paidCnt 불러오기 메서드
-	 * 
+	 *
 	 * @param orderId
 	 * @return
 	 */
@@ -30,7 +30,7 @@ public interface OrderServiceClient {
 
 	/**
 	 * 비관적 쓰기 락 적용 orderIds에 해당하는 주문 정보들 가져오기
-	 * 
+	 *
 	 * @param orderListLockInternalRequestDto
 	 * @return
 	 */

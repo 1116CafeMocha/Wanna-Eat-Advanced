@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 import com.waterdragon.wannaeat_be_payment_service.client.dto.request.ReservationRegisterRequestDto;
 import com.waterdragon.wannaeat_be_payment_service.client.dto.response.ReservationDetailResponseDto;
+import com.waterdragon.wannaeat_be_payment_service.client.dto.response.ReservationIdRestaurantIdDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_payment_service.dto.response.ResponseDto;
 
 import jakarta.validation.Valid;
@@ -22,4 +23,8 @@ public interface ReservationServiceClient {
 	@PostMapping("/internal/reservations/register")
 	ResponseEntity<ResponseDto<ReservationDetailResponseDto>> registerReservation(
 		@Valid @RequestBody ReservationRegisterRequestDto reservationRegisterRequestDto);
+
+	@GetMapping("/internal/reservations/{reservationUrl}/restaurant-id")
+	ResponseEntity<ResponseDto<ReservationIdRestaurantIdDetailInternalResponseDto>> getDetailRestaurantIdByUrl(
+		@PathVariable(name = "reservationUrl") String reservationUrl);
 }

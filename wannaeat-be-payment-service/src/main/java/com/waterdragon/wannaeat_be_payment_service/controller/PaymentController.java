@@ -26,11 +26,15 @@ import com.waterdragon.wannaeat_be_payment_service.client.exception.error.UserNo
 import com.waterdragon.wannaeat_be_payment_service.config.CustomObjectMapper;
 import com.waterdragon.wannaeat_be_payment_service.dto.request.KakaoPaymentDepositRequestDto;
 import com.waterdragon.wannaeat_be_payment_service.dto.request.KakaoPaymentOrderRequestDto;
+import com.waterdragon.wannaeat_be_payment_service.dto.request.SsafyPaymentDepositRequestDto;
+import com.waterdragon.wannaeat_be_payment_service.dto.request.SsafyPaymentOrderRequestDto;
 import com.waterdragon.wannaeat_be_payment_service.dto.response.KakaoPaymentApproveResponseDto;
 import com.waterdragon.wannaeat_be_payment_service.dto.response.KakaoPaymentReadyResponseDto;
 import com.waterdragon.wannaeat_be_payment_service.dto.response.ResponseDto;
+import com.waterdragon.wannaeat_be_payment_service.dto.response.SsafyPaymentResponseDto;
 import com.waterdragon.wannaeat_be_payment_service.redis.RedisService;
 import com.waterdragon.wannaeat_be_payment_service.service.KakaoPaymentService;
+import com.waterdragon.wannaeat_be_payment_service.service.SsafyPaymentService;
 
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
@@ -46,6 +50,7 @@ public class PaymentController {
 	private final UserServiceClient userServiceClient;
 	private final RedisService redisService;
 	private final KakaoPaymentService kakaoPaymentService;
+	private final SsafyPaymentService ssafyPaymentService;
 	private final ReservationServiceClient reservationServiceClient;
 
 	@Value("${spring.kakaopay-tid-expiration-millis}")
@@ -173,7 +178,8 @@ public class PaymentController {
 			kakaoPaymentService.menuPaymentValidCheck(kakaoPaymentOrderRequestDto);
 
 			// 카카오 결제 요청하기
-			KakaoPaymentApproveResponseDto kakaoPaymentApproveMenusResponseDto = kakaoPaymentService.kakaoPayApprove(tid,
+			KakaoPaymentApproveResponseDto kakaoPaymentApproveMenusResponseDto = kakaoPaymentService.kakaoPayApprove(
+				tid,
 				pgToken, paymentId);
 
 			// 결제 승인 완료 응답 반환
@@ -204,11 +210,14 @@ public class PaymentController {
 
 			// 예약 등록
 			ResponseEntity<ResponseDto<ReservationDetailResponseDto>> reservationDetailResponseEntity =
-				reservationServiceClient.registerReservation(kakaoPaymentDepositRequestDto.getReservationRegisterRequestDto());
-			if (reservationDetailResponseEntity == null || reservationDetailResponseEntity.getBody() == null || reservationDetailResponseEntity.getBody().getData() == null) {
+				reservationServiceClient.registerReservation(
+					kakaoPaymentDepositRequestDto.getReservationRegisterRequestDto());
+			if (reservationDetailResponseEntity == null || reservationDetailResponseEntity.getBody() == null
+				|| reservationDetailResponseEntity.getBody().getData() == null) {
 				throw new ReservationFailedException("예약에 실패했습니다..");
 			}
-			ReservationDetailResponseDto reservationDetailResponseDto = reservationDetailResponseEntity.getBody().getData();
+			ReservationDetailResponseDto reservationDetailResponseDto = reservationDetailResponseEntity.getBody()
+				.getData();
 
 			// 카카오 결제 요청하기
 			KakaoPaymentApproveResponseDto kakaoPaymentApproveResponseDto = kakaoPaymentService.kakaoPayApprove(tid,
@@ -263,6 +272,54 @@ public class PaymentController {
 		return new ResponseEntity<>(responseDto, HttpStatus.EXPECTATION_FAILED);
 	}
 
+	/**
+	 * 음식비 결제요청 API (싸피페이)
+	 *
+	 * @param ssafyPaymentOrderRequestDto 음식비 결제 요청 정보
+	 * @return 싸피페이 결제완료 정보
+	 */
+	@Transactional
+	@Operation(summary = "음식비 결제 API(싸피페이)")
+	@PostMapping("/payments/menus/ssafy")
+	public ResponseEntity<ResponseDto<SsafyPaymentResponseDto>> ssafyPay(
+		@Valid @RequestBody SsafyPaymentOrderRequestDto ssafyPaymentOrderRequestDto,
+		@RequestHeader(name = "userId") Long userId) {
 
+		SsafyPaymentResponseDto ssafyPaymentResponseDto = ssafyPaymentService.ssafyPay(ssafyPaymentOrderRequestDto,
+			userId);
+		ResponseDto<SsafyPaymentResponseDto> responseDto = ResponseDto.<SsafyPaymentResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("결제가 성공적으로 완료되었습니다.")
+			.data(ssafyPaymentResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 보증금 결제요청 API (싸피페이)
+	 *
+	 * @param ssafyPaymentDepositRequestDto 보증금 결제요청 정보
+	 * @return 싸피페이 결제완료 정보
+	 */
+	@Transactional
+	@Operation(summary = "보증금 결제 API(싸피페이)")
+	@PostMapping("/payments/deposit/ssafy")
+	public ResponseEntity<ResponseDto<SsafyPaymentResponseDto>> ssafyPay(
+		@Valid @RequestBody SsafyPaymentDepositRequestDto ssafyPaymentDepositRequestDto,
+		@RequestHeader(name = "userId") Long userId) {
+
+		ssafyPaymentDepositRequestDto.getReservationRegisterRequestDto().setUserId(userId);
+
+		SsafyPaymentResponseDto ssafyPaymentResponseDto = ssafyPaymentService.ssafyPay(ssafyPaymentDepositRequestDto,
+			userId);
+		ResponseDto<SsafyPaymentResponseDto> responseDto = ResponseDto.<SsafyPaymentResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("결제가 성공적으로 완료되었습니다.")
+			.data(ssafyPaymentResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
 
 }
