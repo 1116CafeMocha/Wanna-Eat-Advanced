@@ -261,7 +261,7 @@ public class MenuServiceImpl implements MenuService {
 
 	/**
 	 * 메뉴 id로 id, price 상세 조회 메서드
-	 * 
+	 *
 	 * @param menuId
 	 * @return
 	 */
@@ -270,11 +270,13 @@ public class MenuServiceImpl implements MenuService {
 
 		Menu menu = menuRepository.findByMenuIdAndDeletedFalse(menuId)
 			.orElse(null);
-		if (menu == null) return null;
+		if (menu == null)
+			return null;
 
 		Restaurant restaurant = restaurantRepository.findByRestaurantId(menu.getRestaurant().getRestaurantId())
 			.orElse(null);
-		if (restaurant == null) return null;
+		if (restaurant == null)
+			return null;
 
 		return MenuDetailIdPriceRestaurantNameInternalResponseDto.builder()
 			.menuId(menu.getMenuId())
@@ -285,7 +287,7 @@ public class MenuServiceImpl implements MenuService {
 
 	/**
 	 * 메뉴 id set에 해당하는 메뉴 이름 Map 불러오기 메서드
-	 * 
+	 *
 	 * @param menuNameMapInternalRequestDto
 	 * @return
 	 */
@@ -302,8 +304,10 @@ public class MenuServiceImpl implements MenuService {
 			Menu menu = menuRepository.findByMenuIdAndDeletedFalse(menuId)
 				.orElse(null);
 
-			if (menu == null) continue;
-			if (map.containsKey(menuId)) continue;
+			if (menu == null)
+				continue;
+			if (map.containsKey(menuId))
+				continue;
 
 			map.put(menuId, menu.getName());
 		}
