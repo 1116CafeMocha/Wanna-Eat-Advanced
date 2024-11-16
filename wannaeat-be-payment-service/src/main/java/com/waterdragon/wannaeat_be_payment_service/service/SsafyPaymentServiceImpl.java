@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
@@ -79,14 +78,17 @@ public class SsafyPaymentServiceImpl implements SsafyPaymentService {
 		String reservationUrl = ssafyPaymentOrderRequestDto.getReservationUrl();
 		ResponseEntity<ResponseDto<ReservationIdRestaurantIdDetailInternalResponseDto>> reservationResponseEntity =
 			reservationServiceClient.getDetailRestaurantIdByUrl(reservationUrl);
-		if (reservationResponseEntity == null || reservationResponseEntity.getBody() == null || reservationResponseEntity.getBody().getData() == null) {
+		if (reservationResponseEntity == null || reservationResponseEntity.getBody() == null
+			|| reservationResponseEntity.getBody().getData() == null) {
 			throw new ReservationNotFoundException("해당 예약 url의 식당 id를 찾을 수 없습니다. menuId: " + reservationUrl);
 		}
-		
+
 		// 식당 검증 및 merchantId
 		ResponseEntity<ResponseDto<RestaurantMerchantIdDetailInternalResponseDto>> restaurantResponseEntity =
-			restaurantServiceClient.getDetailRestaurantMerchantIdById(reservationResponseEntity.getBody().getData().getRestaurantId());
-		if (restaurantResponseEntity == null || restaurantResponseEntity.getBody() == null || restaurantResponseEntity.getBody().getData() == null) {
+			restaurantServiceClient.getDetailRestaurantMerchantIdById(
+				reservationResponseEntity.getBody().getData().getRestaurantId());
+		if (restaurantResponseEntity == null || restaurantResponseEntity.getBody() == null
+			|| restaurantResponseEntity.getBody().getData() == null) {
 			throw new RestaurantNotFoundException("해당 예약 url의 식당 id를 찾을 수 없습니다. menuId: " + reservationUrl);
 		}
 
@@ -97,7 +99,8 @@ public class SsafyPaymentServiceImpl implements SsafyPaymentService {
 				.userPassword(ssafyPaymentOrderRequestDto.getUserPassword())
 				.build();
 		if (!userServiceClient.validatePaymentPassword(ssafyPaymentPasswordValidateRequestDto)) {
-			throw new InvalidUserPasswordException("입력하신 유저 비밀번호가 일치하지 않습니다. 입력한 비밀번호 : " + ssafyPaymentOrderRequestDto.getUserPassword());
+			throw new InvalidUserPasswordException(
+				"입력하신 유저 비밀번호가 일치하지 않습니다. 입력한 비밀번호 : " + ssafyPaymentOrderRequestDto.getUserPassword());
 		}
 
 		// 결제 금액 계산
@@ -111,7 +114,8 @@ public class SsafyPaymentServiceImpl implements SsafyPaymentService {
 			// Order 존재여부 확인 (락 없이 조회)
 			ResponseEntity<ResponseDto<OrderDetailInternalResponseDto>> orderResponseEntity =
 				orderServiceClient.getDetailOrderById(menuItem.getOrderId());
-			if (orderResponseEntity == null || orderResponseEntity.getBody() == null || orderResponseEntity.getBody().getData() == null) {
+			if (orderResponseEntity == null || orderResponseEntity.getBody() == null
+				|| orderResponseEntity.getBody().getData() == null) {
 				throw new ReservationNotFoundException("해당 메뉴의 주문 id를 찾을 수 없습니다. orderId: " + menuItem.getOrderId());
 			}
 			OrderDetailInternalResponseDto orderDetailInternalResponseDto =
@@ -120,7 +124,8 @@ public class SsafyPaymentServiceImpl implements SsafyPaymentService {
 			// Menu 존재여부 확인
 			ResponseEntity<ResponseDto<MenuDetailIdPriceRestaurantNameInternalResponseDto>> menuResponseEntity =
 				restaurantServiceClient.getDetailMenuIdPriceById(menuItem.getMenuId());
-			if (menuResponseEntity == null || menuResponseEntity.getBody() == null || menuResponseEntity.getBody().getData() == null) {
+			if (menuResponseEntity == null || menuResponseEntity.getBody() == null
+				|| menuResponseEntity.getBody().getData() == null) {
 				throw new MenuNotFoundException("해당 메뉴를 찾을 수 없습니다. menuId: " + menuItem.getMenuId());
 			}
 			MenuDetailIdPriceRestaurantNameInternalResponseDto menuDetailIdPriceRestaurantNameInternalResponseDto =
@@ -205,8 +210,10 @@ public class SsafyPaymentServiceImpl implements SsafyPaymentService {
 		// 식당 검증 및 merchantId
 		ResponseEntity<ResponseDto<RestaurantMerchantIdDetailInternalResponseDto>> restaurantResponseEntity =
 			restaurantServiceClient.getDetailRestaurantMerchantIdById(ssafyPaymentDepositRequestDto.getRestaurantId());
-		if (restaurantResponseEntity == null || restaurantResponseEntity.getBody() == null || restaurantResponseEntity.getBody().getData() == null) {
-			throw new RestaurantNotFoundException("해당 식당을 찾을 수 없습니다. restaurantId: " + ssafyPaymentDepositRequestDto.getRestaurantId());
+		if (restaurantResponseEntity == null || restaurantResponseEntity.getBody() == null
+			|| restaurantResponseEntity.getBody().getData() == null) {
+			throw new RestaurantNotFoundException(
+				"해당 식당을 찾을 수 없습니다. restaurantId: " + ssafyPaymentDepositRequestDto.getRestaurantId());
 		}
 
 		// 유저 결제 비밀번호 검증
@@ -216,19 +223,22 @@ public class SsafyPaymentServiceImpl implements SsafyPaymentService {
 				.userPassword(ssafyPaymentDepositRequestDto.getUserPassword())
 				.build();
 		if (!userServiceClient.validatePaymentPassword(ssafyPaymentPasswordValidateRequestDto)) {
-			throw new InvalidUserPasswordException("입력하신 유저 비밀번호가 일치하지 않습니다. 입력한 비밀번호 : " + ssafyPaymentDepositRequestDto.getUserPassword());
+			throw new InvalidUserPasswordException(
+				"입력하신 유저 비밀번호가 일치하지 않습니다. 입력한 비밀번호 : " + ssafyPaymentDepositRequestDto.getUserPassword());
 		}
 
 		int totalPrice = restaurantResponseEntity.getBody().getData().getDepositPerMember() *
-				ssafyPaymentDepositRequestDto.getReservationRegisterRequestDto().getMemberCnt();
+			ssafyPaymentDepositRequestDto.getReservationRegisterRequestDto().getMemberCnt();
 		if (ssafyPaymentDepositRequestDto.getPrice() != totalPrice) {
 			throw new InvalidPriceException("보증금이 서버 정보와 일치하지 않습니다.");
 		}
 
 		// 예약 등록
 		ResponseEntity<ResponseDto<ReservationDetailResponseDto>> reservationDetailResponseEntity =
-			reservationServiceClient.registerReservation(ssafyPaymentDepositRequestDto.getReservationRegisterRequestDto());
-		if (reservationDetailResponseEntity == null || reservationDetailResponseEntity.getBody() == null || reservationDetailResponseEntity.getBody().getData() == null) {
+			reservationServiceClient.registerReservation(
+				ssafyPaymentDepositRequestDto.getReservationRegisterRequestDto());
+		if (reservationDetailResponseEntity == null || reservationDetailResponseEntity.getBody() == null
+			|| reservationDetailResponseEntity.getBody().getData() == null) {
 			throw new ReservationFailedException("예약에 실패했습니다..");
 		}
 		ReservationDetailResponseDto reservationDetailResponseDto = reservationDetailResponseEntity.getBody().getData();

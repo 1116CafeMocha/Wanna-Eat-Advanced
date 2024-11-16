@@ -71,7 +71,8 @@ public class FeignExceptionHandler {
 		InvalidPaymentException ex) {
 		log.error("Invalid Payment(tid, KakaoPayemntRequestDto) Exception : {}", ex.getMessage(), ex);
 		ex.printStackTrace();
-		ErrorResponseDto error = new ErrorResponseDto("Invalid Payment(tid, KakaoPayemntRequestDto) Exception", ex.getMessage());
+		ErrorResponseDto error = new ErrorResponseDto("Invalid Payment(tid, KakaoPayemntRequestDto) Exception",
+			ex.getMessage());
 		return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
 	}
 

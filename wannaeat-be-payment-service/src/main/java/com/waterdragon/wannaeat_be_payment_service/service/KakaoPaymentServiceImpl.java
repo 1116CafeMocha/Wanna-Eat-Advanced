@@ -93,7 +93,8 @@ public class KakaoPaymentServiceImpl implements KakaoPaymentService {
 			// Order 존재여부 확인 (락 없이 조회)
 			ResponseEntity<ResponseDto<OrderDetailInternalResponseDto>> orderResponseEntity =
 				orderServiceClient.getDetailOrderById(menuItem.getOrderId());
-			if (orderResponseEntity == null || orderResponseEntity.getBody() == null || orderResponseEntity.getBody().getData() == null) {
+			if (orderResponseEntity == null || orderResponseEntity.getBody() == null
+				|| orderResponseEntity.getBody().getData() == null) {
 				throw new ReservationNotFoundException("해당 메뉴의 주문 id를 찾을 수 없습니다. orderId: " + menuItem.getOrderId());
 			}
 			OrderDetailInternalResponseDto orderDetailInternalResponseDto =
@@ -102,7 +103,8 @@ public class KakaoPaymentServiceImpl implements KakaoPaymentService {
 			// Menu 존재여부 확인
 			ResponseEntity<ResponseDto<MenuDetailIdPriceRestaurantNameInternalResponseDto>> menuResponseEntity =
 				restaurantServiceClient.getDetailMenuIdPriceById(menuItem.getMenuId());
-			if (menuResponseEntity == null || menuResponseEntity.getBody() == null || menuResponseEntity.getBody().getData() == null) {
+			if (menuResponseEntity == null || menuResponseEntity.getBody() == null
+				|| menuResponseEntity.getBody().getData() == null) {
 				throw new MenuNotFoundException("해당 메뉴를 찾을 수 없습니다. menuId: " + menuItem.getMenuId());
 			}
 			MenuDetailIdPriceRestaurantNameInternalResponseDto menuDetailIdPriceRestaurantNameInternalResponseDto =
@@ -136,7 +138,8 @@ public class KakaoPaymentServiceImpl implements KakaoPaymentService {
 		parameters.put("total_amount", String.valueOf(totalPrice));             // 상품 총액
 		parameters.put("tax_free_amount", "0");                                 // 상품 비과세 금액
 		parameters.put("approval_url",
-			REDIRECT_URL + ORDER_REDIRECT_PATH + "/" + kakaoPaymentOrderRequestDto.getReservationUrl() + "?payment_id=" + paymentId
+			REDIRECT_URL + ORDER_REDIRECT_PATH + "/" + kakaoPaymentOrderRequestDto.getReservationUrl() + "?payment_id="
+				+ paymentId
 				+ "&type=menu" + "&status=success"); // 결제 성공 시 URL
 		parameters.put("cancel_url", REDIRECT_URL + ORDER_REDIRECT_PATH + "?status=cancel");      // 결제 취소 시 URL
 		parameters.put("fail_url", REDIRECT_URL + ORDER_REDIRECT_PATH + "?status=fail");          // 결제 실패 시 URL
@@ -167,14 +170,17 @@ public class KakaoPaymentServiceImpl implements KakaoPaymentService {
 
 		ResponseEntity<ResponseDto<RestaurantDetailDepositNameInternalResponseDto>> restaurantDepositNameResponseEntity =
 			restaurantServiceClient.getDetailDepositNameById(kakaoPaymentDepositRequestDto.getRestaurantId());
-		if (restaurantDepositNameResponseEntity == null || restaurantDepositNameResponseEntity.getBody() == null || restaurantDepositNameResponseEntity.getBody().getData() == null) {
-			throw new RestaurantNotFoundException("해당 식당을 찾을 수 없습니다. restaurantId: " + kakaoPaymentDepositRequestDto.getRestaurantId());
+		if (restaurantDepositNameResponseEntity == null || restaurantDepositNameResponseEntity.getBody() == null
+			|| restaurantDepositNameResponseEntity.getBody().getData() == null) {
+			throw new RestaurantNotFoundException(
+				"해당 식당을 찾을 수 없습니다. restaurantId: " + kakaoPaymentDepositRequestDto.getRestaurantId());
 		}
-		RestaurantDetailDepositNameInternalResponseDto restaurantDetailDepositNameInternalResponseDto = restaurantDepositNameResponseEntity.getBody().getData();
-
+		RestaurantDetailDepositNameInternalResponseDto restaurantDetailDepositNameInternalResponseDto = restaurantDepositNameResponseEntity.getBody()
+			.getData();
 
 		int totalPrice =
-			restaurantDetailDepositNameInternalResponseDto.getDepositPerMember() * kakaoPaymentDepositRequestDto.getReservationRegisterRequestDto()
+			restaurantDetailDepositNameInternalResponseDto.getDepositPerMember()
+				* kakaoPaymentDepositRequestDto.getReservationRegisterRequestDto()
 				.getMemberCnt();
 		if (kakaoPaymentDepositRequestDto.getPrice() != totalPrice) {
 			throw new InvalidPriceException("보증금이 서버 정보와 일치하지 않습니다.");
@@ -184,7 +190,8 @@ public class KakaoPaymentServiceImpl implements KakaoPaymentService {
 		parameters.put("cid", "TC0ONETIME");                                    // 가맹점 코드(테스트용)
 		parameters.put("partner_order_id", paymentId);                       // 주문번호 (paymentId)
 		parameters.put("partner_user_id", "roommake");                          // 회원 아이디
-		parameters.put("item_name", "머물래?(" + restaurantDetailDepositNameInternalResponseDto.getRestaurantName() + " 예약)");        // 상품명
+		parameters.put("item_name",
+			"머물래?(" + restaurantDetailDepositNameInternalResponseDto.getRestaurantName() + " 예약)");        // 상품명
 		parameters.put("quantity", "1");                                        // 상품 수량
 		parameters.put("total_amount", String.valueOf(totalPrice));             // 상품 총액
 		parameters.put("tax_free_amount", "0");                                 // 상품 비과세 금액
@@ -231,7 +238,8 @@ public class KakaoPaymentServiceImpl implements KakaoPaymentService {
 		// 직전 트랜잭션이 모두 수행되고 락이 풀리고, 밑에 내려가면 결제 수량 미스매칭이 나서 예외를 던지게 된다.
 		ResponseEntity<ResponseDto<OrderListLockInternalResponseDto>> orderListResponseEntity =
 			orderServiceClient.getListLockOrderByIds(orderListLockInternalRequestDto);
-		if (orderListResponseEntity == null || orderListResponseEntity.getBody() == null || orderListResponseEntity.getBody().getData() == null
+		if (orderListResponseEntity == null || orderListResponseEntity.getBody() == null
+			|| orderListResponseEntity.getBody().getData() == null
 			|| orderListResponseEntity.getBody().getData().getOrderDetailLockInternalResponseDtos() == null) {
 			throw new OrderListNotFoundException("해당 주문들을 비관적으로 찾을 수 없습니다. orderIds: " + orderIds);
 		}
@@ -248,7 +256,8 @@ public class KakaoPaymentServiceImpl implements KakaoPaymentService {
 		log.info("menuNameMapInternalRequestDto : " + menuNameMapInternalRequestDto);
 		ResponseEntity<ResponseDto<MenuNameMapInternalResponseDto>> menuNameMapResponseEntity =
 			restaurantServiceClient.getMapMenuNameByIds(menuNameMapInternalRequestDto);
-		if (menuNameMapResponseEntity == null || menuNameMapResponseEntity.getBody() == null || menuNameMapResponseEntity.getBody().getData() == null
+		if (menuNameMapResponseEntity == null || menuNameMapResponseEntity.getBody() == null
+			|| menuNameMapResponseEntity.getBody().getData() == null
 			|| menuNameMapResponseEntity.getBody().getData().getMenuNameMap() == null) {
 			throw new MenuNameMapNotFoundException("해당 메뉴들에 해당하는 메뉴 이름 Map을 찾을 수 없습니다. menuIds: " + menuIds);
 		}
@@ -265,7 +274,6 @@ public class KakaoPaymentServiceImpl implements KakaoPaymentService {
 			orderDetailLockInternalResponseDto.setMenuName(menuNameMap.get(menuId));
 		}
 
-
 		List<OrderPaidCntEditInternalRequestDto> list = new ArrayList<>();
 
 		for (PaymentMenuRequestDto menuRequestDto : kakaoPaymentOrderRequestDto.getPaymentMenuRequestDtos()) {
@@ -273,7 +281,8 @@ public class KakaoPaymentServiceImpl implements KakaoPaymentService {
 				orderMap.get(menuRequestDto.getOrderId());
 
 			// 결제 요청 수량 유효성 검증
-			int remainingCount = orderDetailLockInternalResponseDto.getTotalCnt() - orderDetailLockInternalResponseDto.getPaidCnt();
+			int remainingCount =
+				orderDetailLockInternalResponseDto.getTotalCnt() - orderDetailLockInternalResponseDto.getPaidCnt();
 			if (remainingCount < menuRequestDto.getMenuCount()) {
 				throw new MenuCountRequestMoreThanUnpaidException(
 					orderDetailLockInternalResponseDto.getMenuName() + "의 남은 미결제 수량 " + remainingCount + "보다 결제 요청 수량"
