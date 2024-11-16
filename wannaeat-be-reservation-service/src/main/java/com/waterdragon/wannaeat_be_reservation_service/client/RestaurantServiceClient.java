@@ -5,7 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.detail.RestaurantDetailInternalResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailIdNameImageInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailIdNameInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailTimeInternalResponseDto;
