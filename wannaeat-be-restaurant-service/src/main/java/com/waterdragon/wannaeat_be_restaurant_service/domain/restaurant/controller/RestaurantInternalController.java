@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.waterdragon.wannaeat_be_restaurant_service.client.dto.internal.response.RestaurantDetailDepositNameInternalResponseDto;
+import com.waterdragon.wannaeat_be_restaurant_service.client.dto.internal.response.RestaurantMerchantIdDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.service.MenuService;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.Restaurant;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.RestaurantStructure;
@@ -296,6 +297,38 @@ public class RestaurantInternalController {
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 식당 id로 merchantId 가져오기 API
+	 *
+	 * @param restaurantId
+	 * @return
+	 */
+	@GetMapping("/restaurants/{restaurantId}/merchant-id")
+	ResponseEntity<ResponseDto<RestaurantMerchantIdDetailInternalResponseDto>> getDetailRestaurantMerchantIdById(
+		@PathVariable(name = "restaurantId") Long restaurantId) {
+
+		RestaurantMerchantIdDetailInternalResponseDto dto = null;
+
+		Restaurant restaurant = restaurantRepository.findByRestaurantId(restaurantId)
+			.orElse(null);
+		if (restaurant != null) {
+			dto = RestaurantMerchantIdDetailInternalResponseDto.builder()
+				.restaurantId(restaurant.getRestaurantId())
+				.merchantId(restaurant.getMerchantId())
+				.depositPerMember(restaurant.getDepositPerMember())
+				.build();
+		}
+
+		ResponseDto<RestaurantMerchantIdDetailInternalResponseDto> responseDto = ResponseDto.<RestaurantMerchantIdDetailInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("해당 식당 merchantId 정보")
+			.data(dto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+
 	}
 
 }
