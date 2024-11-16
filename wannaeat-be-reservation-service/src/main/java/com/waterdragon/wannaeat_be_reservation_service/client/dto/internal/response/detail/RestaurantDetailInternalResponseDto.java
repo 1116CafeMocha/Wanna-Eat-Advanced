@@ -1,4 +1,4 @@
-package com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.detail;
+package com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;
