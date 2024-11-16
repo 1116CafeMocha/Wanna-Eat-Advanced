@@ -4,7 +4,6 @@ import { useDrop, useDrag } from "react-dnd";
 import { authClientInstance } from "@/utils/http-client.ts";
 import { v4 as uuid } from "uuid";
 import { paletteItems } from "../ItemPalette/ItemPalette.ts";
-import { useNavigate } from "react-router-dom";
 import {
   GridWrapperStyled,
   ZoomableGridWrapperStyled,
@@ -108,14 +107,18 @@ const GridCanvas = ({
   const [lastPos, setLastPos] = useState({ x: 0, y: 0 });
   const [selectedTableId, setSelectedTableId] = useState<string>("");
   const [selectedItem, setSelectedItem] = useState<Item | undefined>(undefined);
-  const [selectedTableAssignedSeats, setSelectedTableAssignedSeats] =
-    useState(1);
+  const [selectedTableAssignedSeats, setSelectedTableAssignedSeats] = useState<
+    number | undefined
+  >(undefined);
+
+  useEffect(() => {
+    console.log(currentFloor + "층 아이템이야!", itemsByFloor[currentFloor]);
+  }, [currentFloor]);
 
   useEffect(() => {
     console.log("SelectedTableId: ", selectedTableId);
   }, [selectedTableId]);
 
-  const navigate = useNavigate();
   const dispatch = useDispatch();
 
   const itemsByFloor = useSelector(
@@ -179,6 +182,8 @@ const GridCanvas = ({
               table;
 
             tableIdSet.add(tableId);
+
+            console.log(itemId);
 
             if (
               floor !== undefined &&
@@ -261,6 +266,8 @@ const GridCanvas = ({
               type="number"
               inputMode="numeric"
               placeholder="테이블 번호 입력"
+              value={selectedTableId}
+              onChange={(e) => setSelectedTableId(e.target.value)}
             />
           </label>
           <label>
@@ -268,13 +275,34 @@ const GridCanvas = ({
             <input
               id="assignedSeats"
               type="number"
-              inputMode="numeric"
-              min="1"
+              // min={1}
               placeholder="최대 수용 인원 입력"
-              value={selectedTableAssignedSeats}
-              onChange={(e) =>
-                setSelectedTableAssignedSeats(Number(e.target.value))
+              value={
+                selectedTableAssignedSeats !== undefined &&
+                selectedTableAssignedSeats > 0
+                  ? selectedTableAssignedSeats
+                  : ""
               }
+              onChange={(e) => {
+                const value = e.target.value;
+
+                if (value === "") {
+                  setSelectedTableAssignedSeats(undefined);
+                } else {
+                  const numericValue = parseInt(value, 10);
+
+                  if (numericValue >= 1) {
+                    console.log(numericValue);
+                    setSelectedTableAssignedSeats(numericValue);
+                  } else if (numericValue < 1) {
+                    console.log("1보다 작아서 1로 바꿔줄게용");
+                    setSelectedTableAssignedSeats(1);
+                  } else if (numericValue > 100) {
+                    alert("입력하신 좌석 수가 너무 커요. 다시 확인해주세요!");
+                    setSelectedTableAssignedSeats(100);
+                  }
+                }
+              }}
             />
           </label>
         </GridCanvasModalStyled>
@@ -285,32 +313,57 @@ const GridCanvas = ({
 
   useEffect(() => {
     if (selectedItem) {
-      setChildren(
-        <GridCanvasModalStyled>
-          <label>
-            테이블 번호:
-            <input
-              id="tableId"
-              type="number"
-              inputMode="numeric"
-              placeholder="테이블 번호 입력"
-            />
-          </label>
-          <label>
-            최대 수용 인원:
-            <input
-              id="assignedSeats"
-              type="number"
-              inputMode="numeric"
-              min="1"
-              placeholder="최대 수용 인원 입력"
-              value={selectedTableAssignedSeats}
-              onChange={(e) =>
-                setSelectedTableAssignedSeats(parseInt(e.target.value, 10))
-              }
-            />
-          </label>
-        </GridCanvasModalStyled>
+      dispatch(
+        setChildren(
+          <GridCanvasModalStyled>
+            <label>
+              테이블 번호:
+              <input
+                id="tableId"
+                type="number"
+                inputMode="numeric"
+                placeholder="테이블 번호 입력"
+                value={selectedTableId}
+                onChange={(e) => setSelectedTableId(e.target.value)}
+              />
+            </label>
+            <label>
+              최대 수용 인원:
+              <input
+                id="assignedSeats"
+                type="number"
+                // min={1}
+                placeholder="최대 수용 인원 입력"
+                value={
+                  selectedTableAssignedSeats !== undefined &&
+                  selectedTableAssignedSeats > 0
+                    ? selectedTableAssignedSeats
+                    : ""
+                }
+                onChange={(e) => {
+                  const value = e.target.value;
+
+                  if (value === "") {
+                    setSelectedTableAssignedSeats(undefined);
+                  } else {
+                    const numericValue = parseInt(value, 10);
+
+                    if (numericValue >= 1) {
+                      console.log(numericValue);
+                      setSelectedTableAssignedSeats(numericValue);
+                    } else if (numericValue < 1) {
+                      console.log("1보다 작아서 1로 바꿔줄게용");
+                      setSelectedTableAssignedSeats(1);
+                    } else if (numericValue > 100) {
+                      alert("입력하신 좌석 수가 너무 커요. 다시 확인해주세요!");
+                      setSelectedTableAssignedSeats(100);
+                    }
+                  }
+                }}
+              />
+            </label>
+          </GridCanvasModalStyled>
+        )
       );
     }
   }, [selectedTableId, selectedTableAssignedSeats]);
@@ -371,6 +424,9 @@ const GridCanvas = ({
         ? parseInt(assignedSeatsElement.value, 10)
         : 0;
 
+      console.log("tableId: ", tableId);
+      console.log("assignedSeats: ", assignedSeats);
+
       if (tableId < 1) {
         window.alert("1 이상의 테이블 번호를 입력해 주세요.");
         return;
@@ -383,11 +439,7 @@ const GridCanvas = ({
 
       if (tableId > 0 && tableIdSet.has(tableId)) {
         window.alert(
-          <>
-            {`${tableId}번 테이블은 이미 등록되어 있어요.`}
-            <br />
-            {`다른 번호를 입력해 주세요.`}
-          </>
+          `${tableId}번 테이블은 이미 등록되어 있어요.\n다른 번호를 입력해 주세요.`
         );
         return;
       }
@@ -517,6 +569,8 @@ const GridCanvas = ({
                 id="tableId"
                 type="number"
                 placeholder="테이블 번호 입력"
+                value={selectedTableId}
+                onChange={(e) => setSelectedTableId(e.target.value)}
               />
             </label>
             <label>
@@ -524,8 +578,34 @@ const GridCanvas = ({
               <input
                 id="assignedSeats"
                 type="number"
-                min="1"
+                // min={1}
                 placeholder="최대 수용 인원 입력"
+                value={
+                  selectedTableAssignedSeats !== undefined &&
+                  selectedTableAssignedSeats > 0
+                    ? selectedTableAssignedSeats
+                    : ""
+                }
+                onChange={(e) => {
+                  const value = e.target.value;
+
+                  if (value === "") {
+                    setSelectedTableAssignedSeats(undefined);
+                  } else {
+                    const numericValue = parseInt(value, 10);
+
+                    if (numericValue >= 1) {
+                      console.log(numericValue);
+                      setSelectedTableAssignedSeats(numericValue);
+                    } else if (numericValue < 1) {
+                      console.log("1보다 작아서 1로 바꿔줄게용");
+                      setSelectedTableAssignedSeats(1);
+                    } else if (numericValue > 100) {
+                      alert("입력하신 좌석 수가 너무 커요. 다시 확인해주세요!");
+                      setSelectedTableAssignedSeats(100);
+                    }
+                  }
+                }}
               />
             </label>
           </GridCanvasModalStyled>
@@ -678,10 +758,6 @@ const GridCanvas = ({
     dispatch(setHandleButtonClick(handleSave));
     dispatch(open());
   };
-
-  // const handleClearFloor = () => {
-  //   clearItemsByFloor(floor);
-  // }
 
   return (
     <div
