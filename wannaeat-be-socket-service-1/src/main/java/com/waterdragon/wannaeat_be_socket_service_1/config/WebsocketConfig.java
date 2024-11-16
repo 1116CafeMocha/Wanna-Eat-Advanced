@@ -17,8 +17,6 @@ public class WebsocketConfig implements WebSocketMessageBrokerConfigurer {
 	@Override
 	public void registerStompEndpoints(StompEndpointRegistry registry) {
 		registry.addEndpoint("api/public/sockets/ws")
-			.setAllowedOriginPatterns("*")
-			.setAllowedOrigins("http://localhost:3000", "null") // 원래는 URL, null
 			.withSockJS();
 
 	}
