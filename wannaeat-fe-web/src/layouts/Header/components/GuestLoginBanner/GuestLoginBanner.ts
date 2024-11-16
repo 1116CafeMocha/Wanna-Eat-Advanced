@@ -3,4 +3,9 @@ import theme from "../../../../styles/theme";
 
 export const LoginButtonStyled = styled.p`
   font-size: ${theme.fontSize.px25};
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+  &:hover {
+    transform: translateY(-2px);
+  }
 `;

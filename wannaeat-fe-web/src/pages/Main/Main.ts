@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { keyframes, css } from "styled-components";
 
 interface MultiPageContainerProps {
   pageIndex: number;
@@ -57,15 +57,35 @@ export const DotContainer = styled.div`
   transform: translateY(-50%);
 `;
 
+// 애니메이션 정의
+const pulseOnce = keyframes`
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+`;
+
 interface DotProps {
   isActive: boolean;
+  shouldAnimate: boolean;
 }
 
 export const Dot = styled.div<DotProps>`
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background-color: ${({ isActive }) =>
-    isActive ? "#000" : "#ccc"}; // 활성화된 페이지의 색상 구분
+  background-color: ${({ isActive }) => (isActive ? "#000" : "#ccc")};
   transition: background-color 0.3s;
+
+  /* 애니메이션 조건부 적용 */
+  ${({ shouldAnimate }) =>
+    shouldAnimate &&
+    css`
+      animation: ${pulseOnce} 0.6s ease;
+    `}
 `;
