@@ -3,11 +3,14 @@ package com.waterdragon.wannaeat_be_payment_service.service;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
@@ -23,17 +26,27 @@ import com.waterdragon.wannaeat_be_payment_service.client.OrderServiceClient;
 import com.waterdragon.wannaeat_be_payment_service.client.ReservationServiceClient;
 import com.waterdragon.wannaeat_be_payment_service.client.RestaurantServiceClient;
 import com.waterdragon.wannaeat_be_payment_service.client.UserServiceClient;
+import com.waterdragon.wannaeat_be_payment_service.client.dto.request.MenuNameMapInternalRequestDto;
+import com.waterdragon.wannaeat_be_payment_service.client.dto.request.OrderListLockInternalRequestDto;
+import com.waterdragon.wannaeat_be_payment_service.client.dto.request.OrderPaidCntEditInternalRequestDto;
+import com.waterdragon.wannaeat_be_payment_service.client.dto.request.OrderPaidCntEditListInternalRequestDto;
 import com.waterdragon.wannaeat_be_payment_service.client.dto.request.SsafyPaymentPasswordValidateRequestDto;
 import com.waterdragon.wannaeat_be_payment_service.client.dto.response.MenuDetailIdPriceRestaurantNameInternalResponseDto;
+import com.waterdragon.wannaeat_be_payment_service.client.dto.response.MenuNameMapInternalResponseDto;
 import com.waterdragon.wannaeat_be_payment_service.client.dto.response.OrderDetailInternalResponseDto;
+import com.waterdragon.wannaeat_be_payment_service.client.dto.response.OrderDetailLockInternalResponseDto;
+import com.waterdragon.wannaeat_be_payment_service.client.dto.response.OrderListLockInternalResponseDto;
 import com.waterdragon.wannaeat_be_payment_service.client.dto.response.ReservationDetailResponseDto;
 import com.waterdragon.wannaeat_be_payment_service.client.dto.response.ReservationIdRestaurantIdDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_payment_service.client.dto.response.RestaurantMerchantIdDetailInternalResponseDto;
+import com.waterdragon.wannaeat_be_payment_service.client.exception.error.InvalidOrderUpdateException;
 import com.waterdragon.wannaeat_be_payment_service.client.exception.error.InvalidPaymentException;
 import com.waterdragon.wannaeat_be_payment_service.client.exception.error.InvalidPriceException;
 import com.waterdragon.wannaeat_be_payment_service.client.exception.error.InvalidUserPasswordException;
 import com.waterdragon.wannaeat_be_payment_service.client.exception.error.MenuCountRequestMoreThanUnpaidException;
+import com.waterdragon.wannaeat_be_payment_service.client.exception.error.MenuNameMapNotFoundException;
 import com.waterdragon.wannaeat_be_payment_service.client.exception.error.MenuNotFoundException;
+import com.waterdragon.wannaeat_be_payment_service.client.exception.error.OrderListNotFoundException;
 import com.waterdragon.wannaeat_be_payment_service.client.exception.error.ReservationFailedException;
 import com.waterdragon.wannaeat_be_payment_service.client.exception.error.ReservationNotFoundException;
 import com.waterdragon.wannaeat_be_payment_service.client.exception.error.RestaurantNotFoundException;
@@ -146,6 +159,91 @@ public class SsafyPaymentServiceImpl implements SsafyPaymentService {
 			log.info("메뉴 아이디 : " + menuDetailIdPriceRestaurantNameInternalResponseDto.getMenuId());
 			log.info("메뉴 가격 : " + menuDetailIdPriceRestaurantNameInternalResponseDto.getMenuPrice());
 			log.info("메뉴 결제 수량 : " + menuItem.getMenuCount());
+		}
+
+		/////////////
+		
+		// 우선 결제 요청에 대한 모든 orderIds 추출
+		List<Long> orderIds = ssafyPaymentOrderRequestDto.getPaymentMenuRequestDtos().stream()
+			.map(PaymentMenuRequestDto::getOrderId)
+			.collect(Collectors.toList());
+
+		OrderListLockInternalRequestDto orderListLockInternalRequestDto =
+			OrderListLockInternalRequestDto.builder()
+				.orderIds(orderIds)
+				.build();
+		
+		// 여러 주문에 대해 PESSIMISTIC_WRITE 락을 동시에 걸기
+		// 동시 직전에 들어온 트랜잭션이 해당 주문 id에 접근하고 있다면 여기서 Lock이 걸린다.
+		// 직전 트랜잭션이 모두 수행되고 락이 풀리고, 밑에 내려가면 결제 수량 미스매칭이 나서 예외를 던지게 된다.
+		ResponseEntity<ResponseDto<OrderListLockInternalResponseDto>> orderListResponseEntity =
+			orderServiceClient.getListLockOrderByIds(orderListLockInternalRequestDto);
+		if (orderListResponseEntity == null || orderListResponseEntity.getBody() == null
+			|| orderListResponseEntity.getBody().getData() == null
+			|| orderListResponseEntity.getBody().getData().getOrderDetailLockInternalResponseDtos() == null) {
+			throw new OrderListNotFoundException("해당 주문들을 비관적으로 찾을 수 없습니다. orderIds: " + orderIds);
+		}
+		List<OrderDetailLockInternalResponseDto> orderDetailLockInternalResponseDtos =
+			orderListResponseEntity.getBody().getData().getOrderDetailLockInternalResponseDtos();
+
+		// 메뉴 id들에 대한 이름 저장 map 생성
+		Set<Long> menuIds = ssafyPaymentOrderRequestDto.getPaymentMenuRequestDtos().stream()
+			.map(PaymentMenuRequestDto::getMenuId)
+			.collect(Collectors.toSet());
+		MenuNameMapInternalRequestDto menuNameMapInternalRequestDto = MenuNameMapInternalRequestDto.builder()
+			.menuIds(menuIds)
+			.build();
+		log.info("menuNameMapInternalRequestDto : " + menuNameMapInternalRequestDto);
+		ResponseEntity<ResponseDto<MenuNameMapInternalResponseDto>> menuNameMapResponseEntity =
+			restaurantServiceClient.getMapMenuNameByIds(menuNameMapInternalRequestDto);
+		if (menuNameMapResponseEntity == null || menuNameMapResponseEntity.getBody() == null
+			|| menuNameMapResponseEntity.getBody().getData() == null
+			|| menuNameMapResponseEntity.getBody().getData().getMenuNameMap() == null) {
+			throw new MenuNameMapNotFoundException("해당 메뉴들에 해당하는 메뉴 이름 Map을 찾을 수 없습니다. menuIds: " + menuIds);
+		}
+		Map<Long, String> menuNameMap = menuNameMapResponseEntity.getBody().getData().getMenuNameMap();
+
+		// 조회한 orderDetailLockInternalResponse들을 map에다가 저장 후, 메뉴 이름 추가
+		Map<Long, OrderDetailLockInternalResponseDto> orderMap = new HashMap<>();
+		for (OrderDetailLockInternalResponseDto dto : orderDetailLockInternalResponseDtos) {
+			orderMap.put(dto.getOrderId(), dto);
+		}
+		for (Long orderId : orderMap.keySet()) {
+			OrderDetailLockInternalResponseDto orderDetailLockInternalResponseDto = orderMap.get(orderId);
+			Long menuId = orderDetailLockInternalResponseDto.getMenuId();
+			orderDetailLockInternalResponseDto.setMenuName(menuNameMap.get(menuId));
+		}
+
+		List<OrderPaidCntEditInternalRequestDto> list = new ArrayList<>();
+
+		for (PaymentMenuRequestDto menuRequestDto : ssafyPaymentOrderRequestDto.getPaymentMenuRequestDtos()) {
+			OrderDetailLockInternalResponseDto orderDetailLockInternalResponseDto =
+				orderMap.get(menuRequestDto.getOrderId());
+
+			// 결제 요청 수량 유효성 검증
+			int remainingCount =
+				orderDetailLockInternalResponseDto.getTotalCnt() - orderDetailLockInternalResponseDto.getPaidCnt();
+			if (remainingCount < menuRequestDto.getMenuCount()) {
+				throw new MenuCountRequestMoreThanUnpaidException(
+					orderDetailLockInternalResponseDto.getMenuName() + "의 남은 미결제 수량 " + remainingCount + "보다 결제 요청 수량"
+						+ menuRequestDto.getMenuCount() + "이 많습니다.");
+			}
+
+			// 결제 요청 수량 리스트에 paidCnt 차감 담기
+			OrderPaidCntEditInternalRequestDto orderPaidCntEditInternalRequestDto = OrderPaidCntEditInternalRequestDto.builder()
+				.orderId(orderDetailLockInternalResponseDto.getOrderId())
+				.paidMenuCnt(menuRequestDto.getMenuCount())
+				.build();
+			list.add(orderPaidCntEditInternalRequestDto);
+		}
+
+		OrderPaidCntEditListInternalRequestDto orderPaidCntEditListInternalRequestDto =
+			OrderPaidCntEditListInternalRequestDto.builder()
+				.orderPaidCntEditInternalRequestDtos(list)
+				.build();
+		// 결제 요청 수량 리스트만큼 paidCnt 수량 차감
+		if (!orderServiceClient.editOrderPaidCnt(orderPaidCntEditListInternalRequestDto)) {
+			throw new InvalidOrderUpdateException("주문 수량이 정상적으로 업데이트 되지 않았습니다.");
 		}
 
 		// 오늘 날짜를 "yyyyMMdd" 형식으로 변환 (예: 20240408)
