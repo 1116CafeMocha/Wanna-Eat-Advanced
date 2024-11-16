@@ -859,7 +859,17 @@ const GridItem = ({
     console.log(item);
 
     deleteTimeoutRef.current = window.setTimeout(() => {
-      dispatch(removeItem({ floor: currentFloor, itemId: item.itemId }));
+      dispatch(setModalType("alert"));
+      dispatch(setIsOneButton(false));
+      dispatch(setAlertText("배치된 아이템을 삭제하시겠습니까?"));
+      dispatch(setCancelText("취소"));
+      dispatch(setConfirmText("확인"));
+      dispatch(
+        setHandleButtonClick(() =>
+          dispatch(removeItem({ floor: currentFloor, itemId: item.itemId }))
+        )
+      );
+      dispatch(open());
     }, 2000);
     if (item.itemType === "SQUARE" || item.itemType === "ROUNDED") {
       tableIdSet.delete(item.tableId);
