@@ -49,6 +49,7 @@ const Restaurant = () => {
         <RestaurantManageButtonContainer>
           {Object.entries(restaurantManageButtonTitles).map(([key, value]) => (
             <RestaurantManageButton
+              key={value.index}
               isSelected={selectedIndex === value.index}
               onClick={() => handleRestaurnatManageButtonClick(value.index)}
             >

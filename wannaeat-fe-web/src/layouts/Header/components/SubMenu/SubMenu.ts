@@ -5,7 +5,7 @@ export const SubMenuContainer = styled.div`
   display: flex;
   position: absolute;
   flex-direction: row;
-  z-index: 1000;
+  z-index: 1;
   margin-top: 10vh;
   width: 95%;
   background: rgba(255, 255, 255, 0.9);

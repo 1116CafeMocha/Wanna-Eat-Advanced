@@ -14,6 +14,7 @@ const SettingModalContainer = styled.div`
   justify-content: space-between;
 
   box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
+  z-index: 1000;
 `;
 
 const ButtonWrapper = styled.div`

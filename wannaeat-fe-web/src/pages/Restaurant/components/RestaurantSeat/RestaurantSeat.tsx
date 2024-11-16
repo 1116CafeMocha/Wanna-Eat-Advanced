@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { RootState } from "@/stores/store.ts";
 import { useSelector } from "react-redux";
 import {
   RestaurantSeatContainer,
@@ -69,6 +70,10 @@ const RestaurantSeat = () => {
   const restaurantSize = useSelector(selectRestaurantSize);
   const restaurantFloorCnt = useSelector(selectRestaurantFloorCnt);
 
+  const reRenderPlz = useSelector(
+    (state: RootState) => state.reRenderPlz.reRender
+  );
+
   useEffect(() => {
     setFloor(restaurantFloorCnt);
   }, [restaurantFloorCnt]);
@@ -82,6 +87,10 @@ const RestaurantSeat = () => {
     setDropdownWidth("11.375rem");
     setSelectedDropdownId(1);
   }, []);
+
+  useEffect(() => {
+    setIsMyRestaurant(true);
+  }, [reRenderPlz]);
 
   const selectedTableInfo = {
     startTime: "11:30",

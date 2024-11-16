@@ -71,6 +71,9 @@ const SeatingMap: React.FC<SeatingMapProps> = ({
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const restaurantId = Number(window.localStorage.getItem("restaurantId"));
+  const reRenderPlz = useSelector(
+    (state: RootState) => state.reRenderPlz.reRender
+  );
 
   const restaurantSize = useSelector(
     (state: RootState) => state.restaurant.restaurantSize
@@ -107,6 +110,11 @@ const SeatingMap: React.FC<SeatingMapProps> = ({
       dispatch(open());
     }
   }, [reservationId, reservationStartTime, reservationEndTime]);
+
+  useEffect(() => {
+    console.log("SeatingMap 리렌더링시킬께!!!!!!!!!!!!!!!!!");
+    fetchFloorData(restaurantId);
+  }, [reRenderPlz]);
 
   const fetchFloorData = async (restaurantId: number) => {
     console.log(`요청url: /api/public/restaurants/${restaurantId}/structure`);

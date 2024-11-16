@@ -12,4 +12,5 @@ export const HeaderTabButton = styled.button`
   &:hover {
     transform: translateY(-2px);
   }
+  z-index: 1;
 `;

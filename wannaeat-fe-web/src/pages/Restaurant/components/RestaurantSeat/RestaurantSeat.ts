@@ -153,6 +153,12 @@ export const DecoratePlzStyled = styled.div`
   bottom: 0;
   width: 80%;
   height: 100%;
+
+  transition: transform 0.2s ease-in-out;
+
+  &:hover {
+    transform: scale(1.02);
+  }
 `;
 
 export const ButtonContainerStyled = styled.div`

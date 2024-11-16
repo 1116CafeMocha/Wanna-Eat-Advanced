@@ -38,6 +38,7 @@ import {
   Item,
   isCellOccupied,
 } from "@/stores/gridSlice.ts";
+import { reRenderPlz } from "@/stores/reRenderSlice.ts";
 import { RootState } from "@/stores/store";
 import store from "@/stores/store.ts";
 
@@ -49,6 +50,7 @@ interface GridCanvasProps {
   gridColumns: number;
   gridRows: number;
   floorCnt: number;
+  closeModal: () => void;
 }
 
 interface Element {
@@ -98,6 +100,7 @@ const GridCanvas = ({
   gridColumns,
   gridRows,
   floorCnt,
+  closeModal,
 }: GridCanvasProps) => {
   const [gridSize, setGridSize] = useState(50);
   const [scale, setScale] = useState(1);
@@ -541,12 +544,10 @@ const GridCanvas = ({
 
     dispatch(close());
 
-    navigate(0);
+    closeModal();
   };
 
   const handleGotoMain = () => {
-    console.log("삭제버튼 눌렸어요. ");
-
     dispatch(setModalType("alert"));
     dispatch(setIsOneButton(false));
     dispatch(setAlertText("변경 사항을 저장하지 않고 나가시겠습니까?"));
@@ -657,7 +658,8 @@ const GridCanvas = ({
       .then((response) => {
         if (response.status === 201) {
           window.alert("저장이 완료되었습니다.");
-          navigate("/manager");
+          dispatch(reRenderPlz());
+          closeModal();
         }
       })
       .catch((error) => {

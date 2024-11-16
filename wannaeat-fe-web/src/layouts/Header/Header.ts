@@ -11,7 +11,7 @@ export const HeaderStyled = styled.div`
   padding: 0 5%;
   display: flex;
   align-items: center;
-  z-index: 1000;
+  z-index: 500;
 `;
 
 export const LogoStyled = styled.p<{ fontSize?: string }>`
