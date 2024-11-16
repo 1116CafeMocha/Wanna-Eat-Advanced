@@ -11,6 +11,7 @@ import com.waterdragon.wannaeat_be_payment_service.client.dto.request.MenuNameMa
 import com.waterdragon.wannaeat_be_payment_service.client.dto.response.MenuDetailIdPriceRestaurantNameInternalResponseDto;
 import com.waterdragon.wannaeat_be_payment_service.client.dto.response.MenuNameMapInternalResponseDto;
 import com.waterdragon.wannaeat_be_payment_service.client.dto.response.RestaurantDetailDepositNameInternalResponseDto;
+import com.waterdragon.wannaeat_be_payment_service.client.dto.response.RestaurantMerchantIdDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_payment_service.dto.response.ResponseDto;
 
 import jakarta.validation.Valid;
@@ -28,5 +29,9 @@ public interface RestaurantServiceClient {
 
 	@GetMapping("/internal/restaurants/{restaurantId}/deposit-name")
 	ResponseEntity<ResponseDto<RestaurantDetailDepositNameInternalResponseDto>> getDetailDepositNameById(
+		@PathVariable(name = "restaurantId") Long restaurantId);
+
+	@GetMapping("/internal/restaurants/{restaurantId}/merchant-id")
+	ResponseEntity<ResponseDto<RestaurantMerchantIdDetailInternalResponseDto>> getDetailRestaurantMerchantIdById(
 		@PathVariable(name = "restaurantId") Long restaurantId);
 }
