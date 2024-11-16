@@ -14,7 +14,8 @@ public class CustomOAuth2AuthorizationRequestResolver implements OAuth2Authoriza
 	private final DefaultOAuth2AuthorizationRequestResolver defaultResolver;
 
 	public CustomOAuth2AuthorizationRequestResolver(ClientRegistrationRepository clientRegistrationRepository) {
-		this.defaultResolver = new DefaultOAuth2AuthorizationRequestResolver(clientRegistrationRepository, "/api/public/users/oauth2/authorization");
+		this.defaultResolver = new DefaultOAuth2AuthorizationRequestResolver(clientRegistrationRepository,
+			"/api/public/users/oauth2/authorization");
 	}
 
 	@Override
@@ -29,7 +30,8 @@ public class CustomOAuth2AuthorizationRequestResolver implements OAuth2Authoriza
 		return customizeAuthorizationRequest(request, authorizationRequest);
 	}
 
-	private OAuth2AuthorizationRequest customizeAuthorizationRequest(HttpServletRequest request, OAuth2AuthorizationRequest authorizationRequest) {
+	private OAuth2AuthorizationRequest customizeAuthorizationRequest(HttpServletRequest request,
+		OAuth2AuthorizationRequest authorizationRequest) {
 		if (authorizationRequest == null) {
 			return null;
 		}
