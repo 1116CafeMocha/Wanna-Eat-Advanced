@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import com.waterdragon.wannaeat_be_payment_service.client.exception.error.InvalidOrderUpdateException;
 import com.waterdragon.wannaeat_be_payment_service.client.exception.error.InvalidPaymentException;
 import com.waterdragon.wannaeat_be_payment_service.client.exception.error.InvalidPriceException;
+import com.waterdragon.wannaeat_be_payment_service.client.exception.error.InvalidUserPasswordException;
 import com.waterdragon.wannaeat_be_payment_service.client.exception.error.MenuCountRequestMoreThanUnpaidException;
 import com.waterdragon.wannaeat_be_payment_service.client.exception.error.MenuNameMapNotFoundException;
 import com.waterdragon.wannaeat_be_payment_service.client.exception.error.MenuNotFoundException;
@@ -132,5 +133,15 @@ public class FeignExceptionHandler {
 		ex.printStackTrace();
 		ErrorResponseDto error = new ErrorResponseDto("Reservation Failed Exception", ex.getMessage());
 		return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
+	}
+
+	// 싸피페이 비밀번호 틀림
+	@ExceptionHandler(InvalidUserPasswordException.class)
+	public final ResponseEntity<ErrorResponseDto> handleInvalidUserPasswordException(
+		InvalidUserPasswordException ex) {
+		log.error("Invalid User Password Exception : {}", ex.getMessage(), ex);
+		ex.printStackTrace();
+		ErrorResponseDto error = new ErrorResponseDto("Invalid User Password Exception", ex.getMessage());
+		return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
 	}
 }
