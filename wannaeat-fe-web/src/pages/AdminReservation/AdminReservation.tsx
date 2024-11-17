@@ -34,7 +34,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchReservationByDay } from "@/stores/reservationSlice";
 import { RootState, AppDispatch } from "@/stores/store";
 import { selectRestaurantId } from "@/stores/userSlice";
-import { getReservationInfoByMonth } from "@/api/reservation/reservation";
+import { getMonthReservations } from "@/api/reservation/reservation";
 interface Reservation {
   reservationId: number;
   userName: string;
@@ -48,9 +48,18 @@ type ValuePiece = Date | null;
 
 type Value = ValuePiece | [ValuePiece, ValuePiece];
 
+interface ReservationCount {
+  [date: string]: {
+    reserved: number;
+    cancelled: number;
+  };
+}
+
 const AdminReservation: React.FC = () => {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
-  const [reservationCount, setReservationCount] = useState({});
+  const [reservationCount, setReservationCount] = useState<ReservationCount>(
+    {}
+  );
   const [filter, setFilter] = useState<string>("전체");
   const [page, setPage] = useState<number>(0);
   const navigate = useNavigate();
@@ -111,18 +120,23 @@ const AdminReservation: React.FC = () => {
       return true; // "전체" 필터일 경우
     }) || [];
 
-  const fetchReservationInfo = async (year, month) => {
-    const result = await getReservationInfoByMonth(year, month);
+  const fetchReservationInfo = async (year: number, month: number) => {
+    const result = await getMonthReservations(year, month);
+    console.log("result", result);
+
     if (result.status !== 200) {
       console.log("예약 조회 실패");
       return;
     }
-    console.log("result", result);
     setReservationCount(result.data.data.reservationCounts);
   };
 
   // 달력이 바뀔 때 호출되는 함수
-  const handleMonthChange = ({ activeStartDate }) => {
+  const handleMonthChange = ({
+    activeStartDate,
+  }: {
+    activeStartDate: Date | null;
+  }) => {
     const newYear = moment(activeStartDate).year();
     const newMonth = moment(activeStartDate).month() + 1;
 
@@ -177,7 +191,7 @@ const AdminReservation: React.FC = () => {
   };
 
   // 달력의 각 날짜에 들어갈 content
-  const addContent = ({ date }) => {
+  const addContent = ({ date }: { date: Date }) => {
     const contents = [];
     // date(각 날짜)가  리스트의 날짜와 일치하면 해당 컨텐츠(이모티콘) 추가
     if (
