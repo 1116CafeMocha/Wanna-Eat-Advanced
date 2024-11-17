@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.waterdragon.wannaeat_be_statistic_service.client.UserServiceClient;
 import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.MainStatisticResponseDto;
+import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.PeekAndRevenueStatisticResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.PeekStatisticResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.ReservationCountStatisticResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.RevenueStatisticResponseDto;
@@ -147,6 +148,57 @@ public class StatisticController {
 			.status(HttpStatus.OK.value())
 			.message("월별 매출 통계 데이터.")
 			.data(revenueStatisticResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 월별 피크, 매출 통계를 조회하는 API
+	 *
+	 * @param year 검색 연도
+	 * @param month 검색 월
+	 * @return 월별 매출 통계
+	 */
+	@Operation(summary = "월별 피크, 매출 통계 조회 API")
+	@GetMapping("/statistics/restaurants/month")
+	public ResponseEntity<ResponseDto<PeekAndRevenueStatisticResponseDto>> getStatisticsByPeekAndRevenue(
+		@RequestParam("year") int year,
+		@RequestParam("month") int month,
+		@RequestHeader(name = "userId") Long userId) {
+
+		statisticService.validateUserRoleByUserId(userId);
+		Long restaurantId = statisticService.getRestaurantIdByUserId(userId);
+
+		LocalDate currentDate = LocalDate.now();
+
+		// 입력받은 year와 month를 LocalDate로 변환 (해당 월의 1일로 설정)
+		LocalDate inputDate = LocalDate.of(year, month, 1);
+
+		// 입력 날짜가 현재 연월보다 미래인지 확인
+		if (inputDate.isAfter(currentDate.withDayOfMonth(1))) {
+			throw new InvalidFilterTimeSequenceException("검색 연월은 현재보다 뒤일 수 없습니다.");
+		}
+
+		PeekStatisticResponseDto peekStatistic = statisticService.getStatisticsByPeek(restaurantId, year,
+			month);
+
+		RevenueStatisticResponseDto revenueStatistic = statisticService.getStatisticsByRevenue(restaurantId,
+			year, month);
+
+		PeekAndRevenueStatisticResponseDto peekAndRevenueStatisticResponseDto = PeekAndRevenueStatisticResponseDto.builder()
+			.dayStatistics(peekStatistic.getDayStatistics())
+			.hourStatistics(peekStatistic.getHourStatistics())
+			.turnoverRate(peekStatistic.getTurnoverRate())
+			.averageUsageTime(peekStatistic.getAverageUsageTime())
+			.totalRevenue(revenueStatistic.getTotalRevenue())
+			.revenues(revenueStatistic.getRevenues())
+			.build();
+
+		ResponseDto<PeekAndRevenueStatisticResponseDto> responseDto = ResponseDto.<PeekAndRevenueStatisticResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("월별 피크, 매출 통계 데이터.")
+			.data(peekAndRevenueStatisticResponseDto)
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
