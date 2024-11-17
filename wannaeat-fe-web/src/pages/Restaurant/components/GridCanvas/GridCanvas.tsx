@@ -371,7 +371,7 @@ const GridCanvas = ({
   useEffect(() => {
     if (selectedItem) {
       setSelectedTableId(String(selectedItem.tableId) || "");
-      setSelectedTableAssignedSeats(selectedItem.assignedSeats || 1);
+      setSelectedTableAssignedSeats(selectedItem.assignedSeats || 2);
     }
   }, [selectedItem]);
 
