@@ -81,6 +81,7 @@ public class ReservationController {
 				urlValidationResponseDto.getReservationParticipantId().toString());
 			cookie.setMaxAge(7 * 24 * 60 * 60); // 유효기간 7일
 			cookie.setPath("/"); // 쿠키 경로 설정
+			cookie.setSecure(true); // 쿠키 secure
 			response.addCookie(cookie);
 		}
 
