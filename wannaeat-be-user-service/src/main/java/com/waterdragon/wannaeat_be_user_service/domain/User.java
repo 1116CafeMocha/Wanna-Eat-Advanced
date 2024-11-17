@@ -1,5 +1,6 @@
 package com.waterdragon.wannaeat_be_user_service.domain;
 
+import com.waterdragon.wannaeat_be_user_service.domain.enums.Gender;
 import com.waterdragon.wannaeat_be_user_service.domain.enums.Role;
 import com.waterdragon.wannaeat_be_user_service.domain.enums.SocialType;
 import com.waterdragon.wannaeat_be_user_service.dto.external.request.UserNicknameEditRequestDto;
@@ -54,6 +55,13 @@ public class User {
 	@Column(name = "social_type", nullable = false)
 	private SocialType socialType;
 
+	@Enumerated(EnumType.STRING)
+	@Column(name = "gender")
+	private Gender gender;
+
+	@Column(name = "birth_year")
+	private Integer birthYear;
+
 	@Column(name = "deleted", nullable = false)
 	private boolean deleted = Boolean.FALSE;
 
@@ -64,6 +72,8 @@ public class User {
 		this.nickname = userSignupRequestDto.getNickname();
 		this.phone = userSignupRequestDto.getPhone();
 		this.role = userSignupRequestDto.getRole();
+		this.gender = userSignupRequestDto.getGender();
+		this.birthYear = userSignupRequestDto.getBirthYear();
 	}
 
 	public void editNickname(UserNicknameEditRequestDto userEditRequestDto) {
