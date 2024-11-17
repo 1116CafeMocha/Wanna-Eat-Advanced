@@ -20,6 +20,7 @@ import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.respo
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.ReservationIdDetailLockInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.ReservationIdRestaurantIdDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.ReservationReservationParticipantInternalResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.ReservationShareDataDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.Reservation;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.ReservationParticipant;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.ReservationTable;
@@ -441,6 +442,39 @@ public class ReservationInternalController {
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 
+	}
+
+	/**
+	 * share data 정보 불러오기
+	 * 
+	 * @param reservationUrl
+	 * @return
+	 */
+	@GetMapping("/reservations/{reservationUrl}/share-data")
+	ResponseEntity<ResponseDto<ReservationShareDataDetailInternalResponseDto>> getDetailReservationShareDataByUrl(
+		@PathVariable(name = "reservationUrl") String reservationUrl) {
+
+		ReservationShareDataDetailInternalResponseDto dto = null;
+		Reservation reservation = reservationRepository.findByReservationUrl(reservationUrl)
+			.orElse(null);
+
+		if (reservation != null) {
+			dto = ReservationShareDataDetailInternalResponseDto.builder()
+				.reservationId(reservation.getReservationId())
+				.reservationDate(reservation.getReservationDate())
+				.restaurantId(reservation.getRestaurantId())
+				.startTime(reservation.getStartTime())
+				.endTime(reservation.getEndTime())
+				.build();
+		}
+
+		ResponseDto<ReservationShareDataDetailInternalResponseDto> responseDto = ResponseDto.<ReservationShareDataDetailInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("share data 정보")
+			.data(dto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
 }
