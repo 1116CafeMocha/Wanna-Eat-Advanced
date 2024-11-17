@@ -1,5 +1,6 @@
 package com.waterdragon.wannaeat_be_user_service.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -20,4 +21,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
 	Optional<User> findByNickname(String nickname);
 
 	Optional<User> findByPhoneAndSocialTypeAndDeletedFalse(String phone, SocialType socialType);
+
+	List<User> findByUserIdIn(List<Long> userIds);
+
 }
