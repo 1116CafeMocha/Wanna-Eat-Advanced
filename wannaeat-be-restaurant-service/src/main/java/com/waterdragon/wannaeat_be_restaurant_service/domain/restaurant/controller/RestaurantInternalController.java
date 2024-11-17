@@ -18,6 +18,7 @@ import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.R
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.RestaurantStructure;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.domain.Table;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.detail.RestaurantDetailInternalResponseDto;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.detail.RestaurantDetailQrInfoInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.detail.RestaurantDetailUserIdInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.request.detail.RestaurantDetailTimeInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.request.list.RestaurantListMenuNameImageInternalRequestDto;
@@ -330,6 +331,25 @@ public class RestaurantInternalController {
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 
+	}
+
+	/**
+	 * 매장 id로 영업 정보를 받아오는 API
+	 * @param restaurantId 매장 id
+	 * @return 매장 영업 정보
+	 */
+	@GetMapping("/restaurants/{restaurantId}/qr")
+	ResponseEntity<ResponseDto<RestaurantDetailQrInfoInternalResponseDto>> getRestaurantQrInfoByRestaurantId(
+		@PathVariable(name = "restaurantId") Long restaurantId){
+		RestaurantDetailQrInfoInternalResponseDto restaurantDetailQrInfoInternalResponseDto = restaurantService.getRestaurantQrInfo(restaurantId);
+
+		ResponseDto<RestaurantDetailQrInfoInternalResponseDto> responseDto = ResponseDto.<RestaurantDetailQrInfoInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("매장 영업 정보")
+			.data(restaurantDetailQrInfoInternalResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
 
 }

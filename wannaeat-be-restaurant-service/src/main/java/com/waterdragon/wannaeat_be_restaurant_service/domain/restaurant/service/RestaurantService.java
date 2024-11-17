@@ -12,6 +12,7 @@ import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.exte
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.response.list.RestaurantCategoryListResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.response.list.RestaurantMapListResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.detail.RestaurantDetailInternalResponseDto;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.detail.RestaurantDetailQrInfoInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.request.detail.RestaurantDetailTimeInternalResponseDto;
 
 public interface RestaurantService {
@@ -32,4 +33,5 @@ public interface RestaurantService {
 
 	RestaurantDetailInternalResponseDto getRestaurantDetailByIdWithLock(Long restaurantId);
 
+	RestaurantDetailQrInfoInternalResponseDto getRestaurantQrInfo(Long restaurantId);
 }
