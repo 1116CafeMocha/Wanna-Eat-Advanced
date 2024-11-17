@@ -6,7 +6,6 @@ import { Stomp } from '@stomp/stompjs';
 import SockJS from 'sockjs-client';
 import theme from '../../../../style/common/theme.js';
 import DeleteIcon from 'assets/icons/order/delete.svg';
-import OrderCartBox from 'component/customer/order/OrderCartBox/OrderCartBox.jsx';
 import useHeaderStore from 'stores/common/useHeaderStore';
 import useOrderStore from 'stores/customer/useOrderStore';
 import { getOrderData } from 'api/customer/socket.js';
