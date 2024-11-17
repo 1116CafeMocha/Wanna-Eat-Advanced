@@ -4,7 +4,7 @@ import { socketClient } from 'utils/http-client';
 export const getChatlist = async (reservationUrl, chatPage, chatSize) => {
   try {
     const result = await socketClient.get(
-      `/api/public/share-data/${reservationUrl}?chatPage=${chatPage}&chatSize=${chatSize}`
+      `/api/public/sockets/share-data/${reservationUrl}?chatPage=${chatPage}&chatSize=${chatSize}`
     );
     if (result && result.data) {
       console.log('채팅 데이터 :', result.data);
@@ -22,7 +22,7 @@ export const getChatlist = async (reservationUrl, chatPage, chatSize) => {
 export const getChats = async (reservationUrl, chatPage, chatSize) => {
   return await socketClient
     .get(
-      '/api/public/chats/' +
+      '/api/public/sockets/chats/' +
         reservationUrl +
         `?chatPage=${chatPage}&chatSize=${chatSize}`
     )

@@ -170,6 +170,7 @@ const OrderMainPage = () => {
 
       setAllOrdersInfo(allOrdersInfo ? allOrdersInfo : []);
 
+      if (!allOrdersInfo) return;
       const totalData = allOrdersInfo.data;
 
       // 예약 상태 업데이트
