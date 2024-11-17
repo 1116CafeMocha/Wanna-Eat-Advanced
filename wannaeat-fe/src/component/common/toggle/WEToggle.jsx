@@ -7,7 +7,7 @@ import {
   ToggleBackground,
 } from './WEToggle';
 
-const WEToggle = ({ isOn, setIsOn }) => {
+const WEToggle = ({ isOn, setIsOn, left, right }) => {
   // const [isOn, setIsOn] = useState(false);
 
   const handleClickToggle = () => {
@@ -17,10 +17,10 @@ const WEToggle = ({ isOn, setIsOn }) => {
   return (
     <ToggleContainer onClick={handleClickToggle} isOn={isOn}>
       <ToggleBackground isOn={isOn}>
-        <ToggleText isOn={isOn}>{isOn ? '사장님' : '손님'}</ToggleText>
+        <ToggleText isOn={isOn}>{isOn ? left : right}</ToggleText>
       </ToggleBackground>
       <ToggleCircle isOn={isOn}>
-        <ToggleCircleText>{isOn ? '손님' : '사장님'}</ToggleCircleText>
+        <ToggleCircleText>{isOn ? right : left}</ToggleCircleText>
       </ToggleCircle>
     </ToggleContainer>
   );
