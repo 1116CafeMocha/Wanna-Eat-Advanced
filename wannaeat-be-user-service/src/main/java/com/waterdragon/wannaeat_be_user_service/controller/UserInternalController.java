@@ -149,7 +149,8 @@ public class UserInternalController {
 	ResponseEntity<ResponseDto<UserListGenderAndAgeStatisticInternalResponseDto>> getUserGenderAndAgesByUserIds(
 		@RequestBody UserListGenderAndAgeStatisticInternalRequestDto userListGenderAndAgeStatisticInternalRequestDto) {
 
-		UserListGenderAndAgeStatisticInternalResponseDto userListGenderAndAgeStatisticInternalResponseDto = userService.getListGenderAndAgeStatistic(userListGenderAndAgeStatisticInternalRequestDto.getUserIds());
+		UserListGenderAndAgeStatisticInternalResponseDto userListGenderAndAgeStatisticInternalResponseDto = userService.getListGenderAndAgeStatistic(
+			userListGenderAndAgeStatisticInternalRequestDto.getUserIds());
 
 		ResponseDto<UserListGenderAndAgeStatisticInternalResponseDto> responseDto = ResponseDto.<UserListGenderAndAgeStatisticInternalResponseDto>builder()
 			.status(HttpStatus.OK.value())
@@ -159,7 +160,5 @@ public class UserInternalController {
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
-
-
 
 }
