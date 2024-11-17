@@ -48,7 +48,7 @@ public class SocketController {
 		@RequestParam(name = "chatPage", required = false) Long chatPage,
 		@RequestParam(name = "chatSize", required = false) Long chatSize) {
 
-		ShareDataResponseDto shareDataResponseDto = socketService.getShareData(reservationUrl, chatPage, chatSize);
+		ShareDataResponseDto shareDataResponseDto = socketService.getShareData(reservationUrl, chatSize, chatPage);
 		ResponseDto<ShareDataResponseDto> responseDto = ResponseDto.<ShareDataResponseDto>builder()
 			.status(HttpStatus.OK.value())
 			.message("해당 공유예약 url의 모든 정보가 성공적으로 조회되었습니다.")
