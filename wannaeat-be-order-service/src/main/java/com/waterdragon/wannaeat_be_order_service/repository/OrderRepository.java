@@ -24,4 +24,10 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 	@Lock(LockModeType.PESSIMISTIC_WRITE)
 	@Query("SELECT o FROM Order o WHERE o.orderId IN :orderIds")
 	List<Order> findByOrderIdsWithLock(@Param("orderIds") List<Long> orderIds);
+
+	Optional<Order> findByReservationIdAndReservationParticipantIdAndMenuId(
+		Long reservationId,
+		Long reservationParticipantId,
+		Long menuId
+	);
 }
