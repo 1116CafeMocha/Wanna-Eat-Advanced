@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.request.OrderListLockInternalRequestDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.request.OrderPaidCntEditListInternalRequestDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.request.OrderRegisterInternalRequestDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderBillListInternalResponseDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderListLockInternalResponseDto;
 import com.waterdragon.wannaeat_be_order_service.domain.Order;
@@ -129,6 +131,67 @@ public class OrderInternalController {
 		@Valid @RequestBody OrderPaidCntEditListInternalRequestDto orderPaidCntEditListInternalRequestDto) {
 
 		return orderService.editOrderPaidCnt(orderPaidCntEditListInternalRequestDto);
+	}
+
+	/**
+	 * 예약 id에 해당하는 예약의 모든 주문서 목록 가져오기 API
+	 *
+	 * @param reservationId
+	 * @return
+	 */
+	@GetMapping("/orders/reservation-ids/{reservationId}")
+	ResponseEntity<ResponseDto<OrderBillListInternalResponseDto>> getListOrderBillByReservationId(
+		@PathVariable(name = "reservationId") Long reservationId) {
+
+		OrderBillListInternalResponseDto orderBillListInternalResponseDto =
+			orderService.getListOrderBillByReservationId(reservationId);
+
+		ResponseDto<OrderBillListInternalResponseDto> responseDto = ResponseDto.<OrderBillListInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("해당 예약의 주문들이 성공적으로 조회되었습니다.")
+			.data(orderBillListInternalResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+
+	}
+
+	/**
+	 * 주문 넣기 (장바구니 -> 주문)
+	 *
+	 * @param orderRegisterInternalRequestDto
+	 * @return
+	 */
+	@PostMapping("/orders/register")
+	boolean registerOrder(OrderRegisterInternalRequestDto orderRegisterInternalRequestDto) {
+
+		Optional<Order> existingOrderOpt = orderRepository.findByReservationIdAndReservationParticipantIdAndMenuId(
+			orderRegisterInternalRequestDto.getReservationId(),
+			orderRegisterInternalRequestDto.getReservationParticipantId(),
+			orderRegisterInternalRequestDto.getMenuId()
+		);
+
+		Order order = null;
+		if (existingOrderOpt.isPresent()) {
+			order = existingOrderOpt.get();
+			order.updateTotalCnt(orderRegisterInternalRequestDto.getTotalCnt());
+		} else {
+			// 주문이 없다면 새로 생성
+			order = Order.builder()
+				.reservationId(orderRegisterInternalRequestDto.getReservationId())
+				.menuId(orderRegisterInternalRequestDto.getMenuId())
+				.reservationParticipantId(orderRegisterInternalRequestDto.getReservationParticipantId())
+				.totalCnt(orderRegisterInternalRequestDto.getTotalCnt())
+				.prepareRequestCnt(orderRegisterInternalRequestDto.isPrepareRequest() ? orderRegisterInternalRequestDto.getTotalCnt() : 0)
+				.servedCnt(0)
+				.paidCnt(0)
+				.build();
+		}
+
+		// 주문 저장
+		orderRepository.save(order);
+
+		return true;
 	}
 
 }
