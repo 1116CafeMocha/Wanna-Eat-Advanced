@@ -176,7 +176,9 @@ const MainPage = () => {
   const fetchMainData = async () => {
     setIsRotating(true);
     try {
-      const response = await authClientInstance.get(`/api/users/restaurants`);
+      const response = await authClientInstance.get(
+        `/api/reservations/users/restaurants`
+      );
 
       const data = response.data.data;
       setPastReservationCnt(data.pastReservationCount);
