@@ -10,7 +10,7 @@ export const checkNickname = async (nickname) => {
 
 // 인증코드 전송(변경 완)
 export const sendCode = async (phoneNumber, socialType) => {
-  return await authClientInstance
+  return await clientInstance
     .post('/api/public/users/send-code', {
       socialType: socialType,
       phone: phoneNumber,
