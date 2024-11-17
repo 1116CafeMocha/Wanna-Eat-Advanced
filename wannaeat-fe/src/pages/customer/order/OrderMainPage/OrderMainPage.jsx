@@ -133,7 +133,7 @@ const OrderMainPage = () => {
   const handleCopyButtonClick = () => {
     showAlert('초대 링크가 복사되었습니다.');
     navigator.clipboard.writeText(
-      'http://localhost:3000/customer/order/' + reservationUrl
+      process.env.REACT_APP_CLIENT_URL + '/customer/order/' + reservationUrl
     );
   };
 
@@ -316,7 +316,7 @@ const OrderMainPage = () => {
       return await new Promise((resolve, reject) => {
         console.log('reservationUrl', reservationUrl);
         const socket = new SockJS(
-          `https://k11b308.p.ssafy.io/api/public/sockets/ws`
+          `${process.env.REACT_APP_REST_API_URL}/api/public/sockets/ws`
         );
         const client = Stomp.over(socket);
         client.connect(
@@ -698,22 +698,23 @@ const OrderMainPage = () => {
                     <br />
                   </div>
                 ))}
-                <TotalPriceDiv>
-                  <TotalPriceP>
-                    총: {allTotalPrice.toLocaleString('ko-KR')} 원
-                  </TotalPriceP>
-                </TotalPriceDiv>
               </MenuWrapper>
             </MenuDiv>
+          </div>
+          <ButtonWrapper>
             <TopBox>
               <MenuContainer>
                 <TotalMenuP>
                   총 메뉴 {activeTab === 0 ? allTotalCnt : myTotalCnt}개
                 </TotalMenuP>
               </MenuContainer>
+              <TotalPriceDiv>
+                <TotalPriceP>
+                  총: {allTotalPrice.toLocaleString('ko-KR')} 원
+                </TotalPriceP>
+              </TotalPriceDiv>
             </TopBox>
-          </div>
-          <ButtonWrapper>
+
             <WEButton
               size="long"
               outlined="true"
