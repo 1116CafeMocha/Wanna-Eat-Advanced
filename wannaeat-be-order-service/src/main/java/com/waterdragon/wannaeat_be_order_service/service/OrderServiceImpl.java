@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -19,9 +18,13 @@ import com.waterdragon.wannaeat_be_order_service.client.dto.internal.request.Ord
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.request.OrderPaidCntEditInternalRequestDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.request.OrderPaidCntEditListInternalRequestDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.MenuDetailNameInternalResponseDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderBillDetailInternalResponseDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderBillListInternalResponseDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderDetailLockInternalResponseDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderListLockInternalResponseDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderMenuDetailInternalResponseDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderParticipantDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.ReservationDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.UserDetailIdNameInternalResponseDto;
 import com.waterdragon.wannaeat_be_order_service.domain.Order;
@@ -314,6 +317,55 @@ public class OrderServiceImpl implements OrderService {
 		}
 
 		return true;
+	}
+
+	/**
+	 * 예약 id에 해당하는 예약의 주문서 목록 가져오기 메서드
+	 * 
+	 * @param reservationId
+	 * @return
+	 */
+	@Override
+	public OrderBillListInternalResponseDto getListOrderBillByReservationId(Long reservationId) {
+
+		List<Order> orders = orderRepository.findAllByReservationId(reservationId);
+		List<OrderBillDetailInternalResponseDto> orderBillDetailInternalResponseDtos = new ArrayList<>();
+
+		for (Order order : orders) {
+			ResponseEntity<ResponseDto<OrderParticipantDetailInternalResponseDto>> orderParticipantResponseEntity =
+				reservationServiceClient.getDetailOrderParticipantById(order.getReservationParticipantId());
+			if (orderParticipantResponseEntity == null || orderParticipantResponseEntity.getBody() == null
+			|| orderParticipantResponseEntity.getBody().getData() == null) {
+				return null;
+			}
+
+			ResponseEntity<ResponseDto<OrderMenuDetailInternalResponseDto>> orderMenuResponseEntity =
+				restaurantServiceClient.getDetailOrderMenuById(order.getMenuId());
+			if (orderMenuResponseEntity == null || orderMenuResponseEntity.getBody() == null
+				|| orderMenuResponseEntity.getBody().getData() == null) {
+				return null;
+			}
+
+			OrderBillDetailInternalResponseDto orderBillDetailInternalResponseDto = OrderBillDetailInternalResponseDto.builder()
+				.orderId(order.getOrderId())
+				.reservationId(order.getReservationId())
+				.menuId(order.getMenuId())
+				.menuName(orderMenuResponseEntity.getBody().getData().getName())
+				.menuPrice(orderMenuResponseEntity.getBody().getData().getPrice())
+				.menuImage(orderMenuResponseEntity.getBody().getData().getImage())
+				.reservationParticipantId(order.getReservationParticipantId())
+				.reservationParticipantNickname(orderParticipantResponseEntity.getBody().getData().getReservationParticipantNickname())
+				.totalCnt(order.getTotalCnt())
+				.paidCnt(order.getPaidCnt())
+				.build();
+
+			orderBillDetailInternalResponseDtos.add(orderBillDetailInternalResponseDto);
+
+		}
+
+		return OrderBillListInternalResponseDto.builder()
+			.orderBillDetailInternalResponseDtos(orderBillDetailInternalResponseDtos)
+			.build();
 	}
 
 }
