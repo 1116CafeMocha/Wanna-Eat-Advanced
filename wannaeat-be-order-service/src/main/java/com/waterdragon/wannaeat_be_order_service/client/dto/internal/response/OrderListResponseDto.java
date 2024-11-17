@@ -7,7 +7,7 @@ import lombok.Getter;
 
 @Getter
 @Builder
-public class OrderBillListInternalResponseDto {
+public class OrderListResponseDto {
 
-	List<OrderBillDetailInternalResponseDto> orderBillDetailInternalResponseDtos;
+	List<OrderDetailResponseDto> orderDetailResponseDtos;
 }

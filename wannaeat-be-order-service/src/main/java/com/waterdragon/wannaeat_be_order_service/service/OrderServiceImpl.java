@@ -18,8 +18,8 @@ import com.waterdragon.wannaeat_be_order_service.client.dto.internal.request.Ord
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.request.OrderPaidCntEditInternalRequestDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.request.OrderPaidCntEditListInternalRequestDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.MenuDetailNameInternalResponseDto;
-import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderBillDetailInternalResponseDto;
-import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderBillListInternalResponseDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderDetailResponseDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderListResponseDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderDetailLockInternalResponseDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderListLockInternalResponseDto;
@@ -326,10 +326,10 @@ public class OrderServiceImpl implements OrderService {
 	 * @return
 	 */
 	@Override
-	public OrderBillListInternalResponseDto getListOrderBillByReservationId(Long reservationId) {
+	public OrderListResponseDto getListOrderBillByReservationId(Long reservationId) {
 
 		List<Order> orders = orderRepository.findAllByReservationId(reservationId);
-		List<OrderBillDetailInternalResponseDto> orderBillDetailInternalResponseDtos = new ArrayList<>();
+		List<OrderDetailResponseDto> orderDetailResponseDtos = new ArrayList<>();
 
 		for (Order order : orders) {
 			ResponseEntity<ResponseDto<OrderParticipantDetailInternalResponseDto>> orderParticipantResponseEntity =
@@ -346,7 +346,7 @@ public class OrderServiceImpl implements OrderService {
 				return null;
 			}
 
-			OrderBillDetailInternalResponseDto orderBillDetailInternalResponseDto = OrderBillDetailInternalResponseDto.builder()
+			OrderDetailResponseDto orderDetailResponseDto = OrderDetailResponseDto.builder()
 				.orderId(order.getOrderId())
 				.reservationId(order.getReservationId())
 				.menuId(order.getMenuId())
@@ -359,12 +359,12 @@ public class OrderServiceImpl implements OrderService {
 				.paidCnt(order.getPaidCnt())
 				.build();
 
-			orderBillDetailInternalResponseDtos.add(orderBillDetailInternalResponseDto);
+			orderDetailResponseDtos.add(orderDetailResponseDto);
 
 		}
 
-		return OrderBillListInternalResponseDto.builder()
-			.orderBillDetailInternalResponseDtos(orderBillDetailInternalResponseDtos)
+		return OrderListResponseDto.builder()
+			.orderDetailResponseDtos(orderDetailResponseDtos)
 			.build();
 	}
 
