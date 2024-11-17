@@ -143,6 +143,7 @@ export const ReservationDetailButton = styled.button`
     background-color: ${theme.color.primary};
     color: white;
   }
+  margin-top: 50px;
 `;
 
 export const DecoratePlzStyled = styled.div`

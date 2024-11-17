@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { RootState } from "@/stores/store.ts";
+import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { authClientInstance } from "@/utils/http-client.ts";
 import { AxiosError } from "axios";
@@ -18,7 +19,6 @@ import {
   ReservationDetailContainer,
   ReservationDetail,
   ReservationDetailImage,
-  PayPriceWrapper,
   ReservationDetailText,
   ReservationPriceContainer,
   ReservationDetailButton,
@@ -99,6 +99,8 @@ const RestaurantSeat = () => {
   const reRenderPlz = useSelector(
     (state: RootState) => state.reRenderPlz.reRender
   );
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     setFloor(restaurantFloorCnt);
@@ -275,6 +277,10 @@ const RestaurantSeat = () => {
     setReservationDetails(details);
   };
 
+  const handleGoDetail = () => {
+    navigate(`/reservation/detail/${reservationDetails?.reservationId}`);
+  };
+
   return (
     <RestaurantSeatContainer>
       {!isMyRestaurant && (
@@ -329,10 +335,7 @@ const RestaurantSeat = () => {
                   ))}
                 </ReservationDetailContainer>
                 <ReservationPriceContainer>
-                  <PayPriceWrapper>
-                    결제 금액 ₩ {selectedTableInfo.payPrice.toLocaleString()}
-                  </PayPriceWrapper>
-                  <ReservationDetailButton>
+                  <ReservationDetailButton onClick={() => handleGoDetail()}>
                     예약 상세보기
                   </ReservationDetailButton>
                 </ReservationPriceContainer>
