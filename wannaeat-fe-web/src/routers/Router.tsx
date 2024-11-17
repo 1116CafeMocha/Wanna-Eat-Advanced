@@ -48,7 +48,7 @@ const Router = () => {
       <Route path="/sign-up" element={<Join />} />
       <Route path="/restaurant-regist" element={<RestaurantRegist />} />
       <Route path="my-page" element={<MyPage />} />
-      <Route path="/guest/create-qr" element={<CreateQR />} />
+      <Route path="/create-qr" element={<CreateQR />} />
     </Routes>
   );
 };
