@@ -71,4 +71,8 @@ export const BackIconImg = styled.img`
   left: 5%;
   top: 5%;
   cursor: pointer;
+  &:hover {
+    transform: scale(1.25);
+    transition: transform 0.3s ease;
+  }
 `;
