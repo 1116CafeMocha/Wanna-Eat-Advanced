@@ -17,8 +17,10 @@ import com.waterdragon.wannaeat_be_user_service.client.dto.internal.response.det
 import com.waterdragon.wannaeat_be_user_service.domain.User;
 import com.waterdragon.wannaeat_be_user_service.domain.UserToken;
 import com.waterdragon.wannaeat_be_user_service.dto.external.response.ResponseDto;
+import com.waterdragon.wannaeat_be_user_service.dto.internal.request.list.UserListGenderAndAgeStatisticInternalRequestDto;
 import com.waterdragon.wannaeat_be_user_service.dto.internal.response.detail.UserDetailIdNameInternalResponseDto;
 import com.waterdragon.wannaeat_be_user_service.dto.internal.response.detail.UserDetailRoleInternalResponseDto;
+import com.waterdragon.wannaeat_be_user_service.dto.internal.response.list.UserListGenderAndAgeStatisticInternalResponseDto;
 import com.waterdragon.wannaeat_be_user_service.repository.UserRepository;
 import com.waterdragon.wannaeat_be_user_service.repository.UserTokenRepository;
 import com.waterdragon.wannaeat_be_user_service.service.UserService;
@@ -137,5 +139,27 @@ public class UserInternalController {
 
 		return true;
 	}
+
+	/**
+	 * 예약 고객 성별, 연령대 통계 정보 조회 API
+	 * @param userListGenderAndAgeStatisticInternalRequestDto 예약 고객 아이디 목록 정보
+	 * @return 예약 고객 성별, 연령대 통계 정보
+	 */
+	@PostMapping("/users/statistics/info")
+	ResponseEntity<ResponseDto<UserListGenderAndAgeStatisticInternalResponseDto>> getUserGenderAndAgesByUserIds(
+		@RequestBody UserListGenderAndAgeStatisticInternalRequestDto userListGenderAndAgeStatisticInternalRequestDto) {
+
+		UserListGenderAndAgeStatisticInternalResponseDto userListGenderAndAgeStatisticInternalResponseDto = userService.getListGenderAndAgeStatistic(userListGenderAndAgeStatisticInternalRequestDto.getUserIds());
+
+		ResponseDto<UserListGenderAndAgeStatisticInternalResponseDto> responseDto = ResponseDto.<UserListGenderAndAgeStatisticInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("예약 고객 성별, 연령대 통계 정보")
+			.data(userListGenderAndAgeStatisticInternalResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+
 
 }
