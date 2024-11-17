@@ -44,6 +44,17 @@ const InputTitle = styled.p`
   margin: 4px auto;
 `;
 
+export const InputSubTitle = styled.div`
+  font-size: ${theme.fontSize.px13};
+  width: 50%;
+`;
+
+export const InputSubWrapper = styled.div`
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-right: 3px;
+`;
 const TextfieldWrapperWithButton = styled.div`
   display: flex;
   margin: 0 auto;

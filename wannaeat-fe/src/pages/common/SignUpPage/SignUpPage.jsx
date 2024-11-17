@@ -27,10 +27,14 @@ import {
   VerificationNumberInputWrapper,
   VerificationTitle,
   ButtonWrapper,
+  InputSubTitle,
+  InputSubWrapper,
 } from './SignUpPage.js';
 import useCommonStore, { ROLE } from '../../../stores/common/useCommonStore.js';
 import useAlert from 'utils/alert.js';
 import { useNavigate } from 'react-router-dom';
+import { useDropdownStore } from 'stores/common/useDropdownStore.js';
+import WEDropdown from '../../../component/common/dropdown/WEDropdown.jsx';
 const SignUpPage = () => {
   const { setRole, setNickname, email, socialType, requestSignUp } =
     useCommonStore();
@@ -41,9 +45,24 @@ const SignUpPage = () => {
   const [isVerificationCodeSent, setIsVerificationCodeSent] = useState(false);
   const [verifyPhoneNumber, setVerifyPhoneNumber] = useState(false);
   const [code, setCode] = useState(0);
+  const [birthYear, setBirthYear] = useState(new Date().getFullYear());
+  const [isFemale, setIsFemale] = useState(false);
   const navigate = useNavigate();
   const showAlert = useAlert();
+  const { setItems, selectedId } = useDropdownStore();
+  const currentYear = new Date().getFullYear(); // 현재 년도
+  const years = [];
+  for (let year = 1901; year <= currentYear; year++) {
+    years.push(year);
+  }
 
+  useEffect(() => {
+    setItems(years);
+  }, []); // 빈 배열로 한 번만 실행
+
+  useEffect(() => {
+    console.log(isFemale);
+  }, [isFemale]);
   const [userInfo, setUserInfo] = useState({
     nickname: '',
     email: '',
@@ -165,8 +184,11 @@ const SignUpPage = () => {
       nickname: userInfo.nickname,
       role: isCustomer ? ROLE.CUSTOMER : ROLE.MANAGER,
       phone: userInfo.phone,
+      gender: isFemale ? 'FEMALE' : 'MALE',
+      birthYear: birthYear === '' ? '1901' : birthYear,
     };
 
+    console.log('requestUserInfo', requestUserInfo);
     // 손님 회원가입일 경우 싸피 페이 사용자 계정 생성 및 계좌 생성
     if (requestUserInfo.role === ROLE.CUSTOMER) {
       await joinSsafyAccount();
@@ -188,13 +210,22 @@ const SignUpPage = () => {
     }
   };
 
+  const handleBirthOnSelect = () => {
+    setBirthYear(years[selectedId]);
+  };
+
   return (
     <SignUpPageContainer>
       <SignUpPageHeader>추가 정보 입력</SignUpPageHeader>
       <SignUpPageHeaderHr />
       <UserModeWrapper>
         <InputTitle>사용자 모드</InputTitle>
-        <WEToggle isOn={isCustomer} setIsOn={setIsCustomer}></WEToggle>
+        <WEToggle
+          isOn={isCustomer}
+          setIsOn={setIsCustomer}
+          left={'사장님'}
+          right={'손님'}
+        ></WEToggle>
         <UserModeToggle></UserModeToggle>
       </UserModeWrapper>
 
@@ -252,6 +283,28 @@ const SignUpPage = () => {
         </InputWrapper>
       </InputContainer>
 
+      {isCustomer && (
+        <UserModeWrapper>
+          <InputSubWrapper>
+            <InputSubTitle>성별</InputSubTitle>
+            <WEToggle
+              style={{ width: '50px' }}
+              isOn={isFemale}
+              setIsOn={setIsFemale}
+              left={'남성'}
+              right={'여성'}
+            ></WEToggle>
+          </InputSubWrapper>
+          <InputSubWrapper>
+            <InputSubTitle>생년</InputSubTitle>
+            <WEDropdown
+              useDropdownStore={useDropdownStore}
+              placeholder="선택"
+              onSelect={handleBirthOnSelect}
+            />
+          </InputSubWrapper>
+        </UserModeWrapper>
+      )}
       <ButtonWrapper>
         <VerificationNumberInputWrapper
           onClick={() => setIsChecked(!isChecked)}
