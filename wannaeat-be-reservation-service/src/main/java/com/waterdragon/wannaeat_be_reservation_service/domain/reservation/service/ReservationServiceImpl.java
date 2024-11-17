@@ -27,6 +27,7 @@ import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.reque
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.ReservationDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailIdNameImageInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailIdNameInternalResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailQrInfoInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailTimeInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.UserDetailIdNameInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.UserDetailRoleInternalResponseDto;
@@ -428,7 +429,7 @@ public class ReservationServiceImpl implements ReservationService {
 	}
 
 	@Override
-	public void validateQr(String token) {
+	public Long validateQr(String token) {
 		if (token == null || token.isEmpty()) {
 			throw new QrTokenNotFoundException("입장 코드가 존재하지 않습니다.");
 		}
@@ -463,6 +464,8 @@ public class ReservationServiceImpl implements ReservationService {
 		if (!restaurantServiceClient.validateRestaurantByRestaurantId(restaurantId)) {
 			throw new RestaurantNotFoundException("해당 매장이 존재하지 않습니다.");
 		}
+
+		return restaurantId;
 
 	}
 
@@ -1109,6 +1112,14 @@ public class ReservationServiceImpl implements ReservationService {
 				.cancelled(reservation.isCancelled())
 				.build())
 			.collect(Collectors.toList());
+	}
+
+	@Override
+	public RestaurantDetailQrInfoInternalResponseDto getDetailQrInfo(String token) {
+		Long restaurantId = validateQr(token);
+
+		return restaurantServiceClient.getRestaurantQrInfoByRestaurantId(restaurantId).getBody().getData();
+
 	}
 
 }

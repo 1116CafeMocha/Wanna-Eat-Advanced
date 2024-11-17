@@ -67,4 +67,5 @@ public interface ReservationService {
 	List<ReservationDetailAllInternalResponseDto> getListReservationByUserIdAndDate(
 		ReservationListByUserIdAndDateInternalRequestDto reservationListByUserIdAndDateInternalRequestDto);
 
+	RestaurantDetailQrInfoInternalResponseDto getDetailQrInfo(String token);
 }
