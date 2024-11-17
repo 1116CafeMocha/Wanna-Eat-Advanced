@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailQrInfoInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.UrlValidationRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.register.QrGenerateRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.register.ReservationRegisterRequestDto;
@@ -82,6 +83,28 @@ public class ReservationController {
 			cookie.setPath("/"); // 쿠키 경로 설정
 			response.addCookie(cookie);
 		}
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * QR 입장 시 예약 필터링 정보를 받아오는 API
+	 *
+	 * @param token qr 난수값 정보
+	 * @return 예약 필터링 정보
+	 */
+	@Operation(summary = "QR 매장 운영 정보 조회 API")
+	@GetMapping("/public/reservations/qr")
+	public ResponseEntity<ResponseDto<RestaurantDetailQrInfoInternalResponseDto>> getDetailQrInfo(
+		@RequestParam(value = "token", required = false) String token) {
+		RestaurantDetailQrInfoInternalResponseDto restaurantQrInfoInternalResponseDto =
+			reservationService.getDetailQrInfo(token);
+
+		ResponseDto<RestaurantDetailQrInfoInternalResponseDto> responseDto = ResponseDto.<RestaurantDetailQrInfoInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("매장 운영 정보")
+			.data(restaurantQrInfoInternalResponseDto)
+			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
 	}
