@@ -20,8 +20,8 @@ export const getRestaurantInfo = async (restaurantId) => {
 
 // 매장 메뉴 목록 조회 api(변경 완)
 export const getRestaurantMenus = async (restaurantId) => {
-  return await authClientInstance
-    .get('/api/restaurants/' + restaurantId + '/menus')
+  return await clientInstance
+    .get('/api/public/restaurants/' + restaurantId + '/menus')
     .then((result) => result.data)
     .catch((error) => error);
 };
