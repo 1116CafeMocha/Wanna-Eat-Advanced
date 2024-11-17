@@ -1,6 +1,11 @@
 package com.waterdragon.wannaeat_be_user_service.service;
 
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -15,6 +20,7 @@ import net.nurigo.sdk.message.service.DefaultMessageService;
 import com.waterdragon.wannaeat_be_user_service.auth.jwt.service.JwtService;
 import com.waterdragon.wannaeat_be_user_service.domain.User;
 import com.waterdragon.wannaeat_be_user_service.domain.UserToken;
+import com.waterdragon.wannaeat_be_user_service.domain.enums.Gender;
 import com.waterdragon.wannaeat_be_user_service.domain.enums.Role;
 import com.waterdragon.wannaeat_be_user_service.domain.enums.SocialType;
 import com.waterdragon.wannaeat_be_user_service.dto.external.request.FcmTokenEditRequestDto;
@@ -25,6 +31,7 @@ import com.waterdragon.wannaeat_be_user_service.dto.external.request.UserPayment
 import com.waterdragon.wannaeat_be_user_service.dto.external.request.UserSignupRequestDto;
 import com.waterdragon.wannaeat_be_user_service.dto.external.response.UserDetailResponseDto;
 import com.waterdragon.wannaeat_be_user_service.dto.internal.response.detail.UserDetailRoleInternalResponseDto;
+import com.waterdragon.wannaeat_be_user_service.dto.internal.response.list.UserListGenderAndAgeStatisticInternalResponseDto;
 import com.waterdragon.wannaeat_be_user_service.exception.error.InvalidPhoneCodeException;
 import com.waterdragon.wannaeat_be_user_service.exception.error.InvalidSignUpRoleException;
 import com.waterdragon.wannaeat_be_user_service.exception.error.NicknameDuplicateException;
@@ -81,6 +88,8 @@ public class UserServiceImpl implements UserService {
 			.phone(encryptUtil.decryptData(user.getPhone()))
 			.role(user.getRole())
 			.socialType(user.getSocialType())
+			.gender(user.getGender().getKey())
+			.birthYear(user.getBirthYear())
 			.build();
 	}
 
@@ -282,5 +291,43 @@ public class UserServiceImpl implements UserService {
 			.userId(value.getUserId())
 			.role(value.getRole())
 			.build()).orElseThrow(() -> new UserNotFoundException("존재하지 않는 사용자"));
+	}
+
+	@Override
+	public UserListGenderAndAgeStatisticInternalResponseDto getListGenderAndAgeStatistic(Map<Long, Integer> userIds) {
+		List<Long> userIdList = new ArrayList<>(userIds.keySet());
+		List<User> users = userRepository.findByUserIdIn(userIdList);
+
+		int maleCount = 0;
+		int femaleCount = 0;
+
+		Map<Integer, Integer> ageStatistics = new HashMap<>();
+
+		for (User user : users) {
+			Integer count = userIds.get(user.getUserId()); // 해당 User ID의 예약 개수 가져오기
+			if (count == null)
+				count = 0; // null 방지 처리
+
+			// 성별 통계
+			if (user.getGender() == Gender.MALE) {
+				maleCount += count;
+			} else {
+				femaleCount += count;
+			}
+
+			int birthYear = user.getBirthYear();
+			ageStatistics.put(birthYear, ageStatistics.getOrDefault(birthYear, 0) + count);
+
+		}
+
+		Map<String, Integer> genderStatics = new LinkedHashMap<>();
+		genderStatics.put(Gender.MALE.getKey(), maleCount);
+		genderStatics.put(Gender.FEMALE.getKey(), femaleCount);
+
+		return UserListGenderAndAgeStatisticInternalResponseDto.builder()
+			.genderStatistics(genderStatics)
+			.ageStatistics(ageStatistics)
+			.build();
+
 	}
 }
