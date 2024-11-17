@@ -75,7 +75,7 @@ const SeatingMap = ({ OccupiedList, on404Error }) => {
             <TableInfoWrapperStyled>
               <SeatLabelStyled>예약 시간 :</SeatLabelStyled>
               <SeatValueStyled>
-                {reservationEndTime} ~ {reservationStartTime}
+                {reservationStartTime} ~ {reservationEndTime}
               </SeatValueStyled>
             </TableInfoWrapperStyled>
           </ModalContainerStyled>
