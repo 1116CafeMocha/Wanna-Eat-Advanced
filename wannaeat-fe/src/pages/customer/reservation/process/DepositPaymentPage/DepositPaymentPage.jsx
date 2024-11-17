@@ -80,9 +80,9 @@ const DepositPaymentPage = () => {
         pgToken,
         type
       );
-
+      console.log(result);
       if (result.status === 200) {
-        const reservationInfo = result.data.data.reservationInfo;
+        const reservationInfo = result.data.data.reservationDetailResponseDto;
         setReservationDate(reservationInfo.reservationDate);
         setRestaurantName(reservationInfo.restaurantName);
         setMemberCount(reservationInfo.memberCnt);
@@ -107,6 +107,9 @@ const DepositPaymentPage = () => {
 
     // 카카오페이 후 redirect 되었을 경우,
     if (searchParams.has('status')) {
+      console.log('redirect!!!!');
+      console.log('status!!!!', searchParams.get('status'));
+
       // 결제 성공
       if (searchParams.get('status') === 'success') {
         const paymentId = searchParams.get('payment_id');
