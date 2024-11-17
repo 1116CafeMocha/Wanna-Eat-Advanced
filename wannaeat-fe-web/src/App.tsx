@@ -124,7 +124,7 @@ const App = () => {
 
   // 헤더 렌더링할 조건
   const shouldRenderHeader = () => {
-    return !["/create-qr"].includes(location.pathname);
+    return !["/create-qr", "/qr-display"].includes(location.pathname);
   };
 
   return (
