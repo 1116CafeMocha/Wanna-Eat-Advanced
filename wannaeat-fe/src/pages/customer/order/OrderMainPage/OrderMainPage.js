@@ -57,10 +57,17 @@ export const MenuAddText = styled.p`
   font-size: ${theme.fontSize.px21};
 `;
 export const MenuAddButton = styled.p`
+  display: flex;
+  align-items: center;
   border: 2px solid #c0c0c0;
   border-radius: 15px;
   padding: 5px;
   margin: 5px;
+  text-align: center;
+  justify-content: center;
+  > * {
+    margin: 5px;
+  }
 `;
 
 export const ButtonWrapper = styled.div`
@@ -107,7 +114,6 @@ export const MenuWrapper = styled.div`
   margin: 1rem;
   border: 2px solid #c0c0c0;
   border-radius: 5px;
-  max-height: 500px;
   padding: 1rem;
   overflow-y: auto;
 `;
@@ -145,10 +151,8 @@ export const LineDiv = styled.div`
 `;
 
 export const MenuDiv = styled.div`
-  padding: 0.5rem;
-  margin: 1rem;
   overflow-y: auto;
-  height: 55vh;
+  height: 58vh;
   -ms-overflow-style: none; /* 인터넷 익스플로러용 스크롤바 숨김 */
   scrollbar-width: none; /* 파이어폭스용 스크롤바 숨김 */
 
