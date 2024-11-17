@@ -10,7 +10,7 @@ import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.respon
 
 public interface StatisticService {
 
-	MainStatisticResponseDto getStatisticsByMain(Long restaurantId);
+	MainStatisticResponseDto getStatisticsByMain(Long restaurantId, boolean isWeb);
 
 	PeekStatisticResponseDto getStatisticsByPeek(Long restaurantId, int year, int month);
 
