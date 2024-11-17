@@ -27,6 +27,7 @@ const Main = () => {
       '/join',
       '/customer/reservation',
       '/password-regist',
+      '/guest/create-qr',
     ].includes(location.pathname);
   };
   // 푸터 렌더링할 조건
