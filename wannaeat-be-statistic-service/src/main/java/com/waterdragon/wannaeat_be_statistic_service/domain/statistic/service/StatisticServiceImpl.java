@@ -4,6 +4,7 @@ import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.Year;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -28,6 +29,7 @@ import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.request
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.request.list.ReservationListByDateInternalRequestDto;
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.request.list.ReservationListByRangeInternalRequestDto;
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.request.list.ReservationListByUserIdAndDateInternalRequestDto;
+import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.request.list.UserListGenderAndAgeStatisticInternalRequestDto;
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.response.detail.MenuDetailAllInternalResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.response.detail.OrderDetailMenuInternalResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.response.detail.ReservationDetailAllInternalResponseDto;
@@ -35,6 +37,7 @@ import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.respons
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.response.detail.RestaurantDetailIdNameInternalResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.response.detail.RestaurantDetailTimeInternalResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.response.detail.UserDetailRoleInternalResponseDto;
+import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.response.list.UserListGenderAndAgeStatisticInternalResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.client.enums.Role;
 import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.MainStatisticResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.MenuStatisticResponseDto;
@@ -71,7 +74,7 @@ public class StatisticServiceImpl implements StatisticService {
 	 * @return 메인 통계
 	 */
 	@Override
-	public MainStatisticResponseDto getStatisticsByMain(Long restaurantId) {
+	public MainStatisticResponseDto getStatisticsByMain(Long restaurantId, boolean isWeb) {
 		LocalDate endDate = LocalDate.now().withDayOfMonth(1).minusDays(1);  // 이번 달 제외한 저번 달의 마지막 날
 		LocalDate startDate = endDate.minusMonths(11).withDayOfMonth(1);
 
@@ -88,30 +91,54 @@ public class StatisticServiceImpl implements StatisticService {
 		Map<String, Long> dayStatistics = getDayOfWeekStatsByMonths(reservations);
 		Map<String, Long> hourStatistics = getHourlyStatsByMonths(restaurantId, reservations);
 
+		int limit = (isWeb) ? 5 : 3;
 		if (!monthStatistics.isEmpty()) {
-			monthStatistics = filterTop3ByValueByIntegerMap(monthStatistics);
+			monthStatistics = filterTopByValueByIntegerMap(monthStatistics, limit);
 		}
 		if (!dayStatistics.isEmpty()) {
-			dayStatistics = filterTop3ByValueByStringMap(dayStatistics);
+			dayStatistics = filterTopByValueByStringMap(dayStatistics, limit);
 		}
 		if (!hourStatistics.isEmpty()) {
-			hourStatistics = filterTop3ByValueByStringMap(hourStatistics);
+			hourStatistics = filterTopByValueByStringMap(hourStatistics, limit);
 		}
 
 		Map<String, Long> revenues = getRevenueByLastFiveDays(restaurantId);
 		List<MenuStatisticResponseDto> menuStatistics = getPopularMenusByLastThreeMonths(restaurantId);
 
+		Map<Long, List<OrderDetailMenuInternalResponseDto>> orders = getOrdersByReservations(reservations);
+		Integer menuTotalSales = orders.values().stream()
+			.flatMap(List::stream)
+			.mapToInt(OrderDetailMenuInternalResponseDto::getTotalCnt)
+			.sum(); // 모든 값을 합산
+
 		List<MenuStatisticResponseDto> topMenuStatistics = getTop3PopularMenus(menuStatistics);
 
 		List<MenuStatisticResponseDto> bottomMenuStatistics = getBottom3PopularMenus(menuStatistics);
+
+		Map<String, Integer> genderStatics = null;
+		Map<String, Integer> ageStatics = null;
+		Map<Integer, Integer> reservationGroupStatistics = null;
+
+		if (isWeb) {
+
+			UserListGenderAndAgeStatisticInternalResponseDto userStaticInfos = getUserInfosByReservations(reservations);
+			genderStatics = userStaticInfos.getGenderStatistics();
+			ageStatics = convertAgesByUserAgeInfos(userStaticInfos.getAgeStatistics());
+			reservationGroupStatistics = filterTop5MemberGroupByReservations(reservations);
+
+		}
 
 		return MainStatisticResponseDto.builder()
 			.monthStatistics(monthStatistics)
 			.dayStatistics(dayStatistics)
 			.hourStatistics(hourStatistics)
 			.revenues(revenues)
+			.menuTotalSales(menuTotalSales)
 			.topMenuStatistics(topMenuStatistics)
 			.bottomMenuStatistics(bottomMenuStatistics)
+			.genderStatics(genderStatics)
+			.ageStatistics(ageStatics)
+			.reservationGroupStatistics(reservationGroupStatistics)
 			.build();
 	}
 
@@ -710,16 +737,17 @@ public class StatisticServiceImpl implements StatisticService {
 	}
 
 	/**
-	 * 상위 3개의 Map 데이터만 가져오는 메소드
+	 * 상위 n개의 Map 데이터만 가져오는 메소드
 	 *
 	 * @param originalMap Integer, Long 형태의 Map
-	 * @return 상위 3개의 key-value
+	 * @param limit 필터링 개수
+	 * @return 상위 n개의 key-value
 	 */
-	public static Map<Integer, Long> filterTop3ByValueByIntegerMap(Map<Integer, Long> originalMap) {
+	public static Map<Integer, Long> filterTopByValueByIntegerMap(Map<Integer, Long> originalMap, int limit) {
 		return originalMap.entrySet()
 			.stream()
 			.sorted(Map.Entry.<Integer, Long>comparingByValue().reversed())
-			.limit(3)
+			.limit(limit)
 			.collect(Collectors.toMap(
 				Map.Entry::getKey,
 				Map.Entry::getValue,
@@ -729,16 +757,17 @@ public class StatisticServiceImpl implements StatisticService {
 	}
 
 	/**
-	 * 상위 3개의 Map 데이터만 가져오는 메소드
+	 * 상위 n개의 Map 데이터만 가져오는 메소드
 	 *
 	 * @param originalMap String, Long 형태의 Map
-	 * @return 상위 3개의 key-value
+	 * @param limit 필터링 개수
+	 * @return 상위 n개의 key-value
 	 */
-	public static Map<String, Long> filterTop3ByValueByStringMap(Map<String, Long> originalMap) {
+	public static Map<String, Long> filterTopByValueByStringMap(Map<String, Long> originalMap, int limit) {
 		return originalMap.entrySet()
 			.stream()
 			.sorted(Map.Entry.<String, Long>comparingByValue().reversed())
-			.limit(3)
+			.limit(limit)
 			.collect(Collectors.toMap(
 				Map.Entry::getKey,
 				Map.Entry::getValue,
@@ -838,6 +867,111 @@ public class StatisticServiceImpl implements StatisticService {
 			}
 		}
 		return null;
+	}
+
+	public Map<Long, List<OrderDetailMenuInternalResponseDto>> getOrdersByReservations(
+		List<ReservationDetailAllInternalResponseDto> reservations) {
+		List<Long> reservationIds = new ArrayList<>();
+		for (ReservationDetailAllInternalResponseDto reservation : reservations) {
+			reservationIds.add(reservation.getReservationId());
+		}
+
+		Map<Long, List<OrderDetailMenuInternalResponseDto>> orders = new HashMap<>();
+
+		orders = orderServiceClient.getListOrderDetailByReservationIds(
+			OrderListByReservationIdInternalRequestDto.builder()
+				.reservationIds(reservationIds)
+				.build()
+		).getBody().getData();
+
+		return orders;
+	}
+
+	private UserListGenderAndAgeStatisticInternalResponseDto getUserInfosByReservations(
+		List<ReservationDetailAllInternalResponseDto> reservations) {
+		Map<Long, Integer> userIdCountMap = reservations.stream()
+			.filter(r -> r.getUserId() != null) // null인 userId를 제외
+			.collect(Collectors.groupingBy(
+				ReservationDetailAllInternalResponseDto::getUserId,
+				Collectors.summingInt(r -> 1)
+			));
+
+		UserListGenderAndAgeStatisticInternalRequestDto requestDto = UserListGenderAndAgeStatisticInternalRequestDto.builder()
+			.userIds(userIdCountMap)
+			.build();
+
+		return userServiceClient.getUserGenderAndAgesByUserIds(requestDto).getBody().getData();
+	}
+
+	public Map<Integer, Integer> filterTop5MemberGroupByReservations(
+		List<ReservationDetailAllInternalResponseDto> reservations) {
+		// 예약 인원수 별 카운팅
+		Map<Integer, Integer> groupedReservations = reservations.stream()
+			.collect(Collectors.groupingBy(
+				ReservationDetailAllInternalResponseDto::getMemberCnt,
+				Collectors.summingInt(r -> 1)
+			));
+
+		// 각 인원수 별 예약 수에 따라 정렬
+		List<Map.Entry<Integer, Integer>> sortedEntries = groupedReservations.entrySet().stream()
+			.sorted(Map.Entry.<Integer, Integer>comparingByValue().reversed())
+			.toList();
+
+		// 상위 5개 예약 필터링
+		Map<Integer, Integer> result = sortedEntries.stream()
+			.limit(5) // Take the top 5 entries
+			.collect(Collectors.toMap(
+				Map.Entry::getKey, // Keep the key (memberCnt)
+				Map.Entry::getValue, // Keep the value (reservation count)
+				(oldValue, newValue) -> oldValue, // Merge function (not needed here)
+				LinkedHashMap::new // Maintain order in the result
+			));
+
+		// 상위 5개를 제외한 나머지 예약 수 합 계산
+		int othersSum = sortedEntries.stream()
+			.skip(5) // Skip the top 5 entries
+			.mapToInt(Map.Entry::getValue) // Extract the reservation counts
+			.sum();
+
+		// 해당 예약을 0 이라는 키값으로 map에 추가
+		if (othersSum > 0) {
+			result.put(0, othersSum);
+		}
+
+		return result;
+	}
+
+	private Map<String, Integer> convertAgesByUserAgeInfos(Map<Integer, Integer> ageStatistics) {
+		int currentYear = Year.now().getValue(); // 현재 연도
+		Map<String, Integer> ageGroupMap = new LinkedHashMap<>();
+
+		// 초기화: 연령대 그룹을 0으로 초기화
+		ageGroupMap.put("10대", 0);
+		ageGroupMap.put("20대", 0);
+		ageGroupMap.put("30대", 0);
+		ageGroupMap.put("40대", 0);
+		ageGroupMap.put("50대 이상", 0);
+
+		for (Map.Entry<Integer, Integer> entry : ageStatistics.entrySet()) {
+			int birthYear = entry.getKey(); // 출생 연도
+			int count = entry.getValue();  // 인원수
+			int age = currentYear - birthYear; // 나이 계산
+
+			// 연령대에 따라 분류
+			if (age >= 10 && age < 20) {
+				ageGroupMap.put("10대", ageGroupMap.get("10대") + count);
+			} else if (age >= 20 && age < 30) {
+				ageGroupMap.put("20대", ageGroupMap.get("20대") + count);
+			} else if (age >= 30 && age < 40) {
+				ageGroupMap.put("30대", ageGroupMap.get("30대") + count);
+			} else if (age >= 40 && age < 50) {
+				ageGroupMap.put("40대", ageGroupMap.get("40대") + count);
+			} else if (age >= 50) {
+				ageGroupMap.put("50대 이상", ageGroupMap.get("50대 이상") + count);
+			}
+		}
+
+		return ageGroupMap;
 	}
 }
 

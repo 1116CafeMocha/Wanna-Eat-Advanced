@@ -33,11 +33,34 @@ public class StatisticController {
 	private final UserServiceClient userServiceClient;
 
 	/**
-	 * 식당 메인 통계 조회 API
+	 * 웹 식당 메인 통계 조회 API
 	 *
-	 * @return 메인 통계 정보
+	 * @return 웹 메인 통계 정보
 	 */
-	@Operation(summary = "식당 메인 통계 조회 API")
+	@Operation(summary = "웹 식당 메인 통계 조회 API")
+	@GetMapping("/statistics/restaurants/web")
+	public ResponseEntity<ResponseDto<MainStatisticResponseDto>> getWebStatisticsByMain(
+		@RequestHeader(name = "userId") Long userId) {
+
+		statisticService.validateUserRoleByUserId(userId);
+		Long restaurantId = statisticService.getRestaurantIdByUserId(userId);
+
+		MainStatisticResponseDto mainStatisticResponseDto = statisticService.getStatisticsByMain(restaurantId, true);
+		ResponseDto<MainStatisticResponseDto> responseDto = ResponseDto.<MainStatisticResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("메인 통계 데이터.")
+			.data(mainStatisticResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 앱 식당 메인 통계 조회 API
+	 *
+	 * @return 앱 메인 통계 정보
+	 */
+	@Operation(summary = "앱 식당 메인 통계 조회 API")
 	@GetMapping("/statistics/restaurants")
 	public ResponseEntity<ResponseDto<MainStatisticResponseDto>> getStatisticsByMain(
 		@RequestHeader(name = "userId") Long userId) {
@@ -45,7 +68,7 @@ public class StatisticController {
 		statisticService.validateUserRoleByUserId(userId);
 		Long restaurantId = statisticService.getRestaurantIdByUserId(userId);
 
-		MainStatisticResponseDto mainStatisticResponseDto = statisticService.getStatisticsByMain(restaurantId);
+		MainStatisticResponseDto mainStatisticResponseDto = statisticService.getStatisticsByMain(restaurantId, false);
 		ResponseDto<MainStatisticResponseDto> responseDto = ResponseDto.<MainStatisticResponseDto>builder()
 			.status(HttpStatus.OK.value())
 			.message("메인 통계 데이터.")

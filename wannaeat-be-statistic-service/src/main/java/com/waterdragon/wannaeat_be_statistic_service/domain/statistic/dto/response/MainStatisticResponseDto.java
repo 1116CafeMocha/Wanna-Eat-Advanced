@@ -18,8 +18,16 @@ public class MainStatisticResponseDto {
 
 	private Map<String, Long> revenues;
 
+	private Integer menuTotalSales;
+
 	private List<MenuStatisticResponseDto> topMenuStatistics;
 
 	private List<MenuStatisticResponseDto> bottomMenuStatistics;
+
+	private Map<String, Integer> genderStatics;
+
+	private Map<String, Integer> ageStatistics;
+
+	private Map<Integer, Integer> reservationGroupStatistics;
 
 }
