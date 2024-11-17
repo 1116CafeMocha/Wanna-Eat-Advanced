@@ -5,6 +5,16 @@ spring:
   application:
     name: socket-service
 
+  cart-expiration-millis: ${CART_EXPIRATION}
+
+  data:
+    mongodb:
+      uri: mongodb://${MONGODB_USERNAME}:${MONGODB_PASSWORD}@${MONGODB_HOST}:${MONGODB_PORT}/${MONGODB_DATABASE}?authSource=admin
+
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+
 eureka:
   client:
     register-with-eureka: true
@@ -12,5 +22,8 @@ eureka:
     service-url:
       defaultZone: ${EUREKA_DEFAULT_ZONE}
 
-# Redirect URL
 redirectURL: ${REDIRECT_URL}
+
+redis:
+  host: ${REDIS_SERVER_ADDRESS}
+  port: ${REDIS_SERVER_PORT}
