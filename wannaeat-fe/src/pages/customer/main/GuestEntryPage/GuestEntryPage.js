@@ -1,6 +1,17 @@
 import styled from '@emotion/styled';
 import theme from 'style/common/theme';
 
+export const RestaurantViewBox = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 10%;
+  margin-bottom: 2%;
+  width: 80%;
+  height: 43%;
+  background-color: ${theme.color.primary};
+`;
+
 export const WETabContainer = styled.div`
   position: -webkit-sticky;
   position: sticky;

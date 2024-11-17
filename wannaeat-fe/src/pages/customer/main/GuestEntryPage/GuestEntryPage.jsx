@@ -5,6 +5,7 @@ import { getRestaurantMenus } from 'api/customer/restaurant.js';
 import { useNavigate } from 'react-router-dom';
 import WETab from 'component/common/tab/WETab/WETab.jsx';
 import {
+  RestaurantViewBox,
   WETabContainer,
   MenuContainer,
   MenuBox,
@@ -65,6 +66,7 @@ const GuestEntryPage = () => {
 
   return (
     <>
+      <RestaurantViewBox />
       <WETabContainer>
         <WETab
           tabs={menuCategories}
