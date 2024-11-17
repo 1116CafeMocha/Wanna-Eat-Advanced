@@ -6,10 +6,13 @@ import {
   CreateQRPageTitle,
   EnterButton,
   EnterTitle,
+  BackIconImg,
 } from "./CreateQR";
 import { createQR } from "@/api/qr/qr";
 import { useEffect } from "react";
 import { getRestaurantInfo } from "@/api/restaurant/restaurant";
+import BackIcon from "@/assets/common/back-white.svg";
+import { useNavigate } from "react-router-dom";
 
 // restaurantId의 타입 선언
 const restaurantId: number = Number(localStorage.getItem("restaurantId")) || 29;
@@ -26,7 +29,12 @@ const handleEnterButtonClick = async (): Promise<void> => {
 
 // 컴포넌트의 타입 선언
 const CreateQRPage: React.FC = () => {
+  const navigate = useNavigate();
   const [restaurantName, setRestaurantName] = React.useState("");
+
+  const handleBackButtonClick = async (): Promise<void> => {
+    navigate("/");
+  };
 
   useEffect(() => {
     const fetchRestaurantInfo = async (): Promise<void> => {
@@ -42,13 +50,16 @@ const CreateQRPage: React.FC = () => {
   }, []);
 
   return (
-    <CreateQRPageContainer>
-      <CreateQRPageLogo src={Logo} />
-      <CreateQRPageTitle>{restaurantName || "싸은우 식당"}</CreateQRPageTitle>
-      <EnterButton onClick={handleEnterButtonClick}>
-        <EnterTitle>입장하기</EnterTitle>
-      </EnterButton>
-    </CreateQRPageContainer>
+    <>
+      <CreateQRPageContainer>
+        <BackIconImg src={BackIcon} onClick={handleBackButtonClick} />
+        <CreateQRPageLogo src={Logo} />
+        <CreateQRPageTitle>{restaurantName || "싸은우 식당"}</CreateQRPageTitle>
+        <EnterButton onClick={handleEnterButtonClick}>
+          <EnterTitle>입장하기</EnterTitle>
+        </EnterButton>
+      </CreateQRPageContainer>
+    </>
   );
 };
 

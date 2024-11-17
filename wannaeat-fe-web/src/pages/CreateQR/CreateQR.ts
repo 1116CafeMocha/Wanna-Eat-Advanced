@@ -63,3 +63,12 @@ export const EnterTitle = styled.p`
     font-size: 1.5rem;
   }
 `;
+
+export const BackIconImg = styled.img`
+  position: fixed;
+  width: 3rem;
+  height: 3rem;
+  left: 5%;
+  top: 5%;
+  cursor: pointer;
+`;
