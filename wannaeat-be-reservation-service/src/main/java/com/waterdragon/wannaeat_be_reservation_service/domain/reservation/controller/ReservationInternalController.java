@@ -1,7 +1,9 @@
 package com.waterdragon.wannaeat_be_reservation_service.domain.reservation.controller;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,10 +23,13 @@ import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.ex
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByDateInternalRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByRangeInternalRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByUserIdAndDateInternalRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservedTableSearchInternalRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.response.detail.ReservationDetailAllInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.response.detail.ReservationDetailMemberCountInternalResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.response.detail.ReservationTableDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.response.list.ReservationListTableNumberInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.repository.ReservationRepository;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.repository.ReservationTableRepository;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.service.ReservationService;
 import com.waterdragon.wannaeat_be_reservation_service.response.ResponseDto;
 
@@ -38,6 +43,7 @@ public class ReservationInternalController {
 
 	private final ReservationService reservationService;
 	private final ReservationRepository reservationRepository;
+	private final ReservationTableRepository reservationTableRepository;
 
 	/**
 	 * 예약 인원수 조회 API
@@ -77,7 +83,7 @@ public class ReservationInternalController {
 
 		int memberCnt = 0;
 		Optional<Reservation> reservation = reservationRepository.findById(reservationId);
-		List<Integer> tableNumbers = null;
+		List<Integer> tableNumbers = new ArrayList<>();
 
 		if (reservation.isPresent()) {
 			List<ReservationTable> reservationTables = reservation.get().getReservationTables();
@@ -252,6 +258,42 @@ public class ReservationInternalController {
 			.status(HttpStatus.OK.value())
 			.message("해당 예약의 식당 id 정보")
 			.data(dto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+
+	}
+
+	/**
+	 * 예약된 테이블 목록 조회 API
+	 * @param reservedTableSearchInternalRequestDto 필터링 조건
+	 * @return 예약된 테이블 목록 정보
+	 */
+	@PostMapping("/reservations-table/search")
+	ResponseEntity<ResponseDto<List<ReservationTableDetailInternalResponseDto>>> getReservationTablesByFilter(@RequestBody
+	ReservedTableSearchInternalRequestDto reservedTableSearchInternalRequestDto){
+
+		List<ReservationTable> reservationTables = reservationTableRepository.findReservedTables(
+			reservedTableSearchInternalRequestDto.getRestaurantId(),
+			reservedTableSearchInternalRequestDto.getReservationDate(),
+			reservedTableSearchInternalRequestDto.getStartTime(),
+			reservedTableSearchInternalRequestDto.getEndTime()
+		);
+
+		List<ReservationTableDetailInternalResponseDto> tableList =  reservationTables.stream()
+			.map(reservationTable -> ReservationTableDetailInternalResponseDto.builder()
+				.reservationTableId(reservationTable.getReservationTableId()) // ReservationTable의 ID
+				.tableId(reservationTable.getTableId()) // Table ID
+				.reservationId(reservationTable.getReservation().getReservationId()) // Reservation ID (객체 관계에서 가져오기)
+				.startTime(reservationTable.getReservation().getStartTime()) // Reservation의 StartTime
+				.endTime(reservationTable.getReservation().getEndTime()) // Reservation의 EndTime
+				.build())
+			.toList();
+
+		ResponseDto<List<ReservationTableDetailInternalResponseDto>> responseDto = ResponseDto.<List<ReservationTableDetailInternalResponseDto>>builder()
+			.status(HttpStatus.OK.value())
+			.message("해당 예약의 식당 id 정보")
+			.data(tableList)
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
