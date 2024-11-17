@@ -11,6 +11,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class RestaurantDetailIdNameInternalResponseDto {
 
+	private Long userId;
 	private Long restaurantId;
 	private String restaurantName;
 }
