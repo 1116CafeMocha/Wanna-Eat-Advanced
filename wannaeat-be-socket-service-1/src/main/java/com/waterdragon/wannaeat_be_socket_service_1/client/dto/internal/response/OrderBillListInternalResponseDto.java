@@ -2,11 +2,15 @@ package com.waterdragon.wannaeat_be_socket_service_1.client.dto.internal.respons
 
 import java.util.List;
 
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 @Getter
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class OrderBillListInternalResponseDto {
 
 	List<OrderBillDetailInternalResponseDto> orderBillDetailInternalResponseDtos;
