@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailIdNameImageInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailIdNameInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailInternalResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailQrInfoInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailTimeInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailUserIdInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.list.RestaurantListTableNumberInternalResponseDto;
@@ -51,5 +52,9 @@ public interface RestaurantServiceClient {
 
 	@GetMapping("/internal/restaurants/{restaurantId}/lock")
 	ResponseEntity<ResponseDto<RestaurantDetailInternalResponseDto>> getRestaurantDetailByIdWithLock(
+		@PathVariable(name = "restaurantId") Long restaurantId);
+
+	@GetMapping("/internal/restaurants/{restaurantId}/qr")
+	ResponseEntity<ResponseDto<RestaurantDetailQrInfoInternalResponseDto>> getRestaurantQrInfoByRestaurantId(
 		@PathVariable(name = "restaurantId") Long restaurantId);
 }
