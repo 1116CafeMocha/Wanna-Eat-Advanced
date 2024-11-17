@@ -163,7 +163,13 @@ public class OrderInternalController {
 	 * @return
 	 */
 	@PostMapping("/orders/register")
-	boolean registerOrder(OrderRegisterInternalRequestDto orderRegisterInternalRequestDto) {
+	boolean registerOrder(@Valid @RequestBody OrderRegisterInternalRequestDto orderRegisterInternalRequestDto) {
+
+		System.out.println("reservationId" + orderRegisterInternalRequestDto.getReservationId());
+		System.out.println("reservationParticipantId" + orderRegisterInternalRequestDto.getReservationParticipantId());
+		System.out.println("menuId " + orderRegisterInternalRequestDto.getMenuId());
+		System.out.println("menuCnt" + orderRegisterInternalRequestDto.getTotalCnt());
+
 
 		Optional<Order> existingOrderOpt = orderRepository.findByReservationIdAndReservationParticipantIdAndMenuId(
 			orderRegisterInternalRequestDto.getReservationId(),
