@@ -37,6 +37,7 @@ const LoginRedirectPage = () => {
         console.log('ROLE.GUEST');
       } else if (decodedJWT.role === ROLE.CUSTOMER) {
         console.log('ROLE.CUSTOMER');
+        localStorage.setItem('role', 'CUSTOMER');
 
         const accountResult = await getSsafyPayAccount(decodedJWT.email);
         if (accountResult.status !== 201) {
@@ -50,6 +51,8 @@ const LoginRedirectPage = () => {
         navigate('/customer');
       } else {
         console.log('ROLE.MANAGER');
+        localStorage.setItem('role', 'MANAGER');
+
         if (decodedJWT.restaurantId) {
           window.localStorage.setItem('restaurantId', decodedJWT.restaurantId);
         }
