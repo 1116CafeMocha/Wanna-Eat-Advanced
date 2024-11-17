@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.request.OrderListLockInternalRequestDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.request.OrderPaidCntEditListInternalRequestDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.request.OrderRegisterInternalRequestDto;
-import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderBillListInternalResponseDto;
+import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderListResponseDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_order_service.client.dto.internal.response.OrderListLockInternalResponseDto;
 import com.waterdragon.wannaeat_be_order_service.domain.Order;
@@ -140,16 +140,16 @@ public class OrderInternalController {
 	 * @return
 	 */
 	@GetMapping("/orders/reservation-ids/{reservationId}")
-	ResponseEntity<ResponseDto<OrderBillListInternalResponseDto>> getListOrderBillByReservationId(
+	ResponseEntity<ResponseDto<OrderListResponseDto>> getListOrderBillByReservationId(
 		@PathVariable(name = "reservationId") Long reservationId) {
 
-		OrderBillListInternalResponseDto orderBillListInternalResponseDto =
+		OrderListResponseDto orderListResponseDto =
 			orderService.getListOrderBillByReservationId(reservationId);
 
-		ResponseDto<OrderBillListInternalResponseDto> responseDto = ResponseDto.<OrderBillListInternalResponseDto>builder()
+		ResponseDto<OrderListResponseDto> responseDto = ResponseDto.<OrderListResponseDto>builder()
 			.status(HttpStatus.OK.value())
 			.message("해당 예약의 주문들이 성공적으로 조회되었습니다.")
-			.data(orderBillListInternalResponseDto)
+			.data(orderListResponseDto)
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);

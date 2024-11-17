@@ -5,7 +5,7 @@ import lombok.Getter;
 
 @Getter
 @Builder
-public class OrderBillDetailInternalResponseDto {
+public class OrderDetailResponseDto {
 
 	private Long orderId;
 
