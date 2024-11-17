@@ -45,7 +45,7 @@ public interface ReservationService {
 	List<Integer> getListNotReservedTableNumber(Long restaurantId, LocalDate localDate, LocalTime startTime,
 		LocalTime endTime);
 
-	Object generateEnterQrcode(QrGenerateRequestDto qrGenerateRequestDto);
+	String generateEnterQrcode(QrGenerateRequestDto qrGenerateRequestDto);
 
 	void validateQr(String token);
 

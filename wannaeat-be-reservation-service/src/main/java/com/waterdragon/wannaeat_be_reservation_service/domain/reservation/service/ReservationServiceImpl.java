@@ -405,7 +405,7 @@ public class ReservationServiceImpl implements ReservationService {
 	 * @return 난수값 token이 저장된 QR코드
 	 */
 	@Override
-	public Object generateEnterQrcode(QrGenerateRequestDto qrGenerateRequestDto) {
+	public String generateEnterQrcode(QrGenerateRequestDto qrGenerateRequestDto) {
 
 		Long restaurantId = qrGenerateRequestDto.getRestaurantId();
 		if (!restaurantServiceClient.validateRestaurantByRestaurantId(restaurantId)) {
@@ -415,7 +415,7 @@ public class ReservationServiceImpl implements ReservationService {
 		final String randomString = generateRandomString();
 		// Url 유효성 검사에 사용할 난수값을 Redis에 저장( key = randomString / value = restaurantId )
 		redisService.setValues(randomString, restaurantId, Duration.ofDays(qrCodeExpirationMillis));
-		Object qr;
+		String qr = "";
 		try {
 			qr = qrUtil.generateQR(REDIRECT_URL + ENTER_RESTAURANT_URL + "?token=" + randomString);
 

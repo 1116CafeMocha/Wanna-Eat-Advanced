@@ -314,13 +314,11 @@ public class ReservationController {
 	 */
 	@Operation(summary = "비회원 매장 입장 QR 생성 API")
 	@PostMapping("/public/reservations/restaurant/qr")
-	public Object generateEnterQrcode(
+	public String generateEnterQrcode(
 		@Valid @RequestBody QrGenerateRequestDto qrGenerateRequestDto) {
 
-		Object qr = reservationService.generateEnterQrcode(qrGenerateRequestDto);
-		return ResponseEntity.ok()
-			.contentType(MediaType.IMAGE_PNG)
-			.body(qr);
+		return reservationService.generateEnterQrcode(qrGenerateRequestDto);
+
 	}
 
 	/**
