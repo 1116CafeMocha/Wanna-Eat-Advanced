@@ -120,11 +120,16 @@ const App = () => {
     });
   }, [showAlert]);
 
+  // 헤더 렌더링할 조건
+  const shouldRenderHeader = () => {
+    return !["/web/create-qr"].includes(location.pathname);
+  };
+
   return (
     <>
       <DndProvider backend={HTML5Backend}>
         <GlobalStyle />
-        <Header />
+        {shouldRenderHeader() && <Header />}
         <Router />
       </DndProvider>
     </>
