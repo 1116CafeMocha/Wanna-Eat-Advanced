@@ -14,9 +14,14 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.OrderParticipantDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.ReservationDetailInternalResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.ReservationIdDetailInternalResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.ReservationIdDetailLockInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.ReservationIdRestaurantIdDetailInternalResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.ReservationReservationParticipantInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.Reservation;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.ReservationParticipant;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.domain.ReservationTable;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.register.ReservationRegisterRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.response.detail.ReservationDetailResponseDto;
@@ -28,11 +33,13 @@ import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.in
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.response.detail.ReservationDetailMemberCountInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.response.detail.ReservationTableDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.response.list.ReservationListTableNumberInternalResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.repository.ReservationParticipantRepository;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.repository.ReservationRepository;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.repository.ReservationTableRepository;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.service.ReservationService;
 import com.waterdragon.wannaeat_be_reservation_service.response.ResponseDto;
 
+import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -43,6 +50,7 @@ public class ReservationInternalController {
 
 	private final ReservationService reservationService;
 	private final ReservationRepository reservationRepository;
+	private final ReservationParticipantRepository reservationParticipantRepository;
 	private final ReservationTableRepository reservationTableRepository;
 
 	/**
@@ -294,6 +302,141 @@ public class ReservationInternalController {
 			.status(HttpStatus.OK.value())
 			.message("해당 예약의 식당 id 정보")
 			.data(tableList)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+
+	}
+
+	/**
+	 * 해당 채팅의 예약, 예약자 정보 가져오기 API
+	 *
+	 * @param reservationUrl
+	 * @param participantId
+	 * @return
+	 */
+	@GetMapping("/reservations/{reservationUrl}/participant/{participantId}")
+	ResponseEntity<ResponseDto<ReservationReservationParticipantInternalResponseDto>> getDetailReservationReservationParticipantByUrlId(
+		@PathVariable(name = "reservationUrl") String reservationUrl,
+		@PathVariable(name = "participantId") Long participantId) {
+
+		ReservationReservationParticipantInternalResponseDto dto = null;
+
+		Reservation reservation = reservationRepository.findByReservationUrl(reservationUrl)
+			.orElse(null);
+
+		ReservationParticipant reservationParticipant = reservationParticipantRepository.findByReservationParticipantId(participantId)
+			.orElse(null);
+
+		if (reservation != null && reservationParticipant != null &&
+			reservationParticipant.getReservation().getReservationId() == reservation.getReservationId()) {
+			dto = ReservationReservationParticipantInternalResponseDto.builder()
+				.reservationId(reservation.getReservationId())
+				.reservationUrl(reservation.getReservationUrl())
+				.restaurantId(reservation.getRestaurantId())
+				.reservationParticipantId(reservationParticipant.getReservationParticipantId())
+				.reservationParticipantNickname(reservationParticipant.getReservationParticipantNickName())
+				.build();
+		}
+
+		ResponseDto<ReservationReservationParticipantInternalResponseDto> responseDto = ResponseDto.<ReservationReservationParticipantInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("해당 채팅의 예약 및 예약자 정보")
+			.data(dto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 예약 url로 예약 id 가져오기 API
+	 *
+	 * @param reservationUrl
+	 * @return
+	 */
+	@GetMapping("/reservations/{reservationUrl}/reservation-id")
+	ResponseEntity<ResponseDto<ReservationIdDetailInternalResponseDto>> getDetailReservationIdByUrl(
+		@PathVariable(name = "reservationUrl") String reservationUrl) {
+
+		ReservationIdDetailInternalResponseDto dto = null;
+
+		Reservation reservation = reservationRepository.findByReservationUrl(reservationUrl)
+			.orElse(null);
+		if (reservation != null) {
+			dto = ReservationIdDetailInternalResponseDto.builder()
+				.reservationId(reservation.getReservationId())
+				.reservationUrl(reservation.getReservationUrl())
+				.build();
+		}
+
+		ResponseDto<ReservationIdDetailInternalResponseDto> responseDto = ResponseDto.<ReservationIdDetailInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("해당 url 예약의 예약 id 정보")
+			.data(dto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+
+	}
+
+	/**
+	 * 예약 url로 예약 id 가져오기 API (lock)
+	 *
+	 * @param reservationUrl
+	 * @return
+	 */
+	@Transactional
+	@GetMapping("/reservations/{reservationUrl}/reservation-id/lock")
+	ResponseEntity<ResponseDto<ReservationIdDetailLockInternalResponseDto>> getDetailReservationIdLockByUrl(
+		@PathVariable(name = "reservationUrl") String reservationUrl) {
+
+		ReservationIdDetailLockInternalResponseDto dto = null;
+		Reservation reservation = reservationRepository.findByReservationUrlWithLock(reservationUrl)
+			.orElse(null);
+
+		if (reservation != null) {
+			dto = ReservationIdDetailLockInternalResponseDto.builder()
+				.reservationId(reservation.getReservationId())
+				.reservationUrl(reservation.getReservationUrl())
+				.restaurantId(reservation.getRestaurantId())
+				.build();
+		}
+
+		ResponseDto<ReservationIdDetailLockInternalResponseDto> responseDto = ResponseDto.<ReservationIdDetailLockInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("해당 url 예약의 예약 id 정보(lock)")
+			.data(dto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+
+	}
+
+	/**
+	 * 주문자 id로 주문자 정보 불러오기(id, nickname)
+	 *
+	 * @param participantId
+	 * @return
+	 */
+	@GetMapping("/reservations/participants/{participantId}")
+	ResponseEntity<ResponseDto<OrderParticipantDetailInternalResponseDto>> getDetailOrderParticipantById(
+		@PathVariable(name = "participantId") Long participantId) {
+
+		OrderParticipantDetailInternalResponseDto dto = null;
+
+		ReservationParticipant reservationParticipant = reservationParticipantRepository.findByReservationParticipantId(participantId)
+			.orElse(null);
+		if (reservationParticipant != null) {
+			dto = OrderParticipantDetailInternalResponseDto.builder()
+				.reservationParticipantId(reservationParticipant.getReservationParticipantId())
+				.reservationParticipantNickname(reservationParticipant.getReservationParticipantNickName())
+				.build();
+		}
+
+		ResponseDto<OrderParticipantDetailInternalResponseDto> responseDto = ResponseDto.<OrderParticipantDetailInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("해당 주문자 id의 참가자 정보")
+			.data(dto)
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
