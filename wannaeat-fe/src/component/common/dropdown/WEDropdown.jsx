@@ -25,7 +25,7 @@ const WEDropdown = ({ useDropdownStore, placeholder, onSelect }) => {
   };
 
   const handleOptionClick = (index) => {
-    console.log(index);
+    console.log('sumin!!', index);
     setSelectedId(index);
     if (onSelect) {
       onSelect(items[index]);
@@ -49,6 +49,7 @@ const WEDropdown = ({ useDropdownStore, placeholder, onSelect }) => {
   useEffect(() => {
     console.log('선택한 id', selectedId);
     setSelectedId(selectedId);
+    onSelect();
   }, [selectedId]); // selectedId가 변경될 때마다 콘솔에 찍힘
 
   return (

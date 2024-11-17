@@ -44,8 +44,17 @@ const DropdownSelectOptions = styled.ul`
     if (!props.isShowOption) return 'none';
     return undefined;
   }};
+  position: absolute; /* 절대 위치로 설정 */
+  top: 100%; /* 라벨의 아래쪽에 위치하도록 설정 */
+  margin-block-end: 0;
+  padding-inline-start: 0;
+  margin-block-start: 0;
+  list-style-type: 0;
   max-height: 93px;
   overflow-y: auto;
+  text-align: none;
+  list-style: none;
+  width: 100%;
 `;
 
 const DropdownSelectOption = styled.li`
