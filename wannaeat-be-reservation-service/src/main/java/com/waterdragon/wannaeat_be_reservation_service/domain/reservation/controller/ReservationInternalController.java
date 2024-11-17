@@ -96,13 +96,24 @@ public class ReservationInternalController {
 	}
 
 	/**
-	 * 예약 존재여부 검증 API
+	 * 예약 존재여부 검증 API (url로)
 	 *
 	 * @return boolean 매장 존재 여부
 	 */
 	@GetMapping("/reservations/{reservationUrl}/url-validate")
 	public boolean validateReservationByReservationURL(@PathVariable(name = "reservationUrl") String reservationUrl) {
 		return reservationRepository.findByReservationUrl(reservationUrl).isPresent();
+	}
+
+	/**
+	 * 예약 존재여부 검증 API (id로)
+	 * 
+	 * @param reservationId
+	 * @return
+	 */
+	@GetMapping("/reservations/{reservationId}/validate")
+	boolean validateReservationByReservationId(@PathVariable(name = "reservationId") Long reservationId) {
+		return reservationRepository.findByReservationId(reservationId).isPresent();
 	}
 
 	/**
