@@ -10,9 +10,19 @@ import lombok.Getter;
 @Builder
 public class UserDetailResponseDto {
 	private long userId;
+
 	private String email;
+
 	private String nickname;
+
 	private String phone;
+
 	private Role role;
+
 	private SocialType socialType;
+
+	private String gender;
+
+	private Integer birthYear;
+
 }

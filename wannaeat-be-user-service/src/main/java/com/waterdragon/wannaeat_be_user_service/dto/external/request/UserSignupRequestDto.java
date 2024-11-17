@@ -1,5 +1,6 @@
 package com.waterdragon.wannaeat_be_user_service.dto.external.request;
 
+import com.waterdragon.wannaeat_be_user_service.domain.enums.Gender;
 import com.waterdragon.wannaeat_be_user_service.domain.enums.Role;
 
 import jakarta.validation.constraints.NotEmpty;
@@ -28,5 +29,11 @@ public class UserSignupRequestDto {
 
 	@NotNull(message = "권한은 필수 입력값입니다.")
 	private Role role;
+
+	@NotNull(message = "성별은 필수 입력값입니다.")
+	private Gender gender;
+
+	@NotNull(message = "출생년도는 필수 입력값입니다.")
+	private Integer birthYear;
 
 }
