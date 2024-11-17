@@ -11,6 +11,7 @@ const useOrderStore = create((set) => ({
   reservationStartTime: '',
   reservationEndTime: '',
   restaurantId: 0,
+  restaurantName: '숨니 식당',
   reservationId: 0,
   selectedCard: null,
   payPrice: 0,
@@ -26,7 +27,7 @@ const useOrderStore = create((set) => ({
   setAllOrdersInfo: (ordersInfo) => set(() => ({ allOrdersInfo: ordersInfo })),
   setAllMenusData: (menusData) => set(() => ({ allMenusData: menusData })),
   setContent: (content) => set(() => ({ content: content })),
-
+  setRestaurantName: (name) => set(() => ({ restaurantName: name })),
   setPayPrice: (price) => set(() => ({ payPrice: price })),
   setSelectedCard: (card) => set(() => ({ selectedCard: card })),
   setReservationDate: (date) => set(() => ({ reservationDate: date })),

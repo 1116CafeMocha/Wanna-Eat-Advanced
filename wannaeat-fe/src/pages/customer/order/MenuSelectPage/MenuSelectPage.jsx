@@ -134,7 +134,7 @@ const MenuSelectPage = () => {
 
   const fetchMenuData = async () => {
     const allMenuData = await getMenuData(restaurantId);
-
+    if (allMenuData.status != 200) return;
     await setAllMenusData(allMenuData.data);
   };
 

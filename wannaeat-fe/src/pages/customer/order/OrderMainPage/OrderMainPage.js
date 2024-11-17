@@ -1,12 +1,76 @@
 import styled from '@emotion/styled';
 import theme from 'style/common/theme';
 
+export const RestaurantContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  margin: 1rem;
+`;
+
+export const RestaurantInfoWrapper = styled.div`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: 0 1rem;
+`;
+export const RestaurantName = styled.p`
+  font-weight: bold;
+  margin: 0 5px;
+`;
+export const RestaurantMoveButton = styled.img`
+  width: 15px;
+  height: 15px;
+`;
+export const RestaurantLogoImg = styled.img`
+  width: 40px;
+  height: 40px;
+`;
+export const RestaurantInfoButtonWrapper = styled.div`
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+`;
+export const RestaurantInfoButton = styled.div`
+  border: 2px solid #c0c0c0;
+  border-radius: 5px;
+  padding: 5px;
+  margin: 5px;
+  text-align: center;
+  width: 45%;
+`;
 export const OrderContainer = styled.div``;
 
-export const ButtonWrapper = styled.div`
+export const MenuAddWrapper = styled.div`
   display: flex;
-  justify-content: space-between;
-  margin: 7px 0;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px;
+`;
+
+export const MenuAddImg = styled.img`
+  width: 100px;
+  height: 100px;
+`;
+
+export const MenuAddText = styled.p`
+  font-weight: bold;
+  font-size: ${theme.fontSize.px21};
+`;
+export const MenuAddButton = styled.p`
+  border: 2px solid #c0c0c0;
+  border-radius: 15px;
+  padding: 5px;
+  margin: 5px;
+`;
+
+export const ButtonWrapper = styled.div`
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  margin-bottom: 1rem;
+  @media (min-width: 480px) {
+    width: 480px;
+  }
 `;
 
 export const CheckBox = styled.div`
@@ -32,10 +96,22 @@ export const MenuContainer = styled.div`
   align-items: center;
 `;
 
+export const MenuTitle = styled.p`
+  font-size: ${theme.fontSize.px17};
+  font-weight: bold;
+  margin: 1rem;
+`;
+
+export const MenuWrapper = styled.div`
+  margin: 1rem;
+  border: 2px solid #c0c0c0;
+  border-radius: 5px;
+  min-height: 100px;
+`;
 export const TotalMenuP = styled.p`
   font-size: 15px;
   font-weight: 700;
-  margin-left: 0.5rem;
+  margin: 1rem;
 `;
 
 export const DeleteDiv = styled.div`
@@ -220,6 +296,7 @@ export const TotalPriceDiv = styled.div`
 export const TotalPriceP = styled.p`
   font-size: ${theme.fontSize.px15};
   font-weight: ${theme.fontWeight.bold};
+  margin: 1rem;
 `;
 
 export const ButtonContainer = styled.div`
