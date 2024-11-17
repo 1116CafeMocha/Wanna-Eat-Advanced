@@ -8,7 +8,7 @@ const handleApiError = (error: unknown, message: string): void => {
 
 export const getAlarms = async () => {
   try {
-    const response = await authClientInstance.get("/api/users/alarms");
+    const response = await authClientInstance.get("/api/alarms");
     return response.data;
   } catch (error) {
     handleApiError(error, "Failed to get alarms");
