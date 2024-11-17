@@ -92,6 +92,8 @@ spring:
             allowedOrigins:
               - ${ALLOWED_ORIGIN_1}
               - ${ALLOWED_ORIGIN_2}
+              - ${ALLOWED_ORIGIN_3}
+              - ${ALLOWED_ORIGIN_4}
             allowedMethods:
               - GET
               - POST
