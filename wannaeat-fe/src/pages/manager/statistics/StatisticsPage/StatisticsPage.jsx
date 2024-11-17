@@ -44,7 +44,7 @@ const StatisticsPage = () => {
 
   useEffect(() => {
     authClientInstance
-      .get(`/api/restaurants/statistics`)
+      .get(`/api/statistics/restaurants`)
       .then((response) => {
         const data = response.data.data;
         console.log(data);

@@ -63,7 +63,7 @@ const PeakTimePage = () => {
   const fetchStatistics = async (year, month) => {
     try {
       const response = await authClientInstance.get(
-        `/api/restaurants/statistics/peek?year=${year}&month=${month}`
+        `/statistics/restaurants/peek?year=${year}&month=${month}`
       );
       const data = response.data.data;
       setStatistics({
