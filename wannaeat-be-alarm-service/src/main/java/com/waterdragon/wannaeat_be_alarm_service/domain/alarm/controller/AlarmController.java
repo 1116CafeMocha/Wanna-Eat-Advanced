@@ -23,10 +23,10 @@ public class AlarmController {
 
 	/**
 	 * 매장 알림 목록을 조회하는 API
-	 * @param userId
-	 * @return
+	 * @param userId 사용자 id
+	 * @return 알림 목록
 	 */
-	@GetMapping("/")
+	@GetMapping("")
 	public List<AlarmGetResponseDto> getListAlarmByUserId(@RequestHeader(name = "userId") Long userId) {
 		return alarmService.getListAlarmByUserId(userId);
 	}
