@@ -85,6 +85,11 @@ const PaletteItemIconStyled = styled.div`
     width: 100%;
     height: 100%;
   }
+
+  transition: transform 0.3s ease;
+  &:hover {
+    transform: scale(1.1);
+  }
 `;
 
 const PaletteItemLabelStyled = styled.div`

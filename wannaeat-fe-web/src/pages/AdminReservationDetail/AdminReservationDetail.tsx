@@ -6,7 +6,10 @@ import ReservationPerson from "@/assets/reservation/reservationPerson.svg";
 import Table from "@/assets/reservation/table.svg";
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { getBusinessReservationDetails, serveOrders } from "@/api/reservation/reservation.ts";
+import {
+  getBusinessReservationDetails,
+  serveOrders,
+} from "@/api/reservation/reservation.ts";
 import {
   DetailContainer,
   DetailTitle,
@@ -62,7 +65,8 @@ const AdminReservationDetail = () => {
   const reservationId = id ? Number(id) : 0;
   const [activeTab, setActiveTab] = useState(0);
   const tabs = ["서빙 전", "서빙 완료"];
-  const [reservationDetails, setReservationDetails] = useState<ReservationDetails | null>(null);
+  const [reservationDetails, setReservationDetails] =
+    useState<ReservationDetails | null>(null);
   const [serveCounts, setServeCounts] = useState<{ [key: string]: number }>({});
 
   useEffect(() => {
@@ -71,10 +75,13 @@ const AdminReservationDetail = () => {
         const data = await getBusinessReservationDetails(reservationId);
         setReservationDetails(data);
         setServeCounts(
-          data.reservationMenuList.reduce((acc: { [key: string]: number }, item: ReservationMenu) => {
-            acc[item.menuName] = 0;
-            return acc;
-          }, {})
+          data.reservationMenuList.reduce(
+            (acc: { [key: string]: number }, item: ReservationMenu) => {
+              acc[item.menuName] = 0;
+              return acc;
+            },
+            {}
+          )
         );
       } catch (error) {
         console.error("Failed to fetch reservation details:", error);
@@ -89,22 +96,24 @@ const AdminReservationDetail = () => {
       [menuName]: Math.min((prev[menuName] || 0) + 1, maxCount),
     }));
   };
-  
+
   const handleDecrement = (menuName: string) => {
     setServeCounts((prev) => ({
       ...prev,
       [menuName]: Math.max((prev[menuName] || 0) - 1, 0),
     }));
   };
-  
 
   const handleReset = () => {
     if (reservationDetails) {
       setServeCounts(
-        reservationDetails.reservationMenuList.reduce((acc: { [key: string]: number }, item: ReservationMenu) => {
-          acc[item.menuName] = 0;
-          return acc;
-        }, {})
+        reservationDetails.reservationMenuList.reduce(
+          (acc: { [key: string]: number }, item: ReservationMenu) => {
+            acc[item.menuName] = 0;
+            return acc;
+          },
+          {}
+        )
       );
     }
   };
@@ -112,43 +121,55 @@ const AdminReservationDetail = () => {
   const handleSelectAll = () => {
     if (reservationDetails) {
       setServeCounts(
-        reservationDetails.reservationMenuList.reduce((acc: { [key: string]: number }, item: ReservationMenu) => {
-          acc[item.menuName] = item.notServedCnt;
-          return acc;
-        }, {})
+        reservationDetails.reservationMenuList.reduce(
+          (acc: { [key: string]: number }, item: ReservationMenu) => {
+            acc[item.menuName] = item.notServedCnt;
+            return acc;
+          },
+          {}
+        )
       );
     }
   };
 
   const handleServeComplete = async () => {
     if (!reservationDetails) return;
-  
+
     const servedOrderIds: number[] = [];
     reservationDetails.reservationMenuList.forEach((item: ReservationMenu) => {
       const serveCount = serveCounts[item.menuName] || 0;
       servedOrderIds.push(...item.orderIdList.slice(0, serveCount));
     });
-  
+
     try {
-      const response: OrderServeResponseDto = await serveOrders(reservationId, servedOrderIds);
-  
+      const response: OrderServeResponseDto = await serveOrders(
+        reservationId,
+        servedOrderIds
+      );
+
       setReservationDetails((prevDetails) => {
         if (!prevDetails) return null;
-        
+
         return {
           ...prevDetails,
           allPaymentsCompleted: response.allPaymentsCompleted,
           reservationMenuList: response.reservationMenuList,
         };
       });
-  
+
       setServeCounts(
-        response.reservationMenuList.reduce((acc: { [key: string]: number }, item: ReservationMenuResponseDto) => {
-          acc[item.menuName] = 0;
-          return acc;
-        }, {})
+        response.reservationMenuList.reduce(
+          (
+            acc: { [key: string]: number },
+            item: ReservationMenuResponseDto
+          ) => {
+            acc[item.menuName] = 0;
+            return acc;
+          },
+          {}
+        )
       );
-  
+
       console.log("서빙 완료 후 상태가 업데이트되었습니다.");
     } catch (error) {
       console.error("서빙 처리 중 오류가 발생했습니다:", error);
@@ -177,7 +198,8 @@ const AdminReservationDetail = () => {
               </IconWrapper>
               <DetailText>시간</DetailText>
               <DetailText>
-                {reservationDetails.reservationStartTime}~{reservationDetails.reservationEndTime}
+                {reservationDetails.reservationStartTime}~
+                {reservationDetails.reservationEndTime}
               </DetailText>
             </DetailItem>
             <DetailItem>
@@ -195,7 +217,9 @@ const AdminReservationDetail = () => {
                 <img src={Table} alt="Table Icon" />
               </IconWrapper>
               <DetailText>테이블</DetailText>
-              <DetailText>{reservationDetails.tableList.join(", ")}번</DetailText>
+              <DetailText>
+                {reservationDetails.tableList.join(", ")}번
+              </DetailText>
             </DetailItem>
             <DetailItem>
               <IconWrapper>
@@ -209,7 +233,9 @@ const AdminReservationDetail = () => {
                 <img src={PaymentStatus} alt="Payment Status Icon" />
               </IconWrapper>
               <DetailText>결제 현황</DetailText>
-              <DetailText>{reservationDetails.allPaymentsCompleted ? "완료" : "미완료"}</DetailText>
+              <DetailText>
+                {reservationDetails.allPaymentsCompleted ? "완료" : "미완료"}
+              </DetailText>
             </DetailItem>
           </ItemContainer>
         </RowContainer>
@@ -229,7 +255,8 @@ const AdminReservationDetail = () => {
                 fontWeight: activeTab === index ? "bold" : "normal",
                 cursor: "pointer",
                 padding: "8px 12px",
-                borderBottom: activeTab === index ? "2px solid #FF6528" : "none",
+                borderBottom:
+                  activeTab === index ? "2px solid #FF6528" : "none",
               }}
             >
               {tab}
@@ -251,17 +278,36 @@ const AdminReservationDetail = () => {
                     fontWeight: "bold",
                   }}
                 >
-                  {item.menuName} {activeTab === 0 ? `${item.notServedCnt}개` : ""}
+                  {item.menuName}{" "}
+                  {activeTab === 0 ? `${item.notServedCnt}개` : ""}
                 </span>
 
                 {activeTab === 0 ? (
                   <QuantityControl>
-                    <QuantityButton onClick={() => handleDecrement(item.menuName)}>-</QuantityButton>
+                    <QuantityButton
+                      onClick={() => handleDecrement(item.menuName)}
+                    >
+                      -
+                    </QuantityButton>
                     {serveCounts[item.menuName] || 0} 개
-                    <QuantityButton onClick={() => handleIncrement(item.menuName, item.notServedCnt)}>+</QuantityButton>
+                    <QuantityButton
+                      onClick={() =>
+                        handleIncrement(item.menuName, item.notServedCnt)
+                      }
+                    >
+                      +
+                    </QuantityButton>
                   </QuantityControl>
                 ) : (
-                  <span style={{ fontSize: "18px", marginLeft: "auto", whiteSpace: "nowrap" }}>{item.servedCnt}개</span>
+                  <span
+                    style={{
+                      fontSize: "18px",
+                      marginLeft: "auto",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {item.servedCnt}개
+                  </span>
                 )}
               </MenuItem>
             ))}
