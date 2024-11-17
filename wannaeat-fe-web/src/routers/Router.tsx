@@ -12,6 +12,7 @@ import Join from "@/pages/Join/Join.tsx";
 import RestaurantRegist from "@/pages/RestaurantRegist/RestaurantRegist.tsx";
 import MyPage from "@/pages/MyPage/MyPage.tsx";
 import CreateQR from "@/pages/CreateQR/CreateQR.tsx";
+import QRDisplay from "@/pages/QRDisplay/QRDisplay.tsx";
 
 const Router = () => {
   return (
@@ -49,6 +50,7 @@ const Router = () => {
       <Route path="/restaurant-regist" element={<RestaurantRegist />} />
       <Route path="my-page" element={<MyPage />} />
       <Route path="/create-qr" element={<CreateQR />} />
+      <Route path="/qr-display" element={<QRDisplay />} />
     </Routes>
   );
 };
