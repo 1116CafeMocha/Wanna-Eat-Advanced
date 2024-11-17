@@ -170,6 +170,7 @@ public class SocketServiceImpl implements SocketService {
 						.totalCnt(cartMenu.getMenuCnt())
 						.prepareRequest(prepareRequest)
 						.build();
+				log.info("orderRegisterInternalRequestDto : " + orderRegisterInternalRequestDto);
 
 				orderServiceClient.registerOrder(orderRegisterInternalRequestDto);
 
