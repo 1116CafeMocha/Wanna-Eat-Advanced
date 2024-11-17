@@ -1,7 +1,9 @@
 package com.waterdragon.wannaeat_be_alarm_service.domain.alarm.service;
 
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
@@ -39,17 +41,19 @@ public class AlarmServiceImpl implements AlarmService {
 
 	@Override
 	public List<AlarmGetResponseDto> getListAlarmByUserId(Long userId) {
+		List<AlarmGetResponseDto> alarmResponseDtos = new ArrayList<>();
 		Optional<List<Alarm>> alarms = alarmRepository.findByUserId(userId);
 		if (alarms.isEmpty()) {
-			return null;
+			return alarmResponseDtos;
 		}
 
 		List<Alarm> alarmList = alarms.get();
 		if (alarmList.isEmpty()) {
-			return null;
+			return alarmResponseDtos;
 		}
 		List<Long> menus = alarmList.stream()
 			.map(Alarm::getMenuId) // 각 Alarm의 menuId를 추출
+			.filter(Objects::nonNull) // null인 menuId를 제외
 			.distinct() // 중복된 menuId 제거
 			.toList(); // 결과를 List로 수집
 
