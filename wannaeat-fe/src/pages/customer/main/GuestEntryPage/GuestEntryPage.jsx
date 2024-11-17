@@ -1,6 +1,20 @@
 import { useSearchParams } from 'react-router-dom';
 import useHeaderStore from 'stores/common/useHeaderStore';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { getRestaurantMenus } from 'api/customer/restaurant.js';
+import { useNavigate } from 'react-router-dom';
+import WETab from 'component/common/tab/WETab/WETab.jsx';
+import {
+  WETabContainer,
+  MenuContainer,
+  MenuBox,
+  ImageBox,
+  MenuImg,
+  MenuContentContainer,
+  MenuName,
+  MenuPrice,
+  MenuDescription,
+} from './GuestEntryPage';
 
 const GuestEntryPage = () => {
   const [searchParams] = useSearchParams();
@@ -18,7 +32,65 @@ const GuestEntryPage = () => {
     setIsShowBackIcon(false);
   }, []);
 
-  return <div>게스트 입장페이지</div>;
+  const navigate = useNavigate();
+  const [menuCategories, setMenuCategories] = useState([]);
+  const [menusByCategory, setMenusByCategory] = useState([]);
+  const [activeMenus, setActiveMenus] = useState([]);
+  const [activeTab, setActiveTab] = useState(0);
+
+  useEffect(() => {
+    const fetchRestaurantInfo = async () => {
+      const response = await getRestaurantMenus(restaurantId);
+      console.log('menuData', response.data.menuListByCategoryResponseDtos);
+      const menuData = response.data.menuListByCategoryResponseDtos;
+
+      setMenuCategories(menuData.map((item) => item.menuCategoryName));
+      setMenusByCategory(menuData);
+
+      if (menuData.length > 0) {
+        setActiveMenus(menuData[0].menuDetailResponseDtos);
+      }
+    };
+
+    fetchRestaurantInfo();
+  }, []);
+
+  useEffect(() => {
+    if (menusByCategory.length > 0 && menusByCategory[activeTab]) {
+      setActiveMenus(menusByCategory[activeTab].menuDetailResponseDtos);
+    }
+  }, [activeTab, menusByCategory]);
+
+  return (
+    <>
+      <WETabContainer>
+        <WETab
+          tabs={menuCategories}
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+        />
+      </WETabContainer>
+      <MenuContainer>
+        {activeMenus &&
+          activeMenus.map((menu, index) => (
+            <MenuBox key={index}>
+              <ImageBox key={menu.menuId}>
+                <MenuImg
+                  src={menu.menuImage ? menu.menuImage : ''}
+                  alt={menu.menuName}
+                  width="100"
+                />
+              </ImageBox>
+              <MenuContentContainer>
+                <MenuName>{menu.menuName}</MenuName>
+                <MenuPrice>{menu.menuPrice}원</MenuPrice>
+                <MenuDescription>{menu.menuDescription}</MenuDescription>
+              </MenuContentContainer>
+            </MenuBox>
+          ))}
+      </MenuContainer>
+    </>
+  );
 };
 
 export default GuestEntryPage;
