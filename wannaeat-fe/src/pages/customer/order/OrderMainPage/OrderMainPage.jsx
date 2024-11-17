@@ -59,6 +59,7 @@ import useAlert from '../../../../utils/alert.js';
 import Loading from '../../../../component/common/loading/Loading.js';
 import Logo from 'assets/icons/header/logo-picture.svg';
 import Food from 'assets/customer/food.png';
+import Add from 'assets/customer/add.svg';
 // 로딩 컴포넌트
 const LoadingSpinner = () => (
   <div style={{ textAlign: 'center', marginTop: '50px' }}>
@@ -618,13 +619,24 @@ const OrderMainPage = () => {
                         총: {myTotalPrice.toLocaleString('ko-KR')} 원
                       </TotalPriceP>
                     </TotalPriceDiv>
+                    <MenuAddButton onClick={() => gotoSelectMenu()}>
+                      <img
+                        style={{ width: '20px', height: '20px' }}
+                        src={Add}
+                      />
+                      메뉴 더 담으러가기
+                    </MenuAddButton>
                   </div>
                 ) : (
                   <MenuAddWrapper>
                     <MenuAddImg src={Food} />
                     <MenuAddText>메뉴를 선택해주세요</MenuAddText>
                     <MenuAddButton onClick={() => gotoSelectMenu()}>
-                      메뉴 담으러가기
+                      <img
+                        style={{ width: '20px', height: '20px' }}
+                        src={Add}
+                      />
+                      메뉴 더 담으러가기
                     </MenuAddButton>
                   </MenuAddWrapper>
                 )}
