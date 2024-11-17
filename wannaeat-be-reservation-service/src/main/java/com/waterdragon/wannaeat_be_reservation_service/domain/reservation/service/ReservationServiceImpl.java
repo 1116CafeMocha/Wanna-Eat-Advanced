@@ -258,11 +258,13 @@ public class ReservationServiceImpl implements ReservationService {
 			.alarmType(AlarmType.RESERVATION_CONFIRMED)
 			.build());
 
-		alarmServiceClient.sendFcm(AlarmFcmSendRequestInternalDto.builder()
-			.userId(reservationRegisterRequestDto.getUserId())
-			.reservationId(reservation.getReservationId())
-			.alarmType(AlarmType.RESERVATION_CONFIRMED)
-			.build());
+		if(reservationRegisterRequestDto.getUserId() != null) {
+			alarmServiceClient.sendFcm(AlarmFcmSendRequestInternalDto.builder()
+				.userId(reservationRegisterRequestDto.getUserId())
+				.reservationId(reservation.getReservationId())
+				.alarmType(AlarmType.RESERVATION_CONFIRMED)
+				.build());
+		}
 
 		ResponseEntity<ResponseDto<UserDetailIdNameInternalResponseDto>> userEntity = userServiceClient.getUserNameByUserId(
 			reservationRegisterRequestDto.getUserId());
