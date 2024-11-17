@@ -15,6 +15,7 @@ import com.waterdragon.wannaeat_be_socket_service_1.client.dto.internal.request.
 import com.waterdragon.wannaeat_be_socket_service_1.client.dto.internal.request.AlarmRegisterRequestInternalDto;
 import com.waterdragon.wannaeat_be_socket_service_1.client.dto.internal.request.OrderRegisterInternalRequestDto;
 import com.waterdragon.wannaeat_be_socket_service_1.client.dto.internal.response.RestaurantDetailIdNameInternalResponseDto;
+import com.waterdragon.wannaeat_be_socket_service_1.domain.cart.domain.enums.AlarmType;
 import com.waterdragon.wannaeat_be_socket_service_1.domain.cart.dto.request.OrderRegisterRequestDto;
 import com.waterdragon.wannaeat_be_socket_service_1.client.dto.internal.response.OrderParticipantDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_socket_service_1.client.dto.internal.response.ReservationIdDetailLockInternalResponseDto;
@@ -177,7 +178,7 @@ public class SocketServiceImpl implements SocketService {
 				AlarmRegisterRequestInternalDto alarmRegisterRequestInternalDto = AlarmRegisterRequestInternalDto.builder()
 						.userId(orderRegisterInternalRequestDto.getReservationParticipantId())
 							.menuId(orderRegisterInternalRequestDto.getMenuId())
-								.alarmType("ORDER_ADDED")
+								.alarmType(AlarmType.ORDER_ADDED)
 									.reservationId(orderRegisterInternalRequestDto.getReservationId())
 										.build();
 				alarmServiceClient.registerAlarm(alarmRegisterRequestInternalDto);
@@ -190,9 +191,10 @@ public class SocketServiceImpl implements SocketService {
 				reservationLockResponseEntity.getBody().getData().getRestaurantId());
 
 		AlarmFcmSendRequestInternalDto alarmFcmSendRequestInternalDto = AlarmFcmSendRequestInternalDto.builder()
-				.userId(restaurantResponseEntity.getBody().getData().getUserId())
-					.reservationId(reservationLockResponseEntity.getBody().getData().getReservationId())
-						.build();
+			.userId(restaurantResponseEntity.getBody().getData().getUserId())
+			.reservationId(reservationLockResponseEntity.getBody().getData().getReservationId())
+			.alarmType(AlarmType.ORDER_ADDED)
+			.build();
 		alarmServiceClient.sendFcm(alarmFcmSendRequestInternalDto);
 
 		// Redis에서 장바구니 제거

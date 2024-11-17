@@ -1,5 +1,7 @@
 package com.waterdragon.wannaeat_be_socket_service_1.client.dto.internal.request;
 
+import com.waterdragon.wannaeat_be_socket_service_1.domain.cart.domain.enums.AlarmType;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -17,6 +19,6 @@ public class AlarmRegisterRequestInternalDto {
 
 	private Long menuId;
 
-	private String alarmType;
+	private AlarmType alarmType;
 
 }
