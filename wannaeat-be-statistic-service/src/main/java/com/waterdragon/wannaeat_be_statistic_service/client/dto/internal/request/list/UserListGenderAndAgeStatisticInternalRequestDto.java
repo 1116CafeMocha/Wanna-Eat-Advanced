@@ -2,7 +2,6 @@ package com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.reques
 
 import java.util.Map;
 
-
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
