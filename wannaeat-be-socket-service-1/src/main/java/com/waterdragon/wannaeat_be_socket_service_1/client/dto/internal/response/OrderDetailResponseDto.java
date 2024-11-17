@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class OrderBillDetailInternalResponseDto {
+public class OrderDetailResponseDto {
 
 	private Long orderId;
 

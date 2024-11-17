@@ -1,7 +1,6 @@
 package com.waterdragon.wannaeat_be_socket_service_1.domain.socket.service;
 
 import java.util.Map;
-import java.util.Optional;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.messaging.simp.SimpMessageSendingOperations;
@@ -30,7 +29,7 @@ import com.waterdragon.wannaeat_be_socket_service_1.domain.cart.dto.response.Car
 import com.waterdragon.wannaeat_be_socket_service_1.domain.cart.service.CartService;
 import com.waterdragon.wannaeat_be_socket_service_1.domain.chatmessage.dto.response.ChatMessageListResponseDto;
 import com.waterdragon.wannaeat_be_socket_service_1.domain.chatmessage.service.ChatMessageService;
-import com.waterdragon.wannaeat_be_socket_service_1.client.dto.internal.response.OrderBillListInternalResponseDto;
+import com.waterdragon.wannaeat_be_socket_service_1.client.dto.internal.response.OrderListResponseDto;
 import com.waterdragon.wannaeat_be_socket_service_1.domain.socket.domain.enums.SocketType;
 import com.waterdragon.wannaeat_be_socket_service_1.domain.socket.dto.response.OrderRegisterResponseDto;
 import com.waterdragon.wannaeat_be_socket_service_1.domain.socket.dto.response.ShareDataResponseDto;
@@ -92,10 +91,10 @@ public class SocketServiceImpl implements SocketService {
 		CartDetailResponseDto cartDetailResponseDto = cartService.getDetailCartByReservationUrl(reservationUrl);
 
 		// 주문서 가져오기
-		ResponseEntity<ResponseDto<OrderBillListInternalResponseDto>> orderBillResponseEntity =
+		ResponseEntity<ResponseDto<OrderListResponseDto>> orderBillResponseEntity =
 			orderServiceClient.getListOrderBillByReservationId(reservationResponseEntity.getBody().getData().getReservationId());
 		if (orderBillResponseEntity == null || orderBillResponseEntity.getBody() == null ||
-			orderBillResponseEntity.getBody().getData() == null || orderBillResponseEntity.getBody().getData().getOrderBillDetailInternalResponseDtos() == null) {
+			orderBillResponseEntity.getBody().getData() == null || orderBillResponseEntity.getBody().getData().getOrderDetailResponseDtos() == null) {
 			throw new RestaurantNotFoundException("해당 예약의 주문들이 존재하지 않습니다. 예약 id : " + reservationResponseEntity.getBody().getData().getReservationId());
 		}
 
@@ -108,7 +107,7 @@ public class SocketServiceImpl implements SocketService {
 			.reservationEndTime(reservationResponseEntity.getBody().getData().getEndTime())
 			.chatMessageListResponseDto(chatMessageListResponseDto)
 			.cartDetailResponseDto(cartDetailResponseDto)
-			.orderBillListInternalResponseDto(orderBillResponseEntity.getBody().getData())
+			.orderListResponseDto(orderBillResponseEntity.getBody().getData())
 			.build();
 	}
 

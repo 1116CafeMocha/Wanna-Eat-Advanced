@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class OrderBillListInternalResponseDto {
+public class OrderListResponseDto {
 
-	List<OrderBillDetailInternalResponseDto> orderBillDetailInternalResponseDtos;
+	List<OrderDetailResponseDto> orderDetailResponseDtos;
 }
