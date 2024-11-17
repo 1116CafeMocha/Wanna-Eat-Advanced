@@ -848,14 +848,20 @@ const GridItem = ({
     }),
   }));
 
+  console.log("isDragging: ", isDragging);
+
   const deleteTimeoutRef = useRef<number | null>(null);
 
-  const handlePointerDown = (item: Item) => {
+  useEffect(() => {
     if (isDragging) {
-      console.log("드래그중이야!!!!!!!!!!!!!!!!!");
-      return;
+      if (deleteTimeoutRef.current) {
+        clearTimeout(deleteTimeoutRef.current);
+        deleteTimeoutRef.current = null;
+      }
     }
+  }, [isDragging]);
 
+  const handlePointerDown = (item: Item) => {
     console.log(item);
 
     deleteTimeoutRef.current = window.setTimeout(() => {
