@@ -11,13 +11,14 @@ import useCartStore from 'stores/customer/useCartStore';
 import WETab from 'component/common/tab/WETab/WETab.jsx';
 import WEButton from 'component/common/button/WEButton/WEButton.jsx';
 import { payDepositPaymentSuccessByKakaoPay } from 'api/common/payment';
+import arrowRightIcon from '../../../../assets/icons/common/arrow-right.svg';
+import blackArrowRightIcon from '../../../../assets/icons/common/black-arrow-right.svg';
 
 import {
   TopBox,
   OrderContainer,
   ButtonWrapper,
 } from '../../../../pages/customer/order/OrderMainPage/OrderMainPage.js';
-import Logo from 'assets/icons/header/logo.png';
 import {
   FoodDiv,
   FoodInfoBottomDiv,
@@ -38,12 +39,26 @@ import {
   FoodCountWrapper,
   MenuImageWrapper,
   PeopleP,
+  RestaurantContainer,
+  RestaurantInfoWrapper,
+  RestaurantName,
+  RestaurantMoveButton,
+  RestaurantInfoButton,
+  RestaurantInfoButtonWrapper,
+  RestaurantLogoImg,
+  MenuTitle,
+  MenuWrapper,
+  MenuAddWrapper,
+  MenuAddImg,
+  MenuAddText,
+  MenuAddButton,
 } from './OrderMainPage.js';
 import MenuIcon from 'assets/icons/menu/basic-menu.svg';
 import useReservationStore from '../../../../stores/customer/useReservationStore.js';
 import useAlert from '../../../../utils/alert.js';
 import Loading from '../../../../component/common/loading/Loading.js';
-
+import Logo from 'assets/icons/header/logo-picture.svg';
+import Food from 'assets/customer/food.png';
 // 로딩 컴포넌트
 const LoadingSpinner = () => (
   <div style={{ textAlign: 'center', marginTop: '50px' }}>
@@ -55,7 +70,6 @@ const OrderMainPage = () => {
   const showAlert = useAlert();
   const [activeTab, setActiveTab] = useState(0);
   const [reservationParticipantId, setreservationParticipantId] = useState(0);
-
   const [myOrders, setMyOrders] = useState([]);
 
   const [myTotalCnt, setMyTotalCnt] = useState(0);
@@ -66,7 +80,8 @@ const OrderMainPage = () => {
 
   const [role, setRole] = useState(null);
   const [isAllPaid, setIsAllPaid] = useState(false);
-  const [loading, setLoading] = useState(true); // 로딩 상태 추가
+  const [loading, setLoading] = useState(false); // 로딩 상태 추가
+
   const tabs = ['전체 메뉴', '나의 메뉴'];
   const nav = useNavigate();
   const params = useParams();
@@ -79,10 +94,11 @@ const OrderMainPage = () => {
     setIsShowBackIcon,
     setIconAction,
   } = useHeaderStore();
+
   const { setCartElements } = useCartStore();
+
   const {
     chatMessages,
-    setChatMessages,
     setIsConnected,
     stompClient,
     setStompClient,
@@ -98,16 +114,45 @@ const OrderMainPage = () => {
     setReservationStartTime,
     setReservationEndTime,
     setRestaurantId,
+    restaurantId,
+    restaurantName,
     setReservationId,
+    setRestaurantName,
     orders,
     setOrders,
   } = useOrderStore();
+
+  const gotoSelectMenu = () => {
+    nav(`/customer/order/menu-select/${reservationUrl}`);
+  };
+
+  const goToRestaurantInfo = () => {
+    nav(`/customer/reservation/restaurant-detail/${restaurantId}`);
+  };
+
+  const handleCopyButtonClick = () => {
+    showAlert('초대 링크가 복사되었습니다.');
+    navigator.clipboard.writeText(
+      'http://localhost:3000/customer/order/' + reservationUrl
+    );
+  };
+
+  const handleExitButtonClick = async () => {
+    const result = await exitReservation(reservationUrl);
+    console.log('exitReservation result', result);
+    if (result.status === 200) {
+      showAlert('퇴실이 완료되었습니다');
+      nav(`/customer/order/success`);
+    } else {
+      showAlert('퇴실을 실패했습니다');
+    }
+  };
 
   // 주문 메인페이지에 들어왔을 때 실행
   useEffect(() => {
     // 헤더설정
     setIsCarrot(true);
-    setPageName('주문서');
+    setPageName('함께 주문하기');
     setIsShowLogo(false);
     setIsShowBackIcon(true);
 
@@ -118,11 +163,9 @@ const OrderMainPage = () => {
     const gotoChat = () => {
       nav(`/customer/order/chat/${reservationUrl}`);
     };
-    const gotoSelectMenu = () => {
-      nav(`/customer/order/menu-select/${reservationUrl}`);
-    };
-    setActiveIcons([8, 10]);
-    setIconAction([gotoSelectMenu, gotoChat]);
+
+    setActiveIcons([10]);
+    setIconAction([gotoChat]);
 
     console.log('allOrdersInfo', allOrdersInfo);
   }, []);
@@ -169,6 +212,10 @@ const OrderMainPage = () => {
       );
 
       setAllOrdersInfo(allOrdersInfo ? allOrdersInfo : []);
+      console.log('allOrdersInfo', allOrdersInfo);
+      setRestaurantId(29);
+
+      if (!allOrdersInfo) return;
 
       const totalData = allOrdersInfo.data;
 
@@ -178,7 +225,7 @@ const OrderMainPage = () => {
       setReservationEndTime(totalData.reservationEndTime);
       setRestaurantId(totalData.restaurantId);
       setReservationId(totalData.reservationId);
-
+      setRestaurantName(totalData.restaurantName);
       // 장바구니 업데이트
       setCartElements(
         totalData.cartDetailResponseDto
@@ -269,7 +316,7 @@ const OrderMainPage = () => {
       return await new Promise((resolve, reject) => {
         console.log('reservationUrl', reservationUrl);
         const socket = new SockJS(
-          `${process.env.REACT_APP_REST_API_URL}/api/public/sockets/ws`
+          `https://k11b308.p.ssafy.io/api/public/sockets/ws`
         );
         const client = Stomp.over(socket);
         client.connect(
@@ -501,102 +548,96 @@ const OrderMainPage = () => {
         <Loading />
       ) : (
         <OrderContainer>
-          <WETab
-            tabs={tabs}
-            activeTab={activeTab}
-            setActiveTab={setActiveTab}
-          />
+          <RestaurantContainer>
+            <RestaurantInfoWrapper>
+              <RestaurantLogoImg src={Logo} />
+              <RestaurantName>{restaurantName}</RestaurantName>
+              <RestaurantMoveButton
+                onClick={goToRestaurantInfo}
+                src={blackArrowRightIcon}
+              ></RestaurantMoveButton>
+            </RestaurantInfoWrapper>
+            <RestaurantInfoButtonWrapper>
+              <RestaurantInfoButton onClick={handleExitButtonClick}>
+                퇴실하기
+              </RestaurantInfoButton>
+              <RestaurantInfoButton onClick={handleCopyButtonClick}>
+                초대하기
+              </RestaurantInfoButton>
+            </RestaurantInfoButtonWrapper>
+          </RestaurantContainer>
           <div>
-            <TopBox>
-              <MenuContainer>
-                <TotalMenuP>
-                  총 메뉴 {activeTab === 0 ? allTotalCnt : myTotalCnt}개
-                </TotalMenuP>
-              </MenuContainer>
-            </TopBox>
             <MenuDiv role={role}>
-              {activeTab === 0 ? (
-                // 전체 메뉴
-                <div>
-                  {Object.entries(orders).map(([nickname, group]) => (
-                    <div key={nickname}>
-                      <PeopleP>{nickname}</PeopleP>
-                      <LineDiv />
-                      {Array.isArray(group.orders) &&
-                      group.orders.length > 0 ? (
-                        group.orders.map((order, index) => (
-                          <div key={index}>
-                            <FoodDiv>
-                              <MenuImageWrapper>
-                                <MenuImg
-                                  src={
-                                    order.menuImage ? order.menuImage : MenuIcon
-                                  }
-                                />
-                              </MenuImageWrapper>
-                              <FoodInfoDiv>
-                                <FoodInfoTopDiv>
-                                  <MenuNameP>{order.menuName}</MenuNameP>
-                                </FoodInfoTopDiv>
-                                <FoodInfoBottomDiv>
-                                  <FoodInfoCountDiv>
-                                    <FoodCountWrapper>
-                                      <TextP>미결제 수량:</TextP>
-                                      <FoodInfoCountP
-                                        isZero={
-                                          order.totalCnt - order.paidCnt === 0
-                                        }
-                                      >
-                                        {order.totalCnt - order.paidCnt}
-                                      </FoodInfoCountP>
-                                    </FoodCountWrapper>
-                                    <FoodCountWrapper>
-                                      <TextP>총 주문:</TextP>
-                                      <FoodInfoCountP>
-                                        {order.totalCnt}
-                                      </FoodInfoCountP>
-                                    </FoodCountWrapper>
-                                  </FoodInfoCountDiv>
-                                  <FoodPriceP>
-                                    {(
-                                      order.totalCnt * order.menuPrice
-                                    ).toLocaleString('ko-KR')}{' '}
-                                    원
-                                  </FoodPriceP>
-                                </FoodInfoBottomDiv>
-                              </FoodInfoDiv>
-                            </FoodDiv>
-                            <LineDiv />
-                          </div>
-                        ))
-                      ) : (
-                        <div>주문이 없습니다.</div>
-                      )}
+              <MenuTitle>나의 메뉴</MenuTitle>
+              <MenuWrapper>
+                {myOrders.length > 0 ? (
+                  <div>
+                    {myOrders.map((order, index) => (
+                      <div key={index}>
+                        <FoodDiv>
+                          <MenuImageWrapper>
+                            <MenuImg
+                              src={order.menuImage ? order.menuImage : MenuIcon}
+                              alt="메뉴사진"
+                            />
+                          </MenuImageWrapper>
+                          <FoodInfoDiv>
+                            <FoodInfoTopDiv>
+                              <MenuNameP>{order.menuName}</MenuNameP>
+                            </FoodInfoTopDiv>
+                            <FoodInfoBottomDiv>
+                              <FoodInfoCountDiv>
+                                <FoodCountWrapper>
+                                  <TextP>미결제 수량</TextP>
+                                  <FoodInfoCountP>
+                                    {order.totalCnt - order.paidCnt}
+                                  </FoodInfoCountP>
+                                </FoodCountWrapper>
+                                <FoodCountWrapper>
+                                  <TextP>총 주문</TextP>
+                                  <FoodInfoCountP>
+                                    {order.totalCnt}
+                                  </FoodInfoCountP>
+                                </FoodCountWrapper>
+                              </FoodInfoCountDiv>
 
-                      <TotalPriceDiv>
-                        <TotalPriceP>
-                          총:{' '}
-                          {group.totalPrice
-                            ? group.totalPrice.toLocaleString('ko-KR')
-                            : 0}{' '}
-                          원
-                        </TotalPriceP>
-                      </TotalPriceDiv>
-                      <br />
-                    </div>
-                  ))}
-                  <TotalPriceDiv>
-                    <TotalPriceP>
-                      총: {allTotalPrice.toLocaleString('ko-KR')} 원
-                    </TotalPriceP>
-                  </TotalPriceDiv>
-                </div>
-              ) : (
-                // 나의 메뉴
-                <div>
-                  {myOrders.length > 0 && (
-                    <div>
-                      {myOrders.map((order, index) => (
+                              <FoodPriceP>
+                                {(
+                                  order.menuPrice * order.totalCnt
+                                ).toLocaleString('ko-KR')}
+                                원
+                              </FoodPriceP>
+                            </FoodInfoBottomDiv>
+                          </FoodInfoDiv>
+                        </FoodDiv>
+                        <LineDiv />
+                      </div>
+                    ))}
+                    <TotalPriceDiv>
+                      <TotalPriceP>
+                        총: {myTotalPrice.toLocaleString('ko-KR')} 원
+                      </TotalPriceP>
+                    </TotalPriceDiv>
+                  </div>
+                ) : (
+                  <MenuAddWrapper>
+                    <MenuAddImg src={Food} />
+                    <MenuAddText>메뉴를 선택해주세요</MenuAddText>
+                    <MenuAddButton onClick={() => gotoSelectMenu()}>
+                      메뉴 담으러가기
+                    </MenuAddButton>
+                  </MenuAddWrapper>
+                )}
+              </MenuWrapper>
+              <MenuTitle>멤버 메뉴</MenuTitle>
+
+              <MenuWrapper>
+                {Object.entries(orders).map(([nickname, group]) => (
+                  <div key={nickname}>
+                    <PeopleP>{nickname}</PeopleP>
+                    <LineDiv />
+                    {Array.isArray(group.orders) && group.orders.length > 0 ? (
+                      group.orders.map((order, index) => (
                         <div key={index}>
                           <FoodDiv>
                             <MenuImageWrapper>
@@ -604,7 +645,6 @@ const OrderMainPage = () => {
                                 src={
                                   order.menuImage ? order.menuImage : MenuIcon
                                 }
-                                alt="메뉴사진"
                               />
                             </MenuImageWrapper>
                             <FoodInfoDiv>
@@ -614,23 +654,26 @@ const OrderMainPage = () => {
                               <FoodInfoBottomDiv>
                                 <FoodInfoCountDiv>
                                   <FoodCountWrapper>
-                                    <TextP>미결제 수량</TextP>
-                                    <FoodInfoCountP>
+                                    <TextP>미결제 수량:</TextP>
+                                    <FoodInfoCountP
+                                      isZero={
+                                        order.totalCnt - order.paidCnt === 0
+                                      }
+                                    >
                                       {order.totalCnt - order.paidCnt}
                                     </FoodInfoCountP>
                                   </FoodCountWrapper>
                                   <FoodCountWrapper>
-                                    <TextP>총 주문</TextP>
+                                    <TextP>총 주문:</TextP>
                                     <FoodInfoCountP>
                                       {order.totalCnt}
                                     </FoodInfoCountP>
                                   </FoodCountWrapper>
                                 </FoodInfoCountDiv>
-
                                 <FoodPriceP>
                                   {(
-                                    order.menuPrice * order.totalCnt
-                                  ).toLocaleString('ko-KR')}
+                                    order.totalCnt * order.menuPrice
+                                  ).toLocaleString('ko-KR')}{' '}
                                   원
                                 </FoodPriceP>
                               </FoodInfoBottomDiv>
@@ -638,59 +681,48 @@ const OrderMainPage = () => {
                           </FoodDiv>
                           <LineDiv />
                         </div>
-                      ))}
-                      <TotalPriceDiv>
-                        <TotalPriceP>
-                          총: {myTotalPrice.toLocaleString('ko-KR')} 원
-                        </TotalPriceP>
-                      </TotalPriceDiv>
-                    </div>
-                  )}
-                </div>
-              )}
-            </MenuDiv>
-          </div>
+                      ))
+                    ) : (
+                      <div>주문이 없습니다.</div>
+                    )}
 
-          {isAllPaid ? (
-            <ButtonWrapper>
-              <WEButton
-                size="medium"
-                outlined="true"
-                onClick={() =>
-                  nav(`/customer/order/menu-select/${reservationUrl}`)
-                }
-              >
-                추가주문 하기
-              </WEButton>
-              <WEButton
-                size="medium"
-                outlined="true"
-                onClick={() => {
-                  exitReservation(reservationUrl);
-                  nav(`/customer/order/success`);
-                }}
-              >
-                퇴실하기
-              </WEButton>
-            </ButtonWrapper>
-          ) : (
-            <ButtonWrapper>
-              <WEButton
-                size="medium"
-                outlined="true"
-                onClick={handleGotoCartButtonClick}
-              >
-                장바구니 보기
-              </WEButton>
-              <WEButton
-                size="medium"
-                outlined="true"
-                onClick={handleOrderSheetButtonClick}
-              >
-                결제하기
-              </WEButton>
-            </ButtonWrapper>
-          )}
+                    <TotalPriceDiv>
+                      <TotalPriceP>
+                        총:{' '}
+                        {group.totalPrice
+                          ? group.totalPrice.toLocaleString('ko-KR')
+                          : 0}{' '}
+                        원
+                      </TotalPriceP>
+                    </TotalPriceDiv>
+                    <br />
+                  </div>
+                ))}
+                <TotalPriceDiv>
+                  <TotalPriceP>
+                    총: {allTotalPrice.toLocaleString('ko-KR')} 원
+                  </TotalPriceP>
+                </TotalPriceDiv>
+              </MenuWrapper>
+            </MenuDiv>
+            <TopBox>
+              <MenuContainer>
+                <TotalMenuP>
+                  총 메뉴 {activeTab === 0 ? allTotalCnt : myTotalCnt}개
+                </TotalMenuP>
+              </MenuContainer>
+            </TopBox>
+          </div>
+          <ButtonWrapper>
+            <WEButton
+              size="long"
+              outlined="true"
+              onClick={handleOrderSheetButtonClick}
+              disabled={isAllPaid}
+            >
+              결제하기
+            </WEButton>
+          </ButtonWrapper>
         </OrderContainer>
       )}
     </>
