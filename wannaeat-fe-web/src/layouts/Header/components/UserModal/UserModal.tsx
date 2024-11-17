@@ -46,6 +46,12 @@ const UserModal = ({ closeModal }: CloseModalProps) => {
     localStorage.clear();
     closeModal();
   };
+
+  const handleQRButtonClick = () => {
+    navigate("/create-qr");
+    closeModal();
+  };
+
   return (
     <div>
       <UserModalContainer>
@@ -54,6 +60,9 @@ const UserModal = ({ closeModal }: CloseModalProps) => {
         </UserModalButton>
         <UserModalButton onClick={handleLogoutButtonClick}>
           로그아웃
+        </UserModalButton>
+        <UserModalButton onClick={handleQRButtonClick}>
+          QR생성화면
         </UserModalButton>
       </UserModalContainer>
     </div>
