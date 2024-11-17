@@ -45,6 +45,7 @@ import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.exte
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.response.list.RestaurantImageListResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.external.response.list.RestaurantMapListResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.detail.RestaurantDetailInternalResponseDto;
+import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.detail.RestaurantDetailQrInfoInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.dto.internal.request.detail.RestaurantDetailTimeInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.exception.error.DuplicateBusinessNumberException;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.restaurant.exception.error.FailureRegistRestaurantToSsafyException;
@@ -739,6 +740,21 @@ public class RestaurantServiceImpl implements RestaurantService {
 			.latitude(restaurant.getLatitude())
 			.longitude(restaurant.getLongitude())
 			.merchantId(restaurant.getMerchantId())
+			.build();
+	}
+
+	@Override
+	public RestaurantDetailQrInfoInternalResponseDto getRestaurantQrInfo(Long restaurantId) {
+		Restaurant restaurant = restaurantRepository.findByRestaurantId(restaurantId).get();
+		return RestaurantDetailQrInfoInternalResponseDto.builder()
+			.restaurantId(restaurant.getRestaurantId())
+			.restaurantName(restaurant.getName())
+			.minMemberCount(restaurant.getMinMemberCount())
+			.maxMemberCount(restaurant.getMaxMemberCount())
+			.openTime(restaurant.getOpenTime())
+			.closeTime(restaurant.getCloseTime())
+			.breakStartTime(restaurant.getBreakStartTime())
+			.breakEndTime(restaurant.getBreakEndTime())
 			.build();
 	}
 }
