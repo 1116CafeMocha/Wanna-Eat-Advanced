@@ -14,9 +14,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.waterdragon.wannaeat_be_restaurant_service.client.dto.internal.request.MenuNameMapInternalRequestDto;
+import com.waterdragon.wannaeat_be_restaurant_service.client.dto.internal.response.CartMenuDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.client.dto.internal.response.MenuDetailIdPriceRestaurantNameInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.client.dto.internal.response.MenuDetailNameInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.client.dto.internal.response.MenuNameMapInternalResponseDto;
+import com.waterdragon.wannaeat_be_restaurant_service.client.dto.internal.response.OrderMenuDetailInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.domain.Menu;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.dto.internal.detail.MenuDetailAllInternalResponseDto;
 import com.waterdragon.wannaeat_be_restaurant_service.domain.menu.repository.MenuRepository;
@@ -142,5 +144,75 @@ public class MenuInternalController {
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 장바구니 추가 메뉴 항목 정보 불러오기 API
+	 *
+	 * @param menuId
+	 * @return
+	 */
+	@GetMapping("/menus/{menuId}/cart")
+	ResponseEntity<ResponseDto<CartMenuDetailInternalResponseDto>> getDetailCartMenuById(
+		@PathVariable(name = "menuId") Long menuId) {
+
+		CartMenuDetailInternalResponseDto dto = null;
+
+		Menu menu = menuRepository.findById(menuId)
+			.orElse(null);
+		if (menu != null) {
+			dto = CartMenuDetailInternalResponseDto.builder()
+				.menuId(menu.getMenuId())
+				.menuCategoryId(menu.getMenuCategory().getCategoryId())
+				.name(menu.getName())
+				.image(menu.getImage())
+				.price(menu.getPrice())
+				.restaurantId(menu.getRestaurant().getRestaurantId())
+				.build();
+		}
+
+		ResponseDto<CartMenuDetailInternalResponseDto> responseDto = ResponseDto.<CartMenuDetailInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("장바구니 추가 메뉴 항목 정보")
+			.data(dto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	@GetMapping("/menus/{menuId}/order")
+	ResponseEntity<ResponseDto<OrderMenuDetailInternalResponseDto>> getDetailOrderMenuById(
+		@PathVariable(name = "menuId") Long menuId) {
+
+		OrderMenuDetailInternalResponseDto dto = null;
+
+		Menu menu = menuRepository.findByMenuIdAndDeletedFalse(menuId)
+			.orElse(null);
+		if (menu != null) {
+			dto = OrderMenuDetailInternalResponseDto.builder()
+				.menuId(menu.getMenuId())
+				.name(menu.getName())
+				.image(menu.getImage())
+				.price(menu.getPrice())
+				.build();
+		}
+
+		ResponseDto<OrderMenuDetailInternalResponseDto> responseDto = ResponseDto.<OrderMenuDetailInternalResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("주문서 메뉴 정보")
+			.data(dto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 메뉴 존재여부 검증 API
+	 *
+	 * @return boolean 메뉴 존재 여부
+	 */
+	@GetMapping("/menus/{menuId}/validate")
+	public boolean validateMenuByMenuId(@PathVariable Long menuId) {
+		return menuRepository.findById(menuId).isPresent();
 	}
 }

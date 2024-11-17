@@ -128,6 +128,7 @@ public class RestaurantInternalController {
 		String restaurantName = (restaurant != null) ? restaurant.getName() : null;
 
 		RestaurantDetailIdNameInternalResponseDto restaurantDetailIdNameInternalResponseDto = RestaurantDetailIdNameInternalResponseDto.builder()
+			.userId(restaurant.getUserId())
 			.restaurantId(restaurantId)
 			.restaurantName(restaurantName)
 			.build();
