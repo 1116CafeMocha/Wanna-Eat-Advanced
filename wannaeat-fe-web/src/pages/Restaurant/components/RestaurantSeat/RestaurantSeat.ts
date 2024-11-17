@@ -356,3 +356,7 @@ export const ModalContentWrapper = styled.div`
   z-index: ${theme.zIndex.modal};
   padding: 1rem;
 `;
+
+export const TempDivStyled = styled.div`
+  height: 448px;
+`;

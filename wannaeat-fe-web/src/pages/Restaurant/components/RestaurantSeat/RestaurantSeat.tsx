@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 import { RootState } from "@/stores/store.ts";
 import { useSelector } from "react-redux";
+import { authClientInstance } from "@/utils/http-client.ts";
+import { AxiosError } from "axios";
+import { getBusinessReservationDetails } from "@/api/reservation/reservation.ts";
 import {
   RestaurantSeatContainer,
   RestaurantSeatInfoContainer,
@@ -36,6 +39,7 @@ import {
   ModalTitleStyled,
   ModalContentWrapper,
   ModalButtonContainerStyled,
+  TempDivStyled,
 } from "./RestaurantSeat";
 import SeatingMap from "../SeatingMap/SeatingMap.tsx";
 import SeatDecorateModal from "../SeatDecorateModal/SeatDecorateModal.tsx";
@@ -53,8 +57,25 @@ import Edit from "../../../../assets/restaurant/Edit Square.svg";
 import Man from "@/assets/common/Man.png";
 import Bubble from "@/assets/common/speech-bubble.png";
 
+interface ReservationDetails {
+  reservationEndTime: string;
+  reservationId: number;
+  reservationStartTime: string;
+  tableId: number;
+}
+
+interface ReservationData {
+  reservationDate: string;
+  reservationStartTime: string;
+  reservationEndTime: string;
+  memberCnt: number;
+  memberName: string;
+  reservationMenuList: Array<any>;
+  tableList: number[];
+  allPaymentsCompleted: boolean;
+}
+
 const RestaurantSeat = () => {
-  const [seatId, setSeatId] = useState(7);
   const [occupiedList, setOccupiedList] = useState([]);
   const [isSeatDecorateModalOpen, setIsSeatDecorateModalOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -66,6 +87,11 @@ const RestaurantSeat = () => {
   const [dropdownWidth, setDropdownWidth] = useState<string>("10.375rem");
   const [selectedDropdownId, setSelectedDropdownId] = useState<number>(1);
   const [isShowOption, setIsShowOption] = useState<boolean>(false);
+
+  const [reservationDetails, setReservationDetails] =
+    useState<ReservationDetails | null>(null);
+  const [reservationData, setReservationData] =
+    useState<ReservationData | null>(null);
 
   const restaurantSize = useSelector(selectRestaurantSize);
   const restaurantFloorCnt = useSelector(selectRestaurantFloorCnt);
@@ -79,6 +105,22 @@ const RestaurantSeat = () => {
   }, [restaurantFloorCnt]);
 
   useEffect(() => {
+    if (reservationDetails?.reservationId !== undefined) {
+      const fetchReservationDetails = async () => {
+        try {
+          const data = await getBusinessReservationDetails(
+            reservationDetails?.reservationId
+          );
+          setReservationData(data);
+        } catch (error) {
+          console.error("Failed to fetch reservation details:", error);
+        }
+      };
+      fetchReservationDetails();
+    }
+  }, [reservationDetails]);
+
+  useEffect(() => {
     setDropdownItems([
       "소형 (50m² 이하)",
       "중형 (50m² ~ 150m²)",
@@ -87,6 +129,7 @@ const RestaurantSeat = () => {
     setDropdownWidth("11.375rem");
     setSelectedDropdownId(1);
     setFloor(undefined);
+    fetchMainData();
   }, []);
 
   useEffect(() => {
@@ -102,10 +145,22 @@ const RestaurantSeat = () => {
     payPrice: 130000,
   };
 
-  const reservationDetails = [
+  const formatTime = (timeString: string): string => {
+    if (!timeString) return "";
+    const [hours, minutes] = timeString.split(":");
+    return `${parseInt(hours, 10)}시 ${parseInt(minutes, 10)}분`;
+  };
+
+  const reservationDetailss = [
     {
       img: Clock,
-      text: selectedTableInfo.startTime + "~" + selectedTableInfo.endTime,
+      text:
+        reservationDetails?.reservationStartTime &&
+        reservationDetails?.reservationEndTime
+          ? `${formatTime(
+              reservationDetails.reservationStartTime
+            )} ~ ${formatTime(reservationDetails.reservationEndTime)}`
+          : "",
     },
     {
       img: People,
@@ -113,11 +168,11 @@ const RestaurantSeat = () => {
     },
     {
       img: Table,
-      text: "테이블 " + selectedTableInfo.tables.join(","),
+      text: "테이블 " + reservationData?.tableList.join(","),
     },
     {
       img: Person,
-      text: "예약자 " + selectedTableInfo.reservationNickname,
+      text: "예약자 " + reservationData?.memberName,
     },
   ];
 
@@ -145,14 +200,13 @@ const RestaurantSeat = () => {
 
       setMappedIndex(mappedIndexValue);
 
+      setFloor(restaurantFloorCnt);
       setIsSeatDecorateModalOpen(true);
     } else {
       setSelectedDropdownId(1);
       setFloor(undefined);
       setIsModalOpen(true);
     }
-
-    console.log("mappedIndexValue: ", mappedIndex);
   };
 
   const handleSettingModalClose = () => {
@@ -160,8 +214,6 @@ const RestaurantSeat = () => {
   };
 
   const handleSubmit = () => {
-    console.log("floor: ", floor);
-    console.log("restaurantSize: ", restaurantSize);
     if (floor === undefined || isNaN(floor) || floor == null) {
       window.alert("층을 입력해 주세요");
       return;
@@ -170,7 +222,6 @@ const RestaurantSeat = () => {
       window.alert("층 수를 입력해 주세요");
       return;
     }
-    console.log("selectedDropdownId: ", selectedDropdownId);
     if (
       selectedDropdownId === undefined ||
       isNaN(selectedDropdownId) ||
@@ -195,6 +246,35 @@ const RestaurantSeat = () => {
   const handleDropdownOpen = () => setIsShowOption(true);
   const handleDropdownClose = () => setIsShowOption(false);
 
+  const fetchMainData = async () => {
+    try {
+      const response = await authClientInstance.get(
+        `/api/reservations/users/restaurants`
+      );
+
+      const data = response.data.data;
+
+      setOccupiedList(data.currentReservedTables);
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        if (error.response) {
+          if (error.response.status === 404) {
+            setIsMyRestaurant(false);
+          } else {
+            console.error("사업자 메인 데이터 요청 오류:", error);
+          }
+        }
+      } else {
+        console.log(error);
+      }
+      return;
+    }
+  };
+
+  const handleReservationDetails = (details: any) => {
+    setReservationDetails(details);
+  };
+
   return (
     <RestaurantSeatContainer>
       {!isMyRestaurant && (
@@ -216,7 +296,11 @@ const RestaurantSeat = () => {
       )}
       {isMyRestaurant && (
         <RestaurantSeatInfoContainer>
-          <SeatingMap OccupiedList={occupiedList} on404Error={handle404Error} />
+          <SeatingMap
+            OccupiedList={occupiedList}
+            on404Error={handle404Error}
+            onReservationDetails={handleReservationDetails}
+          />
         </RestaurantSeatInfoContainer>
       )}
       {isMyRestaurant && (
@@ -225,31 +309,36 @@ const RestaurantSeat = () => {
             <p>매장 꾸미기</p>
             <RestaurantDecorateButton src={Edit} />
           </RestaurantDecoreateButton>
-          <RestaurantSeatInfoWrapper>
-            <RestaurantTableNumberInfo>
-              <span>{seatId}</span>번 테이블
-            </RestaurantTableNumberInfo>
-            <RestaurantTableInfoHr />
-            <TableInfoWrapper>
-              <ReservationInfoTitle>예약 정보</ReservationInfoTitle>
-              <ReservationDetailContainer>
-                {reservationDetails.map((content, index) => (
-                  <ReservationDetail key={index}>
-                    <ReservationDetailImage src={content.img} alt="img" />
-                    <ReservationDetailText>
-                      {content.text}
-                    </ReservationDetailText>
-                  </ReservationDetail>
-                ))}
-              </ReservationDetailContainer>
-              <ReservationPriceContainer>
-                <PayPriceWrapper>
-                  결제 금액 ₩ {selectedTableInfo.payPrice.toLocaleString()}
-                </PayPriceWrapper>
-                <ReservationDetailButton>예약 상세보기</ReservationDetailButton>
-              </ReservationPriceContainer>
-            </TableInfoWrapper>
-          </RestaurantSeatInfoWrapper>
+          {!reservationDetails && <TempDivStyled></TempDivStyled>}
+          {reservationDetails && (
+            <RestaurantSeatInfoWrapper>
+              <RestaurantTableNumberInfo>
+                <span>{reservationDetails?.tableId}</span>번 테이블
+              </RestaurantTableNumberInfo>
+              <RestaurantTableInfoHr />
+              <TableInfoWrapper>
+                <ReservationInfoTitle>예약 정보</ReservationInfoTitle>
+                <ReservationDetailContainer>
+                  {reservationDetailss.map((content, index) => (
+                    <ReservationDetail key={index}>
+                      <ReservationDetailImage src={content.img} alt="img" />
+                      <ReservationDetailText>
+                        {content.text}
+                      </ReservationDetailText>
+                    </ReservationDetail>
+                  ))}
+                </ReservationDetailContainer>
+                <ReservationPriceContainer>
+                  <PayPriceWrapper>
+                    결제 금액 ₩ {selectedTableInfo.payPrice.toLocaleString()}
+                  </PayPriceWrapper>
+                  <ReservationDetailButton>
+                    예약 상세보기
+                  </ReservationDetailButton>
+                </ReservationPriceContainer>
+              </TableInfoWrapper>
+            </RestaurantSeatInfoWrapper>
+          )}
         </RestaurantSeatDetailContainer>
       )}
       {isSeatDecorateModalOpen && (
