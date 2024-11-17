@@ -28,23 +28,50 @@ ext {
 }
 
 dependencies {
+	// Spring Boot Web Starter
 	implementation 'org.springframework.boot:spring-boot-starter-web'
+
+	// Spring Cloud Netflix Eureka Client
 	implementation 'org.springframework.cloud:spring-cloud-starter-netflix-eureka-client'
+
+	// Spring Boot Actuator
 	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+	// Lombok
 	compileOnly 'org.projectlombok:lombok'
 	annotationProcessor 'org.projectlombok:lombok'
+
+	// Spring Boot DevTools
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+	// Spring Boot Test Starter
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+	// JUnit
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+	// Swagger
 	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.6.0'
-//	runtimeOnly 'com.mysql:mysql-connector-j'
-//	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 
-	// Socket
+	// Spring Data JPA
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+	// WebSocket
 	implementation 'org.springframework.boot:spring-boot-starter-websocket'
-	implementation 'org.springframework.boot:spring-boot-starter-webflux'
 
-	implementation 'org.springframework.cloud:spring-cloud-starter-aws:2.2.6.RELEASE'
+	// mongoDB
+	implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
+
+	// OpenFeign
+	implementation "org.springframework.cloud:spring-cloud-starter-openfeign"
+
+	// Redis
+	implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+	// Redis Jackson
+	implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
+
+	// Validation
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
 }
 
 dependencyManagement {
