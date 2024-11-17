@@ -3,7 +3,7 @@ package com.waterdragon.wannaeat_be_socket_service_1.domain.socket.dto.response;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-import com.waterdragon.wannaeat_be_socket_service_1.client.dto.internal.response.OrderBillListInternalResponseDto;
+import com.waterdragon.wannaeat_be_socket_service_1.client.dto.internal.response.OrderListResponseDto;
 import com.waterdragon.wannaeat_be_socket_service_1.domain.cart.dto.response.CartDetailResponseDto;
 import com.waterdragon.wannaeat_be_socket_service_1.domain.chatmessage.dto.response.ChatMessageListResponseDto;
 
@@ -22,5 +22,5 @@ public class ShareDataResponseDto {
 	private LocalTime reservationEndTime;
 	private ChatMessageListResponseDto chatMessageListResponseDto;
 	private CartDetailResponseDto cartDetailResponseDto;
-	private OrderBillListInternalResponseDto orderBillListInternalResponseDto;
+	private OrderListResponseDto orderListResponseDto;
 }
