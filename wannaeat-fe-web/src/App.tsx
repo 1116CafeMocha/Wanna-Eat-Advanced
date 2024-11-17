@@ -11,6 +11,7 @@ import {
 import { useEffect } from "react";
 import useAlert from "./utils/alert.ts";
 import { MessagePayload } from "firebase/messaging";
+import { useLocation } from "react-router-dom";
 
 export const GlobalStyle = createGlobalStyle`
 @font-face {
@@ -87,6 +88,7 @@ export const GlobalStyle = createGlobalStyle`
 
 const App = () => {
   const showAlert = useAlert();
+  const location = useLocation();
 
   useEffect(() => {
     // 서비스 워커 등록
@@ -122,7 +124,7 @@ const App = () => {
 
   // 헤더 렌더링할 조건
   const shouldRenderHeader = () => {
-    return !["/web/create-qr"].includes(location.pathname);
+    return !["/create-qr"].includes(location.pathname);
   };
 
   return (
