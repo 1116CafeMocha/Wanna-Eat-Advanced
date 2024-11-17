@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.ReservationDetailInternalResponseDto;
+import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.response.detail.RestaurantDetailQrInfoInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.UrlValidationRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.register.QrGenerateRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.external.request.register.ReservationRegisterRequestDto;
@@ -47,7 +48,7 @@ public interface ReservationService {
 
 	String generateEnterQrcode(QrGenerateRequestDto qrGenerateRequestDto);
 
-	void validateQr(String token);
+	Long validateQr(String token);
 
 	// ManagerReservationDetailResponseDto getReservationListByManager(Long reservationId, Long userId);
 
