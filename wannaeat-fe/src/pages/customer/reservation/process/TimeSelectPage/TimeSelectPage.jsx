@@ -88,9 +88,16 @@ const TimeSelectPage = () => {
         `/api/reservations/restaurants/${restaurantId}/available-tables?date=${date}&startTime=${startTime}&endTime=${endTime}`
       );
 
+      if (response.data.data === null) {
+        showAlert('예약 가능한 좌석이 없습니다!');
+        return;
+      }
+
       if (response.status === 200) {
         navigate('/customer/reservation/seat-select', {
-          state: { tableData: response.data.data },
+          state: {
+            tableData: response.data.data !== null ? response.data.data : [],
+          },
         });
       }
     } catch (error) {
