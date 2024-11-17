@@ -51,7 +51,7 @@ public class ChatMessageController {
 		@RequestParam(name = "chatSize", required = false) Long chatSize) {
 
 		ChatMessageListResponseDto chatMessageListResponseDto = chatMessageService.getListChatMessage(reservationUrl,
-			chatPage, chatSize);
+			chatSize, chatPage);
 		ResponseDto<ChatMessageListResponseDto> responseDto = ResponseDto.<ChatMessageListResponseDto>builder()
 			.status(HttpStatus.OK.value())
 			.message("해당 공유예약 url의 채팅 페이징 목록이 성공적으로 조회되었습니다.")
