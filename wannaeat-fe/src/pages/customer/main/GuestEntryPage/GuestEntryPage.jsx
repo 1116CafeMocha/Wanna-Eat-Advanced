@@ -14,7 +14,9 @@ import {
   MenuName,
   MenuPrice,
   MenuDescription,
+  ButtonBox,
 } from './GuestEntryPage';
+import WEButton from 'component/common/button/WEButton/WEButton.jsx';
 
 const GuestEntryPage = () => {
   const [searchParams] = useSearchParams();
@@ -89,6 +91,9 @@ const GuestEntryPage = () => {
             </MenuBox>
           ))}
       </MenuContainer>
+      <ButtonBox>
+        <WEButton size="long">입장하기</WEButton>
+      </ButtonBox>
     </>
   );
 };

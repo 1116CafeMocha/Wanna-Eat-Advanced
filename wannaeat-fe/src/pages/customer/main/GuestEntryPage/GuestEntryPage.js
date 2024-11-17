@@ -67,3 +67,18 @@ export const MenuPrice = styled.p`
 export const MenuDescription = styled.p`
   font-size: ${theme.fontSize.px11};
 `;
+
+export const ButtonBox = styled.div`
+  display: flex;
+  position: fixed;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: ${theme.color.white};
+  width: 100%;
+  padding: 1rem 0;
+
+  @media (min-width: 480px) {
+    width: 480px;
+  }
+`;
