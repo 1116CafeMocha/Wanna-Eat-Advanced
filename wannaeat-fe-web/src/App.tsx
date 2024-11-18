@@ -76,6 +76,11 @@ export const GlobalStyle = createGlobalStyle`
      margin: 0;
   }
 
+  .apexcharts-text {
+  font-size: 14px !important;
+  font-family: inherit !important;
+}
+
   
 
   ::selection {
