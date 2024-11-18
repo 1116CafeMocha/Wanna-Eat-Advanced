@@ -121,7 +121,7 @@ const App = () => {
         payload.notification?.body || payload.data?.body || "내용 없음";
 
       // FCM 알림 내용을 모달로 표시
-      notify(title + " " + body);
+      notify(title);
     });
   }, []);
 
