@@ -2,6 +2,7 @@ package com.waterdragon.wannaeat_be_statistic_service.domain.statistic.service;
 
 import java.util.List;
 
+import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.DailyStatisticResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.MainStatisticResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.PeekStatisticResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.ReservationCountStatisticResponseDto;
@@ -23,4 +24,6 @@ public interface StatisticService {
 	void validateUserRoleByUserId(Long userId);
 
 	Long getRestaurantIdByUserId(Long userId);
+
+	DailyStatisticResponseDto getDailyStatistics(Long restaurantId);
 }
