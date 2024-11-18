@@ -10,7 +10,7 @@ import App from "./App.tsx";
 import WEModal from "@/components/common/modal/WEModal.tsx";
 import WEBlackOutLayout from "@/layouts/WEBlackOutLayout/WEBlackOutLayout.tsx";
 createRoot(document.getElementById("root")!).render(
-  <StrictMode>
+  // <StrictMode>
     <Provider store={store}>
       <WEBlackOutLayout />
       <WEModal />
@@ -30,5 +30,5 @@ createRoot(document.getElementById("root")!).render(
         <App />
       </BrowserRouter>
     </Provider>
-  </StrictMode>
+  {/* </StrictMode> */}
 );
