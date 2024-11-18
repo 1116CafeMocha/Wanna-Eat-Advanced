@@ -20,6 +20,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.waterdragon.wannaeat_be_reservation_service.client.AlarmServiceClient;
+import com.waterdragon.wannaeat_be_reservation_service.client.OrderServiceClient;
 import com.waterdragon.wannaeat_be_reservation_service.client.RestaurantServiceClient;
 import com.waterdragon.wannaeat_be_reservation_service.client.UserServiceClient;
 import com.waterdragon.wannaeat_be_reservation_service.client.dto.internal.request.register.AlarmFcmSendRequestInternalDto;
@@ -51,6 +52,7 @@ import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.ex
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByDateInternalRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByRangeInternalRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByUserIdAndDateInternalRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.response.detail.DailyReservationStatisticInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.response.detail.ReservationDetailAllInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.exception.error.AlreadyCancelledReservationException;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.exception.error.DuplicateReservationTableException;
@@ -60,6 +62,7 @@ import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.except
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.exception.error.ReservationNotFoundException;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.exception.error.ReservationParticipantNotFoundException;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.exception.error.ReservationParticipantNotMatchReservationException;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.exception.error.UnpaidOrderExistsException;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.repository.ReservationParticipantRepository;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.repository.ReservationRepository;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.repository.ReservationTableRepository;
@@ -84,6 +87,7 @@ public class ReservationServiceImpl implements ReservationService {
 	private final RedisService redisService;
 	private final UserServiceClient userServiceClient;
 	private final RestaurantServiceClient restaurantServiceClient;
+	private final OrderServiceClient orderServiceClient;
 
 	@Value("${redirectURL}")
 	private String REDIRECT_URL;
@@ -259,7 +263,7 @@ public class ReservationServiceImpl implements ReservationService {
 			.alarmType(AlarmType.RESERVATION_CONFIRMED)
 			.build());
 
-		if(reservationRegisterRequestDto.getUserId() != null) {
+		if (reservationRegisterRequestDto.getUserId() != null) {
 			alarmServiceClient.sendFcm(AlarmFcmSendRequestInternalDto.builder()
 				.userId(reservationRegisterRequestDto.getUserId())
 				.reservationId(reservation.getReservationId())
@@ -736,11 +740,9 @@ public class ReservationServiceImpl implements ReservationService {
 			.orElseThrow(() -> new ReservationNotFoundException(
 				"유효하지 않거나, 이미 퇴실한 URL 입니다."));
 
-		// List<Order> orders = orderRepository.findIncompleteOrdersByReservation(reservation);
-		//
-		// if (!orders.isEmpty()) {
-		// 	throw new UnpaidOrderExistsException("미결제된 주문이 존재합니다.");
-		// }
+		if (!orderServiceClient.validateIncompleteOrder(reservation.getReservationId())) {
+			throw new UnpaidOrderExistsException("미결제된 주문이 존재합니다.");
+		}
 
 		reservation.edit();
 		reservationRepository.save(reservation);
@@ -1120,6 +1122,37 @@ public class ReservationServiceImpl implements ReservationService {
 
 		return restaurantServiceClient.getRestaurantQrInfoByRestaurantId(restaurantId).getBody().getData();
 
+	}
+
+	@Override
+	public DailyReservationStatisticInternalResponseDto getDailyReservation(Long restaurantId) {
+		LocalDate today = LocalDate.now();
+
+		LocalTime now = LocalTime.now();
+
+		List<Reservation> todayReservations = reservationRepository.findByRestaurantIdAndReservationDateAndCancelledFalse(
+			restaurantId, today);
+
+		// endTime이 현재 시간 이전인 예약 필터링
+		List<Reservation> pastReservations = todayReservations.stream()
+			.filter(reservation -> reservation.getEndTime().isBefore(now)) // endTime이 현재 시간보다 이전인 경우 필터링
+			.toList();
+
+		List<Long> pastReservationIds = todayReservations.stream()
+			.filter(reservation -> reservation.getEndTime().isBefore(now)) // endTime이 현재 시간보다 이전인 경우 필터링
+			.map(Reservation::getReservationId) // reservationId 추출
+			.toList();
+
+		int totalReservationCount = todayReservations.size();
+
+		int pastReservationCount = pastReservations.size();
+
+		int visitCount = pastReservations.stream()
+			.mapToInt(Reservation::getMemberCnt) // 각 예약의 memberCnt를 IntStream으로 변환
+			.sum();
+
+		return new DailyReservationStatisticInternalResponseDto(pastReservationIds, totalReservationCount,
+			pastReservationCount, visitCount);
 	}
 
 }
