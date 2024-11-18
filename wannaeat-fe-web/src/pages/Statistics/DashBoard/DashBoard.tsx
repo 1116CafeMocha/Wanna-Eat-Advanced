@@ -47,6 +47,8 @@ interface DashboardStatistics {
 }
 
 const DashBoard = () => {
+  const restaurantId = window.localStorage.getItem("restaurantId");
+
   useEffect(() => {
     authClientInstance
       .get<DashboardStatistics>(`/api/statistics/restaurants/today`)
@@ -145,42 +147,88 @@ const DashBoard = () => {
                 </ReportContainerStyled>
               </ReportWrapperStyled>
             </DailyReportStyled>
-            <RecordStyled>
-              <RecordHeaderStyled>
-                우리 매장 기록
-                <img src={Medal} />
-              </RecordHeaderStyled>
-              <RecordContentStyled>
-                <img src={Ddabong} />
-                <RecordContentWrapper>
-                  <RecordTitleStyled>서비스 도입일</RecordTitleStyled>
-                  <RecordValueStyled>29 June 2021</RecordValueStyled>
-                </RecordContentWrapper>
-              </RecordContentStyled>
-              <RecordContentStyled>
-                <img src={Crown} />
-                <RecordContentWrapper>
-                  <RecordTitleStyled>누적 손님 수</RecordTitleStyled>
-                  <RecordValueStyled>1000만 명</RecordValueStyled>
-                </RecordContentWrapper>
-              </RecordContentStyled>
-              <RecordContentStyled>
-                <img src={Fire} />
-                <RecordContentWrapper>
-                  <RecordTitleStyled>일일 최고 매출액</RecordTitleStyled>
-                  <RecordValueStyled>100억 원</RecordValueStyled>
-                </RecordContentWrapper>
-              </RecordContentStyled>
-              <RecordContentStyled>
-                <img src={Boy} />
-                <RecordContentWrapper>
-                  <RecordTitleStyled>남성 선호 식당</RecordTitleStyled>
-                  <RecordValueStyled>
-                    방문자의 99%가 남성이에요!
-                  </RecordValueStyled>
-                </RecordContentWrapper>
-              </RecordContentStyled>
-            </RecordStyled>
+            {restaurantId === "29" && (
+              <RecordStyled>
+                <RecordHeaderStyled>
+                  우리 매장 기록
+                  <img src={Medal} />
+                </RecordHeaderStyled>
+                <RecordContentStyled>
+                  <img src={Ddabong} />
+                  <RecordContentWrapper>
+                    <RecordTitleStyled>서비스 도입일</RecordTitleStyled>
+                    <RecordValueStyled>29 June 2021</RecordValueStyled>
+                  </RecordContentWrapper>
+                </RecordContentStyled>
+                <RecordContentStyled>
+                  <img src={Crown} />
+                  <RecordContentWrapper>
+                    <RecordTitleStyled>누적 손님 수</RecordTitleStyled>
+                    <RecordValueStyled>600만 명</RecordValueStyled>
+                  </RecordContentWrapper>
+                </RecordContentStyled>
+                <RecordContentStyled>
+                  <img src={Fire} />
+                  <RecordContentWrapper>
+                    <RecordTitleStyled>일일 최고 매출액</RecordTitleStyled>
+                    <RecordValueStyled>1500만 원</RecordValueStyled>
+                  </RecordContentWrapper>
+                </RecordContentStyled>
+                <RecordContentStyled>
+                  <img src={Boy} />
+                  <RecordContentWrapper>
+                    <RecordTitleStyled>남성 선호 식당</RecordTitleStyled>
+                    <RecordValueStyled>
+                      방문자의 99%가 남성이에요!
+                    </RecordValueStyled>
+                  </RecordContentWrapper>
+                </RecordContentStyled>
+              </RecordStyled>
+            )}
+            {restaurantId !== "29" && (
+              <RecordStyled>
+                <RecordHeaderStyled>
+                  우리 매장 기록
+                  <img src={Medal} />
+                </RecordHeaderStyled>
+                <RecordContentStyled>
+                  <img src={Ddabong} />
+                  <RecordContentWrapper>
+                    <RecordTitleStyled>서비스 도입일</RecordTitleStyled>
+                    <RecordValueStyled>
+                      집계에 필요한 데이터가 부족해요.
+                    </RecordValueStyled>
+                  </RecordContentWrapper>
+                </RecordContentStyled>
+                <RecordContentStyled>
+                  <img src={Crown} />
+                  <RecordContentWrapper>
+                    <RecordTitleStyled>누적 손님 수</RecordTitleStyled>
+                    <RecordValueStyled>
+                      집계에 필요한 데이터가 부족해요.
+                    </RecordValueStyled>
+                  </RecordContentWrapper>
+                </RecordContentStyled>
+                <RecordContentStyled>
+                  <img src={Fire} />
+                  <RecordContentWrapper>
+                    <RecordTitleStyled>일일 최고 매출액</RecordTitleStyled>
+                    <RecordValueStyled>
+                      집계에 필요한 데이터가 부족해요.
+                    </RecordValueStyled>
+                  </RecordContentWrapper>
+                </RecordContentStyled>
+                <RecordContentStyled>
+                  <img src={Boy} />
+                  <RecordContentWrapper>
+                    <RecordTitleStyled>선호 식당</RecordTitleStyled>
+                    <RecordValueStyled>
+                      집계에 필요한 데이터가 부족해요.
+                    </RecordValueStyled>
+                  </RecordContentWrapper>
+                </RecordContentStyled>
+              </RecordStyled>
+            )}
           </ContentContainerStyled>
           <ContentContainerStyled>
             <DailyReportStyled>
