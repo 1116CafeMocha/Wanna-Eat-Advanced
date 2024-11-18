@@ -44,9 +44,9 @@ export function requestPermission(): void {
 export async function getFcmToken(): Promise<string | undefined> {
   try {
     // 기존 토큰 삭제 (기존 토큰이 있다면)
-    await deleteToken(messaging).catch((err: Error) => {
-      console.warn("기존 토큰 삭제 실패:", err);
-    });
+    // await deleteToken(messaging).catch((err: Error) => {
+    //   console.warn("기존 토큰 삭제 실패:", err);
+    // });
 
     // 새로운 토큰 발급
     const newToken = await getToken(messaging, {
