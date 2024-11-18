@@ -40,6 +40,43 @@ public class OrderInternalController {
 	private final OrderRepository orderRepository;
 
 	/**
+	 * 단건 예약 주문 목록 정보 조회 API
+	 * @param reservationId 예약 id
+	 * @return 주문 목록 정보
+	 */
+	@GetMapping("/orders/reservations/{reservationId}")
+	ResponseEntity<ResponseDto<List<OrderDetailMenuInternalResponseDto>>> getListOrderDetailByReservationId(
+		@PathVariable Long reservationId) {
+
+		List<OrderDetailMenuInternalResponseDto> orderList = new ArrayList<>();
+		Optional<List<Order>> orders = orderRepository.findByReservationId(
+			reservationId);
+
+		if (orders.isPresent()) {
+			for (Order order : orders.get()) {
+				orderList.add(
+					OrderDetailMenuInternalResponseDto.builder()
+						.reservationId(reservationId)
+						.orderId(order.getOrderId())
+						.menuId(order.getMenuId())
+						.totalCnt(order.getTotalCnt())
+						.servedCnt(order.getServedCnt())
+						.paidCnt(order.getPaidCnt())
+						.build()
+				);
+			}
+		}
+		ResponseDto<List<OrderDetailMenuInternalResponseDto>> responseDto = ResponseDto.<List<OrderDetailMenuInternalResponseDto>>builder()
+			.status(HttpStatus.OK.value())
+			.message("예약별 주문 목록 정보")
+			.data(orderList)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+
+	/**
 	 * 예약별 주문 목록 정보 조회 API
 	 * @param orderListByReservationIdInternalRequestDto 예약 목록 정보
 	 * @return 예약별 주문 목록 정보
@@ -61,6 +98,8 @@ public class OrderInternalController {
 					.orderId(order.getOrderId())
 					.menuId(order.getMenuId())
 					.totalCnt(order.getTotalCnt())
+					.servedCnt(order.getServedCnt())
+					.paidCnt(order.getPaidCnt())
 					.build();
 
 				orderDetailMap.computeIfAbsent(reservationId, k -> new ArrayList<>()).add(dto);
@@ -199,5 +238,21 @@ public class OrderInternalController {
 
 		return true;
 	}
+
+	/**
+	 * 미결제 주문 여부 검증 API
+	 *
+	 * @param reservationId 예약 id
+	 * @return
+	 */
+	@GetMapping("/orders/reservations/{reservationId}/validate")
+	public boolean validateIncompleteOrder(@PathVariable Long reservationId) {
+
+		List<Order> orders = orderRepository.findIncompleteOrdersByReservation(reservationId);
+		return orders.isEmpty();
+
+	}
+
+
 
 }
