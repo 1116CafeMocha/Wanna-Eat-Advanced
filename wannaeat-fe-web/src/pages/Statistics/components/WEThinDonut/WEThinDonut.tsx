@@ -29,6 +29,23 @@ class WEThinDonut extends Component<WEThinDonutProps, WEThinDonutState> {
       "#F4A79D",
     ];
 
+    const totalSeries = (this.props.series || []).reduce(
+      (acc, value) => acc + value,
+      0
+    );
+
+    const maxIndex =
+      this.props.series && this.props.series.length > 0
+        ? this.props.series.indexOf(Math.max(...this.props.series))
+        : -1;
+
+    const maxLabel =
+      maxIndex !== -1 && this.props.labels ? this.props.labels[maxIndex] : "";
+    const maxPercentage =
+      maxIndex !== -1
+        ? ((this.props.series![maxIndex] / totalSeries) * 100).toFixed(1)
+        : "0";
+
     const sortedData = (this.props.labels || [])
       .map((label, index) => ({
         label,
@@ -38,22 +55,6 @@ class WEThinDonut extends Component<WEThinDonutProps, WEThinDonutState> {
 
     const sortedLabels = sortedData.map((item) => item.label);
     const sortedSeries = sortedData.map((item) => item.value);
-
-    // const defaultColors = [
-    //   "#FF9A9F",
-    //   "#DB7895",
-    //   "#B15B8C",
-    //   "#834380",
-    //   "#522F71",
-    // ];
-
-    // const defaultColors = [
-    //   "#FFA785",
-    //   "#FF8F6B",
-    //   "#FF7852",
-    //   "#FF6528",
-    //   "#E6551F",
-    // ];
 
     this.state = {
       isWeb: window.matchMedia("(min-width: 480px)").matches,
@@ -68,8 +69,8 @@ class WEThinDonut extends Component<WEThinDonutProps, WEThinDonutState> {
                       show: true,
                       total: {
                         show: true,
-                        label: "남성",
-                        formatter: () => "85%",
+                        label: maxLabel,
+                        formatter: () => `${maxPercentage}%`,
                       },
                     }
                   : {},
@@ -77,7 +78,15 @@ class WEThinDonut extends Component<WEThinDonutProps, WEThinDonutState> {
           },
         },
         fill: {
-          colors: props.colors || defaultColors,
+          colors: (this.props.labels || []).map((label) => {
+            if (label === "여성") {
+              return "#8ED1FF";
+            }
+            if (label === "남성") {
+              return "#FFCDEA";
+            }
+            return "#A29BFE";
+          }),
         },
         legend: {
           show: false,
@@ -111,6 +120,13 @@ class WEThinDonut extends Component<WEThinDonutProps, WEThinDonutState> {
           },
         },
         labels: sortedLabels || ["A", "B", "C"],
+        states: {
+          hover: {
+            filter: {
+              type: "none",
+            },
+          },
+        },
       },
       series: sortedSeries || [1, 2, 3],
     };
@@ -121,6 +137,23 @@ class WEThinDonut extends Component<WEThinDonutProps, WEThinDonutState> {
       prevProps.labels !== this.props.labels ||
       prevProps.series !== this.props.series
     ) {
+      const totalSeries = (this.props.series || []).reduce(
+        (acc, value) => acc + value,
+        0
+      );
+
+      const maxIndex =
+        this.props.series && this.props.series.length > 0
+          ? this.props.series.indexOf(Math.max(...this.props.series))
+          : -1;
+
+      const maxLabel =
+        maxIndex !== -1 && this.props.labels ? this.props.labels[maxIndex] : "";
+      const maxPercentage =
+        maxIndex !== -1
+          ? ((this.props.series![maxIndex] / totalSeries) * 100).toFixed(1)
+          : "0";
+
       const sortedData = (this.props.labels || [])
         .map((label, index) => ({
           label,
@@ -134,6 +167,34 @@ class WEThinDonut extends Component<WEThinDonutProps, WEThinDonutState> {
       this.setState({
         options: {
           ...this.state.options,
+          plotOptions: {
+            ...this.state.options.plotOptions,
+            pie: {
+              ...this.state.options.plotOptions?.pie,
+              donut: {
+                ...this.state.options.plotOptions?.pie?.donut,
+                labels: {
+                  show: true,
+                  total: {
+                    show: true,
+                    label: maxLabel,
+                    formatter: () => `${maxPercentage}%`,
+                  },
+                },
+              },
+            },
+          },
+          fill: {
+            colors: (this.props.labels || []).map((label) => {
+              if (label === "여성") {
+                return "#8ED1FF";
+              }
+              if (label === "남성") {
+                return "#FFCDEA";
+              }
+              return "#A29BFE";
+            }),
+          },
           labels: sortedLabels || ["A", "B", "C"],
         },
         series: sortedSeries || [1, 2, 3],

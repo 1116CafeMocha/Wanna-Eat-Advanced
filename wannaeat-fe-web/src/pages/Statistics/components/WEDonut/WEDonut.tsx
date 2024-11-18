@@ -8,7 +8,7 @@ interface WEDonutProps {
   labels?: string[];
   series?: number[];
   colors?: string[];
-  type?: "time" | "default";
+  type?: "time" | "default" | "group";
 }
 
 interface WEDonutState {
@@ -21,12 +21,22 @@ class WEDonut extends Component<WEDonutProps, WEDonutState> {
   constructor(props: WEDonutProps) {
     super(props);
 
+    // const defaultColors = [
+    //   theme.color.statisticsPink,
+    //   theme.color.statisticsSkyBlue,
+    //   theme.color.statisticsBlue,
+    //   "#F4A79D",
+    //   "#A29BFE",
+    //   "gray",
+    // ];
+
     const defaultColors = [
-      theme.color.statisticsPink,
-      theme.color.statisticsSkyBlue,
-      theme.color.statisticsBlue,
-      "#A29BFE",
+      "#FA898B",
+      "#344BFD",
+      "#49A677",
+      "#F68D2B",
       "#F4A79D",
+      "gray",
     ];
 
     const sortedData = (this.props.labels || [])
@@ -77,12 +87,17 @@ class WEDonut extends Component<WEDonutProps, WEDonutState> {
             val: number,
             opts: { w: { config: { labels: string[] } }; seriesIndex: number }
           ) => {
-            return opts.w.config.labels[opts.seriesIndex];
+            const label = opts.w.config.labels[opts.seriesIndex];
+            if (this.props.type === "group" && label !== "기타") {
+              return label + "인";
+            }
+            return label;
           },
           textAnchor: "middle",
           style: {
-            fontWeight: theme.fontWeight.bold,
+            fontWeight: theme.fontWeight.default,
             colors: undefined,
+            fontSize: "20px",
           },
           background: {
             enabled: true,

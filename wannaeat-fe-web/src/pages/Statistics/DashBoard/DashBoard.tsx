@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { authClientInstance } from "@/utils/http-client.ts";
 import {
   DashBoardStyled,
   DashBoardContainerStyled,
@@ -34,42 +36,59 @@ import Crown from "@/assets/statistics/icon-crown.svg";
 import Fire from "@/assets/statistics/icon-fire.svg";
 import Boy from "@/assets/statistics/icon-boy.svg";
 
+interface DashboardStatistics {
+  data: {
+    hourStatistics: Record<string, number>;
+    pastReservationCount: number;
+    revenue: number;
+    totalReservationCount: number;
+    visitCount: number;
+  };
+}
+
 const DashBoard = () => {
-  const categories = [
-    "00",
-    "01",
-    "02",
-    "03",
-    "04",
-    "05",
-    "06",
-    "07",
-    "08",
-    "09",
-    "10",
-    "11",
-    "12",
-    "13",
-    "14",
-    "15",
-    "16",
-    "17",
-    "18",
-    "19",
-    "20",
-    "21",
-    "22",
-    "23",
-  ];
-  const series = [
-    {
-      name: "이용 건 수",
-      data: [
-        10, 12, 8, 5, 4, 3, 5, 9, 15, 20, 25, 30, 28, 26, 24, 22, 21, 25, 30,
-        35, 57, 36, 34, 31,
-      ],
-    },
-  ];
+  useEffect(() => {
+    authClientInstance
+      .get<DashboardStatistics>(`/api/statistics/restaurants/today`)
+      .then((response) => {
+        const data = response.data.data;
+        console.log("response: ", response);
+
+        const hourStatisticsLabels = Object.keys(data.hourStatistics);
+        const hourStatisticsSeries = Object.values(data.hourStatistics);
+
+        setHourStatistics({
+          categories: hourStatisticsLabels,
+          series: [
+            {
+              name: "매출",
+              data: hourStatisticsSeries,
+            },
+          ],
+        });
+
+        setPastReservationCount(data.pastReservationCount);
+        setRevenue(data.revenue);
+        setTotalReservationCount(data.totalReservationCount);
+        setVisitCount(data.visitCount);
+      })
+      .catch((error) => {
+        console.error("대시보드 요청 실패:", error);
+      });
+  }, []);
+
+  const [hourStatistics, setHourStatistics] = useState<{
+    categories: string[];
+    series: { name: string; data: number[] }[];
+  }>({
+    categories: [],
+    series: [],
+  });
+
+  const [pastReservationCount, setPastReservationCount] = useState<number>(0);
+  const [revenue, setRevenue] = useState<number>(0);
+  const [totalReservationCount, setTotalReservationCount] = useState<number>(0);
+  const [visitCount, setVisitCount] = useState<number>(0);
 
   return (
     <>
@@ -89,10 +108,10 @@ const DashBoard = () => {
                     <ReportTitleStyled>총 매출</ReportTitleStyled>
                   </ReportHeaderStyled>
                   <ReportContentStyled>
-                    <ReportValueStyled>₩ 513,068,000</ReportValueStyled>
+                    <ReportValueStyled>₩ {revenue}</ReportValueStyled>
                     <ReportChangeWrapperStyled>
-                      <ReportChangeValueStyled>↑ +12%</ReportChangeValueStyled>
-                      <ReportChangeTextStyled>전일 대비</ReportChangeTextStyled>
+                      {/* <ReportChangeValueStyled>↑ +12%</ReportChangeValueStyled>
+                      <ReportChangeTextStyled>전일 대비</ReportChangeTextStyled> */}
                     </ReportChangeWrapperStyled>
                   </ReportContentStyled>
                 </ReportContainerStyled>
@@ -102,10 +121,12 @@ const DashBoard = () => {
                     <ReportTitleStyled>예약 수</ReportTitleStyled>
                   </ReportHeaderStyled>
                   <ReportContentStyled>
-                    <ReportValueStyled>569,230</ReportValueStyled>
+                    <ReportValueStyled>
+                      {totalReservationCount} 건
+                    </ReportValueStyled>
                     <ReportChangeWrapperStyled>
-                      <ReportChangeValueStyled>↑ +5%</ReportChangeValueStyled>
-                      <ReportChangeTextStyled>전일 대비</ReportChangeTextStyled>
+                      {/* <ReportChangeValueStyled>↑ +5%</ReportChangeValueStyled>
+                      <ReportChangeTextStyled>전일 대비</ReportChangeTextStyled> */}
                     </ReportChangeWrapperStyled>
                   </ReportContentStyled>
                 </ReportContainerStyled>
@@ -115,10 +136,10 @@ const DashBoard = () => {
                     <ReportTitleStyled>방문자 수</ReportTitleStyled>
                   </ReportHeaderStyled>
                   <ReportContentStyled>
-                    <ReportValueStyled>350,745</ReportValueStyled>
+                    <ReportValueStyled>{visitCount} 명</ReportValueStyled>
                     <ReportChangeWrapperStyled>
-                      <ReportChangeValueStyled>↑ +2%</ReportChangeValueStyled>
-                      <ReportChangeTextStyled>전일 대비</ReportChangeTextStyled>
+                      {/* <ReportChangeValueStyled>↑ +2%</ReportChangeValueStyled>
+                      <ReportChangeTextStyled>전일 대비</ReportChangeTextStyled> */}
                     </ReportChangeWrapperStyled>
                   </ReportContentStyled>
                 </ReportContainerStyled>
@@ -167,11 +188,14 @@ const DashBoard = () => {
                 <TitleStyled>매장 이용 현황</TitleStyled>
                 <SubTitleStyled>Overall Information</SubTitleStyled>
               </TitleWrapperStyled>
-              <WEColumn
-                categories={categories}
-                series={series}
-                isRevenue={true}
-              />
+              {hourStatistics.categories.length > 0 &&
+                hourStatistics.series.length > 0 && (
+                  <WEColumn
+                    categories={hourStatistics.categories}
+                    series={hourStatistics.series}
+                    isRevenue={true}
+                  />
+                )}
             </DailyReportStyled>
           </ContentContainerStyled>
         </DashBoardContainerStyled>

@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+import { authClientInstance } from "@/utils/http-client.ts";
+
 import {
   ChartStyled,
   ChartContainerStyled,
@@ -24,81 +27,172 @@ import Ramen from "@/assets/statistics/dummy/ramen.jpg";
 import Steak from "@/assets/statistics/dummy/steak.webp";
 import Sushi from "@/assets/statistics/dummy/sushi.jpg";
 
+interface MenuStatisticResponseDto {
+  menuImage: string;
+  menuName: string;
+  orderCnt: number;
+}
+
+interface DashboardStatistics {
+  data: {
+    ageStatistics: Record<string, number>;
+    genderStatics: Record<string, number>;
+    reservationGroupStatistics: Record<string, number>;
+    monthStatistics: Record<string, number>;
+    dayStatistics: Record<string, number>;
+    hourStatistics: Record<string, number>;
+    revenues: Record<string, number>;
+    topMenuStatistics: MenuStatisticResponseDto[];
+    bottomMenuStatistics: MenuStatisticResponseDto[];
+    menuTotalSales: number;
+  };
+}
+
+interface MenuStatistic {
+  url: string | null;
+  label: string;
+  numberOfOrders: number;
+}
+
 const Chart = () => {
-  // 더미데이터
-  const categories = ["04", "05", "06", "07", "08"];
-  const series = [
-    {
-      name: "일 매출",
-      data: [15, 20, 25, 30, 28],
-    },
-  ];
+  useEffect(() => {
+    authClientInstance
+      .get<DashboardStatistics>(`/api/statistics/restaurants/web`)
+      .then((response) => {
+        const data = response.data.data;
+        console.log("response: ", response);
+        console.log(data);
 
-  const monthData = {
-    labels: ["1", "3", "6", "8", "12"],
-    series: [30, 20, 25, 15, 10],
-  };
+        const ageLabels = Object.keys(data.ageStatistics);
+        const ageSeries = Object.values(data.ageStatistics);
 
-  const dayData = {
-    labels: ["월", "수", "금", "토", "일"],
-    series: [15, 25, 35, 10, 15],
-  };
+        const genderLabels = Object.keys(data.genderStatics);
+        const genderSeries = Object.values(data.genderStatics);
 
-  const hourData = {
-    labels: ["09", "12", "15", "18", "21"],
-    series: [10, 25, 30, 20, 15],
-  };
+        const groupLabels = Object.keys(data.reservationGroupStatistics).map(
+          (label) => (label === "0" ? "기타" : label)
+        );
+        const groupSeries = Object.values(data.reservationGroupStatistics);
 
-  const bestMenu = [
-    {
-      url: Sushi,
-      label: "연어초밥",
-      numberOfOrders: 27,
-    },
-    {
-      url: Ramen,
-      label: "돈코츠라멘",
-      numberOfOrders: 15,
-    },
-    {
-      url: Hamburger,
-      label: "불고기버거",
-      numberOfOrders: 11,
-    },
-  ];
+        const monthLabels = Object.keys(data.monthStatistics).map(
+          (month) => `${month}월`
+        );
 
-  const worstMenu = [
-    {
-      url: Hamburger,
-      label: "새우버거",
-      numberOfOrders: 2,
-    },
-    {
-      url: Pizza,
-      label: "포테이토피자",
-      numberOfOrders: 2.5,
-    },
-    {
-      url: Steak,
-      label: "티본스테이크",
-      numberOfOrders: 5,
-    },
-  ];
+        const monthSeries = Object.values(data.monthStatistics);
 
-  const genderData = {
-    labels: ["남성", "여성"],
-    series: [85, 15],
-  };
+        const dayLabels = Object.keys(data.dayStatistics);
+        const daySeries = Object.values(data.dayStatistics);
 
-  const guestCountColors = [
-    "#FF8D60",
-    "#D7C4F2",
-    "#B9F6CA",
-    "#FFE59D",
-    "#FFD6A5",
-  ];
+        const hourLabels = Object.keys(data.hourStatistics);
+        const hourSeries = Object.values(data.hourStatistics);
+
+        const revenueLabels = Object.keys(data.revenues);
+        const revenueSeries = Object.values(data.revenues);
+
+        const topMenus = data.topMenuStatistics.map((menu) => ({
+          url: menu.menuImage,
+          label: menu.menuName,
+          numberOfOrders: menu.orderCnt,
+        }));
+
+        const bottomMenus = data.bottomMenuStatistics.map((menu) => ({
+          url: menu.menuImage,
+          label: menu.menuName,
+          numberOfOrders: menu.orderCnt,
+        }));
+
+        setAgeStatistics({ labels: ageLabels, series: ageSeries });
+        setGenderStatics({ labels: genderLabels, series: genderSeries });
+        setReservationGroupStatistics({
+          labels: groupLabels,
+          series: groupSeries,
+        });
+        setMonthStatistics({ labels: monthLabels, series: monthSeries });
+        setDayStatistics({ labels: dayLabels, series: daySeries });
+        setHourStatistics({ labels: hourLabels, series: hourSeries });
+        setRevenues({
+          categories: revenueLabels,
+          series: [
+            {
+              name: "매출",
+              data: revenueSeries,
+            },
+          ],
+        });
+        setMenuTotalSales(data.menuTotalSales);
+
+        console.log("revenues: ", revenues);
+        setTopMenuStatistics(topMenus);
+        setBottomMenuStatistics(bottomMenus);
+      })
+      .catch((error) => {
+        console.error("통계 메인페이지 요청 실패:", error);
+      });
+  }, []);
+
+  const [ageStatistics, setAgeStatistics] = useState<{
+    labels: string[];
+    series: number[];
+  }>({
+    labels: [],
+    series: [],
+  });
+  const [genderStatics, setGenderStatics] = useState<{
+    labels: string[];
+    series: number[];
+  }>({
+    labels: [],
+    series: [],
+  });
+  const [reservationGroupStatistics, setReservationGroupStatistics] = useState<{
+    labels: string[];
+    series: number[];
+  }>({
+    labels: [],
+    series: [],
+  });
+  const [monthStatistics, setMonthStatistics] = useState<{
+    labels: string[];
+    series: number[];
+  }>({
+    labels: [],
+    series: [],
+  });
+  const [dayStatistics, setDayStatistics] = useState<{
+    labels: string[];
+    series: number[];
+  }>({
+    labels: [],
+    series: [],
+  });
+  const [hourStatistics, setHourStatistics] = useState<{
+    labels: string[];
+    series: number[];
+  }>({
+    labels: [],
+    series: [],
+  });
+  const [revenues, setRevenues] = useState<{
+    categories: string[];
+    series: { name: string; data: number[] }[];
+  }>({
+    categories: [],
+    series: [],
+  });
+  const [topMenuStatistics, setTopMenuStatistics] = useState<MenuStatistic[]>(
+    []
+  );
+  const [bottomMenuStatistics, setBottomMenuStatistics] = useState<
+    MenuStatistic[]
+  >([]);
+
+  const [menuTotalSales, setMenuTotalSales] = useState<number>(0);
 
   const genderCountColors = ["#8ED1FF", "#FFCDEA"];
+
+  useEffect(() => {
+    console.log("revenues: ", console.log("revenues: ", revenues));
+  }, [revenues]);
 
   return (
     <>
@@ -114,17 +208,24 @@ const Chart = () => {
               <ReportWrapperStyled>
                 <ReportContainerStyled>
                   <WEDonut
-                    labels={monthData.labels}
-                    series={monthData.series}
+                    labels={monthStatistics.labels}
+                    series={monthStatistics.series}
                   />
                   <div>월</div>
                 </ReportContainerStyled>
                 <ReportContainerStyled>
-                  <WEDonut labels={dayData.labels} series={dayData.series} />
+                  <WEDonut
+                    labels={dayStatistics.labels}
+                    series={dayStatistics.series}
+                  />
                   <div>요일</div>
                 </ReportContainerStyled>
                 <ReportContainerStyled>
-                  <WEDonut labels={hourData.labels} series={hourData.series} />
+                  <WEDonut
+                    labels={hourStatistics.labels}
+                    series={hourStatistics.series}
+                    type="time"
+                  />
                   <div>시간</div>
                 </ReportContainerStyled>
               </ReportWrapperStyled>
@@ -137,27 +238,27 @@ const Chart = () => {
               <ReportWrapperStyled>
                 <ReportContainerStyled>
                   <WEThinDonut
-                    labels={genderData.labels}
-                    series={genderData.series}
+                    labels={genderStatics.labels}
+                    series={genderStatics.series}
                     type={"gender"}
                     colors={genderCountColors}
                   />
-                  <div></div>
+                  <div>성별</div>
                 </ReportContainerStyled>
                 <ReportContainerStyled>
-                  <WEThinDonut
-                    labels={dayData.labels}
-                    series={dayData.series}
+                  <WEDonut
+                    labels={ageStatistics.labels}
+                    series={ageStatistics.series}
                   />
-                  <div></div>
+                  <div>연령</div>
                 </ReportContainerStyled>
                 <ReportContainerStyled>
-                  <WEThinDonut
-                    labels={hourData.labels}
-                    series={hourData.series}
-                    colors={guestCountColors}
+                  <WEDonut
+                    type={"group"}
+                    labels={reservationGroupStatistics.labels}
+                    series={reservationGroupStatistics.series}
                   />
-                  <div></div>
+                  <div>예약 인원</div>
                 </ReportContainerStyled>
               </ReportWrapperStyled>
             </DailyReportStyled>
@@ -168,25 +269,34 @@ const Chart = () => {
                 <TitleStyled>일 매출 현황</TitleStyled>
                 <SubTitleStyled>daily sales status</SubTitleStyled>
               </TitleWrapperStyled>
-              <WEColumn
-                categories={categories}
-                series={series}
-                isRevenue={true}
-              />
+              {revenues.categories.length > 0 && revenues.series.length > 0 && (
+                <WEColumn
+                  categories={revenues.categories}
+                  series={revenues.series}
+                  isRevenue={true}
+                />
+              )}
             </DailyReportStyled>
             <MenuListStyled>
               <TitleWrapperStyled>
                 <TitleStyled>인기 메뉴</TitleStyled>
                 <SubTitleStyled>Best-selling dishes</SubTitleStyled>
               </TitleWrapperStyled>
-              <WEMenu images={bestMenu} />
+              <WEMenu
+                images={topMenuStatistics}
+                menuTotalSales={menuTotalSales}
+              />
             </MenuListStyled>
             <MenuListStyled>
               <TitleWrapperStyled>
                 <TitleStyled>비인기 메뉴</TitleStyled>
                 <SubTitleStyled>Least-selling dishes</SubTitleStyled>
               </TitleWrapperStyled>
-              <WEMenu images={worstMenu} />
+              <WEMenu
+                images={bottomMenuStatistics}
+                isBottom={true}
+                menuTotalSales={menuTotalSales}
+              />
             </MenuListStyled>
           </ContentContainerStyled>
         </ChartContainerStyled>
