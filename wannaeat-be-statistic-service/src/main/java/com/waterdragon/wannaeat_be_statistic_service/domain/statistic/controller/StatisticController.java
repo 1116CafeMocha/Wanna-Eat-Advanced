@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.waterdragon.wannaeat_be_statistic_service.client.UserServiceClient;
+import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.DailyStatisticResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.MainStatisticResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.PeekAndRevenueStatisticResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.PeekStatisticResponseDto;
@@ -74,6 +75,29 @@ public class StatisticController {
 			.status(HttpStatus.OK.value())
 			.message("메인 통계 데이터.")
 			.data(mainStatisticResponseDto)
+			.build();
+
+		return new ResponseEntity<>(responseDto, HttpStatus.OK);
+	}
+
+	/**
+	 * 웹 금일 통계 조회 API
+	 *
+	 * @return 웹 금일 통계 정보
+	 */
+	@Operation(summary = "웹 금일 통계 조회 API")
+	@GetMapping("/statistics/restaurants/today")
+	public ResponseEntity<ResponseDto<DailyStatisticResponseDto>> getDailyStatistics(
+		@RequestHeader(name = "userId") Long userId) {
+
+		statisticService.validateUserRoleByUserId(userId);
+		Long restaurantId = statisticService.getRestaurantIdByUserId(userId);
+
+		DailyStatisticResponseDto dailyStatisticResponseDto = statisticService.getDailyStatistics(restaurantId);
+		ResponseDto<DailyStatisticResponseDto> responseDto = ResponseDto.<DailyStatisticResponseDto>builder()
+			.status(HttpStatus.OK.value())
+			.message("금일 통계 데이터.")
+			.data(dailyStatisticResponseDto)
 			.build();
 
 		return new ResponseEntity<>(responseDto, HttpStatus.OK);
