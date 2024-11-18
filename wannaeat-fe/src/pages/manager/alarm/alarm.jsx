@@ -13,7 +13,7 @@ import {
   AlarmTime,
   AlarmEmptyMessage,
 } from './alarm';
-
+import MiniMan from '../../../assets/common/MiniMan.png';
 import useHeaderStore from 'stores/common/useHeaderStore.js';
 
 const AlarmPage = () => {
@@ -147,7 +147,7 @@ const AlarmPage = () => {
               style={{ textDecoration: 'none', color: 'inherit' }} // 링크 스타일
             >
               <AlarmItem>
-                <AlarmIcon src={alarm.imageUrl} alt="알림 아이콘" />
+                <AlarmIcon src={alarm.imageUrl ? alarm.imageUrl : MiniMan} />
                 <AlarmContent>
                   <AlarmType>[{translateAlarmType(alarm.alarmType)}]</AlarmType>
                   <div>예약 인원: {alarm.memberCnt}명</div>{' '}

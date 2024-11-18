@@ -95,9 +95,12 @@ const RestaurantManagePage = () => {
 
   const handleCategoryOnSelect = (e) => {
     const categories = JSON.parse(localStorage.getItem('categories'));
+    console.log(categories);
     const categoryId = categories.find(
       (category) => category.restaurantCategoryName === e
     ).restaurantCategoryId;
+    console.log(categoryId);
+
     setManagerFormData('businessType', categoryId);
   };
 
@@ -392,7 +395,7 @@ const RestaurantManagePage = () => {
                   <WEDropdown
                     useDropdownStore={useDropdownStore}
                     placeholder="카테고리를 선택하세요"
-                    onSelect={handleCategoryOnSelect}
+                    onSelect={() => handleCategoryOnSelect}
                   />
                 </DropdownWrapperStyled>
               </InputWithLabelStyled>

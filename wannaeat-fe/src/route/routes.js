@@ -6,6 +6,7 @@ import LoginPage from '../pages/common/LoginPage/LoginPage.jsx';
 import LoginRedirectPage from '../pages/common/LoginRedirectPage/LoginRedirectPage';
 import SignUpPage from '../pages/common/SignUpPage/SignUpPage.jsx';
 import PasswordRegistPage from 'pages/common/PasswordRegistPage/PasswordRegistPage.jsx';
+
 // 사업자 관련 페이지
 import ManagerMainPage from '../pages/manager/main/MainPage.jsx';
 import AdminPage from '../pages/manager/reservation/AdminPage/AdminPage.jsx';

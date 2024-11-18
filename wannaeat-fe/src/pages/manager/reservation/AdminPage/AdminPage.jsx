@@ -83,6 +83,8 @@ const AdminPage = () => {
 
   const fetchReservationInfo = async (year, month) => {
     const result = await getReservationInfoByMonth(year, month);
+    console.log('result', result);
+
     if (result.status !== 200) {
       console.log('예약 조회 실패');
       return;
@@ -106,6 +108,7 @@ const AdminPage = () => {
     const contents = [];
     // date(각 날짜)가  리스트의 날짜와 일치하면 해당 컨텐츠(이모티콘) 추가
     if (
+      reservationCount &&
       Object.keys(reservationCount).find(
         (day) => day === moment(date).format('YYYY-MM-DD')
       )
