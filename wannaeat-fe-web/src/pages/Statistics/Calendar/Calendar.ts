@@ -13,7 +13,7 @@ const CalendarPageStyled = styled.div`
   background-color: ${theme.color.lightgray};
   /* padding-top: 15vh;
   padding-bottom: 5vh; */
-  padding-inline: 10vw;
+  padding-inline: 8vw;
 `;
 
 const CalendarContainerStyled = styled.div`
@@ -41,7 +41,7 @@ const LowerContanerStyled = styled.div`
 `;
 
 const ChartContainer = styled.div`
-  width: 100%;
+  width: 70%;
   height: 100%;
 `;
 
@@ -50,7 +50,6 @@ const CalendarContainer = styled.div`
   flex-direction: row;
   width: 100%;
   height: 90%;
-  margin-left: 1.5%;
 `;
 
 const CalendarComponentWrapper = styled.div`
@@ -59,11 +58,14 @@ const CalendarComponentWrapper = styled.div`
   border-radius: 0.625rem;
   background: #fff;
   box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
-  margin-right: 5%;
+  margin-top: 5%;
+  margin-left: 1%;
+  margin-right: 2%;
 `;
 
 const CalendarInfoWrapper = styled.div`
-  width: 60%;
+  margin-top: 5%;
+  width: 40%;
   height: 80%;
 `;
 
