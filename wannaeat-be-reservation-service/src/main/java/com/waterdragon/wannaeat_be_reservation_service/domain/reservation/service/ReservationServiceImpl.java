@@ -1133,6 +1133,17 @@ public class ReservationServiceImpl implements ReservationService {
 		List<Reservation> todayReservations = reservationRepository.findByRestaurantIdAndReservationDateAndCancelledFalse(
 			restaurantId, today);
 
+		List<ReservationDetailAllInternalResponseDto> reservations = todayReservations.stream()
+			.map(reservation -> ReservationDetailAllInternalResponseDto.builder()
+				.reservationId(reservation.getReservationId())
+				.reservationDate(reservation.getReservationDate())
+				.startTime(reservation.getStartTime())
+				.endTime(reservation.getEndTime())
+				.userId(reservation.getUserId())
+				.restaurantId(reservation.getRestaurantId())
+				.build())
+			.toList();
+
 		// endTime이 현재 시간 이전인 예약 필터링
 		List<Reservation> pastReservations = todayReservations.stream()
 			.filter(reservation -> reservation.getEndTime().isBefore(now)) // endTime이 현재 시간보다 이전인 경우 필터링
@@ -1151,8 +1162,14 @@ public class ReservationServiceImpl implements ReservationService {
 			.mapToInt(Reservation::getMemberCnt) // 각 예약의 memberCnt를 IntStream으로 변환
 			.sum();
 
-		return new DailyReservationStatisticInternalResponseDto(pastReservationIds, totalReservationCount,
-			pastReservationCount, visitCount);
+		return DailyReservationStatisticInternalResponseDto.builder()
+			.reservations(reservations)
+			.pastReservationIds(pastReservationIds)
+			.totalReservationCount(totalReservationCount)
+			.pastReservationCount(pastReservationCount)
+			.visitCount(visitCount)
+			.visitCount(visitCount)
+			.build();
 	}
 
 }
