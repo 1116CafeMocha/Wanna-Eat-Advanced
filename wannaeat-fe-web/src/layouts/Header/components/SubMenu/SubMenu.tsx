@@ -16,13 +16,10 @@ const SubMenu = ({ setIsHovering }: SubMenuProps) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const handleMouseOver = () => {
-    console.log("handleMouseOver");
     setIsHovering(true);
   };
 
   const handleMouseOut = () => {
-    console.log("handleMouseOut");
-
     setIsHovering(false);
   };
   return (
@@ -38,7 +35,7 @@ const SubMenu = ({ setIsHovering }: SubMenuProps) => {
             navigate("/restaurant");
           }}
         >
-          매장 구조도 관리
+          매장 현황
         </SubMenuText>
         <SubMenuText
           onClick={() => {
