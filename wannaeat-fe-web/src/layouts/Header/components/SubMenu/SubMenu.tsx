@@ -38,7 +38,7 @@ const SubMenu = ({ setIsHovering }: SubMenuProps) => {
             navigate("/restaurant");
           }}
         >
-          매장 구조도 관리
+          매장 현황
         </SubMenuText>
         <SubMenuText
           onClick={() => {
