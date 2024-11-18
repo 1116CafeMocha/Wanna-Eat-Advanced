@@ -55,7 +55,6 @@ const SeatSelectStyled = styled.div`
     flex-direction: column;
     align-items: center;
 
-    width: 60vh;
     height: 60vh;
   }
 `;
