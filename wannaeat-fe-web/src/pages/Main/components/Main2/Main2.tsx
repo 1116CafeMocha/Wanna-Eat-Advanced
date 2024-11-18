@@ -16,8 +16,8 @@ import {
 
 import image1 from "@/assets/common/main/laptop_manageRegist.svg";
 import image2 from "@/assets/common/main/laptop_restaurantRegist.svg";
-import image3 from "@/assets/common/Man.png";
-import image4 from "@/assets/common/loading.svg";
+import image3 from "@/assets/common/main/restaurant-admin.svg";
+import image4 from "@/assets/common/Man.png";
 
 const Main2 = () => {
   const [activeStep, setActiveStep] = useState(1);
