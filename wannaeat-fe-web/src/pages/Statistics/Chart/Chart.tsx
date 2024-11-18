@@ -60,8 +60,6 @@ const Chart = () => {
       .get<DashboardStatistics>(`/api/statistics/restaurants/web`)
       .then((response) => {
         const data = response.data.data;
-        console.log("response: ", response);
-        console.log(data);
 
         const ageLabels = Object.keys(data.ageStatistics);
         const ageSeries = Object.values(data.ageStatistics);
@@ -121,7 +119,6 @@ const Chart = () => {
         });
         setMenuTotalSales(data.menuTotalSales);
 
-        console.log("revenues: ", revenues);
         setTopMenuStatistics(topMenus);
         setBottomMenuStatistics(bottomMenus);
       })
@@ -189,10 +186,6 @@ const Chart = () => {
   const [menuTotalSales, setMenuTotalSales] = useState<number>(0);
 
   const genderCountColors = ["#8ED1FF", "#FFCDEA"];
-
-  useEffect(() => {
-    console.log("revenues: ", console.log("revenues: ", revenues));
-  }, [revenues]);
 
   return (
     <>

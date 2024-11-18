@@ -39,7 +39,7 @@ const WEMenu: React.FC<WEMenuProps> = ({
           />
           <LabelStyled>{image.label}</LabelStyled>
           <NumberOfOrdersStyled>
-            {(image.numberOfOrders / menuTotalSales) * 100} %
+            {((image.numberOfOrders / menuTotalSales) * 100).toFixed(2)} %
           </NumberOfOrdersStyled>
         </ImageWithLabelStyled>
       ))}

@@ -54,7 +54,6 @@ const DashBoard = () => {
       .get<DashboardStatistics>(`/api/statistics/restaurants/today`)
       .then((response) => {
         const data = response.data.data;
-        console.log("response: ", response);
 
         const hourStatisticsLabels = Object.keys(data.hourStatistics);
         const hourStatisticsSeries = Object.values(data.hourStatistics);
