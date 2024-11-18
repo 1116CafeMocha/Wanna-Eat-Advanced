@@ -28,14 +28,19 @@ const Main = () => {
       '/customer/reservation',
       '/password-regist',
       '/guest/create-qr',
+      '/guest/entry',
     ].includes(location.pathname);
   };
   // 푸터 렌더링할 조건
   const shouldRenderFooter = () => {
     return (
-      !['/', '/join', '/password-regist', '/guest/create-qr'].includes(
-        location.pathname
-      ) &&
+      ![
+        '/',
+        '/join',
+        '/password-regist',
+        '/guest/create-qr',
+        '/guest/entry',
+      ].includes(location.pathname) &&
       (!location.pathname.startsWith('/customer/order') || role !== null)
     );
   };

@@ -11,7 +11,9 @@ export const createQR = async (restaurantId) => {
 // QR 입장 시 가게 정보 조회
 export const getRestaurantByQR = async (token) => {
   return await clientInstance
-    .get('/api/public/reservations/qr', { token })
+    .get(`/api/public/reservations/qr?token=${token}`)
     .then((result) => result)
     .catch((error) => error);
 };
+
+// 날짜별 예약 가능 테이블

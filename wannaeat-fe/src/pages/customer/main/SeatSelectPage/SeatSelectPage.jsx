@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import useHeaderStore from 'stores/common/useHeaderStore';
 import { useEffect, useState } from 'react';
 import { getRestaurantMenus } from 'api/customer/restaurant.js';
@@ -20,9 +20,12 @@ import {
 import WEButton from 'component/common/button/WEButton/WEButton.jsx';
 
 const SeatSelectPage = () => {
-  const [searchParams] = useSearchParams();
-  const token = searchParams.get('token');
-  console.log('고유난수값', token);
+  const location = useLocation();
+  console.log('location.state: ', location.state);
+  const token = location.state.token;
+  const startTime = location.state.visitTime;
+  const endTime = location.state.calculatedEndTime;
+  console.log('startTime: ', startTime, 'endTime: ', endTime, 'token: ', token);
 
   const restaurantId = 29;
 
