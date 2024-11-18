@@ -16,13 +16,10 @@ const SubMenu = ({ setIsHovering }: SubMenuProps) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const handleMouseOver = () => {
-    console.log("handleMouseOver");
     setIsHovering(true);
   };
 
   const handleMouseOut = () => {
-    console.log("handleMouseOut");
-
     setIsHovering(false);
   };
   return (
