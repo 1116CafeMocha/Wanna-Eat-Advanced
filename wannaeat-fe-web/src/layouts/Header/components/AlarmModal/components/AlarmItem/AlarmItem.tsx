@@ -7,7 +7,7 @@ import {
   AlarmTime,
 } from "./AlarmItem";
 import { useNavigate } from "react-router-dom";
-
+import MiniMan from "@/assets/common/MiniMan.png";
 interface AlarmItemProps {
   filteredAlarm: {
     alarmType: string;
@@ -47,7 +47,9 @@ const AlarmItem: React.FC<AlarmItemProps> = ({
   return (
     <>
       <AlarmContainer onClick={handleAlarmClick}>
-        <AlarmIcon src={filteredAlarm.imageUrl} alt="알림 아이콘" />
+        <AlarmIcon
+          src={filteredAlarm.imageUrl ? filteredAlarm.imageUrl : MiniMan}
+        />
         <AlarmContent>
           <AlarmType>[{alarmTypeText}]</AlarmType>
           <div>예약 인원: {filteredAlarm.memberCnt}명</div>
