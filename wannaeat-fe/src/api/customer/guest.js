@@ -17,3 +17,17 @@ export const getRestaurantByQR = async (token) => {
 };
 
 // 날짜별 예약 가능 테이블
+export const getTables = async (
+  restaurantId,
+  token,
+  date,
+  startTime,
+  endTime
+) => {
+  return await clientInstance
+    .get(
+      `/api/public/reservations/restaurants/${restaurantId}/available-tables?token=${token}&date=${date}&startTime=${startTime}&endTime=${endTime}`
+    )
+    .then((result) => result)
+    .catch((error) => error);
+};

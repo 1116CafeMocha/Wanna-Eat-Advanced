@@ -18,19 +18,28 @@ import {
   ButtonBox,
 } from './SeatSelectPage';
 import WEButton from 'component/common/button/WEButton/WEButton.jsx';
+import { getTables } from 'api/customer/guest.js';
 
 const SeatSelectPage = () => {
+  const navigate = useNavigate();
   const location = useLocation();
   console.log('location.state: ', location.state);
   const token = location.state.token;
   const startTime = location.state.visitTime;
   const endTime = location.state.calculatedEndTime;
-  console.log('startTime: ', startTime, 'endTime: ', endTime, 'token: ', token);
-
+  // const restaurantId = location.state.restaurantId;
   const restaurantId = 29;
+  const date = new Date().toISOString().split('T')[0];
+
+  const [menuCategories, setMenuCategories] = useState([]);
+  const [menusByCategory, setMenusByCategory] = useState([]);
+  const [activeMenus, setActiveMenus] = useState([]);
+  const [activeTab, setActiveTab] = useState(0);
+  const [availableTable, setAvailableTable] = useState(null);
 
   const { setIsCarrot, setPageName, setIsShowLogo, setIsShowBackIcon } =
     useHeaderStore();
+
   useEffect(() => {
     setIsCarrot(false);
     setPageName('테이블 선택');
@@ -38,11 +47,20 @@ const SeatSelectPage = () => {
     setIsShowBackIcon(false);
   }, []);
 
-  const navigate = useNavigate();
-  const [menuCategories, setMenuCategories] = useState([]);
-  const [menusByCategory, setMenusByCategory] = useState([]);
-  const [activeMenus, setActiveMenus] = useState([]);
-  const [activeTab, setActiveTab] = useState(0);
+  useEffect(() => {
+    const fetchTables = async () => {
+      const response = await getTables(
+        restaurantId,
+        token,
+        date,
+        startTime,
+        endTime
+      );
+      setAvailableTable(response.data.data);
+      console.log('tables: ', availableTable); // [1, 4, 5, 6, 7]
+    };
+    fetchTables();
+  }, []);
 
   useEffect(() => {
     const fetchRestaurantInfo = async () => {
@@ -66,6 +84,8 @@ const SeatSelectPage = () => {
       setActiveMenus(menusByCategory[activeTab].menuDetailResponseDtos);
     }
   }, [activeTab, menusByCategory]);
+
+  const handleEnterClick = () => {};
 
   return (
     <>
@@ -97,7 +117,9 @@ const SeatSelectPage = () => {
           ))}
       </MenuContainer>
       <ButtonBox>
-        <WEButton size="long">입장하기</WEButton>
+        <WEButton size="long" onClick={handleEnterClick}>
+          입장하기
+        </WEButton>
       </ButtonBox>
     </>
   );

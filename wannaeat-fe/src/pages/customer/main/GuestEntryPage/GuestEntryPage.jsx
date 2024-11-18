@@ -4,6 +4,16 @@ import WEDropdown from '../../../../component/common/dropdown/WEDropdown.jsx';
 import { useDurationDropdownStore } from 'stores/common/useDropdownStore.js';
 import WEButton from 'component/common/button/WEButton/WEButton.jsx';
 import { getRestaurantByQR } from 'api/customer/guest.js';
+import {
+  Container,
+  Title,
+  SubTitle,
+  TimeDisplay,
+  DropdownWrapper,
+  ButtonWrapper,
+  StyledWEButton,
+  StartTime,
+} from './GuestEntryPage.js';
 
 const GuestEntryPage = () => {
   const [searchParams] = useSearchParams();
@@ -14,7 +24,7 @@ const GuestEntryPage = () => {
   const [visitTime, setVisitTime] = useState(''); // 방문 시간
   const [selectedDuration, setSelectedDuration] = useState(null); // 머무는 시간
   const [calculatedEndTime, setCalculatedEndTime] = useState(null); // 종료 시간
-  const [memberCount, setMemberCount] = useState(1); // 인원 수
+  const [restaurantId, setRestaurantId] = useState(null);
 
   const durationStore = useDurationDropdownStore();
 
@@ -23,6 +33,7 @@ const GuestEntryPage = () => {
     const fetchRestaurantId = async () => {
       const response = await getRestaurantByQR(token);
       console.log('qr로 받는 데이터', response);
+      setRestaurantId(response.data.data.restaurantId);
     };
     fetchRestaurantId();
     durationStore.setItems(['30', '60', '90', '120']);
@@ -65,57 +76,36 @@ const GuestEntryPage = () => {
     setSelectedDuration(selected); // 머무는 시간 선택
   };
 
-  const handleMemberCountChange = (e) => {
-    const value = Math.max(1, Number(e.target.value)); // 최소값 1로 제한
-    setMemberCount(value);
-  };
-
-  console.log('인원수', memberCount);
   console.log('끝나는시간', calculatedEndTime);
 
   const handleShowRestaurantButtonClick = () => {
     navigate('/guest/SeatSelect', {
-      state: { token, visitTime, calculatedEndTime },
+      //   state: { token, visitTime, calculatedEndTime },
+      state: { token, visitTime, calculatedEndTime, restaurantId },
     });
   };
 
   return (
-    <div>
-      <h1>방문 시간 선택</h1>
-      <div>
-        <h3>방문 시간</h3>
-        <p>{visitTime || '계산 중...'}</p>
-      </div>
-      <div>
-        <h3>머무는 시간</h3>
+    <Container>
+      <Title>방문 시간 선택</Title>
+      <SubTitle>얼마나 계실건가요?</SubTitle>
+      <StartTime>
+        <SubTitle>이용 시작 시간</SubTitle>
+        <TimeDisplay>{visitTime || '계산 중...'}</TimeDisplay>
+      </StartTime>
+      <DropdownWrapper>
+        <SubTitle>식당 머무는 시간</SubTitle>
         <WEDropdown
           useDropdownStore={useDurationDropdownStore}
           onSelect={handleDurationSelect}
         />
-      </div>
-      <div>
-        <h3>결과</h3>
-        <p>
-          방문 시간: {visitTime || '계산 중...'} <br />
-          머무는 시간: {selectedDuration || '선택되지 않음'} <br />
-          종료 시간: {calculatedEndTime || '계산되지 않음'}
-        </p>
-      </div>
-      <div>
-        <h3>인원 수</h3>
-        <input
-          type="number"
-          value={memberCount}
-          onChange={handleMemberCountChange}
-          min="1"
-          placeholder="1"
-        />
-        명
-      </div>
-      <WEButton size="long" onClick={handleShowRestaurantButtonClick}>
-        이용가능확인/매장보기
-      </WEButton>
-    </div>
+      </DropdownWrapper>
+      <ButtonWrapper>
+        <StyledWEButton onClick={handleShowRestaurantButtonClick}>
+          이용가능확인/매장보기
+        </StyledWEButton>
+      </ButtonWrapper>
+    </Container>
   );
 };
 
