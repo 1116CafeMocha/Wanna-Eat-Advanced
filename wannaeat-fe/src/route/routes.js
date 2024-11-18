@@ -50,6 +50,7 @@ import OrderSuccessPage from 'pages/customer/order/OrderSuccessPage/OrderSuccess
 // 비회원 관련 페이지
 import GuestEntryPage from 'pages/customer/main/GuestEntryPage/GuestEntryPage.jsx';
 import CreateQRPage from 'pages/customer/main/CreateQRPage/CreateQRPage.jsx';
+import GuestSeatSelectPage from 'pages/customer/main/SeatSelectPage/SeatSelectPage.jsx';
 
 const AppRoutes = () => {
   return (
@@ -158,6 +159,7 @@ const AppRoutes = () => {
 
         <Route path="/guest/entry" element={<GuestEntryPage />} />
         <Route path="/guest/create-qr" element={<CreateQRPage />} />
+        <Route path="/guest/SeatSelect" element={<GuestSeatSelectPage />} />
       </Routes>
     </Layout>
   );

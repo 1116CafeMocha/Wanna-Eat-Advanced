@@ -56,7 +56,7 @@ const useEndTimeDropdownStore = create((set) => ({
   selectedId: -1,
   items: [],
   isShowEndTimeOption: false,
-  EndTimePlaceholder: '끝나는시간',
+  endTimePlaceholder: '끝나는시간',
   setWidth: (width) => set({ width: width }),
   setHeight: (height) => set({ height: height }),
   setDurationPlaceholder: (placeholder) =>
