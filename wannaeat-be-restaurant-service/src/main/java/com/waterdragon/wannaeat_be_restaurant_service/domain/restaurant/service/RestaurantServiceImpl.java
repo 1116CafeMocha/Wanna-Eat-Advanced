@@ -173,6 +173,9 @@ public class RestaurantServiceImpl implements RestaurantService {
 			.depositPerMember(restaurantRegisterRequestDto.getDepositPerMember())
 			.openTime(restaurantRegisterRequestDto.getRestaurantOpenTime())
 			.closeTime(restaurantRegisterRequestDto.getRestaurantCloseTime())
+			.minMemberCount(1)
+			.maxMemberCount(50)
+			.maxReservationTime(120)
 			.merchantId(merchantId)
 			.build();
 		return restaurantRepository.save(restaurant).getRestaurantId();
