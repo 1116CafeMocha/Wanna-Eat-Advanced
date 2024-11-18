@@ -93,6 +93,7 @@ const AlarmIcon = styled.img`
   margin-right: 5px;
   align-self: center; /* 아이콘을 위아래 가운데 정렬 */
   border-radius: 50%;
+  border: 2px solid #c0c0c0;
 `;
 
 // 알림 내용 스타일 (가운데 정렬)

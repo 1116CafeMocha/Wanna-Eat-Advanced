@@ -95,9 +95,12 @@ const RestaurantManagePage = () => {
 
   const handleCategoryOnSelect = (e) => {
     const categories = JSON.parse(localStorage.getItem('categories'));
+    console.log(categories);
     const categoryId = categories.find(
       (category) => category.restaurantCategoryName === e
     ).restaurantCategoryId;
+    console.log(categoryId);
+
     setManagerFormData('businessType', categoryId);
   };
 
