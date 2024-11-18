@@ -395,7 +395,7 @@ const RestaurantManagePage = () => {
                   <WEDropdown
                     useDropdownStore={useDropdownStore}
                     placeholder="카테고리를 선택하세요"
-                    onSelect={handleCategoryOnSelect}
+                    onSelect={() => handleCategoryOnSelect}
                   />
                 </DropdownWrapperStyled>
               </InputWithLabelStyled>
