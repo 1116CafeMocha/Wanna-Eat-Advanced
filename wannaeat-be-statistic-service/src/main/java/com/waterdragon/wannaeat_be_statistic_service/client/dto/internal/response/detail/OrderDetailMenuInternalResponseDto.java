@@ -19,4 +19,8 @@ public class OrderDetailMenuInternalResponseDto {
 
 	private int totalCnt;
 
+	private int servedCnt;
+
+	private int paidCnt;
+
 }

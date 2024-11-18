@@ -30,6 +30,7 @@ import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.request
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.request.list.ReservationListByRangeInternalRequestDto;
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.request.list.ReservationListByUserIdAndDateInternalRequestDto;
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.request.list.UserListGenderAndAgeStatisticInternalRequestDto;
+import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.response.detail.DailyReservationStatisticInternalResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.response.detail.MenuDetailAllInternalResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.response.detail.OrderDetailMenuInternalResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.response.detail.ReservationDetailAllInternalResponseDto;
@@ -39,6 +40,7 @@ import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.respons
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.response.detail.UserDetailRoleInternalResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.response.list.UserListGenderAndAgeStatisticInternalResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.client.enums.Role;
+import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.DailyStatisticResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.MainStatisticResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.MenuStatisticResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response.PeekStatisticResponseDto;
@@ -63,9 +65,6 @@ public class StatisticServiceImpl implements StatisticService {
 	private final UserServiceClient userServiceClient;
 	private final ReservationServiceClient reservationServiceClient;
 	private final OrderServiceClient orderServiceClient;
-	// private final ReservationRepository reservationRepository;
-	// private final MenuRepository menuRepository;
-	// private final RestaurantStructureRepository restaurantStructureRepository;
 
 	/**
 	 * 메인 통계를 리턴하는 메소드
@@ -500,10 +499,9 @@ public class StatisticServiceImpl implements StatisticService {
 			salesMap.put(date.format(formatter), 0L); // MM-dd 형식으로 변환하여 저장
 		}
 
-		List<Long> reservationIds = new ArrayList<>();
-		for (ReservationDetailAllInternalResponseDto reservation : reservations) {
-			reservationIds.add(reservation.getReservationId());
-		}
+		List<Long> reservationIds = reservations.stream()
+			.map(ReservationDetailAllInternalResponseDto::getReservationId)
+			.collect(Collectors.toList());
 
 		Map<Long, List<OrderDetailMenuInternalResponseDto>> orders = orderServiceClient.getListOrderDetailByReservationIds(
 			OrderListByReservationIdInternalRequestDto.builder()
@@ -513,19 +511,22 @@ public class StatisticServiceImpl implements StatisticService {
 
 		// 예약 정보를 바탕으로 매출 계산
 		for (ReservationDetailAllInternalResponseDto reservation : reservations) {
-
 			String reservationDate = reservation.getReservationDate().format(formatter);
 
 			// 예약에 연결된 Orders 처리
-			long totalSalesForDay = orders.get(reservation.getReservationId()).stream()
-				.mapToLong(order -> {
-					// 메뉴 정보 가져오기
-					return (long)menuMap.get(order.getMenuId()).getPrice() * order.getTotalCnt(); // 메뉴 가격 * 주문 수량
-				})
-				.sum();
+			List<OrderDetailMenuInternalResponseDto> reservationOrders = orders.get(reservation.getReservationId());
+			if (reservationOrders != null) { // Null 체크
+				long totalSalesForDay = reservationOrders.stream()
+					.mapToLong(order -> {
+						// 메뉴 정보 가져오기
+						MenuDetailAllInternalResponseDto menu = menuMap.get(order.getMenuId());
+						return (menu != null ? (long) menu.getPrice() : 0) * order.getTotalCnt(); // 메뉴가 없으면 0 처리
+					})
+					.sum();
 
-			// 날짜별 매출을 Map에 추가
-			salesMap.merge(reservationDate, totalSalesForDay, Long::sum);
+				// 날짜별 매출을 Map에 추가
+				salesMap.merge(reservationDate, totalSalesForDay, Long::sum);
+			}
 		}
 
 		// 날짜 순으로 정렬하여 반환
@@ -854,6 +855,45 @@ public class StatisticServiceImpl implements StatisticService {
 		}
 
 		return restaurantId;
+	}
+
+	@Override
+	public DailyStatisticResponseDto getDailyStatistics(Long restaurantId) {
+		DailyReservationStatisticInternalResponseDto dailyReservations = reservationServiceClient.getDailyReservation(
+			restaurantId).getBody().getData();
+
+		Map<Long, List<OrderDetailMenuInternalResponseDto>> orders = orderServiceClient.getListOrderDetailByReservationIds(
+				new OrderListByReservationIdInternalRequestDto(dailyReservations.getPastReservationIds()))
+			.getBody()
+			.getData();
+
+		List<MenuDetailAllInternalResponseDto> menus = restaurantServiceClient.getMenuDetailByRestaurantId(restaurantId)
+			.getBody()
+			.getData();
+		Map<Long, MenuDetailAllInternalResponseDto> menuMap = new HashMap<>();
+		for (MenuDetailAllInternalResponseDto menu : menus) {
+			menuMap.put(menu.getMenuId(), menu);
+		}
+
+		int revenue = 0;
+		// 예약에 연결된 Orders의 매출 계산
+		long dailyRevenue = 0;
+
+		for(Map.Entry<Long, List<OrderDetailMenuInternalResponseDto>> reservations : orders.entrySet()) {
+			List<OrderDetailMenuInternalResponseDto> reservationOrders = orders.get(reservations.getKey());
+			if (reservationOrders != null) {
+				revenue += (int)reservationOrders.stream()
+					.mapToLong(order -> (long)menuMap.get(order.getMenuId()).getPrice() * order.getPaidCnt())
+					.sum();
+			}
+		}
+		return DailyStatisticResponseDto.builder()
+			.totalReservationCount(dailyReservations.getTotalReservationCount())
+			.pastReservationCount(dailyReservations.getPastReservationCount())
+			.visitCount(dailyReservations.getVisitCount())
+			.revenue(revenue)
+			.build();
+
 	}
 
 	public List<ReservationDetailAllInternalResponseDto> getReservationDto(
