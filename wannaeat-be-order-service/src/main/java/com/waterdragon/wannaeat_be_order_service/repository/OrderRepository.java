@@ -30,4 +30,9 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 		Long reservationParticipantId,
 		Long menuId
 	);
+
+	Optional<List<Order>> findByReservationId(Long reservationId);
+
+	@Query("SELECT o FROM Order o WHERE o.reservationId = :reservationId AND o.totalCnt > o.paidCnt")
+	List<Order> findIncompleteOrdersByReservation(@Param("reservationId") Long reservationId);
 }
