@@ -156,7 +156,7 @@ class ColumnChart extends Component<ColumnChartProps, ColumnChartState> {
   }
 
   render() {
-    const columnHeight = 230;
+    const columnHeight = this.props.isRevenue ? 210 : 230;
 
     if (!this.props.categories || !this.props.series) {
       return <div>Loading...</div>;

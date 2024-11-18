@@ -18,9 +18,15 @@ import {
   TotalRevenueValueStyled,
   RevenueInfoWrapperStyled,
   RevenueInfoContainer,
+  ReservationChartWrapper,
+  TitleWrapperStyled,
+  TitleStyled,
+  SubTitleStyled,
 } from "./Calendar.ts";
 
 import Sidebar from "../components/Sidebar/Sidebar.tsx";
+import WEColumn from "../components/WEColumn/WEColumn.tsx";
+import WELine from "../components/WELine/WELine.tsx";
 
 import LeftArrow from "@/assets/statistics/arrow-left-carrot.svg?react";
 import RightArrow from "@/assets/statistics/arrow-right-carrot.svg?react";
@@ -51,7 +57,7 @@ interface RevenueDetails {
 }
 
 interface Revenues {
-  [key: string]: RevenueDetails; // 날짜별 매출 및 예약 수
+  [key: string]: RevenueDetails;
 }
 
 const Calendar = () => {
@@ -63,6 +69,22 @@ const Calendar = () => {
   const [selectedRevenue, setSelectedRevenue] = useState<RevenueDetails>({
     revenue: 0,
     reservationCnt: 0,
+  });
+
+  const [dayStatistics, setDayStatistics] = useState<{
+    categories: string[];
+    series: { name: string; data: number[] }[];
+  }>({
+    categories: [],
+    series: [],
+  });
+
+  const [hourStatistics, setHourStatistics] = useState<{
+    categories: string[];
+    series: { name: string; data: number[] }[];
+  }>({
+    categories: [],
+    series: [],
   });
 
   const [statistics, setStatistics] = useState<StatisticsData>({
@@ -92,7 +114,33 @@ const Calendar = () => {
       console.log("response: ", response);
       const data = response.data.data;
 
+      const dayStatisticsLabels = Object.keys(data.dayStatistics);
+      const dayStatisticsSeries = Object.values(data.dayStatistics) as number[];
+
+      const hourStatisticsLabels = Object.keys(data.hourStatistics);
+      const hourStatisticsSeries = Object.values(
+        data.hourStatistics
+      ) as number[];
+
       setStatistics(data);
+      setDayStatistics({
+        categories: dayStatisticsLabels,
+        series: [
+          {
+            name: "예약 수",
+            data: dayStatisticsSeries,
+          },
+        ],
+      });
+      setHourStatistics({
+        categories: hourStatisticsLabels,
+        series: [
+          {
+            name: "예약 수",
+            data: hourStatisticsSeries,
+          },
+        ],
+      });
     } catch (error) {
       console.error("월 매출 데이터 요청 실패", error);
     }
@@ -125,15 +173,13 @@ const Calendar = () => {
     });
   };
 
-  // 달력의 각 날짜에 들어갈 content
   const addContent = (props: any) => {
     const { date, view } = props;
-    // 캘린더 뷰가 month일 때만 내용 추가
     if (view === "month") {
       const contents = [];
 
-      const formattedDate = moment(date).format("YYYY-MM-DD"); // 로컬 시간대 기준으로 변환
-      const revenueData = statistics.revenues[formattedDate]; // 해당 날짜의 매출 데이터 가져오기
+      const formattedDate = moment(date).format("YYYY-MM-DD");
+      const revenueData = statistics.revenues[formattedDate];
 
       if (revenueData) {
         contents.push(
@@ -143,7 +189,6 @@ const Calendar = () => {
         );
       }
 
-      // contents 배열을 반환하여 렌더링
       return <div>{contents}</div>;
     }
     return null;
@@ -176,7 +221,39 @@ const Calendar = () => {
             </HeaderStyled>
           </UpperContainerStyled>
           <LowerContanerStyled>
-            <ChartContainer></ChartContainer>
+            <ChartContainer>
+              <ReservationChartWrapper>
+                <TitleWrapperStyled>
+                  <TitleStyled>요일별 예약 수</TitleStyled>
+                  <SubTitleStyled>
+                    Number of reservations by day of the week
+                  </SubTitleStyled>
+                </TitleWrapperStyled>
+                {dayStatistics.categories.length > 0 &&
+                  dayStatistics.series.length > 0 && (
+                    <WEColumn
+                      categories={dayStatistics.categories}
+                      series={dayStatistics.series}
+                      isRevenue={true}
+                    />
+                  )}
+              </ReservationChartWrapper>
+              <ReservationChartWrapper>
+                <TitleWrapperStyled>
+                  <TitleStyled>시간별 예약 수</TitleStyled>
+                  <SubTitleStyled>
+                    Number of reservations per hour
+                  </SubTitleStyled>
+                </TitleWrapperStyled>
+                {dayStatistics.categories.length > 0 &&
+                  dayStatistics.series.length > 0 && (
+                    <WELine
+                      categories={hourStatistics.categories}
+                      series={hourStatistics.series}
+                    />
+                  )}
+              </ReservationChartWrapper>
+            </ChartContainer>
             <CalendarContainer>
               <CalendarComponentWrapper>
                 <TotalRevenueStyled>

@@ -41,7 +41,7 @@ const LowerContanerStyled = styled.div`
 `;
 
 const ChartContainer = styled.div`
-  width: 70%;
+  width: 100%;
   height: 100%;
 `;
 
@@ -49,12 +49,13 @@ const CalendarContainer = styled.div`
   display: flex;
   flex-direction: row;
   width: 100%;
-  height: 100%;
+  height: 90%;
+  margin-left: 1.5%;
 `;
 
 const CalendarComponentWrapper = styled.div`
   width: 100%;
-  height: 80%;
+  height: 95%;
   border-radius: 0.625rem;
   background: #fff;
   box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
@@ -201,11 +202,9 @@ const RevenueInfoWrapperStyled = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: space-around;
-  margin-top: 15%;
-  margin-bottom: 15%;
   padding: 5%;
   width: 90%;
-  height: 30vh;
+  height: 20vh;
   background-color: #fff9db;
 
   border-radius: 0.625rem;
@@ -222,6 +221,34 @@ const RevenueInfoContainer = styled.div`
   align-items: center;
   width: 100%;
   height: 50%;
+`;
+
+const ReservationChartWrapper = styled.div`
+  width: 95%;
+  height: 45%;
+  margin-bottom: 5%;
+
+  background-color: white;
+  border-radius: 0.625rem;
+  box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
+  padding: 1.5%;
+`;
+
+const TitleWrapperStyled = styled.div`
+  display: flex;
+  flex-direction: column;
+  font-family: "Freesentation-4Regular";
+  margin-left: 1%;
+`;
+
+const TitleStyled = styled.div`
+  font-size: 20px;
+  margin-bottom: 1%;
+`;
+
+const SubTitleStyled = styled.div`
+  opacity: 0.4;
+  font-size: 12.4px;
 `;
 
 export {
@@ -243,4 +270,8 @@ export {
   TotalRevenueValueStyled,
   RevenueInfoWrapperStyled,
   RevenueInfoContainer,
+  ReservationChartWrapper,
+  TitleWrapperStyled,
+  TitleStyled,
+  SubTitleStyled,
 };
