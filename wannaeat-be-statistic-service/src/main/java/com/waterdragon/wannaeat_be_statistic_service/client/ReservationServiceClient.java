@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.request.list.ReservationListByDateInternalRequestDto;
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.request.list.ReservationListByRangeInternalRequestDto;
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.request.list.ReservationListByUserIdAndDateInternalRequestDto;
+import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.response.detail.DailyReservationStatisticInternalResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.response.detail.ReservationDetailAllInternalResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.client.dto.internal.response.list.ReservationListTableNumberInternalResponseDto;
 import com.waterdragon.wannaeat_be_statistic_service.global.response.ResponseDto;
@@ -34,4 +35,8 @@ public interface ReservationServiceClient {
 	@GetMapping("/internal/reservations/{reservationId}/table")
 	ResponseEntity<ResponseDto<ReservationListTableNumberInternalResponseDto>> getReservationTableNumberByReservationId(
 		@PathVariable Long reservationId);
+
+	@GetMapping("/internal/reservations/restaurants/{restaurantId}/today")
+	ResponseEntity<ResponseDto<DailyReservationStatisticInternalResponseDto>> getDailyReservation(
+		@PathVariable(name = "restaurantId") Long restaurantId);
 }
