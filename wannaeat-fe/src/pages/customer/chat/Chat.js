@@ -84,7 +84,6 @@ export const ChatInputWrapper = styled.div`
   height: 5vh;
   display: flex;
   align-items: center;
-  margin-bottom: ${(props) => (props.role ? '10vh' : '')};
   @media (min-width: 480px) {
     width: 480px;
   }
