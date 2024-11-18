@@ -12,6 +12,7 @@ import { useEffect } from "react";
 import useAlert from "./utils/alert.ts";
 import { MessagePayload } from "firebase/messaging";
 import { useLocation } from "react-router-dom";
+import { notify } from "@/utils/notify";
 
 export const GlobalStyle = createGlobalStyle`
 @font-face {
@@ -120,15 +121,9 @@ const App = () => {
         payload.notification?.body || payload.data?.body || "내용 없음";
 
       // FCM 알림 내용을 모달로 표시
-      showAlert(
-        <>
-          {title}
-          <br />
-          {body}
-        </>
-      );
+      notify(title + " " + body);
     });
-  }, [showAlert]);
+  }, []);
 
   // 헤더 렌더링할 조건
   const shouldRenderHeader = () => {

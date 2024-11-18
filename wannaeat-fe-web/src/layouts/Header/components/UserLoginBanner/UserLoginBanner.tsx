@@ -46,6 +46,7 @@ const UserLoginBanner: React.FC<UserLoginBannerProps> = ({
 
   const handleAlarmClick = () => {
     setIsShowAlarm(!isShowAlarm);
+    console.log("showAlarm");
   };
 
   const handleUserClick = () => {
