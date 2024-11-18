@@ -21,6 +21,7 @@ import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.ex
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByDateInternalRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByRangeInternalRequestDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.request.list.ReservationListByUserIdAndDateInternalRequestDto;
+import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.response.detail.DailyReservationStatisticInternalResponseDto;
 import com.waterdragon.wannaeat_be_reservation_service.domain.reservation.dto.internal.response.detail.ReservationDetailAllInternalResponseDto;
 
 public interface ReservationService {
@@ -68,4 +69,6 @@ public interface ReservationService {
 		ReservationListByUserIdAndDateInternalRequestDto reservationListByUserIdAndDateInternalRequestDto);
 
 	RestaurantDetailQrInfoInternalResponseDto getDetailQrInfo(String token);
+
+	DailyReservationStatisticInternalResponseDto getDailyReservation(Long restaurantId);
 }
