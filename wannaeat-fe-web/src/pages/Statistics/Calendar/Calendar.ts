@@ -183,6 +183,7 @@ const DateStyled = styled.div`
 const TotalRevenueStyled = styled.div`
   display: flex;
   justify-content: center;
+  align-items: center;
   width: 100%;
   text-align: center;
   font-size: ${theme.fontSize.px15};
