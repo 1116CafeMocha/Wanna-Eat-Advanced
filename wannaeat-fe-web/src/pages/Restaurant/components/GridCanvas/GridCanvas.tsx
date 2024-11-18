@@ -40,6 +40,7 @@ import {
 import { reRenderPlz } from "@/stores/reRenderSlice.ts";
 import { RootState } from "@/stores/store";
 import store from "@/stores/store.ts";
+import { notify } from "@/utils/notify.ts";
 
 let restaurantId = window.localStorage.getItem("restaurantId");
 const tableIdSet = new Set();
@@ -689,7 +690,7 @@ const GridCanvas = ({
       )
       .then((response) => {
         if (response.status === 201) {
-          window.alert("저장이 완료되었습니다.");
+          notify("저장이 완료되었습니다.");
           dispatch(reRenderPlz());
           closeModal();
         }
