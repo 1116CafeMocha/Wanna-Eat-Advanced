@@ -461,6 +461,43 @@ public class StatisticServiceImpl implements StatisticService {
 				LinkedHashMap::new)); // 순서 유지
 	}
 
+
+	public Map<String, Long> getFullHourlyStatsByMonths(Long restaurantId,
+		List<ReservationDetailAllInternalResponseDto> reservations) {
+		RestaurantDetailTimeInternalResponseDto restaurant = restaurantServiceClient.getRestaurantDetailTimeByRestaurantId(
+				restaurantId).getBody()
+			.getData();
+
+		// startTime과 endTime을 정각으로 보정
+		LocalTime startTime = restaurant.getOpenTime().truncatedTo(ChronoUnit.HOURS);
+		LocalTime endTime = restaurant.getCloseTime().truncatedTo(ChronoUnit.HOURS);
+		if (restaurant.getOpenTime().getMinute() > 0) {
+			startTime = startTime.plusHours(1); // 시작 시간이 정각이 아니면 다음 정각으로 이동
+		}
+
+		// 기본 값 초기화
+		Map<String, Long> hourlyStatsMap = new LinkedHashMap<>();
+
+		// 보정된 startTime과 endTime 사이의 모든 정각 시간을 채움
+		LocalTime currentTime = startTime;
+		while (!currentTime.isAfter(endTime)) {
+			hourlyStatsMap.put(currentTime.toString(), 0L);
+			currentTime = currentTime.plusHours(1); // 1시간 단위로 증가
+		}
+
+		// 예약 데이터를 바탕으로 시간대별로 그룹화하여 카운트
+		reservations.stream()
+			.collect(Collectors.groupingBy(
+				reservation -> reservation.getStartTime().truncatedTo(ChronoUnit.HOURS).toString(), // 정각 시간대별 그룹화
+				Collectors.counting() // 각 시간대별 예약 수 카운트
+			))
+			.forEach((timeSlot, count) -> hourlyStatsMap.merge(timeSlot, count, Long::sum)); // 기존 값에 추가
+
+		// 이미 시간 순서대로 채웠기 때문에 추가 정렬은 필요 없음
+		return hourlyStatsMap;
+	}
+
+
 	/**
 	 * 최근 5일간의 매출 내역을 리턴하는 메소드
 	 *
@@ -857,10 +894,17 @@ public class StatisticServiceImpl implements StatisticService {
 		return restaurantId;
 	}
 
+	/**
+	 * 금일 통계 정보를 리턴하는 메서드
+	 * @param restaurantId 식당 id
+	 * @return 금일 통계 정보
+	 */
 	@Override
 	public DailyStatisticResponseDto getDailyStatistics(Long restaurantId) {
 		DailyReservationStatisticInternalResponseDto dailyReservations = reservationServiceClient.getDailyReservation(
 			restaurantId).getBody().getData();
+
+		Map<String, Long> hourStatistics = getFullHourlyStatsByMonths(restaurantId, dailyReservations.getReservations());
 
 		Map<Long, List<OrderDetailMenuInternalResponseDto>> orders = orderServiceClient.getListOrderDetailByReservationIds(
 				new OrderListByReservationIdInternalRequestDto(dailyReservations.getPastReservationIds()))
@@ -888,6 +932,7 @@ public class StatisticServiceImpl implements StatisticService {
 			}
 		}
 		return DailyStatisticResponseDto.builder()
+			.hourStatistics(hourStatistics)
 			.totalReservationCount(dailyReservations.getTotalReservationCount())
 			.pastReservationCount(dailyReservations.getPastReservationCount())
 			.visitCount(dailyReservations.getVisitCount())
