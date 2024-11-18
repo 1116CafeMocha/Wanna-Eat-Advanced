@@ -111,7 +111,6 @@ const Calendar = () => {
         `/api/statistics/restaurants/month?year=${year}&month=${month}`
       );
 
-      console.log("response: ", response);
       const data = response.data.data;
 
       const dayStatisticsLabels = Object.keys(data.dayStatistics);

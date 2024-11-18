@@ -14,7 +14,6 @@ const renderSlice = createSlice({
   reducers: {
     reRenderPlz(state) {
       state.reRender = !state.reRender;
-      console.log("reRender: ", state.reRender);
     },
   },
 });

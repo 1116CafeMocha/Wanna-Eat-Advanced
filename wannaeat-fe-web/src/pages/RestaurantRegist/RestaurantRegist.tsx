@@ -70,7 +70,6 @@ const RestaurantRegist = () => {
       lat,
       lng
     );
-    console.log(result);
     if (result.status === 201) {
       notify("매장 등록 성공!");
       dispatch(updateRestaurantName(storeName));
