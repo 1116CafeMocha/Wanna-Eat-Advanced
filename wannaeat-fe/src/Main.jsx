@@ -41,7 +41,7 @@ const Main = () => {
         '/guest/create-qr',
         '/guest/entry',
       ].includes(location.pathname) &&
-      (!location.pathname.startsWith('/customer/order') || role !== null)
+      !location.pathname.startsWith('/customer/order')
     );
   };
 
