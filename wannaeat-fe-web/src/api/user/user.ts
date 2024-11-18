@@ -9,6 +9,8 @@ export const signUp = async (nickname: string, phone: string) => {
       nickname: nickname,
       phone: phone,
       role: "MANAGER",
+      gender: "FEMALE",
+      birthYear: new Date().getFullYear(),
     })
     .then((result) => result)
     .catch((error) => error);

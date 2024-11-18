@@ -111,14 +111,6 @@ const GridCanvas = ({
     number | undefined
   >(undefined);
 
-  useEffect(() => {
-    console.log(currentFloor + "층 아이템이야!", itemsByFloor[currentFloor]);
-  }, [currentFloor]);
-
-  useEffect(() => {
-    console.log("SelectedTableId: ", selectedTableId);
-  }, [selectedTableId]);
-
   const dispatch = useDispatch();
 
   const itemsByFloor = useSelector(
@@ -164,9 +156,6 @@ const GridCanvas = ({
       !itemsByFloor[currentFloor] ||
       itemsByFloor[currentFloor].length === 0
     ) {
-      console.log(
-        "요청url: " + `/api/public/restaurants/${restaurantId}/structure`
-      );
       authClientInstance
         .get(`/api/public/restaurants/${restaurantId}/structure`)
         .then((response) => {
@@ -175,15 +164,11 @@ const GridCanvas = ({
             elementDetailResponseDtos = [],
           } = response.data.data;
 
-          console.log("response: ", response);
-
           tableDetailResponseDtos.forEach((table: Item) => {
             const { floor, itemId, itemType, x, y, tableId, assignedSeats } =
               table;
 
             tableIdSet.add(tableId);
-
-            console.log(itemId);
 
             if (
               floor !== undefined &&
@@ -206,8 +191,6 @@ const GridCanvas = ({
             }
           });
 
-          console.log("tableIdSet: ", tableIdSet);
-
           elementDetailResponseDtos.forEach((element: Element) => {
             const { floor, itemId, itemType, x, y } = element;
             if (
@@ -227,8 +210,6 @@ const GridCanvas = ({
               );
             }
           });
-
-          console.log("성공: ", response);
         })
         .catch((error) => {
           if (error.response && error.response.status === 404) {
@@ -292,10 +273,8 @@ const GridCanvas = ({
                   const numericValue = parseInt(value, 10);
 
                   if (numericValue >= 1) {
-                    console.log(numericValue);
                     setSelectedTableAssignedSeats(numericValue);
                   } else if (numericValue < 1) {
-                    console.log("1보다 작아서 1로 바꿔줄게용");
                     setSelectedTableAssignedSeats(1);
                   } else if (numericValue > 100) {
                     alert("입력하신 좌석 수가 너무 커요. 다시 확인해주세요!");
@@ -349,10 +328,8 @@ const GridCanvas = ({
                     const numericValue = parseInt(value, 10);
 
                     if (numericValue >= 1) {
-                      console.log(numericValue);
                       setSelectedTableAssignedSeats(numericValue);
                     } else if (numericValue < 1) {
-                      console.log("1보다 작아서 1로 바꿔줄게용");
                       setSelectedTableAssignedSeats(1);
                     } else if (numericValue > 100) {
                       alert("입력하신 좌석 수가 너무 커요. 다시 확인해주세요!");
@@ -371,7 +348,7 @@ const GridCanvas = ({
   useEffect(() => {
     if (selectedItem) {
       setSelectedTableId(String(selectedItem.tableId) || "");
-      setSelectedTableAssignedSeats(selectedItem.assignedSeats || 1);
+      setSelectedTableAssignedSeats(selectedItem.assignedSeats || 2);
     }
   }, [selectedItem]);
 
@@ -424,9 +401,6 @@ const GridCanvas = ({
         ? parseInt(assignedSeatsElement.value, 10)
         : 0;
 
-      console.log("tableId: ", tableId);
-      console.log("assignedSeats: ", assignedSeats);
-
       if (tableId < 1) {
         window.alert("1 이상의 테이블 번호를 입력해 주세요.");
         return;
@@ -445,7 +419,6 @@ const GridCanvas = ({
       }
 
       tableIdSet.add(tableId);
-      console.log("추가 성공!: ", tableIdSet);
 
       dispatch(
         updateItem({
@@ -493,15 +466,11 @@ const GridCanvas = ({
         // }
 
         if (item.type === "PALETTE_ITEM") {
-          console.log("PALETTE_ITEM이야!");
           const selectedItem = paletteItems.find(
             (paletteItem) => paletteItem.itemId === item.itemId
           );
 
-          console.log("selectedItem: ", selectedItem);
-
           if (selectedItem) {
-            console.log("selectedItem: ", selectedItem);
             const newItemId = uuid();
 
             dispatch(
@@ -515,11 +484,6 @@ const GridCanvas = ({
                   icon: selectedItem.icon,
                 },
               })
-            );
-
-            console.log(
-              currentFloor + "층 아이템: ",
-              JSON.stringify(itemsByFloor[currentFloor], null, 2)
             );
 
             if (
@@ -595,10 +559,8 @@ const GridCanvas = ({
                     const numericValue = parseInt(value, 10);
 
                     if (numericValue >= 1) {
-                      console.log(numericValue);
                       setSelectedTableAssignedSeats(numericValue);
                     } else if (numericValue < 1) {
-                      console.log("1보다 작아서 1로 바꿔줄게용");
                       setSelectedTableAssignedSeats(1);
                     } else if (numericValue > 100) {
                       alert("입력하신 좌석 수가 너무 커요. 다시 확인해주세요!");
@@ -660,8 +622,6 @@ const GridCanvas = ({
       const items = itemsByFloor[floorNumber] || [];
 
       if (items.length > 0) {
-        console.log("저장될 아이템 목록이야!: ", items);
-        console.log("tableIdSet:", tableIdSet);
         items.some((item) => {
           if (item.itemType === "SQUARE" || item.itemType === "ROUNDED") {
             if (
@@ -711,14 +671,6 @@ const GridCanvas = ({
     if (isError) {
       return;
     }
-
-    console.log(
-      "저장데이터: ",
-      size,
-      floorCnt,
-      tableRegisterRequestDtos,
-      elementRegisterRequestDtos
-    );
 
     authClientInstance
       .post(
@@ -850,16 +802,28 @@ const GridItem = ({
 
   const deleteTimeoutRef = useRef<number | null>(null);
 
-  const handlePointerDown = (item: Item) => {
+  useEffect(() => {
     if (isDragging) {
-      console.log("드래그중이야!!!!!!!!!!!!!!!!!");
-      return;
+      if (deleteTimeoutRef.current) {
+        clearTimeout(deleteTimeoutRef.current);
+        deleteTimeoutRef.current = null;
+      }
     }
+  }, [isDragging]);
 
-    console.log(item);
-
+  const handlePointerDown = (item: Item) => {
     deleteTimeoutRef.current = window.setTimeout(() => {
-      dispatch(removeItem({ floor: currentFloor, itemId: item.itemId }));
+      dispatch(setModalType("alert"));
+      dispatch(setIsOneButton(false));
+      dispatch(setAlertText("배치된 아이템을 삭제하시겠습니까?"));
+      dispatch(setCancelText("취소"));
+      dispatch(setConfirmText("확인"));
+      dispatch(
+        setHandleButtonClick(() =>
+          dispatch(removeItem({ floor: currentFloor, itemId: item.itemId }))
+        )
+      );
+      dispatch(open());
     }, 2000);
     if (item.itemType === "SQUARE" || item.itemType === "ROUNDED") {
       tableIdSet.delete(item.tableId);

@@ -47,7 +47,6 @@ const Items: Item[] = [
   },
 ];
 
-// Props interface for styled-components
 interface ItemWrapperProps {
   x: number;
   y: number;

@@ -31,16 +31,19 @@ const GridItemStyled = styled.div<GridItemProps>`
   opacity: ${(props) => (props.$isDragging ? 0.5 : 1)};
   transform: rotate(${(props) => `${props.rotation}deg`});
   overflow: auto;
+
+  transition: transform 0.3s ease;
+  &:hover {
+    transform: scale(1.05);
+  }
+  cursor: pointer;
 `;
 
 const ButtonWrapperStyled = styled.div`
   position: absolute;
   right: 0;
   bottom: 0;
-
-  @media (min-width: 480px) {
-    justify-self: center;
-  }
+  justify-self: center;
 `;
 
 const SaveButtonStyled = styled(SaveButton)`

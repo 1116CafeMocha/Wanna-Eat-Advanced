@@ -1,7 +1,6 @@
 import React from "react";
 import { useState, useEffect } from "react";
 import { AxiosError } from "axios";
-import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/stores/store.ts";
 import {
@@ -9,10 +8,6 @@ import {
   Items,
   MapStyled,
   ItemWrapperStyled,
-  TableInfoWrapperStyled,
-  SeatLabelStyled,
-  SeatValueStyled,
-  ModalContainerStyled,
 } from "./SeatingMap.ts";
 import { authClientInstance } from "@/utils/http-client.ts";
 
@@ -21,14 +16,6 @@ import LoadingIcon from "@/assets/common/loading.svg?react";
 import SquareTablePointedIcon from "@/assets/restaurant/table-square.svg?react";
 import RoundTablePointedIcon from "@/assets/restaurant/table-rounded.svg?react";
 
-import {
-  open,
-  close,
-  setAlertText,
-  setModalType,
-  setConfirmText,
-  setHandleButtonClick,
-} from "@/stores/modalSlice.ts";
 import {
   setRestaurantSize,
   setRestaurantFloorCnt,
@@ -42,6 +29,7 @@ interface SeatingMapProps {
     reservationId: number;
   }>;
   on404Error: () => void;
+  onReservationDetails: (details: any) => void;
 }
 
 interface FloorDataItem {
@@ -56,6 +44,7 @@ interface FloorDataItem {
 const SeatingMap: React.FC<SeatingMapProps> = ({
   OccupiedList,
   on404Error,
+  onReservationDetails,
 }) => {
   const [floorData, setFloorData] = useState<FloorDataItem[]>([]);
   const [originalData, setOriginalData] = useState<any>(null);
@@ -64,12 +53,8 @@ const SeatingMap: React.FC<SeatingMapProps> = ({
   const [currentFloor, setCurrentFloor] = useState(1);
   const [iconWidth, setIconWidth] = useState(100);
   const [iconHeight, setIconHeight] = useState(100);
-  const [reservationId, setReservationId] = useState<number | null>(null);
-  const [reservationStartTime, setReservationStartTime] = useState<string>("");
-  const [reservationEndTime, setReservationEndTime] = useState<string>("");
 
   const dispatch = useDispatch();
-  const navigate = useNavigate();
   const restaurantId = Number(window.localStorage.getItem("restaurantId"));
   const reRenderPlz = useSelector(
     (state: RootState) => state.reRenderPlz.reRender
@@ -89,40 +74,14 @@ const SeatingMap: React.FC<SeatingMapProps> = ({
   }, [restaurantId]);
 
   useEffect(() => {
-    if (reservationId) {
-      dispatch(
-        setAlertText(
-          <ModalContainerStyled>
-            <TableInfoWrapperStyled>
-              <SeatLabelStyled>{reservationId} 번 테이블</SeatLabelStyled>
-            </TableInfoWrapperStyled>
-            <TableInfoWrapperStyled>
-              <SeatLabelStyled>예약 시간 :</SeatLabelStyled>
-              <SeatValueStyled>
-                {reservationEndTime} ~ {reservationStartTime}
-              </SeatValueStyled>
-            </TableInfoWrapperStyled>
-          </ModalContainerStyled>
-        )
-      );
-      dispatch(setModalType("alert"));
-      dispatch(setConfirmText("예약 상세"));
-      dispatch(open());
-    }
-  }, [reservationId, reservationStartTime, reservationEndTime]);
-
-  useEffect(() => {
-    console.log("SeatingMap 리렌더링시킬께!!!!!!!!!!!!!!!!!");
     fetchFloorData(restaurantId);
   }, [reRenderPlz]);
 
   const fetchFloorData = async (restaurantId: number) => {
-    console.log(`요청url: /api/public/restaurants/${restaurantId}/structure`);
     try {
       const response = await authClientInstance.get(
         `/api/public/restaurants/${restaurantId}/structure`
       );
-      console.log("response.data.data: ", response.data.data);
       const data = response.data.data;
 
       dispatch(setRestaurantSize(data.size));
@@ -173,11 +132,6 @@ const SeatingMap: React.FC<SeatingMapProps> = ({
     }
   };
 
-  const handleGotoReservationDetail = () => {
-    dispatch(close());
-    navigate(`/manager/reservation/reservation-detail/${reservationId}`);
-  };
-
   const handleIconClick = (item: FloorDataItem) => {
     const isOccupied = OccupiedList.some(
       (table) => table.tableId === item.tableId
@@ -187,12 +141,9 @@ const SeatingMap: React.FC<SeatingMapProps> = ({
     const reservationDetails = OccupiedList.find(
       (reserved) => reserved.tableId === item.tableId
     );
+
     if (reservationDetails) {
-      setReservationId(reservationDetails.reservationId);
-      setReservationStartTime(
-        formatTime(reservationDetails.reservationStartTime)
-      );
-      setReservationEndTime(formatTime(reservationDetails.reservationEndTime));
+      onReservationDetails(reservationDetails);
     }
   };
 
@@ -216,12 +167,6 @@ const SeatingMap: React.FC<SeatingMapProps> = ({
       );
     }
     return null;
-  };
-
-  const formatTime = (timeString: string): string => {
-    if (!timeString) return "";
-    const [hours, minutes] = timeString.split(":");
-    return `${parseInt(hours, 10)}시 ${parseInt(minutes, 10)}분`;
   };
 
   if (loading) {

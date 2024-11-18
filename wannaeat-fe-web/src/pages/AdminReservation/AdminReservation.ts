@@ -91,13 +91,34 @@ export const TextContainer = styled.div`
 `;
 
 export const ReservationUser = styled.p`
+  display: flex;
+  align-items: center;
   font-size: ${theme.fontSize.px17};
   margin: 0;
+  > * {
+    margin-right: 5px;
+  }
+`;
+
+export const ReservationUserImg = styled.img`
+  width: 30px;
+  height: 30px;
 `;
 
 export const ReservationTime = styled.p`
   font-size: ${theme.fontSize.px17};
   margin: 0;
+  font-weight: bold;
+`;
+
+export const RestaurantInfoUserName = styled.p`
+  font-weight: bold;
+  margin-left: 5px;
+`;
+
+export const RestaurantInfoText = styled.span`
+  font-weight: 900;
+  color: ${theme.color.primary};
 `;
 
 export const ReservationDetails = styled.div`
@@ -135,6 +156,43 @@ export const CalendarWrapper = styled.div`
   padding: 2% 5%;
   background-color: ${theme.color.white};
   align-content: center;
+`;
+
+export const CircleWrapper = styled.div`
+  display: flex;
+  margin: 0 3px;
+`;
+
+export const CarrotCircle = styled.div`
+  width: 7px;
+  height: 7px;
+  background-color: ${theme.color.statisticsPink};
+  border-radius: 50%;
+  margin-right: 4px;
+  @media (min-width: 480px) {
+    width: 10px;
+    height: 10px;
+  }
+`;
+export const GrayCircle = styled.div`
+  width: 7px;
+  height: 7px;
+  background-color: ${theme.color.disabled};
+  border-radius: 50%;
+  margin-right: 4px;
+  @media (min-width: 480px) {
+    width: 10px;
+    height: 10px;
+  }
+`;
+
+export const CountText = styled.p`
+  font-size: 6px;
+  font-weight: bold;
+
+  @media (min-width: 480px) {
+    font-size: 10px;
+  }
 `;
 
 export const CalendarStyled = styled(Calendar)`
@@ -204,6 +262,9 @@ export const CalendarStyled = styled(Calendar)`
     margin: 1rem 0;
   }
 
+  .react-calendar__viewContainer {
+    height: 500px;
+  }
   /* Day tiles */
   .react-calendar__tile {
     border: none;

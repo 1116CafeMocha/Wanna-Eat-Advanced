@@ -13,8 +13,8 @@ const FloorSelectorStyled = styled.div`
 
 const FloorSelectorButtonStyled = styled.button<FloorSelectorButtonProps>`
   margin: 0 10px;
-  padding: 5px 10px;
-  font-size: ${theme.fontSize.px10};
+  padding: 10px 20px;
+  font-size: ${theme.fontSize.px13};
   font-weight: 500;
   background-color: ${({ isActive }) =>
     isActive ? theme.color.primary : "white"};
@@ -30,9 +30,9 @@ const FloorSelectorButtonStyled = styled.button<FloorSelectorButtonProps>`
     transform: scale(0.96);
   }
 
-  @media (min-width: 480px) {
-    font-size: ${theme.fontSize.px13};
-    padding: 10px 20px;
+  transition: transform 0.3s ease;
+  &:hover {
+    transform: scale(1.06);
   }
 `;
 

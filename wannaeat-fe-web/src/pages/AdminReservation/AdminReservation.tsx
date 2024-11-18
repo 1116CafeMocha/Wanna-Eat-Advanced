@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import Calendar from "react-calendar";
+import User from "@/assets/common/profile-image.svg";
 import {
   AdminReservationContainer,
   ReservationSection,
@@ -18,7 +19,14 @@ import {
   IconWrapper,
   TextContainer,
   CalendarStyled,
+  CircleWrapper,
+  CarrotCircle,
+  GrayCircle,
+  CountText,
   CalendarWrapper,
+  ReservationUserImg,
+  RestaurantInfoText,
+  RestaurantInfoUserName,
 } from "@/pages/AdminReservation/AdminReservation";
 import moment from "moment";
 import { useNavigate } from "react-router-dom";
@@ -40,8 +48,18 @@ type ValuePiece = Date | null;
 
 type Value = ValuePiece | [ValuePiece, ValuePiece];
 
+interface ReservationCount {
+  [date: string]: {
+    reserved: number;
+    cancelled: number;
+  };
+}
+
 const AdminReservation: React.FC = () => {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [reservationCount, setReservationCount] = useState<ReservationCount>(
+    {}
+  );
   const [filter, setFilter] = useState<string>("전체");
   const [page, setPage] = useState<number>(0);
   const navigate = useNavigate();
@@ -61,14 +79,10 @@ const AdminReservation: React.FC = () => {
     const currentYear = currentDate.year();
     const currentMonth = currentDate.month() + 1; // month()는 0부터 시작하므로 +1
 
-    const getReservations = async () => {
-      const result = await getMonthReservations(45, currentYear, currentMonth);
-      console.log(result);
-    };
     const today = new Date().toLocaleDateString("en-CA"); // "YYYY-MM-DD" 형식으로 출력
     setSelectedDate(today);
     dispatch(fetchReservationByDay({ date: today, page: 0 }));
-    getReservations();
+    fetchReservationInfo(currentYear, currentMonth);
   }, []);
 
   // 현재 날짜와 시간
@@ -105,6 +119,29 @@ const AdminReservation: React.FC = () => {
       }
       return true; // "전체" 필터일 경우
     }) || [];
+
+  const fetchReservationInfo = async (year: number, month: number) => {
+    const result = await getMonthReservations(year, month);
+    console.log("result", result);
+
+    if (result.status !== 200) {
+      console.log("예약 조회 실패");
+      return;
+    }
+    setReservationCount(result.data.data.reservationCounts);
+  };
+
+  // 달력이 바뀔 때 호출되는 함수
+  const handleMonthChange = ({
+    activeStartDate,
+  }: {
+    activeStartDate: Date | null;
+  }) => {
+    const newYear = moment(activeStartDate).year();
+    const newMonth = moment(activeStartDate).month() + 1;
+
+    fetchReservationInfo(newYear, newMonth);
+  };
 
   const handleDateChange = (value: Value) => {
     const date = Array.isArray(value) ? value[0] : value;
@@ -153,6 +190,36 @@ const AdminReservation: React.FC = () => {
     }
   };
 
+  // 달력의 각 날짜에 들어갈 content
+  const addContent = ({ date }: { date: Date }) => {
+    const contents = [];
+    // date(각 날짜)가  리스트의 날짜와 일치하면 해당 컨텐츠(이모티콘) 추가
+    if (
+      Object.keys(reservationCount).find(
+        (day) => day === moment(date).format("YYYY-MM-DD")
+      )
+    ) {
+      contents.push(
+        <div>
+          <CircleWrapper>
+            <CarrotCircle />
+            <CountText>
+              {reservationCount[moment(date).format("YYYY-MM-DD")].reserved}
+            </CountText>
+          </CircleWrapper>
+
+          <CircleWrapper>
+            <GrayCircle />
+            <CountText>
+              {reservationCount[moment(date).format("YYYY-MM-DD")].cancelled}
+            </CountText>
+          </CircleWrapper>
+        </div>
+      );
+    }
+    return <div>{contents}</div>; // 각 날짜마다 해당 요소가 들어감
+  };
+
   // ReservationList에 스크롤 이벤트 추가
   useEffect(() => {
     if (reservationListRef.current) {
@@ -175,6 +242,8 @@ const AdminReservation: React.FC = () => {
         <CalendarStyled
           onChange={handleDateChange}
           value={selectedDate ? new Date(selectedDate) : null}
+          tileContent={addContent}
+          onActiveStartDateChange={handleMonthChange} // 달력이 바뀔 때 호출
         />
       </CalendarWrapper>
       <ReservationSection>
@@ -204,20 +273,32 @@ const AdminReservation: React.FC = () => {
                   {/* 이미지가 있다면 <img src="이미지경로" alt="아이콘" /> 추가 */}
                 </IconWrapper>
                 <TextContainer>
+                  <ReservationUser>
+                    <ReservationUserImg src={User} />
+                    예약자{" "}
+                    <RestaurantInfoUserName>
+                      {reservation.userName}
+                    </RestaurantInfoUserName>
+                  </ReservationUser>
+
                   <ReservationTime>
                     {filter !== "전체" && `[${filter}]`}{" "}
                     {reservation.reservationStartTime.substring(0, 5)} ~
                     {reservation.reservationEndTime.substring(0, 5)}
                   </ReservationTime>
-                  <ReservationUser>
-                    예약자: {reservation.userName}
-                  </ReservationUser>
                   <ReservationDetails>
                     <ReservationTable>
-                      {reservation.tableList.join(", ")}번 테이블
+                      <RestaurantInfoText>
+                        {reservation.tableList.join(", ")}
+                      </RestaurantInfoText>
+                      <span>번 테이블</span>
                     </ReservationTable>
                     <ReservationHeadcount>
-                      인원: {reservation.memberCnt}명
+                      인원{" "}
+                      <RestaurantInfoText>
+                        {reservation.memberCnt}
+                      </RestaurantInfoText>
+                      <span>명</span>
                     </ReservationHeadcount>
                   </ReservationDetails>
                 </TextContainer>

@@ -47,19 +47,15 @@ export const getReservationInfoByDay = async (
   }
 };
 
-export const getMonthReservations = async (
-  restaurantId: number,
-  year: number,
-  month: number
-) => {
+export const getMonthReservations = async (year: number, month: number) => {
   return await authClientInstance
     .get(
-      "/api/restaurants/statistics/reservation-count" +
+      "/api/statistics/restaurants/reservation-count" +
         "?year=" +
         year +
         "&month=" +
         month
     )
-    .then((response) => response.data.data)
+    .then((response) => response)
     .catch((error) => error);
 };
