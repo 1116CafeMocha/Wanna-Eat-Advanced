@@ -111,7 +111,7 @@ const ReservationAlertTime = styled.p`
 const ReservationLastTime = styled.p`
   color: ${theme.color.primary};
   font-weight: 900;
-  font-size: 1.5rem;
+  font-size: 2rem;
   margin-right: 0.3rem;
 
   @media (min-width: 480px) {
