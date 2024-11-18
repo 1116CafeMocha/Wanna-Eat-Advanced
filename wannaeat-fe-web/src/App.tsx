@@ -109,10 +109,11 @@ const App = () => {
 
     // 포그라운드 메세지 처리 호출
     onForegroundMessage((payload: MessagePayload) => {
-      console.log("payload", payload);
-      console.log("payload.notification", payload.notification);
-      const title = payload.notification?.title || "알림";
-      const body = payload.notification?.body || "내용 없음";
+      console.log("fcm알림", payload);
+      const title =
+        payload.notification?.title || payload.data?.title || "알림";
+      const body =
+        payload.notification?.body || payload.data?.body || "내용 없음";
 
       // FCM 알림 내용을 모달로 표시
       notify(title + " " + body);
