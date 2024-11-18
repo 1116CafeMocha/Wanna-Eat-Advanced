@@ -99,6 +99,8 @@ const WEFooter = () => {
 
     const fetchTabs = async () => {
       const role = await checkUserRole();
+      console.log('role', role);
+      console.log('tabs.manager', tabs.manager);
       setCurrentTabs(role === 'MANAGER' ? tabs.manager : tabs.customer);
     };
 
