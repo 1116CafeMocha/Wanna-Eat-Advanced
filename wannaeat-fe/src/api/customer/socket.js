@@ -20,7 +20,7 @@ export const validateReservationUrl = async (reservationUrl) => {
 export const getOrderData = async (reservationUrl, chatPage, chatSize) => {
   try {
     const result = await socketClient.get(
-      `api/public/share-data/${reservationUrl}?chatPage=${chatPage}&chatSize=${chatSize}`
+      `api/public/sockets/share-data/${reservationUrl}?chatPage=${chatPage}&chatSize=${chatSize}`
     );
     console.log('모든 데이터:', result.data);
     return result.data;

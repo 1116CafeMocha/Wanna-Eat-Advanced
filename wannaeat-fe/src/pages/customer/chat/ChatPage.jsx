@@ -181,13 +181,12 @@ const ChatPage = () => {
   // 소켓을 통해 메시지 전송
   const sendSocketMessage = async (message) => {
     if (!message.trim()) return; // 공백 메시지 방지
-
     const chatMessageRegisterRequestDto = {
       reservationUrl: reservationUrl,
       senderReservationParticipantId: myReservationParticipantId,
       content: message,
     };
-
+    console.log('chatMessageRegisterRequestDto', chatMessageRegisterRequestDto);
     console.log('stompClient', stompClient);
     console.log('isConnected', isConnected);
 

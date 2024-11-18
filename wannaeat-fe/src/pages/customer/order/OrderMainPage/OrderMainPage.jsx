@@ -59,6 +59,7 @@ import useAlert from '../../../../utils/alert.js';
 import Loading from '../../../../component/common/loading/Loading.js';
 import Logo from 'assets/icons/header/logo-picture.svg';
 import Food from 'assets/customer/food.png';
+import Add from 'assets/customer/add.svg';
 // 로딩 컴포넌트
 const LoadingSpinner = () => (
   <div style={{ textAlign: 'center', marginTop: '50px' }}>
@@ -70,7 +71,6 @@ const OrderMainPage = () => {
   const showAlert = useAlert();
   const [activeTab, setActiveTab] = useState(0);
   const [reservationParticipantId, setreservationParticipantId] = useState(0);
-
   const [myOrders, setMyOrders] = useState([]);
 
   const [myTotalCnt, setMyTotalCnt] = useState(0);
@@ -118,6 +118,7 @@ const OrderMainPage = () => {
     restaurantId,
     restaurantName,
     setReservationId,
+    setRestaurantName,
     orders,
     setOrders,
   } = useOrderStore();
@@ -133,7 +134,7 @@ const OrderMainPage = () => {
   const handleCopyButtonClick = () => {
     showAlert('초대 링크가 복사되었습니다.');
     navigator.clipboard.writeText(
-      'http://localhost:3000/customer/order/' + reservationUrl
+      process.env.REACT_APP_CLIENT_URL + '/customer/order/' + reservationUrl
     );
   };
 
@@ -173,7 +174,7 @@ const OrderMainPage = () => {
   // 모든 주문 데이터 불러오기
   useEffect(() => {
     const validateAndConnect = async () => {
-      // setLoading(true); // 데이터 로딩 시작
+      setLoading(true); // 데이터 로딩 시작
       const response = await validateReservationUrl(reservationUrl);
       console.log('validateAndConnectResponse', response);
       console.log(reservationUrl);
@@ -225,7 +226,7 @@ const OrderMainPage = () => {
       setReservationEndTime(totalData.reservationEndTime);
       setRestaurantId(totalData.restaurantId);
       setReservationId(totalData.reservationId);
-
+      setRestaurantName(totalData.restaurantName);
       // 장바구니 업데이트
       setCartElements(
         totalData.cartDetailResponseDto
@@ -309,14 +310,14 @@ const OrderMainPage = () => {
             )
           ).length !== 0
       );
-      // setLoading(false); // 데이터 로딩 완료
+      setLoading(false); // 데이터 로딩 완료
     };
 
     const initializeConnection = async () => {
       return await new Promise((resolve, reject) => {
         console.log('reservationUrl', reservationUrl);
         const socket = new SockJS(
-          `https://k11b308.p.ssafy.io/api/public/sockets/ws`
+          `${process.env.REACT_APP_REST_API_URL}/api/public/sockets/ws`
         );
         const client = Stomp.over(socket);
         client.connect(
@@ -618,13 +619,24 @@ const OrderMainPage = () => {
                         총: {myTotalPrice.toLocaleString('ko-KR')} 원
                       </TotalPriceP>
                     </TotalPriceDiv>
+                    <MenuAddButton onClick={() => gotoSelectMenu()}>
+                      <img
+                        style={{ width: '20px', height: '20px' }}
+                        src={Add}
+                      />
+                      메뉴 더 담으러가기
+                    </MenuAddButton>
                   </div>
                 ) : (
                   <MenuAddWrapper>
                     <MenuAddImg src={Food} />
                     <MenuAddText>메뉴를 선택해주세요</MenuAddText>
                     <MenuAddButton onClick={() => gotoSelectMenu()}>
-                      메뉴 담으러가기
+                      <img
+                        style={{ width: '20px', height: '20px' }}
+                        src={Add}
+                      />
+                      메뉴 더 담으러가기
                     </MenuAddButton>
                   </MenuAddWrapper>
                 )}
@@ -698,22 +710,23 @@ const OrderMainPage = () => {
                     <br />
                   </div>
                 ))}
-                <TotalPriceDiv>
-                  <TotalPriceP>
-                    총: {allTotalPrice.toLocaleString('ko-KR')} 원
-                  </TotalPriceP>
-                </TotalPriceDiv>
               </MenuWrapper>
             </MenuDiv>
+          </div>
+          <ButtonWrapper>
             <TopBox>
               <MenuContainer>
                 <TotalMenuP>
                   총 메뉴 {activeTab === 0 ? allTotalCnt : myTotalCnt}개
                 </TotalMenuP>
               </MenuContainer>
+              <TotalPriceDiv>
+                <TotalPriceP>
+                  총: {allTotalPrice.toLocaleString('ko-KR')} 원
+                </TotalPriceP>
+              </TotalPriceDiv>
             </TopBox>
-          </div>
-          <ButtonWrapper>
+
             <WEButton
               size="long"
               outlined="true"

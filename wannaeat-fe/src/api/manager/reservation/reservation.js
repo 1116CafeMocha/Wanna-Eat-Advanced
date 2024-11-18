@@ -10,11 +10,10 @@ export const getReservationInfoByDay = async (date, page, size) => {
 
 // 월 별 예약 건수 조회(변경 완)
 export const getReservationInfoByMonth = async (year, month) => {
-  const restaurantId = window.localStorage.getItem('restaurantId');
   return await authClientInstance
     .get(
-      `/api/reservations/restaurants/${restaurantId}/counts?` +
-      `year=${year}&month=${month}`
+      `/api/statistics/restaurants/reservation-count?` +
+        `year=${year}&month=${month}`
     )
     .then((result) => result)
     .catch((error) => error);
@@ -25,7 +24,7 @@ export const getReservationDetail = async (reservationId) => {
   return await authClientInstance
     .get(`/api/reservations/${reservationId}/users`)
     .then((result) => result)
-    .catch((error) => { });
+    .catch((error) => {});
 };
 
 // 서빙 처리 API 호출 함수(변경 완)

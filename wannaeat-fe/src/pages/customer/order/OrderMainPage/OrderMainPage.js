@@ -48,8 +48,8 @@ export const MenuAddWrapper = styled.div`
 `;
 
 export const MenuAddImg = styled.img`
-  width: 100px;
-  height: 100px;
+  width: 80px;
+  height: 80px;
 `;
 
 export const MenuAddText = styled.p`
@@ -57,10 +57,17 @@ export const MenuAddText = styled.p`
   font-size: ${theme.fontSize.px21};
 `;
 export const MenuAddButton = styled.p`
+  display: flex;
+  align-items: center;
   border: 2px solid #c0c0c0;
   border-radius: 15px;
   padding: 5px;
   margin: 5px;
+  text-align: center;
+  justify-content: center;
+  > * {
+    margin: 5px;
+  }
 `;
 
 export const ButtonWrapper = styled.div`
@@ -84,14 +91,15 @@ export const CheckText = styled.p`
 
 export const TopBox = styled.div`
   display: flex;
-  flex-direction: column;
-  margin: 1.5vh 0 0 0;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 1rem 1rem 1rem;
 `;
 
 export const MenuContainer = styled.div`
   display: flex;
   justify-content: space-between;
-  width: 100%;
   height: 30px;
   align-items: center;
 `;
@@ -106,7 +114,8 @@ export const MenuWrapper = styled.div`
   margin: 1rem;
   border: 2px solid #c0c0c0;
   border-radius: 5px;
-  min-height: 100px;
+  padding: 1rem;
+  overflow-y: auto;
 `;
 export const TotalMenuP = styled.p`
   font-size: 15px;
@@ -142,14 +151,17 @@ export const LineDiv = styled.div`
 `;
 
 export const MenuDiv = styled.div`
-  padding: 0.5rem;
-  height: ${(props) => (props.role ? '53vh' : '61vh')};
   overflow-y: auto;
+  height: 58vh;
   -ms-overflow-style: none; /* 인터넷 익스플로러용 스크롤바 숨김 */
   scrollbar-width: none; /* 파이어폭스용 스크롤바 숨김 */
 
   &::-webkit-scrollbar {
     display: none; /* 크롬, 사파리, 엣지 등 웹킷 브라우저용 스크롤바 숨김 */
+  }
+
+  @media (min-width: 480px) {
+    height: 60vh;
   }
 `;
 
@@ -296,7 +308,6 @@ export const TotalPriceDiv = styled.div`
 export const TotalPriceP = styled.p`
   font-size: ${theme.fontSize.px15};
   font-weight: ${theme.fontWeight.bold};
-  margin: 1rem;
 `;
 
 export const ButtonContainer = styled.div`

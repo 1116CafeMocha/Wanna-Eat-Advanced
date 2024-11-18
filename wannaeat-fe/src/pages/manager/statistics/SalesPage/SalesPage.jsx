@@ -67,7 +67,7 @@ const SalesPage = () => {
   const fetchStatistics = async (year, month) => {
     try {
       const response = await authClientInstance.get(
-        `/api/restaurants/statistics/revenue?year=${year}&month=${month}`
+        `/api/statistics/restaurants/revenue?year=${year}&month=${month}`
       );
       const data = response.data.data;
 
