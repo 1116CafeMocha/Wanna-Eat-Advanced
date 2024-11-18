@@ -1,6 +1,5 @@
 package com.waterdragon.wannaeat_be_statistic_service.domain.statistic.dto.response;
 
-import java.util.List;
 import java.util.Map;
 
 import lombok.Builder;
@@ -10,6 +9,7 @@ import lombok.Getter;
 @Builder
 public class DailyStatisticResponseDto {
 
+	private Map<String, Long> hourStatistics;
 	private int totalReservationCount;
 
 	private int pastReservationCount;

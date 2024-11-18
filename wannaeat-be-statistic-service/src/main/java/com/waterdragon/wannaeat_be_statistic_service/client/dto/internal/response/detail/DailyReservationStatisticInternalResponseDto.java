@@ -13,6 +13,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class DailyReservationStatisticInternalResponseDto {
 
+	private List<ReservationDetailAllInternalResponseDto> reservations;
+
 	private List<Long> pastReservationIds;
 
 	private int totalReservationCount;
