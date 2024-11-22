@@ -1,0 +1,30 @@
+server:
+  port: 0
+
+spring:
+  application:
+    name: payment-service
+
+  kakaopay-tid-expiration-millis: ${KAKAOPAY_TID_EXPIRATION}
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_DEFAULT_ZONE}
+
+redis:
+  host: ${REDIS_SERVER_ADDRESS}
+  port: ${REDIS_SERVER_PORT}
+
+kakaopay:
+  secret-key: ${KAKAOPAY_SECRET_KEY}
+  order-redirect-path: ${KAKAOPAY_ORDER_REDIRECT_PATH}
+  deposit-redirect-path: ${KAKAOPAY_DEPOSIT_REDIRECT_PATH}
+
+redirectURL: ${REDIRECT_URL}
+
+ssafypay:
+  api-key: ${SSAFYPAY_API_KEY}
+  payment-request-url: ${SSAFYPAY_PAYMENT_REQUEST_URL}
