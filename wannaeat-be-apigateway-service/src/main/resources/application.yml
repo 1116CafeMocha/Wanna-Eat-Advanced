@@ -1,0 +1,110 @@
+server:
+  port: ${SERVER_PORT}
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_DEFAULT_ZONE}
+
+spring:
+  application:
+    name: apigateway-service
+  cloud:
+    gateway:
+      routes:
+        - id: user-service
+          uri: ${GATEWAY_USER_URI}
+          predicates:
+            - Path=${GATEWAY_USER_PREDICATES_PATH}
+
+        - id: user-service-public
+          uri: ${GATEWAY_USER_URI}
+          predicates:
+            - Path=${GATEWAY_USER_PUBLIC_PREDICATES_PATH}
+
+        - id: restaurant-service
+          uri: ${GATEWAY_RESTAURANT_URI}
+          predicates:
+            - Path=${GATEWAY_RESTAURANT_PREDICATES_PATH}
+
+        - id: restaurant-service-public
+          uri: ${GATEWAY_RESTAURANT_URI}
+          predicates:
+            - Path=${GATEWAY_RESTAURANT_PUBLIC_PREDICATES_PATH}
+
+        - id: menu-service
+          uri: ${GATEWAY_RESTAURANT_URI}
+          predicates:
+            - Path=${GATEWAY_MENU_PREDICATES_PATH}
+
+        - id: menu-service-public
+          uri: ${GATEWAY_RESTAURANT_URI}
+          predicates:
+            - Path=${GATEWAY_MENU_PUBLIC_PREDICATES_PATH}
+
+        - id: reservation-service
+          uri: ${GATEWAY_RESERVATION_URI}
+          predicates:
+            - Path=${GATEWAY_RESERVATION_PREDICATES_PATH}
+
+        - id: reservation-service-public
+          uri: ${GATEWAY_RESERVATION_URI}
+          predicates:
+            - Path=${GATEWAY_RESERVATION_PUBLIC_PREDICATES_PATH}
+
+        - id: alarm-service
+          uri: ${GATEWAY_ALARM_URI}
+          predicates:
+            - Path=${GATEWAY_ALARM_PREDICATES_PATH}
+
+        - id: socket-service
+          uri: ${GATEWAY_SOCKET_URI}
+          predicates:
+            - Path=${GATEWAY_SOCKET_PREDICATES_PATH}
+
+        - id: order-service
+          uri: ${GATEWAY_ORDER_URI}
+          predicates:
+            - Path=${GATEWAY_ORDER_PREDICATES_PATH}
+
+        - id: payment-service
+          uri: ${GATEWAY_PAYMENT_URI}
+          predicates:
+            - Path=${GATEWAY_PAYMENT_PREDICATES_PATH}
+
+        - id: payment-service-public
+          uri: ${GATEWAY_PAYMENT_URI}
+          predicates:
+            - Path=${GATEWAY_PAYMENT_PUBLIC_PREDICATES_PATH}
+
+        - id: statistic-service
+          uri: ${GATEWAY_STATISTIC_URI}
+          predicates:
+            - Path=${GATEWAY_STATISTIC_PREDICATES_PATH}
+
+
+
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - ${ALLOWED_ORIGIN_1}
+              - ${ALLOWED_ORIGIN_2}
+              - ${ALLOWED_ORIGIN_3}
+              - ${ALLOWED_ORIGIN_4}
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - PATCH
+              - OPTIONS
+            allowedHeaders: "*"
+            exposedHeaders: "${JWT_ACCESS_HEADER}" # AccessToken 헤더를 노출
+            allowCredentials: true
+
+  profiles:
+    include:
+      - jwt
