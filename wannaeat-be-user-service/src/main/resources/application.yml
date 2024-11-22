@@ -1,0 +1,42 @@
+server:
+  port: 0
+
+spring:
+  application:
+    name: user-service
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_SERVER_ADDRESS}/${MYSQL_DATABASE_NAME}?useSSL=false&serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: ${MYSQL_USERNAME}
+    password: ${MYSQL_PASSWORD}
+
+  profiles:
+    include:
+      - jwt
+      - oauth
+
+  phone-authcode-expiration-millis: ${PHONE_AUTHCODE_EXPIRATION}
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_DEFAULT_ZONE}
+
+webRedirectURL: ${WEB_REDIRECT_URL}
+appRedirectURL: ${APP_REDIRECT_URL}
+
+symmetric:
+  key: ${SYMMETRIC_KEY}
+  salt: ${SYMMETRIC_SALT}
+
+coolsms:
+  apiKey: ${COOLSMS_API_KEY}
+  apiSecret: ${COOLSMS_SECRET_KEY}
+  senderNumber: ${COOLSMS_SENDER_NUMBER}
+
+redis:
+  host: ${REDIS_SERVER_ADDRESS}
+  port: ${REDIS_SERVER_PORT}
