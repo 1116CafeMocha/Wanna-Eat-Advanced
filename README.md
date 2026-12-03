@@ -39,7 +39,7 @@
 |------------------------------------------------------------------------|------------------------------------------------------------------------|------------------------------------------------------------------------|------------------------------------------------------------------------|------------------------------------------------------------------------|------------------------------------------------------------------------| 
 | <img src="/readme/profile/장정현.png" alt='@jeonghyeon4782' width="100px" />  | <img src="/readme/profile/곽예빈.PNG" alt="@Yebin-Gwak" width="100px"/> | <img src="/readme/profile/이경곤.png" alt="@leeggon" width="100px" />  | <img src="/readme/profile/이수민.png" alt="@sumin305" width="100px" />  | <img src="/readme/profile/이정현.png" alt="@1116CafeMocha" width="100px"/>  | <img src="/readme/profile/박소정.jpg" alt="@sojeong9432" width="100px"/>  |
 | [@jeonghyeon4782](https://github.com/jeonghyeon4782)                   | [@Yebin-Gwak](https://github.com/Yebin-Gwak)                            | [@leeggon](https://github.com/leeggon)                                 | [@sumin305](https://github.com/sumin305)                                | [@1116CafeMocha](https://github.com/1116CafeMocha)                       | [@sojeong9432](https://github.com/sojeong9432)                           |
-| 팀장, Infra                       | Back-end Leader                                             | Back-end | Front-end Leader                                                        | Front-end  | Front-end  | 
+| Infra, Back-end, AI                       | Back-end Leader                                             | Back-end | 팀장, Front-end                                                        | Front-end Leader  | Front-end  | 
 
 
 <br>
